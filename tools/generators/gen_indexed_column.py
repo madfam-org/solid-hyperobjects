@@ -1,0 +1,112 @@
+import json, sys
+def L(en, es): return {"en": en, "es": es}
+ALL = ["column"]
+def slider(i, d, lo, hi, step, group, label, tip):
+    return {"id": i, "type": "slider", "default": d, "min": lo, "max": hi, "step": step, "group": group,
+            "modes": ALL, "label": L(*label), "tooltip": L(*tip)}
+def con(expr, sev, en, es): return {"expression": expr, "severity": sev, "message": L(en, es)}
+man = {
+  "project": {
+    "name": "Indexed Column",
+    "slug": "indexed-column",
+    "version": "1.0.0",
+    "attribution": {"author": "Innovaciones MADFAM", "license": "CERN-OHL-W-2.0"},
+    "engine": "cadquery",
+    "description": L(
+      "A parametric open rectangular tube with a row of index holes along one face: the fixed half of a pin-and-hole height adjustment. A sleeve slides on the tube and a pin through the sleeve drops into one of the holes. It is the post of a height-adjustable stand, rack, jig or cable machine, and it doubles as a drilling plan for tube stock. Set the section, the wall and the length, then the hole diameter, the pitch, the height of the first hole and the number of holes; the holes can stop at the front wall or pass right through.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "Un tubo rectangular abierto paramétrico con una fila de barrenos de posición a lo largo de una cara: la mitad fija de un ajuste de altura por perno y barreno. Una corredera se desliza sobre el tubo y un perno a través de ella entra en uno de los barrenos. Es el poste de un soporte, estante, plantilla o máquina de cable de altura ajustable, y sirve también como plano de barrenado para perfil tubular. Define la sección, la pared y el largo, luego el diámetro de barreno, el paso, la altura del primer barreno y el número de barrenos; los barrenos pueden quedar en la pared frontal o atravesar el tubo.\n\nVisualizador y configurador oficial: Yantra4D"),
+    "thumbnail": "/projects/indexed-column.webp",
+    "difficulty": "beginner",
+    "tags": ["indexed-column", "column", "tube", "post", "index-holes", "height-adjustable", "perforated-tube", "industrial", "hyperobject", "commons"],
+    "hyperobject": {"is_hyperobject": True},
+    "force_backend": True,
+  },
+  "modes": [
+    {"id": "column", "label": L("Indexed Column", "Columna Indexada"), "scad_file": "main.py", "cq_file": "main.py",
+     "parts": ["column"], "estimate": {"base_time": 8, "per_unit": 1, "per_part": 8}},
+  ],
+  "parts": [
+    {"id": "column", "label": L("Indexed Column", "Columna Indexada"), "render_mode": 0, "color": "#c9ccd1"},
+  ],
+  "parameter_groups": [
+    {"id": "section", "label": L("Section", "Sección")},
+    {"id": "holes", "label": L("Index Holes", "Barrenos de Posición")},
+  ],
+  "parameters": [
+    slider("column_w", 50.0, 20.0, 120.0, 1.0, "section", ("Column Width (mm)", "Ancho de la Columna (mm)"),
+           ("Outside width of the tube, across the face that carries the holes", "Ancho exterior del tubo, a lo ancho de la cara que lleva los barrenos")),
+    slider("column_d", 50.0, 20.0, 120.0, 1.0, "section", ("Column Depth (mm)", "Fondo de la Columna (mm)"),
+           ("Outside depth of the tube, front to back", "Fondo exterior del tubo, de frente a atrás")),
+    slider("wall", 3.0, 1.5, 10.0, 0.5, "section", ("Wall Thickness (mm)", "Espesor de Pared (mm)"),
+           ("Wall thickness of the tube", "Espesor de pared del tubo")),
+    slider("length", 700.0, 100.0, 2400.0, 5.0, "section", ("Length (mm)", "Largo (mm)"),
+           ("Length of the column; hole heights are measured from its lower end", "Largo de la columna; las alturas de los barrenos se miden desde su extremo inferior")),
+    slider("hole_d", 10.5, 4.0, 17.0, 0.5, "holes", ("Hole Diameter (mm)", "Diámetro de Barreno (mm)"),
+           ("Diameter of each index hole; make it the pin diameter plus its clearance", "Diámetro de cada barreno de posición; usa el diámetro del perno más su holgura")),
+    slider("hole_pitch", 50.0, 10.0, 200.0, 0.5, "holes", ("Hole Pitch (mm)", "Paso de Barrenos (mm)"),
+           ("Distance between the centres of neighbouring holes: the height step of the adjustment", "Distancia entre centros de barrenos vecinos: el escalón de altura del ajuste")),
+    slider("first_hole", 50.0, 5.0, 1000.0, 1.0, "holes", ("First Hole Height (mm)", "Altura del Primer Barreno (mm)"),
+           ("Height of the centre of the lowest hole above the lower end", "Altura del centro del barreno más bajo sobre el extremo inferior")),
+    slider("hole_count", 12, 1, 60, 1, "holes", ("Number of Holes", "Número de Barrenos"),
+           ("How many index holes the row has: the number of positions", "Cuántos barrenos de posición tiene la fila: el número de posiciones")),
+    {"id": "through", "type": "checkbox", "default": False, "group": "holes", "modes": ALL,
+     "label": L("Through Both Walls", "Atravesar Ambas Paredes"),
+     "tooltip": L("Drill each hole through the back wall too, for a pin that passes right through the column",
+                  "Barrena cada agujero también en la pared trasera, para un perno que atraviesa toda la columna")},
+  ],
+  "presets": [
+    {"id": "square_50_x12", "mode": "column",
+     "label": L("50 mm square · 12 holes at 50 mm", "Cuadrada 50 mm · 12 barrenos a 50 mm"),
+     "values": {"column_w": 50.0, "column_d": 50.0, "wall": 3.0, "length": 700.0, "hole_d": 10.5, "hole_pitch": 50.0, "first_hole": 50.0, "hole_count": 12, "through": False}},
+    {"id": "square_80_x30", "mode": "column",
+     "label": L("80 mm square · 30 holes at 50 mm", "Cuadrada 80 mm · 30 barrenos a 50 mm"),
+     "values": {"column_w": 80.0, "column_d": 80.0, "wall": 4.0, "length": 1800.0, "hole_d": 10.5, "hole_pitch": 50.0, "first_hole": 200.0, "hole_count": 30, "through": False}},
+    {"id": "rect_40x60_printable", "mode": "column",
+     "label": L("40 × 60 mm · 240 mm printable section · 5 through holes", "40 × 60 mm · tramo imprimible de 240 mm · 5 barrenos pasados"),
+     "values": {"column_w": 40.0, "column_d": 60.0, "wall": 2.5, "length": 240.0, "hole_d": 8.5, "hole_pitch": 40.0, "first_hole": 40.0, "hole_count": 5, "through": True}},
+  ],
+  "constraints": [
+    con("first_hole + (hole_count - 1) * hole_pitch + hole_d <= length", "error",
+        "The row of holes must end at least one hole diameter before the upper end",
+        "La fila de barrenos debe terminar al menos un diámetro de barreno antes del extremo superior"),
+    con("first_hole >= hole_d", "error",
+        "The first hole must stand at least one hole diameter above the lower end",
+        "El primer barreno debe quedar al menos un diámetro de barreno arriba del extremo inferior"),
+    con("hole_pitch >= 1.5 * hole_d", "error",
+        "Neighbouring holes need at least half a diameter of wall between them",
+        "Los barrenos vecinos necesitan al menos medio diámetro de pared entre ellos"),
+    con("hole_d + 2 * wall + 2 <= column_w", "error",
+        "The hole must fit between the two side walls",
+        "El barreno debe caber entre las dos paredes laterales"),
+    con("2 * wall + 4 <= column_w && 2 * wall + 4 <= column_d", "error",
+        "The tube must stay open: at least 4 mm of bore in both directions",
+        "El tubo debe quedar abierto: al menos 4 mm de claro en ambas direcciones"),
+    con("2 * hole_d <= column_w", "warning",
+        "A hole over half the face width removes most of the wall that resists bending there",
+        "Un barreno mayor a la mitad del ancho de la cara quita casi toda la pared que resiste la flexión en ese punto"),
+  ],
+  "camera_views": [
+    {"id": "iso", "label": L("Isometric", "Isométrico"), "position": [500, 700, 600]},
+    {"id": "front", "label": L("Front", "Frontal"), "position": [0, 1100, 350]},
+    {"id": "top", "label": L("Top", "Superior"), "position": [0, 0, 1400]},
+  ],
+  "export_formats": ["stl", "3mf", "step", "glb", "gltf", "obj"],
+  "estimate_constants": {"base_time": 8, "per_unit": 1, "per_part": 8, "fn_factor": 32, "wasm_multiplier": 4, "warning_threshold_seconds": 90},
+  "hyperobject": {
+    "domain": "industrial",
+    "cdg_interfaces": [
+      {"id": "column_section", "label": L("Column Section", "Sección de la Columna"), "geometry_type": "profile",
+       "standard": "internal", "parameters": ["column_w", "column_d", "wall"]},
+      {"id": "index_holes", "label": L("Index Hole Row", "Fila de Barrenos de Posición"), "geometry_type": "grid",
+       "standard": "internal", "parameters": ["hole_d", "hole_pitch", "first_hole", "hole_count", "through"]},
+    ],
+    "material_awareness": {"shrinkage_compensation": False, "recycled_material_toggle": False, "tolerance_by_material": True},
+    "societal_benefit": L(
+      "A row of holes in a tube is how a stand, a rack or a workstation is made to fit more than one person or one job. Stating the section and the hole pattern as parameters turns ordinary rectangular stock into a documented, repeatable post: the same file is the model, the drilling plan and the record a repair needs.",
+      "Una fila de barrenos en un tubo es como un soporte, un estante o una estación de trabajo se adapta a más de una persona o una tarea. Declarar la sección y el patrón de barrenos como parámetros convierte perfil rectangular común en un poste documentado y repetible: el mismo archivo es el modelo, el plano de barrenado y el registro que una reparación necesita."),
+    "commons_license": "CERN-OHL-W-2.0",
+  },
+  "tags": ["indexed-column", "column", "index-holes", "industrial", "hyperobject", "commons"],
+  "verification": {"stages": {"geometry": {"checks": {"watertight": {"enabled": True}, "body_count": {"enabled": True, "expected": 1}}}}},
+}
+open(sys.argv[1], "w").write(json.dumps(man, indent=2, ensure_ascii=False) + "\n")
