@@ -181,15 +181,21 @@ def lantern():
     section += [(lantern_ro, z_eave), (lantern_ri, z_eave)]
     glazing = revolve(section)
 
-    # The roof: an eave and a cone, hollow underneath, overlapping the glazing.
+    # The roof: an eave disc and a truncated cone, hollowed by a smaller cone
+    # that leaves a 1 mm lip inside the glazing. Primitives, not a revolved
+    # profile, so no surface closes on the axis (an exposed pole tessellates
+    # into a degenerate triangle).
     tip = finial_r * 0.8
-    roof = revolve([(0.0, z_eave - 0.5), (lantern_ro + EAVE, z_eave - 0.5),
-                    (lantern_ro + EAVE, z_eave + EAVE_T), (tip, z_apex), (0.0, z_apex)])
-    roof_void = revolve([(0.0, z_eave - 1.0), (lantern_ri, z_eave - 1.0),
-                         (lantern_ri, z_eave + EAVE_T),
-                         (max(1.0, tip - 0.4 * wall), z_apex - 1.6 * wall),
-                         (0.0, z_apex - 1.6 * wall)])
-    body = glazing.union(roof.cut(roof_void))
+    eave = (cq.Workplane("XY", origin=(0, 0, z_eave - 0.5))
+            .circle(lantern_ro + EAVE).extrude(EAVE_T + 0.5))
+    cone = cq.Workplane("XY").add(cq.Solid.makeCone(
+        lantern_ro + EAVE, tip, z_apex - (z_eave + EAVE_T - 0.3),
+        cq.Vector(0, 0, z_eave + EAVE_T - 0.3), cq.Vector(0, 0, 1)))
+    void_top = z_apex - 1.6 * wall
+    void = cq.Workplane("XY").add(cq.Solid.makeCone(
+        lantern_ri - 1.0, max(1.0, tip - 0.4 * wall), void_top - (z_eave - 1.0),
+        cq.Vector(0, 0, z_eave - 1.0), cq.Vector(0, 0, 1)))
+    body = glazing.union(eave.union(cone).cut(void))
 
     # Eight mullions over the glazing, overlapping it.
     for i in range(8):
@@ -206,9 +212,10 @@ def lantern():
              .rotate((0, 0, 0), (0, 0, 1), i * 60.0))
         body = body.cut(v)
 
-    # The finial: a ball on the apex, sunk into it.
-    ball = cq.Workplane("XY").sphere(finial_r).translate((0, 0, z_apex + finial_r * 0.5))
-    return body.union(ball)
+    # The finial: a short post with a rounded top, sunk into the apex.
+    knob = (cq.Workplane("XY", origin=(0, 0, z_apex - 1.0)).circle(finial_r)
+            .extrude(1.0 + 1.4 * finial_r).faces(">Z").edges().fillet(0.6 * finial_r))
+    return body.union(knob)
 
 
 result = {"tower": tower, "lantern": lantern}[target_part]()
