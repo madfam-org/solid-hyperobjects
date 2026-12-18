@@ -42,6 +42,8 @@ PLA, PETG or ASA for a desk or a wall. For coasters under hot drinks, PETG or AS
 | --- | --- | ---: |
 | `assemble` | `explode` 1 → 0 | 6 |
 
+The endpoints are written `1.0` and `0.0`: the flipbook keeps integer endpoints integral, and `1` → `0` would round every frame to whole or exploded.
+
 ## Reproduction
 
 ```sh
