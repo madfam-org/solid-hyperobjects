@@ -1,6 +1,6 @@
 # Contributing a cartridge
 
-Last Updated: 2026-09-29
+Last Updated: 2026-12-18
 
 ## One cartridge per PR
 
@@ -192,8 +192,14 @@ the cartridge from the kernel at each step.
 Both states must name real parameters of that `mode`, and every intermediate
 point has to be renderable — an interpolation that walks through an infeasible
 parameter set is a broken animation. Exploded views are not a manifest feature:
-they exist only where the source itself reads an explode variable. 20 cartridges
-are animated today.
+they exist only where the source itself reads an explode variable. 41 cartridges
+are animated (counted 2026-12-18).
+
+**Integer endpoints stay integers.** The API's flipbook and the landing's
+prerender (`render_commons_models.py`) round every frame when both endpoints are
+integers, so a 0-to-1 sweep written `1 → 0` renders only its two ends. Write a
+fractional sweep's endpoints as floats (`1.0 → 0.0`; `hex-tile-set` is a worked
+example).
 
 ### The gotchas that keep recurring
 
@@ -226,6 +232,13 @@ almost every new cartridge:
 - **BOSL2 is `include`-only** (see above), and **rotation composes**: OpenSCAD's
   `twist=+a` rotates the top by −a where CadQuery's `twistExtrude` rotates by
   +a. A herringbone whose halves point the same way is this bug.
+- **An exposed pole fails the mesh check.** A CadQuery `sphere()`, or a profile
+  revolved until it closes on its axis, leaves a pole that tessellates into a
+  zero-area triangle and a non-manifold edge: the B-Rep is valid and the
+  watertight check still fails, one edge per pole. Cover each pole with a boss,
+  a plug or a hole, or build round ends from `makeCone`/`makeCylinder` and
+  extrusions (`submersible-hide`, `airship-planter` and `lighthouse-lamp` show
+  all three).
 
 ## Sign-off (DCO)
 
