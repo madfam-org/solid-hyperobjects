@@ -178,6 +178,16 @@ def hull():
                 .circle(1.5).extrude(R))
         body = body.cut(vent)
 
+    # Plugs over the two points where the hull's surfaces close on the axis:
+    # a bow light through the nose, and a stern plug inside the cave's tail.
+    # An exposed pole tessellates into a degenerate triangle.
+    bow = (cq.Workplane("YZ", origin=(X_BOW - 2.0, 0, 0)).center(0, z_axis)
+           .circle(3.0).extrude(wall + 4.0))
+    plug_x0 = X_STERN - 1.5 * wall - 2.0
+    stern = (cq.Workplane("YZ", origin=(plug_x0, 0, 0)).center(0, z_axis)
+             .circle(min(2.5, max(1.0, TAIL_R - wall - 0.5))).extrude(X_STERN - 0.5 - plug_x0))
+    body = body.union(bow).union(stern)
+
     # The keel: everything below z = 0 goes, which also opens the cave.
     keel = (cq.Workplane("XY", origin=(0, 0, -R - 10.0))
             .rect(length + 40.0, 2.0 * R + 40.0).extrude(R + 10.0))
