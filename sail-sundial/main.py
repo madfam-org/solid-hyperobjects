@@ -62,7 +62,7 @@ MAST_GAP = 30.0                               # pivot to the dial's centre, alon
 BOSS_L = 24.0
 BOSS_R = mast_d / 2.0 + fit + 4.0
 GNOMON = 0.45 * sail                          # mast beyond the dial
-TAIL = 18.0                                   # mast behind the pivot
+TAIL = BOSS_L / 2.0 - 1.0                     # mast behind the pivot, ending inside the socket
 CUT = 0.6                                     # depth of the hour lines
 
 
@@ -91,7 +91,8 @@ def stand():
         16.0, 8.0, 14.0, cq.Vector(0, 0, BASE_T - 0.5), cq.Vector(0, 0, 1)))
     boss = rod(along(P, A, -BOSS_L / 2.0), A, BOSS_L, BOSS_R)
     body = base.union(post).union(flare).union(boss)
-    bore = rod(along(P, A, -BOSS_L), A, 2.0 * BOSS_L, mast_d / 2.0 + fit)
+    # Through the socket only, so at steep latitudes it never breaks out of the pedestal.
+    bore = rod(along(P, A, -BOSS_L / 2.0 - 1.0), A, BOSS_L + 2.0, mast_d / 2.0 + fit)
     # A north arrow, cut 1 mm into the base, ahead of the pedestal.
     y0 = south + 8.0
     arrow = (cq.Workplane("XY", origin=(0, 0, BASE_T - 1.0))
