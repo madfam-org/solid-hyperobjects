@@ -59,7 +59,7 @@ The preset `classical-650` sets only values read in at least two places:
 | 52 mm at the nut | the same two, independently |
 | 62 mm at the 12th fret | [luthier's specification](https://www.vorreiterguitars.com/?page_id=804), [fingerboard specification](https://www.microtonalguitar.org/product-page/adjustable-microtonal-classical-guitar-fretboard); a [third](https://www.tonebase.co/guitar-blog-posts/classical-guitar-neck-specs) gives 62 to 63 mm |
 | Body joint at the 12th fret | the teacher's guide, [shop guide](https://www.musicstreet.co.uk/blogs/blog-post/classical-guitar-types) |
-| Open strings E4 B3 G3 D3 A2 E2 (64, 59, 55, 50, 45, 40) | the teacher's guide (E, A, D, G, B, E from low to high), [encyclopedia article](https://en.wikipedia.org/wiki/Guitar_tunings) with the frequencies; [note numbers by frequency](https://newt.phys.unsw.edu.au/jw/notes.html) |
+| Open strings E4 B3 G3 D3 A2 E2 (64, 59, 55, 50, 45, 40) | [string frequency chart](https://guitar-tuner.org/guides/guitar-string-frequency-chart) with the note numbers; [a published patent](https://patents.google.com/patent/US7678985B2/en) with the six frequencies; an [encyclopedia article](https://en.wikipedia.org/wiki/Guitar_tunings) agrees |
 
 Every other number is a starting value, not a standard: the shaft's depth (two guides put a finished classical neck at 21 to 23 mm with its fingerboard), the heel, the headstock, the string spreads and heights. There is no preset for a bass or a ukulele yet: the sources read agree on their scale lengths and not on their widths. The parameters cover both.
 
