@@ -1,0 +1,663 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Fretted neck (native graph)",
+    "notes": "The same solid as main.py from the same parameters; y4d-spec --parity compares the two at the defaults and at every preset. The back is a cylinder, so it is a true curve: the arc that passes through both edges of the heel end. A tuner hole the string count leaves out is parked away from the headstock."
+  },
+  "parameters": {
+    "scale_length": {
+      "default": 650.0
+    },
+    "string_count": {
+      "default": 6
+    },
+    "nut_width": {
+      "default": 52.0
+    },
+    "heel_width": {
+      "default": 62.0
+    },
+    "joint_fret": {
+      "default": "12"
+    },
+    "neck_depth": {
+      "default": 15.0
+    },
+    "heel_length": {
+      "default": 40.0
+    },
+    "heel_depth": {
+      "default": 45.0
+    },
+    "rod_width": {
+      "default": 6.0
+    },
+    "rod_depth": {
+      "default": 8.0
+    },
+    "nut_thickness": {
+      "default": 5.0
+    },
+    "tuner_layout": {
+      "default": "2"
+    },
+    "tuner_spacing": {
+      "default": 40.0
+    },
+    "tuner_first": {
+      "default": 45.0
+    },
+    "tuner_inset": {
+      "default": 12.0
+    },
+    "tuner_hole": {
+      "default": 10.3
+    },
+    "headstock_width": {
+      "default": 72.0
+    },
+    "headstock_thickness": {
+      "default": 14.0
+    },
+    "headstock_angle": {
+      "default": 12.0
+    },
+    "corner_radius": {
+      "default": 6.0
+    }
+  },
+  "derived": [
+    {
+      "id": "joint_x",
+      "expr": "scale_length * (joint_fret == 16 ? 0.60314974 : joint_fret == 14 ? 0.55455064 : 0.50000000)"
+    },
+    {
+      "id": "back_r",
+      "expr": "(heel_width * heel_width / 4 + neck_depth * neck_depth) / (2 * neck_depth)"
+    },
+    {
+      "id": "sides",
+      "expr": "tuner_layout == 1 ? 1 : 2"
+    },
+    {
+      "id": "side_count",
+      "expr": "string_count > 4.5 ? 3 : 2"
+    },
+    {
+      "id": "row_count",
+      "expr": "sides == 2 ? side_count : string_count"
+    },
+    {
+      "id": "shoulder",
+      "expr": "tuner_first - nut_thickness - tuner_hole / 2 - 4"
+    },
+    {
+      "id": "head_length",
+      "expr": "tuner_first - nut_thickness + (row_count - 1) * tuner_spacing + tuner_inset + 8"
+    },
+    {
+      "id": "rod_cut",
+      "expr": "rod_depth > 0 ? rod_depth : 1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-nut_thickness - 15"
+            },
+            {
+              "expr": "-nut_width / 2"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "-nut_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "joint_x"
+            },
+            {
+              "expr": "-heel_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "joint_x"
+            },
+            {
+              "expr": "heel_width / 2"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "nut_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "-nut_thickness - 15"
+            },
+            {
+              "expr": "nut_width / 2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plan_down",
+      "type": "extrude",
+      "inputs": {
+        "profile": "plan"
+      },
+      "params": {
+        "height": -150
+      }
+    },
+    {
+      "id": "back_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "back_r"
+        },
+        "h": 2000
+      }
+    },
+    {
+      "id": "back_bar_x",
+      "type": "rotate",
+      "inputs": {
+        "shape": "back_bar"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "back",
+      "type": "translate",
+      "inputs": {
+        "shape": "back_bar_x"
+      },
+      "params": {
+        "z": {
+          "expr": "back_r - neck_depth"
+        }
+      }
+    },
+    {
+      "id": "heel_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "heel_length"
+        },
+        "d": 200,
+        "h": {
+          "expr": "heel_depth"
+        }
+      }
+    },
+    {
+      "id": "heel",
+      "type": "translate",
+      "inputs": {
+        "shape": "heel_box"
+      },
+      "params": {
+        "x": {
+          "expr": "joint_x - heel_length / 2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "-heel_depth / 2"
+        }
+      }
+    },
+    {
+      "id": "back_and_heel",
+      "type": "union",
+      "inputs": {
+        "a": "back",
+        "b": "heel"
+      }
+    },
+    {
+      "id": "shaft",
+      "type": "intersect",
+      "inputs": {
+        "a": "plan_down",
+        "b": "back_and_heel"
+      }
+    },
+    {
+      "id": "paddle_plan",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-nut_width / 2"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "nut_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "-shoulder"
+            },
+            {
+              "expr": "headstock_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "-head_length"
+            },
+            {
+              "expr": "headstock_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "-head_length"
+            },
+            {
+              "expr": "-headstock_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "-shoulder"
+            },
+            {
+              "expr": "-headstock_width / 2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "paddle_flat",
+      "type": "extrude",
+      "inputs": {
+        "profile": "paddle_plan"
+      },
+      "params": {
+        "height": {
+          "expr": "-headstock_thickness"
+        }
+      }
+    },
+    {
+      "id": "paddle_round",
+      "type": "fillet",
+      "inputs": {
+        "shape": "paddle_flat"
+      },
+      "params": {
+        "edges": "|Z and <X",
+        "radius": {
+          "expr": "corner_radius"
+        }
+      }
+    },
+    {
+      "id": "hole_1_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_1_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "1 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 1 <= side_count ? 0 : string_count - 1) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 1 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_1",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_round",
+        "b": "hole_1"
+      }
+    },
+    {
+      "id": "hole_2_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_2_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "2 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 2 <= side_count ? 1 : string_count - 2) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 2 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_2",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_1",
+        "b": "hole_2"
+      }
+    },
+    {
+      "id": "hole_3_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_3_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "3 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 3 <= side_count ? 2 : string_count - 3) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 3 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_3",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_2",
+        "b": "hole_3"
+      }
+    },
+    {
+      "id": "hole_4_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_4_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "4 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 4 <= side_count ? 3 : string_count - 4) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 4 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_4",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_3",
+        "b": "hole_4"
+      }
+    },
+    {
+      "id": "hole_5_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_5",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_5_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "5 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 5 <= side_count ? 4 : string_count - 5) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 5 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_5",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_4",
+        "b": "hole_5"
+      }
+    },
+    {
+      "id": "hole_6_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tuner_hole / 2"
+        },
+        "h": 60
+      }
+    },
+    {
+      "id": "hole_6",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_6_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "6 > string_count ? 500 : nut_thickness - tuner_first - (sides == 2 && 6 <= side_count ? 5 : string_count - 6) * tuner_spacing"
+        },
+        "y": {
+          "expr": "(sides == 2 && 6 <= side_count ? 1 : -1) * (headstock_width / 2 - tuner_inset)"
+        }
+      }
+    },
+    {
+      "id": "paddle_6",
+      "type": "cut",
+      "inputs": {
+        "a": "paddle_5",
+        "b": "hole_6"
+      }
+    },
+    {
+      "id": "paddle_lean",
+      "type": "rotate",
+      "inputs": {
+        "shape": "paddle_6"
+      },
+      "params": {
+        "axis": "y",
+        "angle": {
+          "expr": "-headstock_angle"
+        }
+      }
+    },
+    {
+      "id": "paddle",
+      "type": "translate",
+      "inputs": {
+        "shape": "paddle_lean"
+      },
+      "params": {
+        "x": {
+          "expr": "-nut_thickness"
+        }
+      }
+    },
+    {
+      "id": "blank",
+      "type": "union",
+      "inputs": {
+        "a": "shaft",
+        "b": "paddle"
+      }
+    },
+    {
+      "id": "over_flat_box",
+      "type": "box",
+      "params": {
+        "w": 600,
+        "d": 300,
+        "h": 100
+      }
+    },
+    {
+      "id": "over_flat",
+      "type": "translate",
+      "inputs": {
+        "shape": "over_flat_box"
+      },
+      "params": {
+        "x": -300,
+        "y": 0,
+        "z": 50
+      }
+    },
+    {
+      "id": "over_lean",
+      "type": "rotate",
+      "inputs": {
+        "shape": "over_flat"
+      },
+      "params": {
+        "axis": "y",
+        "angle": {
+          "expr": "-headstock_angle"
+        }
+      }
+    },
+    {
+      "id": "over",
+      "type": "translate",
+      "inputs": {
+        "shape": "over_lean"
+      },
+      "params": {
+        "x": {
+          "expr": "-nut_thickness"
+        }
+      }
+    },
+    {
+      "id": "dressed",
+      "type": "cut",
+      "inputs": {
+        "a": "blank",
+        "b": "over"
+      }
+    },
+    {
+      "id": "rod_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "joint_x - 5"
+        },
+        "d": {
+          "expr": "rod_width"
+        },
+        "h": {
+          "expr": "rod_cut + 1"
+        }
+      }
+    },
+    {
+      "id": "rod",
+      "type": "translate",
+      "inputs": {
+        "shape": "rod_box"
+      },
+      "params": {
+        "x": {
+          "expr": "(joint_x - 5) / 2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(1 - rod_cut) / 2"
+        }
+      }
+    },
+    {
+      "id": "channelled",
+      "type": "cut",
+      "inputs": {
+        "a": "dressed",
+        "b": "rod"
+      }
+    },
+    {
+      "id": "neck",
+      "type": "select",
+      "inputs": {
+        "if_true": "channelled",
+        "if_false": "dressed"
+      },
+      "params": {
+        "when": {
+          "expr": "rod_depth > 0"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "neck": "neck"
+  }
+}
