@@ -1,0 +1,1017 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Fingerboard (native graph)",
+    "notes": "The same solid as main.py from the same parameters; y4d-spec --parity compares the two at the defaults and at every preset. The expression dialect has no power function, so each fret's share of the scale length, 1 - 2^(-n/12), is written out to eight decimals. The curved face is a cylinder, so it is a true curve. A slot the fret count leaves out is parked away from the board."
+  },
+  "parameters": {
+    "scale_length": {
+      "default": 650.0
+    },
+    "fret_count": {
+      "default": 19
+    },
+    "nut_width": {
+      "default": 52.0
+    },
+    "heel_width": {
+      "default": 62.0
+    },
+    "joint_fret": {
+      "default": "12"
+    },
+    "board_thickness": {
+      "default": 6.0
+    },
+    "radius": {
+      "default": "0"
+    },
+    "slot_width": {
+      "default": 0.6
+    },
+    "slot_depth": {
+      "default": 1.6
+    },
+    "end_overhang": {
+      "default": 12.0
+    }
+  },
+  "derived": [
+    {
+      "id": "taper",
+      "expr": "(heel_width - nut_width) / (scale_length * (joint_fret == 16 ? 0.60314974 : joint_fret == 14 ? 0.55455064 : 0.50000000))"
+    },
+    {
+      "id": "low_end",
+      "expr": "fret_count > 17.5 ? 0.64644661 : fret_count > 16.5 ? 0.62542323 : fret_count > 15.5 ? 0.60314974 : fret_count > 14.5 ? 0.57955179 : fret_count > 13.5 ? 0.55455064 : fret_count > 12.5 ? 0.52806284 : 0.50000000"
+    },
+    {
+      "id": "end_ratio",
+      "expr": "fret_count > 23.5 ? 0.75000000 : fret_count > 22.5 ? 0.73513423 : fret_count > 21.5 ? 0.71938449 : fret_count > 20.5 ? 0.70269822 : fret_count > 19.5 ? 0.68501974 : fret_count > 18.5 ? 0.66629004 : low_end"
+    },
+    {
+      "id": "board_end",
+      "expr": "scale_length * end_ratio + end_overhang"
+    },
+    {
+      "id": "end_width",
+      "expr": "nut_width + taper * board_end"
+    },
+    {
+      "id": "arch_r",
+      "expr": "radius > 0 ? radius : 1000"
+    },
+    {
+      "id": "arch_k",
+      "expr": "radius > 0 ? 1 / (8 * arch_r) : 0"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plan",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-nut_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "board_end"
+            },
+            {
+              "expr": "-end_width / 2"
+            }
+          ],
+          [
+            {
+              "expr": "board_end"
+            },
+            {
+              "expr": "end_width / 2"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "nut_width / 2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "flat_board",
+      "type": "extrude",
+      "inputs": {
+        "profile": "plan"
+      },
+      "params": {
+        "height": {
+          "expr": "board_thickness"
+        }
+      }
+    },
+    {
+      "id": "arch_bar",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "arch_r"
+        },
+        "h": 3000
+      }
+    },
+    {
+      "id": "arch_bar_x",
+      "type": "rotate",
+      "inputs": {
+        "shape": "arch_bar"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "arch",
+      "type": "translate",
+      "inputs": {
+        "shape": "arch_bar_x"
+      },
+      "params": {
+        "z": {
+          "expr": "board_thickness - arch_r"
+        }
+      }
+    },
+    {
+      "id": "curved_board",
+      "type": "intersect",
+      "inputs": {
+        "a": "flat_board",
+        "b": "arch"
+      }
+    },
+    {
+      "id": "board_0",
+      "type": "select",
+      "inputs": {
+        "if_true": "curved_board",
+        "if_false": "flat_board"
+      },
+      "params": {
+        "when": {
+          "expr": "radius > 0"
+        }
+      }
+    },
+    {
+      "id": "slot_1_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_1_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.05612569"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.05612569) * (nut_width + taper * scale_length * 0.05612569) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_1",
+      "type": "cut",
+      "inputs": {
+        "a": "board_0",
+        "b": "slot_1"
+      }
+    },
+    {
+      "id": "slot_2_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_2_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.10910128"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.10910128) * (nut_width + taper * scale_length * 0.10910128) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_2",
+      "type": "cut",
+      "inputs": {
+        "a": "board_1",
+        "b": "slot_2"
+      }
+    },
+    {
+      "id": "slot_3_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_3_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.15910358"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.15910358) * (nut_width + taper * scale_length * 0.15910358) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_3",
+      "type": "cut",
+      "inputs": {
+        "a": "board_2",
+        "b": "slot_3"
+      }
+    },
+    {
+      "id": "slot_4_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_4_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.20629947"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.20629947) * (nut_width + taper * scale_length * 0.20629947) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_4",
+      "type": "cut",
+      "inputs": {
+        "a": "board_3",
+        "b": "slot_4"
+      }
+    },
+    {
+      "id": "slot_5_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_5",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_5_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.25084646"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.25084646) * (nut_width + taper * scale_length * 0.25084646) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_5",
+      "type": "cut",
+      "inputs": {
+        "a": "board_4",
+        "b": "slot_5"
+      }
+    },
+    {
+      "id": "slot_6_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_6",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_6_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.29289322"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.29289322) * (nut_width + taper * scale_length * 0.29289322) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_6",
+      "type": "cut",
+      "inputs": {
+        "a": "board_5",
+        "b": "slot_6"
+      }
+    },
+    {
+      "id": "slot_7_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_7",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_7_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.33258007"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.33258007) * (nut_width + taper * scale_length * 0.33258007) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_7",
+      "type": "cut",
+      "inputs": {
+        "a": "board_6",
+        "b": "slot_7"
+      }
+    },
+    {
+      "id": "slot_8_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_8",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_8_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.37003948"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.37003948) * (nut_width + taper * scale_length * 0.37003948) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_8",
+      "type": "cut",
+      "inputs": {
+        "a": "board_7",
+        "b": "slot_8"
+      }
+    },
+    {
+      "id": "slot_9_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_9",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_9_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.40539644"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.40539644) * (nut_width + taper * scale_length * 0.40539644) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_9",
+      "type": "cut",
+      "inputs": {
+        "a": "board_8",
+        "b": "slot_9"
+      }
+    },
+    {
+      "id": "slot_10_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_10",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_10_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.43876898"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.43876898) * (nut_width + taper * scale_length * 0.43876898) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_10",
+      "type": "cut",
+      "inputs": {
+        "a": "board_9",
+        "b": "slot_10"
+      }
+    },
+    {
+      "id": "slot_11_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_11",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_11_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.47026845"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.47026845) * (nut_width + taper * scale_length * 0.47026845) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_11",
+      "type": "cut",
+      "inputs": {
+        "a": "board_10",
+        "b": "slot_11"
+      }
+    },
+    {
+      "id": "slot_12_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_12",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_12_box"
+      },
+      "params": {
+        "x": {
+          "expr": "scale_length * 0.50000000"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.50000000) * (nut_width + taper * scale_length * 0.50000000) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_12",
+      "type": "cut",
+      "inputs": {
+        "a": "board_11",
+        "b": "slot_12"
+      }
+    },
+    {
+      "id": "slot_13_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_13",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_13_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 12.5 ? scale_length * 0.52806284 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.52806284) * (nut_width + taper * scale_length * 0.52806284) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_13",
+      "type": "cut",
+      "inputs": {
+        "a": "board_12",
+        "b": "slot_13"
+      }
+    },
+    {
+      "id": "slot_14_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_14",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_14_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 13.5 ? scale_length * 0.55455064 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.55455064) * (nut_width + taper * scale_length * 0.55455064) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_14",
+      "type": "cut",
+      "inputs": {
+        "a": "board_13",
+        "b": "slot_14"
+      }
+    },
+    {
+      "id": "slot_15_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_15",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_15_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 14.5 ? scale_length * 0.57955179 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.57955179) * (nut_width + taper * scale_length * 0.57955179) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_15",
+      "type": "cut",
+      "inputs": {
+        "a": "board_14",
+        "b": "slot_15"
+      }
+    },
+    {
+      "id": "slot_16_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_16",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_16_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 15.5 ? scale_length * 0.60314974 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.60314974) * (nut_width + taper * scale_length * 0.60314974) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_16",
+      "type": "cut",
+      "inputs": {
+        "a": "board_15",
+        "b": "slot_16"
+      }
+    },
+    {
+      "id": "slot_17_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_17",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_17_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 16.5 ? scale_length * 0.62542323 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.62542323) * (nut_width + taper * scale_length * 0.62542323) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_17",
+      "type": "cut",
+      "inputs": {
+        "a": "board_16",
+        "b": "slot_17"
+      }
+    },
+    {
+      "id": "slot_18_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_18",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_18_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 17.5 ? scale_length * 0.64644661 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.64644661) * (nut_width + taper * scale_length * 0.64644661) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_18",
+      "type": "cut",
+      "inputs": {
+        "a": "board_17",
+        "b": "slot_18"
+      }
+    },
+    {
+      "id": "slot_19_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_19",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_19_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 18.5 ? scale_length * 0.66629004 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.66629004) * (nut_width + taper * scale_length * 0.66629004) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_19",
+      "type": "cut",
+      "inputs": {
+        "a": "board_18",
+        "b": "slot_19"
+      }
+    },
+    {
+      "id": "slot_20_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_20",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_20_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 19.5 ? scale_length * 0.68501974 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.68501974) * (nut_width + taper * scale_length * 0.68501974) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_20",
+      "type": "cut",
+      "inputs": {
+        "a": "board_19",
+        "b": "slot_20"
+      }
+    },
+    {
+      "id": "slot_21_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_21",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_21_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 20.5 ? scale_length * 0.70269822 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.70269822) * (nut_width + taper * scale_length * 0.70269822) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_21",
+      "type": "cut",
+      "inputs": {
+        "a": "board_20",
+        "b": "slot_21"
+      }
+    },
+    {
+      "id": "slot_22_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_22",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_22_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 21.5 ? scale_length * 0.71938449 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.71938449) * (nut_width + taper * scale_length * 0.71938449) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_22",
+      "type": "cut",
+      "inputs": {
+        "a": "board_21",
+        "b": "slot_22"
+      }
+    },
+    {
+      "id": "slot_23_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_23",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_23_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 22.5 ? scale_length * 0.73513423 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.73513423) * (nut_width + taper * scale_length * 0.73513423) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_23",
+      "type": "cut",
+      "inputs": {
+        "a": "board_22",
+        "b": "slot_23"
+      }
+    },
+    {
+      "id": "slot_24_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": 300,
+        "h": 20
+      }
+    },
+    {
+      "id": "slot_24",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_24_box"
+      },
+      "params": {
+        "x": {
+          "expr": "fret_count > 23.5 ? scale_length * 0.75000000 : -200"
+        },
+        "y": 0,
+        "z": {
+          "expr": "board_thickness + 10 - slot_depth - (nut_width + taper * scale_length * 0.75000000) * (nut_width + taper * scale_length * 0.75000000) * arch_k"
+        }
+      }
+    },
+    {
+      "id": "board_24",
+      "type": "cut",
+      "inputs": {
+        "a": "board_23",
+        "b": "slot_24"
+      }
+    }
+  ],
+  "outputs": {
+    "fingerboard": "board_24"
+  }
+}
