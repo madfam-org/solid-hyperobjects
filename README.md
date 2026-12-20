@@ -11,7 +11,7 @@ source that turns a parameter point into geometry. Every cartridge is verified
 fail-closed — each `(mode, part)` pair must render watertight, positive-volume
 and free of inverted bodies, at its defaults **and** at every preset it ships.
 
-**512 cartridges** — the five slugs once withdrawn for licence reasons have all
+**625 cartridges** (counted 2026-12-19) — the five slugs once withdrawn for licence reasons have all
 returned as clean-room re-creations (see [`NOTICE.md`](./NOTICE.md)). Licensed
 CERN-OHL-W-2.0, with the carve-outs recorded there.
 
@@ -116,7 +116,7 @@ part and preset, even when OpenSCAD exports a valid partial mesh. Review them:
 a geometry pass is not proof that every include or module resolved. Notes stay
 nonblocking until whole-commons false-positive analysis supports a stronger rule.
 
-- **Manifest conformance** runs on every PR for all 512 cartridges
+- **Manifest conformance** runs on every PR for every cartridge
   (`y4d-spec check`, seconds), alongside the unit tests for this repo's own CI
   scripts (`python3 -m pytest .github/scripts`) and the reporter's selftest.
 - **Assembly check** runs on every PR for every

@@ -17,8 +17,9 @@ pin bump on its side.
   See [Assemblies and graph twins](../README.md#assemblies-and-graph-twins).
 - **Assembly B** is a 5-inch FPV freestyle frame.
 - **Assembly C** is the neck of a guitar of classical size, strung: 34 components,
-  33/33 mates. Its three cartridges are the first in the `music` domain and the first
-  with an `instrument` block. Nothing in it has been built or measured.
+  33/33 mates. Its three cartridges are the first in the `music` domain; `fingerboard`
+  and `fretted-neck` are the first with an `instrument` block. Nothing in it has been
+  built or measured.
 
 ## Landed recently
 
