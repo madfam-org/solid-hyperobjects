@@ -39,7 +39,7 @@ The preset `classical-650` sets only values read in at least two places:
 | 52 mm at the nut | the same two, independently |
 | 62 mm at the 12th fret | [luthier's specification](https://www.vorreiterguitars.com/?page_id=804), [fingerboard specification](https://www.microtonalguitar.org/product-page/adjustable-microtonal-classical-guitar-fretboard); a [third](https://www.tonebase.co/guitar-blog-posts/classical-guitar-neck-specs) gives 62 to 63 mm |
 | Body joint at the 12th fret | the teacher's guide, [shop guide](https://www.musicstreet.co.uk/blogs/blog-post/classical-guitar-types) |
-| 19 frets | the teacher's guide, the fingerboard specification |
+| 19 frets | the teacher's guide, the fingerboard specification; a [supplier's table](https://www.stewmac.com/video-and-ideas/online-resources/learn-about-guitar-and-instrument-fretting-and-fretwork/scale-length-explained/) gives 20 |
 | Flat face | the teacher's guide, [encyclopedia article](https://en.wikipedia.org/wiki/Fingerboard) |
 
 The radii offered are the ones the [encyclopedia article](https://en.wikipedia.org/wiki/Fingerboard) tabulates. A 0.6 mm slot suits the common 0.020 in (0.51 mm) tang, for which a [wire mill](https://jescarmusic.com/pages/fret-wire-specifications) recommends 0.023 in (0.58 mm); a [supplier](https://www.cbgitty.com/guitar-instrument-parts/medium-medium-nickel-silver-fret-wire-6-ft/) recommends the same slot for its wire. Thickness and overhang are starting values.
