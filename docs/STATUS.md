@@ -1,4 +1,4 @@
-# solid-hyperobjects: status as of 2026-10-05
+# solid-hyperobjects: status as of 2026-12-19
 
 A dated snapshot for someone resuming from a fresh clone. **The
 [open-PR list](https://github.com/madfam-org/solid-hyperobjects/pulls) is
@@ -9,44 +9,46 @@ pin bump on its side.
 
 ## Where it stands
 
-- `main` is `7de3a32e`; `SPEC_PIN` is the keystone at `142db18`.
+- `main` is `38ecea17`, with 625 cartridges; `SPEC_PIN` is the keystone at `3d7e5ca6`
+  (hyperobjects-spec 0.25.0). The soft and sheet commons and Pliego pin the same commit.
 - **Assembly A**, the Voron 2.4-class 350 motion system, is a posable kinematic
-  twin: 235 components, 292/292 mates, 25 joints, 10 belt paths, 23/23 poses,
-  collision-clean. Its ten printed cartridges carry graph twins (graph format
-  1.1). See [Assemblies and graph twins](../README.md#assemblies-and-graph-twins).
+  twin: 235 components, 292/292 mates, 25 joints, 10 belt paths, 23/23 poses.
+  Its ten printed cartridges carry graph twins.
+  See [Assemblies and graph twins](../README.md#assemblies-and-graph-twins).
 - **Assembly B** is a 5-inch FPV freestyle frame.
+- **Assembly C** is the neck of a guitar of classical size, strung: 34 components,
+  33/33 mates. Its three cartridges are the first in the `music` domain; `fingerboard`
+  and `fretted-neck` are the first with an `instrument` block. Nothing in it has been
+  built or measured.
 
 ## Landed recently
 
 | PR | What it did |
 |---|---|
-| [#145](https://github.com/madfam-org/solid-hyperobjects/pull/145), [#147](https://github.com/madfam-org/solid-hyperobjects/pull/147) | `corner-idler-bracket`; A gains a blind-jointed top corner with the GT2 Z idler |
-| [#150](https://github.com/madfam-org/solid-hyperobjects/pull/150)–[#155](https://github.com/madfam-org/solid-hyperobjects/pull/155), [#163](https://github.com/madfam-org/solid-hyperobjects/pull/163) | Original motion-system parts: XY joint (v2), Z drive housing, Z belt clamp, bed extrusion mount, A/B front idler and drive, X carriage |
-| [#164](https://github.com/madfam-org/solid-hyperobjects/pull/164) | A becomes the full 2.4-class 350 motion system, posable under ASM-1 §9 |
-| [#165](https://github.com/madfam-org/solid-hyperobjects/pull/165)–[#174](https://github.com/madfam-org/solid-hyperobjects/pull/174) | Graph twins of the ten printed cartridges in A, each held to its script by `--parity` |
+| [#274](https://github.com/madfam-org/solid-hyperobjects/pull/274), [#275](https://github.com/madfam-org/solid-hyperobjects/pull/275), [#276](https://github.com/madfam-org/solid-hyperobjects/pull/276) | `string-nut`, `fingerboard` and `fretted-neck`, for guitar, bass and ukulele |
+| [#278](https://github.com/madfam-org/solid-hyperobjects/pull/278) | `SPEC_PIN` to hyperobjects-spec 0.25.0, after a full sweep with findings identical to the old pin |
+| [#277](https://github.com/madfam-org/solid-hyperobjects/pull/277) | Assembly C; its three cartridges move to `music` and take their size keys |
 
-## Open PRs, in merge order
+## Open PRs
 
 None of them deploys.
 
-| PR | Purpose | Precondition |
+| PR | Purpose | State |
 |---|---|---|
-| [#175](https://github.com/madfam-org/solid-hyperobjects/pull/175) | Docs: assemblies, graph twins and related contracts in the entry docs, and this status file | CI green; any order |
-| [#82](https://github.com/madfam-org/solid-hyperobjects/pull/82) | `flange-plate`: bolt spacing derived from the count | Older draft; not part of this queue |
+| [#259](https://github.com/madfam-org/solid-hyperobjects/pull/259) | `mini-workstation`: a parametric desktop diorama | Open |
+| [#253](https://github.com/madfam-org/solid-hyperobjects/pull/253) | `candybar-handheld`: a handheld with every control a named part | Draft |
+| [#82](https://github.com/madfam-org/solid-hyperobjects/pull/82) | `flange-plate`: bolt spacing derived from the count | Older draft |
 
 ## Next steps
 
-1. **`SPEC_PIN` bump** after hyperobjects-spec#57 and #58 land, together with the
-   other consumers (one keystone SHA everywhere). Sweep every cartridge and
-   every assembly against the new SHA first.
-2. **Commons hygiene** (queued): align the licence statements with what every
-   cartridge declares (CERN-OHL-W-2.0) wherever one still differs, and fix the
-   default drift in `gears`, `rubiks` and `microscope-slide-holder` in one PR.
-3. **Kinematics for viewers** (decision pending): whether CI here publishes A's
-   compiled kinematic model (`assembly.kinematics.json`, from hyperobjects-spec#57)
-   for the platform to serve.
-4. **yantra4d's commons bump** brings `7de3a32e` (A and its twins) into the
-   platform; it follows yantra4d's render queue.
+1. **yantra4d's commons bump** past #277 needs the `music` domain in the platform's own
+   manifest schema first ([yantra4d#358](https://github.com/madfam-org/yantra4d/pull/358)).
+2. **Instrument accessories to `music`**: `capo`, `drum-hardware`, `instrument-hook`,
+   `pick-holder`, `string-winder`, `reed-cap`, `pedal-mount` and `anklet-bell-shell` still
+   declare other domains.
+3. **Carried over from 2026-10-05, not rechecked for this snapshot:** the default drift in
+   `gears`, `rubiks` and `microscope-slide-holder`, and whether CI here publishes A's
+   compiled kinematic model for the platform to serve.
 
 Known limits that each need their own PR are listed in
 [`assemblies/README.md`](../assemblies/README.md) and the cartridge READMEs.
@@ -55,6 +57,7 @@ Known limits that each need their own PR are listed in
 
 The README's [Related repositories and contracts](../README.md#related-repositories-and-contracts)
 table links the specific document on the other side of each contract: ASM-1 and
-kinematics in hyperobjects-spec `docs/ASSEMBLIES.md`, graph format 1.x, the
+kinematics in hyperobjects-spec `docs/ASSEMBLIES.md`, playable parts and twin packs in
+its `docs/INSTRUMENT_PARTS.md` and `docs/TWIN_PACKS.md`, graph format 1.x, the
 Studio graph editor and render storage in yantra4d, the shell store in
 asset-shells, and machine telemetry in pravara-mes.

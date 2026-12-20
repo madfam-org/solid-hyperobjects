@@ -11,7 +11,7 @@ source that turns a parameter point into geometry. Every cartridge is verified
 fail-closed — each `(mode, part)` pair must render watertight, positive-volume
 and free of inverted bodies, at its defaults **and** at every preset it ships.
 
-**512 cartridges** — the five slugs once withdrawn for licence reasons have all
+**625 cartridges** (counted 2026-12-19) — the five slugs once withdrawn for licence reasons have all
 returned as clean-room re-creations (see [`NOTICE.md`](./NOTICE.md)). Licensed
 CERN-OHL-W-2.0, with the carve-outs recorded there.
 
@@ -56,6 +56,10 @@ cartridges from this repo with keystone standard parts:
   to the public Klipper reference configuration.
 - **B, [`fpv-5in-freestyle`](./assemblies/fpv-5in-freestyle/README.md):** a 5-inch FPV
   freestyle frame with motors, camera, stack and antenna chain.
+- **C, [`fretted-neck-assembly`](./assemblies/fretted-neck-assembly/README.md):** the neck of
+  a guitar of classical size, strung: `fretted-neck`, `fingerboard` and `string-nut` with 19
+  frets, six strings and six tuning machines. 34 components, 33 mates, collision-clean,
+  unmeasured. `y4d-spec twin build` makes one model of named, playable parts from it.
 
 **Graph twins.** The ten printed cartridges in A (`ab-drive`, `ab-front-idler`,
 `bed-extrusion-mount`, `corner-idler-bracket`, `toolhead-proxy`, `x-carriage`, `xy-joint`,
@@ -112,7 +116,7 @@ part and preset, even when OpenSCAD exports a valid partial mesh. Review them:
 a geometry pass is not proof that every include or module resolved. Notes stay
 nonblocking until whole-commons false-positive analysis supports a stronger rule.
 
-- **Manifest conformance** runs on every PR for all 512 cartridges
+- **Manifest conformance** runs on every PR for every cartridge
   (`y4d-spec check`, seconds), alongside the unit tests for this repo's own CI
   scripts (`python3 -m pytest .github/scripts`) and the reporter's selftest.
 - **Assembly check** runs on every PR for every
@@ -240,6 +244,7 @@ Each link goes to the document that defines the contract on the other side.
 | Contract | Defined in | What this repo relies on |
 | :-- | :-- | :-- |
 | Assemblies (ASM-1), kinematics (§9), `--collision`, golden poses | hyperobjects-spec [`docs/ASSEMBLIES.md`](https://github.com/madfam-org/hyperobjects-spec/blob/main/docs/ASSEMBLIES.md) | the checker behind the `assemblies` job and the [assemblies](./assemblies/README.md) here |
+| Playable parts (the `instrument` block) and twin packs | hyperobjects-spec [`docs/INSTRUMENT_PARTS.md`](https://github.com/madfam-org/hyperobjects-spec/blob/main/docs/INSTRUMENT_PARTS.md) and [`docs/TWIN_PACKS.md`](https://github.com/madfam-org/hyperobjects-spec/blob/main/docs/TWIN_PACKS.md) | what a player touches on an instrument part, and the one model `y4d-spec twin build` makes from it |
 | Graph format 1.x (`.graph.json`) | hyperobjects-spec [`graph.schema.json`](https://github.com/madfam-org/hyperobjects-spec/blob/main/src/y4d_spec/graph/graph.schema.json) and [`VENDORED.md`](https://github.com/madfam-org/hyperobjects-spec/blob/main/src/y4d_spec/graph/VENDORED.md) | the transpiler `--parity` runs on every graph twin |
 | Cartridge checks, parity, the golden-twin rule | hyperobjects-spec [`README.md`](https://github.com/madfam-org/hyperobjects-spec/blob/main/README.md) | `y4d-spec check`, the bar of every CI lane |
 | Authoring and editing graph cartridges | yantra4d [`docs/guides/graph-cartridges.md`](https://github.com/madfam-org/yantra4d/blob/main/docs/guides/graph-cartridges.md) | the Studio graph editor that edits forks of these cartridges |
