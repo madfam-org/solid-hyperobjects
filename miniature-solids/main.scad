@@ -11,7 +11,7 @@ sides = 16;
 assert(sides == floor(sides) && sides >= 6 && sides <= 32 && sides % 2 == 0);
 assert(span > 0 && depth > 0 && height > 0);
 assert(rim > 0 && 2 * rim < span);
-assert(render_mode == floor(render_mode) && render_mode >= 0 && render_mode <= 8);
+assert(render_mode == floor(render_mode) && render_mode >= 0 && render_mode <= 9);
 
 module gem() {
     // Three perpendicular golden rectangles define an icosahedron.
@@ -67,3 +67,7 @@ if (render_mode==7) resize([span, depth, height]) sphere(d=20, $fn=finish_sides(
 if (render_mode==8)
     rotate_extrude($fn=finish_sides(span))
         translate([(span-rim)/2,0]) circle(d=rim,$fn=finish_sides(rim));
+
+// A selectable facet count between a gem and the detailed bead. Resizing
+// the native sphere keeps all three extents exact even for thin ellipsoids.
+if (render_mode==9) resize([span, depth, height]) sphere(d=20, $fn=sides);
