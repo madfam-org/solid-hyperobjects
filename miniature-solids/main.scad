@@ -6,7 +6,9 @@ span = 20;
 depth = 12;
 height = 8;
 rim = 3;
+sides = 16;
 
+assert(sides == floor(sides) && sides >= 6 && sides <= 32 && sides % 2 == 0);
 assert(span > 0 && depth > 0 && height > 0);
 assert(rim > 0 && 2 * rim < span);
 assert(render_mode == floor(render_mode) && render_mode >= 0 && render_mode <= 4);
@@ -30,5 +32,5 @@ if (render_mode==1) cylinder(d=span, h=height, center=true, $fn=8);
 if (render_mode==2) cylinder(d=span, h=height, center=true, $fn=6);
 if (render_mode==3) resize([span, depth, height]) gem();
 if (render_mode==4)
-    rotate_extrude($fn=16)
+    rotate_extrude($fn=sides)
         translate([(span-rim)/2,0]) circle(d=rim,$fn=4);
