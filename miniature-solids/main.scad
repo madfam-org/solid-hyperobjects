@@ -11,7 +11,7 @@ sides = 16;
 assert(sides == floor(sides) && sides >= 6 && sides <= 32 && sides % 2 == 0);
 assert(span > 0 && depth > 0 && height > 0);
 assert(rim > 0 && 2 * rim < span);
-assert(render_mode == floor(render_mode) && render_mode >= 0 && render_mode <= 4);
+assert(render_mode == floor(render_mode) && render_mode >= 0 && render_mode <= 8);
 
 module gem() {
     // Three perpendicular golden rectangles define an icosahedron.
@@ -34,3 +34,36 @@ if (render_mode==3) resize([span, depth, height]) gem();
 if (render_mode==4)
     rotate_extrude($fn=sides)
         translate([(span-rim)/2,0]) circle(d=rim,$fn=4);
+
+// Detailed counterparts for close-ups. Four parallel octagons leave a
+// constant-width highlight even when a board is just a millimetre thick.
+// The middle rings set the exact outside dimensions. The two end rings are
+// inset by 70% of the bevel. The winding faces out in OpenSCAD.
+module bevelled_block(w, d, h) {
+    a = w/2;
+    b = d/2;
+    e = min(0.52, min(w,d,h)*0.18);
+    rim_points = [[a-e,b], [-a+e,b], [-a,b-e], [-a,-b+e],
+                  [-a+e,-b], [a-e,-b], [a,-b+e], [a,b-e]];
+    levels = [-h/2,-h/2+e,h/2-e,h/2];
+    polyhedron(
+        points = [for (i=[0:3], p=rim_points)
+            let (inset = i==0 || i==3 ? e*0.7 : 0)
+            [p[0]*(1-inset/a), p[1]*(1-inset/b), levels[i]]],
+        faces = concat(
+            [[for (i=[0:7]) i], [for (i=[31:-1:24]) i]],
+            [for (l=[0,8,16], i=[0:7]) let(u=l+i, v=l+(i+1)%8)
+                [u,u+8,v+8,v]]
+        )
+    );
+}
+
+// Detailed round stock uses a chord error below 0.05 mm, including
+// elongated beads. A multiple of four puts vertices on both axes.
+function finish_sides(d) = max(32, 4*ceil(45/acos(1-0.09/d)));
+if (render_mode==5) bevelled_block(span, depth, height);
+if (render_mode==6) cylinder(d=span, h=height, center=true, $fn=finish_sides(span));
+if (render_mode==7) resize([span, depth, height]) sphere(d=20, $fn=finish_sides(max(span,depth,height)));
+if (render_mode==8)
+    rotate_extrude($fn=finish_sides(span))
+        translate([(span-rim)/2,0]) circle(d=rim,$fn=finish_sides(rim));
