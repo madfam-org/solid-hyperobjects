@@ -1,6 +1,6 @@
 """Magnetic Clasp — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-The two-part magnetic snap of bags, jackets, and jewellery — the rigid hard good the
+The two-part magnetic snap of bags, jackets, and jewelry — the rigid hard good the
 Fashion Cabinet `magnetic-clasp` notion places and bridges to here for its geometry. Each
 half is a disc housing with a bore for a disc magnet and sew holes around the rim; the two
 halves snap together. Printed rigid (drop in the magnets) it stands in for the metal snap.
