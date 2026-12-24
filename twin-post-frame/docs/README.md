@@ -154,7 +154,9 @@ it is not.
 - **Rear seats** (`rear_seat_a`, `rear_seat_b`): the top of the rear member at
   the centre of each hole rectangle, facing up. Polarity female. The key
   follows `rear_hole_d`: `m8-screw-joint` at 6.8, `m6-screw-joint` at 5,
-  `m5-screw-joint` at 4.2, `m10-screw-joint` at 8.5. The frame is on the face
+  `m5-screw-joint` at 4.2, `m10-screw-joint` at 8.5; where the bolts pass on
+  into nuts or a tapped plate inside, `m8-screw-joint` at 9 and
+  `m6-screw-joint` at 6.6. The frame is on the face
   whether or not the holes are drilled; turn `rear_seats` on to drill them. With
   `rear_gap` set it stands over the middle of the slot, level with the two members.
 - **Ledge seats** (`ledge_seat_a`, `ledge_seat_b`): the top of the ledge between
