@@ -13,15 +13,24 @@ GAP_TOL), the wheel must never turn back, and it must advance exactly one tooth 
 the same measurement is made with deliberate faults, and each of them must be caught: a check
 that cannot fail proves nothing.
 
-    python3 tools/escapement/verify_deadbeat.py                 # every case
+    python3 tools/escapement/verify_deadbeat.py                 # every named case
     python3 tools/escapement/verify_deadbeat.py default small   # some of them
+    python3 tools/escapement/verify_deadbeat.py --random 12     # and 12 pairs drawn at random
+
+The manifests' constraints promise that any wheel and any anchor they accept, for the same teeth
+and diameter, turn together. `--random` tests that promise: it draws parameters over the whole
+range of the sliders, keeps the sets both manifests accept, and checks them the same way. The seed
+is fixed, so a failure can be repeated.
 
 A check of shape only: not of friction, wear, or how well a clock keeps time. Needs cadquery and
 shapely.
 """
 from __future__ import annotations
 
+import argparse
+import json
 import math
+import random
 import runpy
 import sys
 from pathlib import Path
@@ -36,11 +45,37 @@ CASES = {
     "default": {},
     "n24": dict(teeth=24, span=5, impulse=3.0, lock=1.0, drop=2.0),
     "n40": dict(teeth=40, span=9, tooth_base=4.0),
-    "n60": dict(teeth=60, span=13, lock=0.5, drop=1.0, tooth_height=6.0, tooth_base=3.0),
-    "small": dict(outer_dia=40.0, tooth_height=4.0, undercut=0.8, tooth_base=2.4, tip_width=0.3,
-                  rim_width=3.0, hub_dia=9.0, arm_width=3.5, bore=2.0, spoke_width=2.5),
+    "n60": dict(teeth=60, span=13, lock=0.5, drop=1.25, tooth_height=6.0, tooth_base=2.0,
+                undercut=1.0, tip_width=0.4),
+    "small": dict(outer_dia=40.0, tooth_height=4.0, undercut=0.8, tooth_base=2.2, tip_width=0.25,
+                  rim_width=3.0, hub_dia=9.0, arm_width=3.2, bore=2.0, spoke_width=2.5),
 }
-DEFAULTS = dict(teeth=30, outer_dia=80.0, span=7, impulse=2.0, lock=0.75, drop=1.5)
+SLUGS = ("escape-wheel", "escapement-pallets")
+MANIFESTS = [json.loads((ROOT / slug / "project.json").read_text()) for slug in SLUGS]
+DEFAULTS = {p["id"]: p["default"] for m in MANIFESTS for p in m["parameters"]}
+# The constraint dialect is arithmetic, comparisons, && and ||: Python's, but for those two.
+RULES = [
+    compile(c["expression"].replace("&&", " and ").replace("||", " or "), c["message"]["en"], "eval")
+    for m in MANIFESTS for c in m["constraints"]
+]
+
+
+def refused(p):
+    """The message of the first rule that refuses a parameter set, or None."""
+    return next((r.co_filename for r in RULES if not eval(r, {"__builtins__": {}}, p)), None)
+
+
+def draw(rnd):
+    """A random parameter set that both manifests accept."""
+    while True:
+        p = {}
+        for m in MANIFESTS:
+            for s in m["parameters"]:
+                steps = round((s["max"] - s["min"]) / s["step"])
+                value = round(s["min"] + s["step"] * rnd.randint(0, steps), 4)
+                p.setdefault(s["id"], int(value) if isinstance(s["default"], int) else value)
+        if refused(p) is None:
+            return p
 
 
 def outline(slug, params):
@@ -137,13 +172,16 @@ class Law:
             yield anchor, wheel
 
 
-def check(name):
+def check(name, given):
     from shapely import affinity
 
-    p = {**DEFAULTS, **CASES[name]}
+    p = {**DEFAULTS, **given}
+    if refused(p):
+        print(f"FAIL {name}: the manifests refuse it: {refused(p)}")
+        return False
     law = Law(p)
-    wheel = outline("escape-wheel", CASES[name])
-    anchor = affinity.translate(outline("escapement-pallets", CASES[name]), 0, law.D)
+    wheel = outline(SLUGS[0], p)
+    anchor = affinity.translate(outline(SLUGS[1], p), 0, law.D)
     motion = list(law.period())
 
     def worst(wheel_fault=0.0, anchor_fault=0.0):
@@ -169,6 +207,14 @@ def check(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(CASES)
-    results = [check(n) for n in names]
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("cases", nargs="*", help=f"named cases: {', '.join(CASES)} (default: all)")
+    ap.add_argument("--random", type=int, default=0, metavar="N", help="also check N random pairs")
+    ap.add_argument("--seed", type=int, default=1)
+    args = ap.parse_args()
+    jobs = [(n, CASES[n]) for n in args.cases or CASES]
+    rnd = random.Random(args.seed)
+    jobs += [(f"random {args.seed}.{i + 1}", draw(rnd)) for i in range(args.random)]
+    results = [check(*job) or (print("     ", job[1]) or False) for job in jobs]
+    print(f"{sum(results)} of {len(results)} pairs turn without overlapping")
     sys.exit(0 if all(results) else 1)
