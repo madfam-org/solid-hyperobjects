@@ -50,6 +50,15 @@ an edge.
 - **`mid_member`** joins the rails with a third cross member of depth `mid_d`,
   as high as the rails, centred on `mid_y`. That line is measured from the line
   of the posts, so 0 puts the member between them.
+- **`rear_gap`** splits the rear member into two, with an open slot of that width
+  between them from rail to rail, midway in `rear_d`: for a belt, a strap or cables
+  that go down behind the posts, or a plate that hangs between the two. Each is then
+  `(rear_d - rear_gap) / 2` deep. Hollow, each is a tube of its own with a full wall on
+  both sides of the slot, and its bore joins those of the rails like the others. The
+  rear seats keep their place, with two of their four holes on each member.
+- **`bolt_access_d`** opens the top wall of a hollow crossbar over each post bolt, so
+  that a socket wrench reaches the nut or the head, which then clamps the lower
+  wall alone and does not squeeze the tube. It does nothing on a solid crossbar.
 
 ## Modes
 
@@ -80,6 +89,8 @@ an edge.
 | `tube_t` | 0–12 mm | Wall of the hollow members, base and crossbar (0 leaves them solid) |
 | `collar_h`, `collar_t` | 0–200 mm, 3–20 mm | Height of the collar round each post above the rail (0 leaves it out), and its wall |
 | `collar_screw_d` | 0 or 3.3–14 mm | Hole for each clamping screw through the collar's wall (the tap drill: 6.8 for M8, 8.5 for M10); 0 leaves them out |
+| `rear_gap` | 0 or 3–200 mm | An open slot along the middle of the rear member, which makes it two (0 leaves it whole) |
+| `bolt_access_d` | 0–60 mm | Hole in the top wall of the hollow crossbar over each post bolt; 0 leaves it out |
 | `mid_member`, `mid_y`, `mid_d` | on / off, -700–900 mm, 30–300 mm | A third cross member: its centre line from the line of the posts (positive toward the front) and its depth |
 
 ## Constraints
@@ -102,6 +113,11 @@ an edge.
 - The clamping screws keep 4 mm of collar above and below them, and 3 mm between
   the two in a wall.
 - The middle member leaves 20 mm of window to the rear and front members.
+- The slot leaves two rear members of at least 15 mm each, with 8 mm of bore when they
+  are hollow, and the rear seat holes keep 3 mm to the slot, or 1 mm to the wall beside
+  it.
+- The bolt access hole is larger than the bolt's, stays 1 mm clear of the front and rear
+  walls of the crossbar and 3 mm from its end. On a solid crossbar it is flagged.
 - The ledge stays at least 5 mm below the top of the rails; its seat holes keep
   3 mm of material to each edge, fit the width of the base and do not overlap.
 - The rear seats fit the depth of the rear member, stay between the rails
@@ -139,7 +155,8 @@ it is not.
   the centre of each hole rectangle, facing up. Polarity female. The key
   follows `rear_hole_d`: `m8-screw-joint` at 6.8, `m6-screw-joint` at 5,
   `m5-screw-joint` at 4.2, `m10-screw-joint` at 8.5. The frame is on the face
-  whether or not the holes are drilled; turn `rear_seats` on to drill them.
+  whether or not the holes are drilled; turn `rear_seats` on to drill them. With
+  `rear_gap` set it stands over the middle of the slot, level with the two members.
 - **Ledge seats** (`ledge_seat_a`, `ledge_seat_b`): the top of the ledge between
   the two holes of each seat, facing up. Polarity female; `m6-screw-joint` at a
   5 mm hole, `m5-screw-joint` at 4.2, `m8-screw-joint` at 6.8.

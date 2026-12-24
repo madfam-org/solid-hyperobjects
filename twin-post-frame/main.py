@@ -33,7 +33,9 @@ collar stands round each post on top of its rail and braces it higher up; with
 `collar_screw_d` above 0 it takes eight clamping screws that press the post
 against its walls, and `socket_depth` can then be 0: no pocket in the rail. With
 `mid_member` on, a third cross member joins the rails between the rear and the
-front ones.
+front ones. With `rear_gap` above 0 the rear member is two members with an open
+slot between them. `bolt_access_d` opens the top wall of the hollow crossbar over
+each post bolt.
 
 Frame, base: the floor is Z = 0, the two posts stand at X = -spacing/2 and
 +spacing/2 on the line Y = 0, the rear of the base is toward -Y. Frame,
@@ -83,12 +85,14 @@ POST_Y = float(PARAM(lambda: post_y, 200.0))
 RAIL_MARGIN = float(PARAM(lambda: rail_margin, 20.0))
 RAIL_H = float(PARAM(lambda: rail_h, 50.0))
 REAR_D = float(PARAM(lambda: rear_d, 100.0))
+REAR_GAP = float(PARAM(lambda: rear_gap, 0.0))
 FRONT_D = float(PARAM(lambda: front_d, 60.0))
 SOCKET_DEPTH = float(PARAM(lambda: socket_depth, 10.0))
 FOOT_BOLT_D = float(PARAM(lambda: foot_bolt_d, 8.5))
 BAR_H = float(PARAM(lambda: bar_h, 50.0))
 BAR_MARGIN = float(PARAM(lambda: bar_margin, 6.0))
 CAP_DEPTH = float(PARAM(lambda: cap_depth, 5.0))
+BOLT_ACCESS_D = float(PARAM(lambda: bolt_access_d, 0.0))
 ARM_MOUNT = as_bool(PARAM(lambda: arm_mount, False))
 ARM_BOLT_SPAN = float(PARAM(lambda: arm_bolt_span, 60.0))
 ARM_HOLE_D = float(PARAM(lambda: arm_hole_d, 6.8))
@@ -140,9 +144,13 @@ def post_pockets(z0, z1):
 def windows(y_rear, y_front):
     """(y0, y1) of each opening between the rails, rear to front."""
     y0, y1 = y_rear + REAR_D, y_front - FRONT_D
+    slot = []
+    if REAR_GAP > 0.5:                       # the slot that makes the rear member two
+        middle = y_rear + REAR_D / 2.0
+        slot = [(middle - REAR_GAP / 2.0, middle + REAR_GAP / 2.0)]
     if MID_MEMBER:
-        return [(y0, MID_Y - MID_D / 2.0), (MID_Y + MID_D / 2.0, y1)]
-    return [(y0, y1)]
+        return slot + [(y0, MID_Y - MID_D / 2.0), (MID_Y + MID_D / 2.0, y1)]
+    return slot + [(y0, y1)]
 
 
 def rect(x0, x1, y0, y1):
@@ -243,6 +251,8 @@ def build_crossbar():
     if cap > 0.2 and BAR_MARGIN >= 1.0:
         bar = bar.cut(post_pockets(-EPS, cap))
     bar = bar.cut(holes_z([(px, 0.0) for px in POSTS], BOLT_D, -EPS, BAR_H + EPS))
+    if HOLLOW and BOLT_ACCESS_D > BOLT_D:    # through the top wall only, into the bore
+        bar = bar.cut(holes_z([(px, 0.0) for px in POSTS], BOLT_ACCESS_D, BAR_H - TUBE_T - EPS, BAR_H + EPS))
     if ARM_MOUNT:                            # two blind holes in the front face (+Y), open to it
         reach = min(20.0, depth / 2.0 if HOLLOW else depth - 3.0)
         z = BAR_H - ARM_MOUNT_DROP
