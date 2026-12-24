@@ -13,6 +13,8 @@ Part (dispatched via `target_part`):
              is a hollow skirt; with it the insert is solid, drilled on the
              axis and pocketed on its inner end for a hex nut, so a bolt put in
              from outside draws the plug and whatever it holds onto the tube.
+             With `lead_d` above 0 one more hole runs right through, beside
+             the axis if need be, for a cable or a conduit.
 
 Frame: the tube axis is Z. The end of the tube is the plane Z = 0; the flange
 stands above it and the insert goes down into the tube.
@@ -59,6 +61,9 @@ BOLT_SEAT = as_bool(PARAM(lambda: bolt_seat, False))
 BOLT_D = float(PARAM(lambda: bolt_d, 8.5))
 NUT_AF = float(PARAM(lambda: nut_af, 13.0))
 NUT_H = float(PARAM(lambda: nut_h, 6.5))
+LEAD_D = float(PARAM(lambda: lead_d, 0.0))
+LEAD_X = float(PARAM(lambda: lead_x, 0.0))
+LEAD_Y = float(PARAM(lambda: lead_y, 0.0))
 PART = str(PARAM(lambda: target_part, "plug"))
 
 EPS = 1.0                                   # through-cut overshoot
@@ -96,6 +101,9 @@ def build_plug():
         if ia > 1.0 and ib > 1.0:            # too small to hollow: the insert stays solid
             ic = max(0.0, c - SKIRT_WALL * 0.4)
             plug = plug.cut(prism(chamfered(ia, ib, min(ic, min(ia, ib) - 0.5)), -INSERT_L - EPS, 0.0))
+    if LEAD_D > 0.0:                         # for a cable: through the flange and all of the insert
+        plug = plug.cut(cq.Workplane("XY").circle(LEAD_D / 2.0)
+                        .extrude(INSERT_L + FLANGE_T + 2.0 * EPS).translate((LEAD_X, LEAD_Y, -INSERT_L - EPS)))
     return plug
 
 

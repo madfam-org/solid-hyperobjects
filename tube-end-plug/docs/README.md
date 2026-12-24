@@ -34,6 +34,15 @@ the flange. The pull goes through the insert into the nut; the tube only
 locates the plug sideways, so pin or glue the plug if the joint is pulled
 outward.
 
+## A hole for a cable
+
+Tube is a good conduit, and a plug would close it. `lead_d` opens one more hole
+through the flange and the insert, parallel to the axis, at `lead_x`, `lead_y` from
+it. It works with the plain plug and with the bolt seat. Beside a bolt seat it has to
+clear the nut pocket: with the hole on the middle of one side, its centre is at least
+0.58 × `nut_af` + `lead_d` / 2 + 2 mm from the axis. Break its edges or fit a
+grommet, and check that what is bolted on the flange leaves it open.
+
 ## Parameters
 
 | Parameter | Range | Meaning |
@@ -46,6 +55,8 @@ outward.
 | `skirt_wall` | 1.5–8 mm | Wall of the hollow insert (plain plug) |
 | `bolt_seat` | on / off | Solid insert with a bolt hole and a nut pocket |
 | `bolt_d`, `nut_af`, `nut_h` | 3.4–12.5 mm, 5.5–19 mm, 2–12 mm | Bolt hole, nut width across flats, and pocket depth |
+| `lead_d` | 0 or 2–40 mm | One more hole through the plug, for a cable or a conduit; 0 leaves it out |
+| `lead_x`, `lead_y` | -60–60 mm | Its place from the tube axis, along the width and the depth |
 
 ## Constraints
 
@@ -53,6 +64,9 @@ outward.
 - With the bolt seat on: the nut fits inside the insert with 2 mm of wall, the
   insert keeps 3 mm of solid above the pocket, and the nut is wider than the
   bolt hole.
+- The lead hole keeps 2 mm to the outside of the insert, its cut corners included, and
+  2 mm to the corners of the nut pocket. In the plain plug it stays inside the hollow,
+  0.5 mm clear of the skirt.
 - A fit over 0.6 mm and a very short insert are flagged.
 
 ## Making it
@@ -76,6 +90,7 @@ it has to establish what the joint carries.
 - **Outer face** (`outer_face`): the top of the flange, where a bolted part
   seats.
 - **Captive nut seat** (`nut_seat`): `bolt_d`, `nut_af`, `nut_h`.
+- The lead hole has no interface: a cable passes through it and mates nothing.
 
 ## Licence
 
