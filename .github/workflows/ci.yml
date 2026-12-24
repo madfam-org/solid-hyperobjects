@@ -57,7 +57,7 @@ env:
   # The verification bar is the hyperobjects-spec package, never platform code
   # (RFC 0038 §9, the keystone rule). Pinned by sha: a commons that floats its
   # validator cannot say what bar a green run cleared.
-  SPEC_PIN: a0a42be0cfdaa5380f18f2310c0cb637c3137139
+  SPEC_PIN: 3d7e5ca6e16f62cd55ca50760d870ec8d8178c58
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
 
 jobs:
@@ -635,6 +635,11 @@ jobs:
             echo "\`groups=$found cartridges=$scope failures=$fails\`"
             echo ""
             grep -E '^[[:space:]]*FAIL ' sweep-report.txt | head -40 || true
+            echo ""
+            # The keystone's mesh gate (report-only, Yantra4D rulings M4-M7): the
+            # cartridges that WOULD fail each check, summed over the per-cartridge
+            # summary lines. A count, never a verdict; it cannot turn this step red.
+            python3 .github/scripts/mesh_gate_counts.py sweep-report.txt || true
           } >> "$GITHUB_STEP_SUMMARY"
 
       # The verdict, in one place. THREE independent conditions now, all
