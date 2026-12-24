@@ -18,8 +18,8 @@ Parts:
 
 Model frame: millimetres, +z toward the viewer, every part on its own arbor: the wheel's origin is
 on its axis on the lower face, the lever's on the pallet arbor on the lower face with the fork
-toward +y, the roller's on the balance staff at the level of the lever's lower face with the pin
-toward -y. The wheel turns clockwise seen from +z.
+toward +y, or turned from it by `bend`, the roller's on the balance staff at the level of the
+lever's lower face with the pin toward -y. The wheel turns clockwise seen from +z.
 
 This file, `family.py`, is the authored half; `main.py` is generated from it and
 `commons-lib/hardware/` by `python3 tools/inline_parts.py --write lever-escapement`.
@@ -56,6 +56,7 @@ draw = float(PARAM(lambda: draw, 13))
 balance_lift = float(PARAM(lambda: balance_lift, 52))
 stone_length = float(PARAM(lambda: stone_length, 14))
 fork_length = float(PARAM(lambda: fork_length, 56))
+bend = float(PARAM(lambda: bend, 0))
 arm_width = float(PARAM(lambda: arm_width, 6))
 pin_dia = float(PARAM(lambda: pin_dia, 4))
 play = float(PARAM(lambda: play, 0.4))
@@ -502,7 +503,7 @@ def arms():
 
 
 def lever():
-    body = disc(hub_dia, thickness).union(lever_fork(FORK, 0.0))
+    body = disc(hub_dia, thickness).union(lever_fork(FORK, 0.0).rotate((0, 0, 0), (0, 0, 1), bend))
     for slab, (hub, elbow, hold) in zip(stones(), arms()):
         body = body.union(capsule(hub, elbow, arm_width, thickness)).union(capsule(elbow, hold, arm_width, thickness))
         body = body.union(flat(slab, thickness))
