@@ -82,7 +82,7 @@ RING_W = float(PARAM(lambda: ring_w, 1.1))
 RING_D = float(PARAM(lambda: ring_d, 15.2))
 RING_AT = float(PARAM(lambda: ring_at, 20.2))
 FOOT = str(PARAM(lambda: foot, "rim")).strip().lower()
-FOOT_H = float(PARAM(lambda: foot_h, 70.0))
+FOOT_H = float(PARAM(lambda: foot_h, 0.0))
 FOOT_T = float(PARAM(lambda: foot_t, 6.0))
 FOOT_BOLT_D = float(PARAM(lambda: foot_bolt_d, 5.5))
 FOOT_PA = float(PARAM(lambda: foot_pa, 0.0))
@@ -305,6 +305,11 @@ def between(pitch):
     return room if room > FOOT_BOLT_D - 1e-6 else 0.0
 
 
+def foot_height(block):
+    """`foot_h`, or for 0 the height that leaves two hole diameters over the plate for the bolt heads."""
+    return FOOT_H if FOOT_H > 0 else block + FOOT_T + 2.0 * FOOT_BOLT_D
+
+
 def foot_plate(half_a, half_y):
     """Half sizes of the plate: one hole diameter past the holes, and 1 mm past what stands on it."""
     return (max(FOOT_PA / 2.0 + FOOT_BOLT_D, half_a + 1.0),
@@ -312,8 +317,9 @@ def foot_plate(half_a, half_y):
 
 
 def build_corner_rim():
-    """Quarter turn over a foot plate under the guard: underside at z = -foot_h."""
-    if FOOT_H - FOOT_T < OUT_R + 2.0:
+    """Quarter turn over a foot plate under the guard: underside at z = -height."""
+    height = foot_height(OUT_R)
+    if height - FOOT_T < OUT_R + 2.0:
         raise ValueError("foot = rim: foot_h - foot_t must be at least "
                          "sheave_d/2 + rim_gap + wall + 2")
     # One web joins the plate to the guard. It stands between the bolt heads: between the two
@@ -327,7 +333,7 @@ def build_corner_rim():
     plate_x, plate_y = foot_plate(half_x, half_y)
     y0 = max(FOOT_SHIFT - half_y, -WEB_IN * OUT_R)
     y1 = min(FOOT_SHIFT + half_y, WEB_IN * OUT_R)
-    base = -FOOT_H + FOOT_T / 2.0                       # the web ends inside the plate
+    base = -height + FOOT_T / 2.0                       # the web ends inside the plate
     if half_x == full:                                  # flush with the cheeks: one outline
         body = prism([(y0, -chord_z(y0)), (y0, base), (y1, base), (y1, -chord_z(y1))],
                      (0.0, OUT_R), full)
@@ -337,17 +343,18 @@ def build_corner_rim():
             cq.Workplane("XY").box(2.0 * half_x, y1 - y0, top - base)
             .translate((0, (y0 + y1) / 2.0, (top + base) / 2.0)))
     body = body.union(cq.Workplane("XY").box(2.0 * plate_x, 2.0 * plate_y, FOOT_T)
-                      .translate((0, FOOT_SHIFT, -FOOT_H + FOOT_T / 2.0)))
+                      .translate((0, FOOT_SHIFT, -height + FOOT_T / 2.0)))
     body = bore_x(corner_pocket(body), AXLE_D, 0.0)
     for x, y in foot_holes():
-        body = body.cut(cyl_z(FOOT_BOLT_D, -FOOT_H - EPS, -FOOT_H + FOOT_T + EPS, x=x, y=y))
+        body = body.cut(cyl_z(FOOT_BOLT_D, -height - EPS, -height + FOOT_T + EPS, x=x, y=y))
     return body
 
 
 def build_corner_cheek():
-    """Quarter turn beside a foot plate on the -X side: underside at x = -foot_h."""
+    """Quarter turn beside a foot plate on the -X side: underside at x = -height."""
     side = OUT_W / 2.0
-    post = FOOT_H - FOOT_T - side                       # clear length, plate to cheek
+    height = foot_height(side)
+    post = height - FOOT_T - side                       # clear length, plate to cheek
     if post < CHEEK_GAP:
         raise ValueError("foot = cheek: foot_h - foot_t must be at least "
                          "sheave_w/2 + side_gap + wall + 4")
@@ -358,16 +365,16 @@ def build_corner_cheek():
                (max(FOOT_PA / 2.0 + FOOT_BOLT_D - 1.0, least), between(FOOT_PB))]
     half_z, half_y = max(options, key=lambda o: o[0] * o[1])
     plate_z, plate_y = foot_plate(half_z, half_y)
-    x0, x1 = -FOOT_H + FOOT_T / 2.0, -side + WALL / 2.0
+    x0, x1 = -height + FOOT_T / 2.0, -side + WALL / 2.0
     body = cyl_x(2.0 * OUT_R, -side, side)
     body = body.union(cq.Workplane("XY").box(x1 - x0, 2.0 * half_y, 2.0 * half_z)
                       .translate(((x0 + x1) / 2.0, FOOT_SHIFT, 0)))
     body = body.union(cq.Workplane("XY").box(FOOT_T, 2.0 * plate_y, 2.0 * plate_z)
-                      .translate((-FOOT_H + FOOT_T / 2.0, FOOT_SHIFT, 0)))
+                      .translate((-height + FOOT_T / 2.0, FOOT_SHIFT, 0)))
     # The axle enters from +X and stops behind the cheek, clear of the plate.
     body = corner_pocket(body).cut(cyl_x(AXLE_D, -side - min(WALL, post / 2.0), side + EPS))
     for z, y in foot_holes():
-        body = body.cut(cyl_x(FOOT_BOLT_D, -FOOT_H - EPS, -FOOT_H + FOOT_T + EPS, y=y, z=z))
+        body = body.cut(cyl_x(FOOT_BOLT_D, -height - EPS, -height + FOOT_T + EPS, y=y, z=z))
     return body
 
 

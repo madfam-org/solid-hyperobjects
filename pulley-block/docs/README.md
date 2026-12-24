@@ -77,6 +77,9 @@ sheave; the inner side is open between the cheeks.
 - `foot` = cheek puts it beside the -X cheek, its underside at x = -`foot_h`. The
   axle bore then stops just behind that cheek: the axle goes in from the +X side.
 
+`foot_h` = 0 leaves two hole diameters between the plate and the block, for the bolt
+heads.
+
 The holes are `foot_pa` apart across the block (along the axle, or up the cheek)
 and `foot_pb` apart along Y; a pitch of 0 gives one row. `foot_shift` moves the
 plate and its holes together along +Y. The plate reaches one hole diameter past the
@@ -107,7 +110,7 @@ the block: the clear height there is `foot_h - foot_t` less the block.
 | `collar_t` | 4–20 mm | Thickness of the collar above the seat (swivel mode) |
 | `ring_w`, `ring_d`, `ring_at` | 0.8–4 mm, 5–50 mm, 3–95 mm | Width, bottom diameter and position of the retaining-ring groove (swivel mode) |
 | `foot` | rim, cheek | Where the foot plate is (corner mode) |
-| `foot_h`, `foot_t` | 20–110 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
+| `foot_h`, `foot_t` | 0–110 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
 | `foot_bolt_d`, `foot_pa`, `foot_pb` | 2.5–13 mm, 0–150 mm, 0–150 mm | Foot holes: diameter, pitch across the block and pitch along Y (corner mode) |
 | `foot_shift` | −60–60 mm | Moves the foot plate and its holes along +Y (corner mode) |
 | `pivot_d`, `lug_rise` | 4–16 mm, 6–40 mm | Pivot bore, and its height above the outside of the guard (hanging mode) |
@@ -189,7 +192,7 @@ Two interfaces of the hanging `block`, two of `block_swivel` and two of
   needs one cannot be made yet.
 - **`corner_foot`**: in the middle of the hole pattern, on the underside of the
   foot. Rim: origin `(0, foot_shift, -foot_h)`, normal `-z`. Cheek: origin
-  `(-foot_h, foot_shift, 0)`, normal `-x`. `x_axis` `+y` on both. Symmetry 2. Polarity male
+  `(-foot_h, foot_shift, 0)`, normal `-x`. With `foot_h` = 0 both use the height it stands for. `x_axis` `+y` on both. Symmetry 2. Polarity male
   (the clearance side of a screw joint). Size key by `foot_bolt_d`: 5.5, 6.5, 8.5
   and 10.5 mm are the M5, M6, M8 and M10 screw joints.
 
