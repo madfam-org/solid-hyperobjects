@@ -17,6 +17,12 @@ def ns():
     return ip.load(["clock_bars"], root=ROOT)
 
 
+def mesh_volume(solid):
+    """The volume inside the mesh. The kernel's quick estimate, `Volume()`, is a tenth off on a long bent bar."""
+    points, triangles = solid.tessellate(0.02, 0.1)
+    return sum(points[a].dot(points[b].cross(points[c])) for a, b, c in triangles) / 6.0
+
+
 @pytest.mark.parametrize("turns,pitch,near,far", [(4, 5.0, 20.0, 20.0), (5, 4.8, 24.0, 14.0)])
 def test_a_bar_has_the_volume_of_its_way(ns, turns, pitch, near, far):
     """A coil spring and a conical groove: section times length, within one per cent."""
@@ -26,7 +32,7 @@ def test_a_bar_has_the_volume_of_its_way(ns, turns, pitch, near, far):
     solid = bar.val()
     assert solid.isValid() and len(bar.solids().vals()) == 1
     # The section stands in a half plane through the axis, so it sweeps area times the way round.
-    assert solid.Volume() == pytest.approx(wide * high * 2 * math.pi * turns * (near + far) / 2, rel=0.01)
+    assert mesh_volume(solid) == pytest.approx(wide * high * 2 * math.pi * turns * (near + far) / 2, rel=0.01)
 
 
 def test_a_bar_cuts_a_groove(ns):
