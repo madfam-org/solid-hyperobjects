@@ -18,15 +18,17 @@ Parts (dispatched via `target_part`):
                   drum carried between two supports takes the tunnel.
   * "box_cover" — a five-sided cover over a drive, a coupling, a resistor or a
                   terminal row, with vent slots in the top and a notch in one
-                  end wall for a shaft or a cable.
+                  end wall for a shaft or a cable. Up to two slots in the +Y wall
+                  let a cable or a belt leave through the face.
 
 Frame: the mounting face is Z = 0 and the guard stands on it. The drum axis is
 on X at height `axis_h`, centred on the origin; the box cover is centred on the
 origin too. The feet run along X on both sides (+Y and -Y).
 
 Every opening the guard leaves is held under a finger gap by the manifest: the
-gap to the drum, both cable slots and the vent slots. The two cable slots
-never join: on the same wall the low one stays a land below the arch one.
+gap to the drum, both cable slots, the face slots and the vent slots. The two
+cable slots of the hood never join: on the same wall the low one stays a land
+below the arch one.
 
 Construction: each part is ONE outline (feet, walls and top in a single closed
 wire) extruded along X, then cut: the cavity, the slot, the vents, the notch
@@ -81,6 +83,11 @@ VENT_W = float(PARAM(lambda: vent_w, 6.0))
 NOTCH = as_bool(PARAM(lambda: notch, True))
 NOTCH_W = float(PARAM(lambda: notch_w, 20.0))
 NOTCH_H = float(PARAM(lambda: notch_h, 12.0))
+FACE_SLOTS = int(round(float(PARAM(lambda: face_slots, 0))))
+FACE_SLOT_X = float(PARAM(lambda: face_slot_x, 45.0))
+FACE_SLOT_LEN = float(PARAM(lambda: face_slot_len, 40.0))
+FACE_SLOT_W = float(PARAM(lambda: face_slot_w, 8.0))
+FACE_SLOT_Z = float(PARAM(lambda: face_slot_z, 30.0))
 WALL = float(PARAM(lambda: wall, 3.0))
 FOOT_W = float(PARAM(lambda: foot_w, 16.0))
 FOOT_T = float(PARAM(lambda: foot_t, 4.0))
@@ -159,7 +166,7 @@ def build_drum_hood():
 
 
 def build_box_cover():
-    """Five-sided cover: vent slots across the top, a notch in the -X end wall."""
+    """Five-sided cover: vents across the top, a notch in the -X end wall, slots in the +Y wall."""
     half_w = INNER_W / 2.0 + WALL
     half_d = INNER_D / 2.0 + WALL
     top = INNER_H + WALL
@@ -181,6 +188,10 @@ def build_box_cover():
         height = min(NOTCH_H, INNER_H - 4.0)
         cover = cover.cut(box(WALL + 2.0 * EPS, width, height + EPS,
                               cx=-(INNER_W / 2.0 + WALL / 2.0), cz=(height - EPS) / 2.0))
+    centres = {1: (0.0,), 2: (-FACE_SLOT_X, FACE_SLOT_X)}.get(FACE_SLOTS, ())
+    for cx in centres:                       # slots through the +Y wall
+        cover = cover.cut(box(FACE_SLOT_LEN, WALL + 2.0 * EPS, FACE_SLOT_W,
+                              cx=cx, cy=(INNER_D + WALL) / 2.0, cz=FACE_SLOT_Z))
     return foot_holes(cover, half_w, half_d + FOOT_W / 2.0)
 
 

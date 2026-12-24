@@ -11,7 +11,7 @@ configurator: [Yantra4D](https://app.yantra4d.com).
 ## What the openings decide
 
 A guard works by distance: a hand cannot reach the hazard through it. Every
-opening is therefore a dimension that matters, and the manifest holds four of
+opening is therefore a dimension that matters, and the manifest holds five of
 them as errors, not warnings:
 
 ```
@@ -19,6 +19,7 @@ gap    < 9.5 mm     between a rotating drum and the hood
 slot_w < 9.5 mm     the slot a cable or belt leaves through
 wall_slot_w < 9.5 mm   the low slot in a side wall, when it is on
 vent_w < 9.5 mm     each vent slot in a cover
+face_slot_w < 9.5 mm   each slot in the face of a cover, when there are any
 ```
 
 9.5 mm (3/8 in) is the limit equipment-safety rules commonly set for a gap a
@@ -35,7 +36,7 @@ what closes it. A notch the passing part does not fill needs its own closure.
 | Mode | Part | Description |
 | :--- | :--- | :--- |
 | **Drum Hood** | `drum_hood` | An arch over a rotating drum, spool, pulley or roller. It follows the rim at `gap`, comes straight down to two bolted feet, and can close one end with a wall. A slot in the arch lets the cable or belt out over the top; an optional slot low in a side wall lets it out from the underside. |
-| **Box Cover** | `box_cover` | A five-sided cover over a drive, a coupling, a braking resistor or a terminal row, with vent slots across the top and a notch at the foot of one end wall. |
+| **Box Cover** | `box_cover` | A five-sided cover over a drive, a coupling, a braking resistor or a terminal row, with vent slots across the top and a notch at the foot of one end wall. One or two slots in the +Y wall, off by default, let a cable or a belt out through the face. |
 
 With `end_wall` on, the hood suits a drum overhung on its shaft: the support
 closes one end and the wall closes the other. With it off the hood is a tunnel
@@ -70,6 +71,14 @@ axis height on the +Y side has no slot in this version. With both slots on the
 same side the low one stays 2 mm below the arch one, so the two never join
 into a wider opening.
 
+### Out of a box cover
+
+`face_slots` cuts one slot in the middle of the cover's +Y wall, or two at
+`face_slot_x` on each side of the middle. Each is `face_slot_len` long along the
+wall and `face_slot_w` wide up it, with its middle `face_slot_z` above the
+mounting face. Make the slot as long as the cable travels along its drum, and set
+its height to where the cable crosses the wall.
+
 ## Parameters
 
 | Parameter | Range | Meaning |
@@ -84,6 +93,7 @@ into a wider opening.
 | `inner_w`, `inner_d`, `inner_h` | 40–1000 mm, 40–600 mm, 20–400 mm | Inside length, depth and height of the box cover |
 | `vent_count`, `vent_w` | 0–40, 2–12 mm | Vent slots across the top and their width (under 9.5 mm) |
 | `notch`, `notch_w`, `notch_h` | on / off, 4–200 mm | Notch at the foot of the -X end wall |
+| `face_slots`, `face_slot_x`, `face_slot_len`, `face_slot_w`, `face_slot_z` | 0–2 (default 0), 0–480 mm, 5–900 mm, 3–12 mm, 5–395 mm | Slots through the +Y wall of the cover: how many, distance of each from the middle when there are two, length, width up the wall (under 9.5 mm), height of the middle above the mounting face |
 | `wall` | 1.5–8 mm | Shell thickness |
 | `foot_w`, `foot_t`, `bolt_d` | 8–40 mm, 2–10 mm, 2.5–8.5 mm | Feet and their bolt clearance holes |
 
@@ -92,7 +102,7 @@ The feet carry two bolt holes per side, and one more per 200 mm of length.
 ## Constraints
 
 - The openings stay under 9.5 mm: the rim gap, the arch slot, the low slot
-  when it is on, the vents (errors).
+  when it is on, the vents, the face slots when there are any (errors).
 - The axis sits at least 1 mm higher than the drum radius, so the drum clears
   the mounting face.
 - The cable slot is no longer than the drum is wide.
@@ -103,6 +113,8 @@ The feet carry two bolt holes per side, and one more per 200 mm of length.
 - Each foot leaves at least 2 mm of material on both sides of its bolt hole.
 - The vent slots keep at least 2 mm of solid top between them.
 - The notch leaves at least 4 mm of end wall beside and above it.
+- The face slots leave at least 2 mm of wall above the foot and under the top,
+  4 mm at each end of the wall, and 4 mm between two of them.
 - A rim gap under 2 mm is flagged, because a drum that runs slightly out of
   true can rub the hood (warning).
 
