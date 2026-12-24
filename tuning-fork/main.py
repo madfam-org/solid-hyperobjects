@@ -46,20 +46,20 @@ def PARAM(getter, default):
 
 
 target_part = str(PARAM(lambda: target_part, "crystal"))
-tine_length = int(PARAM(lambda: tine_length, 60))
-tine_width = int(PARAM(lambda: tine_width, 7))
-slot = int(PARAM(lambda: slot, 5))
-crystal_thickness = int(PARAM(lambda: crystal_thickness, 4))
-can_wall = int(PARAM(lambda: can_wall, 1))
+tine_length = float(PARAM(lambda: tine_length, 60))
+tine_width = float(PARAM(lambda: tine_width, 7))
+slot = float(PARAM(lambda: slot, 5))
+crystal_thickness = float(PARAM(lambda: crystal_thickness, 4))
+can_wall = float(PARAM(lambda: can_wall, 1))
 lead_dia = float(PARAM(lambda: lead_dia, 1.6))
-fork_length = int(PARAM(lambda: fork_length, 90))
-fork_gap = int(PARAM(lambda: fork_gap, 44))
-fork_strip = int(PARAM(lambda: fork_strip, 6))
-cup_dia = int(PARAM(lambda: cup_dia, 22))
+fork_length = float(PARAM(lambda: fork_length, 90))
+fork_gap = float(PARAM(lambda: fork_gap, 44))
+fork_strip = float(PARAM(lambda: fork_strip, 6))
+cup_dia = float(PARAM(lambda: cup_dia, 22))
 index_teeth = int(PARAM(lambda: index_teeth, 60))
-index_dia = int(PARAM(lambda: index_dia, 36))
-index_bore = int(PARAM(lambda: index_bore, 3))
-finger = int(PARAM(lambda: finger, 1))
+index_dia = float(PARAM(lambda: index_dia, 36))
+index_bore = float(PARAM(lambda: index_bore, 3))
+finger = float(PARAM(lambda: finger, 1))
 
 # inline-parts: clock_teeth clock_wheels
 
