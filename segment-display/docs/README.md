@@ -54,7 +54,7 @@ In a liquid-crystal watch a segment that is on turns dark and does not move. Her
 y4d-spec check ./segment-display --render --require-openscad --parity --openscad-path libs --openscad-path .
 ```
 
-Two sources build the same solids from the same parameters: `main.py` (CadQuery) and a native node graph, `display.graph.json`. `--parity` compares them at the defaults and at the ten presets, one for each figure.
+Two sources build the same solids from the same parameters: `main.py` (CadQuery) and a native node graph, `display.graph.json`. `--parity` compares them at the defaults and at the seventeen presets: the ten figures and the seven segments.
 
 ## En español
 
