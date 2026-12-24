@@ -2,7 +2,7 @@
   "project": {
     "name": "Hinge Lock Plate",
     "slug": "hinge-lock-plate",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -433,6 +433,46 @@
       }
     },
     {
+      "id": "keeper_bolt_d",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 8.0,
+      "step": 0.5,
+      "group": "plate",
+      "modes": [
+        "fixed_plate"
+      ],
+      "label": {
+        "en": "Keeper Bolt Holes (mm)",
+        "es": "Barrenos del Retén (mm)"
+      },
+      "tooltip": {
+        "en": "Diameter of two extra holes round each lock hole of the plate, for a cover, a keeper or a switch behind it: 2.5 to 8, or 0 for none",
+        "es": "Diámetro de dos barrenos extra alrededor de cada barreno del seguro de la placa, para una tapa, un retén o un interruptor detrás: de 2.5 a 8, o 0 para ninguno"
+      }
+    },
+    {
+      "id": "keeper_bolt_r",
+      "type": "slider",
+      "default": 17.0,
+      "min": 8.0,
+      "max": 40.0,
+      "step": 0.5,
+      "group": "plate",
+      "modes": [
+        "fixed_plate"
+      ],
+      "label": {
+        "en": "Keeper Bolt Radius (mm)",
+        "es": "Radio de Tornillos del Retén (mm)"
+      },
+      "tooltip": {
+        "en": "Distance from the centre of the lock hole to each of its two keeper holes, which stand 60° to either side of the direction to the hinge pin",
+        "es": "Distancia del centro del barreno del seguro a cada uno de sus dos barrenos del retén, que quedan a 60° a cada lado de la dirección al perno de bisagra"
+      }
+    },
+    {
       "id": "arm_t",
       "type": "slider",
       "default": 6.0,
@@ -823,6 +863,32 @@
         "side_bolt_z": 0.0,
         "arm_lock_d": 20.0
       }
+    },
+    {
+      "id": "bench_plate_keeper",
+      "mode": "fixed_plate",
+      "label": {
+        "en": "Bench · fixed plate · 18 mm lock holes · M5 keeper holes",
+        "es": "Banca · placa fija · barrenos de seguro de 18 mm · barrenos M5 para retén"
+      },
+      "values": {
+        "hand": "right",
+        "pivot_d": 10.0,
+        "lock_d": 18.0,
+        "lock_r": 110.0,
+        "lock_a": 50.0,
+        "swing": 90.0,
+        "foot_z": -40.0,
+        "foot_start": 10.0,
+        "plate_t": 8.0,
+        "foot_l": 120.0,
+        "foot_w": 40.0,
+        "foot_t": 6.0,
+        "foot_bolts": 3,
+        "foot_bolt_d": 8.5,
+        "keeper_bolt_d": 5.5,
+        "keeper_bolt_r": 18.0
+      }
     }
   ],
   "constraints": [
@@ -944,6 +1010,46 @@
       "message": {
         "en": "The lock hole in the arm comes too close to the face the foot stands on: use a larger radius, or a smaller hole",
         "es": "El barreno del seguro en el brazo queda demasiado cerca de la cara donde se apoya el pie: usa un radio mayor o un barreno menor"
+      }
+    },
+    {
+      "expression": "keeper_bolt_d == 0 || keeper_bolt_d >= 2.5 && keeper_bolt_r >= (lock_d + keeper_bolt_d) / 2 + 2",
+      "severity": "error",
+      "message": {
+        "en": "The keeper holes need at least 2.5 mm of diameter and 2 mm of plate to the lock hole: use a larger keeper bolt radius",
+        "es": "Los barrenos del retén necesitan al menos 2.5 mm de diámetro y 2 mm de placa hasta el barreno del seguro: usa un radio mayor para los tornillos del retén"
+      }
+    },
+    {
+      "expression": "keeper_bolt_d == 0 || lock_d + 4 - keeper_bolt_r * (0.8661 + (lock_d - pivot_d) / lock_r / 2) >= keeper_bolt_d / 2 + 2",
+      "severity": "error",
+      "message": {
+        "en": "The keeper holes need 2 mm of plate to the outline beside the lock hole: use a smaller keeper bolt radius or a smaller hole",
+        "es": "Los barrenos del retén necesitan 2 mm de placa hasta el contorno junto al barreno del seguro: usa un radio menor para los tornillos del retén o un barreno menor"
+      }
+    },
+    {
+      "expression": "keeper_bolt_d == 0 || lock_r >= 2 * keeper_bolt_r + keeper_bolt_d + 2",
+      "severity": "error",
+      "message": {
+        "en": "The keeper holes of the two lock holes come too close to each other: use a larger lock radius or a smaller keeper bolt radius",
+        "es": "Los barrenos del retén de los dos barrenos del seguro quedan demasiado juntos: usa un radio del seguro mayor o un radio menor para los tornillos del retén"
+      }
+    },
+    {
+      "expression": "keeper_bolt_d == 0 || lock_r * (180 - lock_a - swing) / 57.3 * (1 - (180 - lock_a - swing) * (180 - lock_a - swing) / 19697) >= foot_z + foot_t + keeper_bolt_r + keeper_bolt_d / 2 + 2",
+      "severity": "error",
+      "message": {
+        "en": "A keeper hole of the folded position comes down on the foot: use a larger lock radius, or a smaller lock angle, swing or keeper bolt radius",
+        "es": "Un barreno del retén de la posición plegada queda sobre el pie: usa un radio del seguro mayor, o un ángulo de seguro, un giro o un radio del retén menor"
+      }
+    },
+    {
+      "expression": "keeper_bolt_d == 0 || lock_a <= 60 || lock_r * lock_a / 57.3 * (1 - lock_a * lock_a / 19697) >= foot_z + keeper_bolt_r + keeper_bolt_d / 2 + 2",
+      "severity": "error",
+      "message": {
+        "en": "With the panel down, a keeper hole is too close to the face the foot stands on: use a larger lock radius or a smaller lock angle",
+        "es": "Con el panel abajo, un barreno del retén queda demasiado cerca de la cara donde se apoya el pie: usa un radio del seguro mayor o un ángulo menor"
       }
     }
   ],
@@ -1149,6 +1255,119 @@
           }
         },
         "symmetry": 0
+      },
+      {
+        "id": "plate_keeper_down",
+        "label": {
+          "en": "Keeper Holes, Panel Down",
+          "es": "Barrenos del Retén, Panel Abajo"
+        },
+        "geometry_type": "bolt_pattern",
+        "standard": "two clearance holes at keeper_bolt_r from the lock hole, 60° to either side of the frame's x axis, which points to the hinge pin; none when keeper_bolt_d is 0. M5 screw joint at a 5.5 mm hole, M6 at 6.5 mm",
+        "parameters": [
+          "hand",
+          "keeper_bolt_d",
+          "keeper_bolt_r",
+          "lock_r",
+          "lock_a",
+          "plate_t"
+        ],
+        "compatible_with": [
+          "pin-keeper"
+        ],
+        "let": {
+          "s": {
+            "param": "hand",
+            "map": {
+              "right": 1,
+              "left": -1
+            }
+          }
+        },
+        "frame": {
+          "part": "fixed_plate",
+          "origin": [
+            "s * plate_t",
+            "lock_r * cos(lock_a)",
+            "lock_r * sin(lock_a)"
+          ],
+          "normal": [
+            "s",
+            0,
+            0
+          ],
+          "x_axis": [
+            0,
+            "-cos(lock_a)",
+            "-sin(lock_a)"
+          ]
+        },
+        "polarity": "female",
+        "size_key": {
+          "param": "keeper_bolt_d",
+          "map": {
+            "5.5": "m5-screw-joint",
+            "6.5": "m6-screw-joint"
+          }
+        },
+        "symmetry": 1
+      },
+      {
+        "id": "plate_keeper_folded",
+        "label": {
+          "en": "Keeper Holes, Panel Folded",
+          "es": "Barrenos del Retén, Panel Plegado"
+        },
+        "geometry_type": "bolt_pattern",
+        "standard": "two clearance holes at keeper_bolt_r from the lock hole, 60° to either side of the frame's x axis, which points to the hinge pin; none when keeper_bolt_d is 0. M5 screw joint at a 5.5 mm hole, M6 at 6.5 mm",
+        "parameters": [
+          "hand",
+          "keeper_bolt_d",
+          "keeper_bolt_r",
+          "lock_r",
+          "lock_a",
+          "swing",
+          "plate_t"
+        ],
+        "compatible_with": [
+          "pin-keeper"
+        ],
+        "let": {
+          "s": {
+            "param": "hand",
+            "map": {
+              "right": 1,
+              "left": -1
+            }
+          }
+        },
+        "frame": {
+          "part": "fixed_plate",
+          "origin": [
+            "s * plate_t",
+            "lock_r * cos(lock_a + swing)",
+            "lock_r * sin(lock_a + swing)"
+          ],
+          "normal": [
+            "s",
+            0,
+            0
+          ],
+          "x_axis": [
+            0,
+            "-cos(lock_a + swing)",
+            "-sin(lock_a + swing)"
+          ]
+        },
+        "polarity": "female",
+        "size_key": {
+          "param": "keeper_bolt_d",
+          "map": {
+            "5.5": "m5-screw-joint",
+            "6.5": "m6-screw-joint"
+          }
+        },
+        "symmetry": 1
       },
       {
         "id": "plate_foot",

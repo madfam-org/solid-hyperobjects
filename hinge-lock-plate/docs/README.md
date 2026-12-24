@@ -64,6 +64,7 @@ leave `lock_d` in the plate for its pin.
 | `foot_z`, `foot_start` | -150–60 mm, 0–100 mm | Height of the face the foot stands on, from the axis, and how far behind the axis it begins |
 | `foot_l`, `foot_w`, `foot_t` | 40–400 mm, 20–120 mm, 4–20 mm | The foot: length, width from the inner face of the plate, and thickness |
 | `foot_bolts`, `foot_bolt_d` | 1–6, 3.4–14 mm | One row of clearance holes. The foot is divided in that many equal lengths with a hole in the middle of each, so the pitch is `foot_l / foot_bolts` |
+| `keeper_bolt_d`, `keeper_bolt_r` | 0 or 2.5–8 mm, 8–40 mm | Two holes round each lock hole of the plate, and their distance from its centre. 0 leaves them out |
 | `arm_lock_d` | 0–30 mm | The lock hole in the arm. 0 makes it the same as `lock_d`; larger, it takes the body of a spring plunger whose pin enters the plate |
 | `arm_t`, `arm_gap` | 3–20 mm, 0.2–10 mm | Thickness of the arm, and its gap to the fixed plate |
 | `side_bolts`, `side_bolt_d` | 2–6, 3.4–14 mm | The row of clearance holes that fixes the arm to the panel |
@@ -74,6 +75,24 @@ The bolt row has the same names and meaning as the side bolts of
 [`hinged-platform`](../../hinged-platform/docs/README.md), with one difference:
 there `side_bolt_d` is a tapped hole, here it is the clearance hole for the same
 screw. For M8 that is 6.8 there and 8.5 here; for M10, 8.5 and 10.5.
+
+## Holes for a keeper behind the plate
+
+A lock hole that is empty is open from behind: grit and fingers get in, and
+nothing tells whether the pin is home. Set `keeper_bolt_d` and the fixed plate
+gets two bolt holes round each of its two lock holes, for a cover, a keeper or a
+switch on the plate's far face, the side the foot is on. They stand at
+`keeper_bolt_r` from the centre of the lock hole, 60° to either side of the
+direction from that hole to the hinge pin. There the plate is widest, so its
+outline stays as it is. The pattern is the same at both lock holes and in both
+hands.
+
+[`pin-keeper`](../../pin-keeper/docs/README.md) is such a part: its flange has the
+same two holes, at the same radius and 60° to either side of its own +X axis. Turn
+that axis toward the hinge pin.
+
+Whatever is bolted there shares the plate's face with the foot. Folded, the lock
+hole comes down near the foot: check that the part clears it.
 
 ## Constraints
 
@@ -86,6 +105,10 @@ screw. For M8 that is 6.8 there and 8.5 here; for M10, 8.5 and 10.5.
   the face the foot stands on.
 - The pivot eye keeps 2 mm to that face: the foot starts behind the eye, or lies
   below it.
+- A keeper hole keeps 2 mm of plate to its lock hole, to the outline and to the foot,
+  and stays clear of the keeper holes of the other position. Beside the lock hole the
+  outline is the line that runs on toward the pivot eye, so a hole a little outside
+  the circle round the lock hole still has its 2 mm.
 - The arm is trimmed for the whole swing, not only for its two ends. At every angle
   it stays 2 mm above the face the foot stands on, and 1 mm in front of that face's
   edge, as long as the face begins no nearer to the pivot than `pivot_d` + 6 mm.
@@ -116,6 +139,11 @@ that each pin is home before trusting it.
 - **Lock holes in the plate** (`plate_lock_down`, `plate_lock_folded`): on the
   plate's face away from the arm, the side the foot is on. Female; `pin-10mm` when `lock_d` is 10.
   Other sizes have no key yet.
+- **Keeper holes** (`plate_keeper_down`, `plate_keeper_folded`): on the same face, at
+  the centre of the lock hole, with the frame's x axis toward the hinge pin and the
+  two holes 60° to either side of it. Female; `m5-screw-joint` at a 5.5 mm hole,
+  `m6-screw-joint` at 6.5, none at other sizes. With `keeper_bolt_d` 0 the frames
+  stand on the plain face and there are no holes.
 - **Lock hole in the arm** (`arm_lock` on the face toward the plate,
   `arm_lock_outer` on the face away from it, where a plunger's body goes in).
   Female. The key follows `arm_lock_d`: `pin-10mm` when it is 10, none when it is
@@ -134,6 +162,7 @@ that each pin is home before trusting it.
   hinge blocks. Its own fold lock is a small pin inside the barrel that holds
   one position; this pair holds two, further out.
 - [`index-pin`](../../index-pin/docs/README.md) is the pull pin.
+- [`pin-keeper`](../../pin-keeper/docs/README.md) closes a lock hole from behind.
 - `hinge-hyperobject`, `living-hinge` and `folding-board` are hinges that bend or
   turn and do not lock. `hasp`, `camlock-latch`, `locker-latch` and `sash-lock`
   hold a door or a window shut, at one position. `corner-bracket` and
