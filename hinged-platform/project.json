@@ -2,7 +2,7 @@
   "project": {
     "name": "Hinged Platform",
     "slug": "hinged-platform",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -121,6 +121,13 @@
       "label": {
         "en": "Hinge Block",
         "es": "Bloque de Bisagra"
+      }
+    },
+    {
+      "id": "pads",
+      "label": {
+        "en": "Pad Screws",
+        "es": "Tornillos de Apoyo"
       }
     }
   ],
@@ -683,6 +690,86 @@
         "en": "Depth of each side hole from the edge",
         "es": "Profundidad de cada barreno lateral desde el borde"
       }
+    },
+    {
+      "id": "pad_screws",
+      "type": "slider",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "group": "pads",
+      "modes": [
+        "panel"
+      ],
+      "label": {
+        "en": "Pad Screws per End",
+        "es": "Tornillos de Apoyo por Extremo"
+      },
+      "tooltip": {
+        "en": "Vertical through holes near each end of the skid, for set screws turned from above that press a foot strip on the floor; 0 leaves them out",
+        "es": "Barrenos verticales pasados cerca de cada extremo del patín, para prisioneros que se giran desde arriba y aprietan una tira de apoyo contra el piso; 0 los omite"
+      }
+    },
+    {
+      "id": "pad_screw_d",
+      "type": "slider",
+      "default": 6.8,
+      "min": 3.3,
+      "max": 14.0,
+      "step": 0.1,
+      "group": "pads",
+      "modes": [
+        "panel"
+      ],
+      "label": {
+        "en": "Pad Screw Hole (mm)",
+        "es": "Barreno del Tornillo de Apoyo (mm)"
+      },
+      "tooltip": {
+        "en": "Diameter of each hole: the tap drill of its thread (5 for M6, 6.8 for M8, 8.5 for M10)",
+        "es": "Diámetro de cada barreno: la broca de machuelo de su rosca (5 para M6, 6.8 para M8, 8.5 para M10)"
+      }
+    },
+    {
+      "id": "pad_first",
+      "type": "slider",
+      "default": 40.0,
+      "min": 6.0,
+      "max": 300.0,
+      "step": 1.0,
+      "group": "pads",
+      "modes": [
+        "panel"
+      ],
+      "label": {
+        "en": "First Pad Screw (mm)",
+        "es": "Primer Tornillo de Apoyo (mm)"
+      },
+      "tooltip": {
+        "en": "Distance from each side edge to the first hole",
+        "es": "Distancia de cada borde lateral al primer barreno"
+      }
+    },
+    {
+      "id": "pad_pitch",
+      "type": "slider",
+      "default": 60.0,
+      "min": 10.0,
+      "max": 300.0,
+      "step": 1.0,
+      "group": "pads",
+      "modes": [
+        "panel"
+      ],
+      "label": {
+        "en": "Pad Screw Pitch (mm)",
+        "es": "Paso de Tornillos de Apoyo (mm)"
+      },
+      "tooltip": {
+        "en": "Distance between the holes at one end",
+        "es": "Distancia entre los barrenos de un extremo"
+      }
     }
   ],
   "presets": [
@@ -898,6 +985,44 @@
         "flange_t": 10.0,
         "bolt_d": 8.5
       }
+    },
+    {
+      "id": "platform_800x900_pad_screws",
+      "mode": "panel",
+      "label": {
+        "en": "Panel · 800 × 900 × 30 mm · cored · two M10 pad screws per end",
+        "es": "Panel · 800 × 900 × 30 mm · aligerado · dos tornillos de apoyo M10 por extremo"
+      },
+      "values": {
+        "panel_t": 30.0,
+        "pin_d": 8.0,
+        "block_w": 50.0,
+        "lock": false,
+        "lock_d": 5.0,
+        "panel_w": 800.0,
+        "panel_l": 900.0,
+        "blocks": 2,
+        "block_inset": 80.0,
+        "side_gap": 1.0,
+        "skid_h": 30.0,
+        "skid_d": 40.0,
+        "side_bolts": 3,
+        "side_bolt_d": 6.8,
+        "side_bolt_first": 60.0,
+        "side_bolt_pitch": 60.0,
+        "side_bolt_z": 0.0,
+        "side_bolt_l": 25.0,
+        "cored": true,
+        "skin_t": 5.0,
+        "rail_w": 30.0,
+        "rail_start": 60.0,
+        "rib_t": 6.0,
+        "rib_pitch": 80.0,
+        "pad_screws": 2,
+        "pad_screw_d": 8.5,
+        "pad_first": 50.0,
+        "pad_pitch": 100.0
+      }
     }
   ],
   "constraints": [
@@ -1051,6 +1176,46 @@
       "message": {
         "en": "The side holes would break through the side rail: make them shallower or the rail wider",
         "es": "Los barrenos laterales atravesarían el riel lateral: hazlos menos profundos o el riel más ancho"
+      }
+    },
+    {
+      "expression": "pad_screws == 0 || skid_h > 0.5",
+      "severity": "error",
+      "message": {
+        "en": "Pad screws need a skid: give it a height, or set them to 0",
+        "es": "Los tornillos de apoyo necesitan un patín: dale altura, o ponlos en 0"
+      }
+    },
+    {
+      "expression": "pad_screws == 0 || skid_d >= pad_screw_d + 6 && pad_first >= pad_screw_d / 2 + 3",
+      "severity": "error",
+      "message": {
+        "en": "The pad screw holes need 3 mm of skid on every side: use a deeper skid, a smaller hole, or start further from the side edge",
+        "es": "Los barrenos de los tornillos de apoyo necesitan 3 mm de patín por cada lado: usa un patín con más fondo, un barreno menor, o empieza más lejos del borde lateral"
+      }
+    },
+    {
+      "expression": "pad_screws < 2 || pad_pitch >= pad_screw_d + 4",
+      "severity": "error",
+      "message": {
+        "en": "The pad screw holes are too close to each other",
+        "es": "Los barrenos de los tornillos de apoyo están demasiado juntos"
+      }
+    },
+    {
+      "expression": "pad_screws == 0 || pad_first + (pad_screws - 1) * pad_pitch + pad_screw_d / 2 + 2 <= panel_w / 2",
+      "severity": "error",
+      "message": {
+        "en": "The pad screws of the two ends meet at the middle: use fewer, or a smaller pitch",
+        "es": "Los tornillos de apoyo de los dos extremos se juntan en el centro: usa menos, o un paso menor"
+      }
+    },
+    {
+      "expression": "pad_screws == 0 || side_bolts == 0 || pad_first - pad_screw_d / 2 >= side_bolt_l + 2 || side_bolt_first + (side_bolts - 1) * side_bolt_pitch + (side_bolt_d + pad_screw_d) / 2 + 2 <= panel_l - skid_d / 2",
+      "severity": "error",
+      "message": {
+        "en": "A pad screw hole would meet a side hole: start the pad screws further in, make the side holes shallower, or end their row before the skid",
+        "es": "Un barreno de tornillo de apoyo tocaría un barreno lateral: empieza los tornillos de apoyo más adentro, haz menos profundos los laterales, o termina su fila antes del patín"
       }
     }
   ],
