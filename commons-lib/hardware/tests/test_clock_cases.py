@@ -34,7 +34,7 @@ def test_a_ring_screws_into_another(ns):
     assert shared(screw, nut) < 1e-3
     turned = nut.rotate((0, 0, 0), (0, 0, 1), 90.0).translate((0, 0, pitch / 4.0))
     assert shared(screw, turned) < 1e-3
-    assert shared(screw, nut.translate((0, 0, pitch / 2.0))) > 10.0
+    assert shared(screw, nut.translate((0, 0, 0.7))) > 10.0
 
 
 def test_an_open_coil_is_one_wire(ns):
