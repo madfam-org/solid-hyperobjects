@@ -33,7 +33,7 @@ Generator for plaques, tags, and signs with embossed text
 ## Presets
 
 - **Name Plaque**
-  `message`=Your Name, `font_size`=12, `base_width`=80, `base_height`=40, `raised`=Yes, `text_depth`=1.5
+  `message`=Your Name, `font_size`=10, `base_width`=80, `base_height`=40, `raised`=Yes, `text_depth`=1.5
 - **Gift Tag**
   `message`=With Love, `font_size`=8, `base_width`=60, `base_height`=30, `hole_diameter`=4, `text_depth`=1
 - **Door Sign**
