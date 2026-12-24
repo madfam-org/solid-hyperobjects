@@ -42,12 +42,12 @@ module = float(PARAM(lambda: module, 1.2))
 cannon_leaves = int(PARAM(lambda: cannon_leaves, 12))
 minute_leaves = int(PARAM(lambda: minute_leaves, 10))
 thickness = float(PARAM(lambda: thickness, 2.5))
-arbor_dia = int(PARAM(lambda: arbor_dia, 4))
-post_dia = int(PARAM(lambda: post_dia, 3))
+arbor_dia = float(PARAM(lambda: arbor_dia, 4))
+post_dia = float(PARAM(lambda: post_dia, 3))
 wall = float(PARAM(lambda: wall, 1.2))
 play = float(PARAM(lambda: play, 0.2))
-hour_pipe = int(PARAM(lambda: hour_pipe, 8))
-minute_seat = int(PARAM(lambda: minute_seat, 4))
+hour_pipe = float(PARAM(lambda: hour_pipe, 8))
+minute_seat = float(PARAM(lambda: minute_seat, 4))
 
 # inline-parts: clock_teeth clock_wheels
 
