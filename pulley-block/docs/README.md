@@ -56,7 +56,9 @@ The rope runs up the middle of the stem, and the stem's axis is the rope's own
 line, so the block can turn to follow the rope without changing the length of
 rope below it. The incoming leg is the vertical line y = -`pitch_d`/2; the
 outgoing one leaves toward +Y anywhere from `exit_up` degrees above horizontal
-down to straight down. The guard covers the rest of the rim.
+down to straight down. The guard covers the rest of the rim, and its lip above the
+outgoing leg is rounded to 1.25 × `wall`, so a rope that swings up past `exit_up`
+bends over a curve and not over an edge.
 
 The block rests on its seat, the plane `sheave_d/2 + rim_gap + wall + 1` below
 the axle: a round collar 4.1 mm wider all round than the stem bears on whatever
@@ -72,16 +74,20 @@ y = +`pitch_d`/2. The guard covers the outer corner, where the rope bears on the
 sheave; the inner side is open between the cheeks.
 
 - `foot` = rim puts the foot plate under the guard, its underside at z = -`foot_h`.
-- `foot` = cheek puts it beside the -X cheek, on a round post, its underside at
-  x = -`foot_h`. The axle bore then stops inside the post: the axle goes in from
-  the +X side.
+- `foot` = cheek puts it beside the -X cheek, its underside at x = -`foot_h`. The
+  axle bore then stops just behind that cheek: the axle goes in from the +X side.
 
-`foot_h` = 0 makes the foot as low as the block allows. The holes are `foot_pa`
-apart across the block (along the axle, or up the cheek) and `foot_pb` apart
-along Y; a pitch of 0 gives one row. A hole beside the block passes through the
-plate. A hole under the guard goes on through it into the sheave pocket, so it
-can be tapped along its whole length: choose a screw that ends before the
-sheave. A hole under the post is blind, `foot_t` + 1 mm deep.
+The holes are `foot_pa` apart across the block (along the axle, or up the cheek)
+and `foot_pb` apart along Y; a pitch of 0 gives one row. `foot_shift` moves the
+plate and its holes together along +Y. The plate reaches one hole diameter past the
+centres of its outer holes, or 1 mm past what stands on it where that is wider, so
+something else can stand close beside it.
+
+One web (rim) or post (cheek) joins the plate to the block. It stands between the
+bolt heads and keeps one hole diameter from the centre of every hole: that is why
+one of the two pitches has to be at least four hole diameters. Every hole passes
+through the plate. Look at how a screw and its tool reach the holes that lie under
+the block: the clear height there is `foot_h - foot_t` less the block.
 
 ## Parameters
 
@@ -96,13 +102,14 @@ sheave. A hole under the post is blind, `foot_t` + 1 mm deep.
 | `flare_a` | 0–45° | How far the leg on the +Y side leans outward from parallel; opens the mouth on that side |
 | `flare_b` | 0–45° | The same for the leg on the −Y side |
 | `pitch_d` | 0–200 mm | Diameter of the rope's centre line on the sheave; 0 takes `sheave_d` − 10 (swivel and corner modes) |
-| `exit_up` | 0–60° | Highest angle above horizontal at which the rope leaves (swivel mode) |
+| `exit_up` | 0–80° | Highest angle above horizontal at which the rope leaves (swivel mode) |
 | `stem_d`, `stem_bore`, `stem_l` | 8–50 mm, 3–40 mm, 8–100 mm | Outside diameter, bore and length of the hollow stem (swivel mode) |
 | `collar_t` | 4–20 mm | Thickness of the collar above the seat (swivel mode) |
 | `ring_w`, `ring_d`, `ring_at` | 0.8–4 mm, 5–50 mm, 3–95 mm | Width, bottom diameter and position of the retaining-ring groove (swivel mode) |
 | `foot` | rim, cheek | Where the foot plate is (corner mode) |
-| `foot_h`, `foot_t` | 0–250 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
+| `foot_h`, `foot_t` | 20–110 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
 | `foot_bolt_d`, `foot_pa`, `foot_pb` | 2.5–13 mm, 0–150 mm, 0–150 mm | Foot holes: diameter, pitch across the block and pitch along Y (corner mode) |
+| `foot_shift` | −60–60 mm | Moves the foot plate and its holes along +Y (corner mode) |
 | `pivot_d`, `lug_rise` | 4–16 mm, 6–40 mm | Pivot bore, and its height above the outside of the guard (hanging mode) |
 | `mount_bolt_d`, `plate_t` | 3.5–10.5 mm, 3–12 mm | Bolt clearance hole and plate thickness (fixed mode) |
 
@@ -126,10 +133,12 @@ yoke needs between its ears.
 - The foot plate stands clear of the block, and two foot holes keep 4 mm between
   them. The configurator's rules cannot read a choice such as `foot`, so its rule
   on `foot_h` is the looser of the two; the exact one is in the source, which
-  refuses to build a foot that would cut into the guard (rim: `foot_h` ≥
-  `sheave_d/2 + rim_gap + wall + 2` and `foot_h − foot_t` ≥
-  `sheave_d/2 + rim_gap + 1`; cheek: `foot_h − foot_t` ≥
+  refuses to build a foot that would touch the guard (rim: `foot_h − foot_t` ≥
+  `sheave_d/2 + rim_gap + wall + 2`; cheek: `foot_h − foot_t` ≥
   `sheave_w/2 + side_gap + wall + 4`).
+- One foot pitch is at least four hole diameters, and the foot shifts by at most
+  three quarters of the guard's outer radius, so its web or post always meets the
+  block with real volume.
 
 ## Making it
 
@@ -152,7 +161,7 @@ builds and uses it.
 - **Mounting plate bolts** (`mount_plate`): `mount_bolt_d`, `plate_t`.
 - **Swivel stem and seat** (`swivel_stem`): `stem_d`, `stem_l`, `collar_t` and the ring groove.
 - **Axles of the new blocks** (`swivel_axle`, `corner_axle`): as `sheave_pocket`.
-- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`.
+- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`.
 
 ## Mating frames (assemblies)
 
@@ -179,8 +188,8 @@ Two interfaces of the hanging `block`, two of `block_swivel` and two of
   shared vocabulary has none for a plain round swivel of this kind, so a mate that
   needs one cannot be made yet.
 - **`corner_foot`**: in the middle of the hole pattern, on the underside of the
-  foot. Rim: origin `(0, 0, -foot_h)`, normal `-z`. Cheek: origin
-  `(-foot_h, 0, 0)`, normal `-x`. `x_axis` `+y` on both. Symmetry 2. Polarity male
+  foot. Rim: origin `(0, foot_shift, -foot_h)`, normal `-z`. Cheek: origin
+  `(-foot_h, foot_shift, 0)`, normal `-x`. `x_axis` `+y` on both. Symmetry 2. Polarity male
   (the clearance side of a screw joint). Size key by `foot_bolt_d`: 5.5, 6.5, 8.5
   and 10.5 mm are the M5, M6, M8 and M10 screw joints.
 

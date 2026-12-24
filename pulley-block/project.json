@@ -390,7 +390,7 @@
       "type": "slider",
       "default": 0.0,
       "min": 0.0,
-      "max": 60.0,
+      "max": 80.0,
       "step": 1.0,
       "group": "guard",
       "modes": [
@@ -661,9 +661,9 @@
     {
       "id": "foot_h",
       "type": "slider",
-      "default": 0.0,
-      "min": 0.0,
-      "max": 250.0,
+      "default": 70.0,
+      "min": 20.0,
+      "max": 110.0,
       "step": 0.1,
       "group": "foot",
       "modes": [
@@ -674,8 +674,8 @@
         "es": "Altura del Pie (mm)"
       },
       "tooltip": {
-        "en": "Distance from the axle (rim) or from the middle of the block (cheek) to the underside of the foot plate. 0 makes it as low as the block allows",
-        "es": "Distancia del eje (borde) o del centro de la garrucha (cacha) a la cara inferior de la placa de pie. 0 la hace tan baja como permite la garrucha"
+        "en": "Distance from the axle (rim) or from the middle of the block (cheek) to the underside of the foot plate",
+        "es": "Distancia del eje (borde) o del centro de la garrucha (cacha) a la cara inferior de la placa de pie"
       }
     },
     {
@@ -741,7 +741,7 @@
     {
       "id": "foot_pb",
       "type": "slider",
-      "default": 16.0,
+      "default": 40.0,
       "min": 0.0,
       "max": 150.0,
       "step": 0.5,
@@ -756,6 +756,26 @@
       "tooltip": {
         "en": "Hole spacing along Y; 0 gives one row",
         "es": "Distancia entre barrenos en Y; 0 da una sola fila"
+      }
+    },
+    {
+      "id": "foot_shift",
+      "type": "slider",
+      "default": 0.0,
+      "min": -60.0,
+      "max": 60.0,
+      "step": 0.5,
+      "group": "foot",
+      "modes": [
+        "block_corner"
+      ],
+      "label": {
+        "en": "Foot Shift Along Y (mm)",
+        "es": "Desplazamiento del Pie en Y (mm)"
+      },
+      "tooltip": {
+        "en": "Moves the foot plate and its holes toward +Y, or toward −Y when negative",
+        "es": "Mueve la placa de pie y sus barrenos hacia +Y, o hacia −Y si es negativo"
       }
     }
   ],
@@ -885,6 +905,31 @@
       }
     },
     {
+      "id": "swivel_90_exit_80",
+      "mode": "block_swivel",
+      "label": {
+        "en": "Swivel block · 90 mm sheave · exit up to 80°",
+        "es": "Garrucha giratoria · roldana 90 mm · salida hasta 80°"
+      },
+      "values": {
+        "sheave_d": 90.0,
+        "sheave_w": 16.0,
+        "axle_d": 8.0,
+        "pitch_d": 80.0,
+        "rim_gap": 4.0,
+        "side_gap": 1.5,
+        "wall": 4.0,
+        "exit_up": 80.0,
+        "stem_d": 16.0,
+        "stem_bore": 6.0,
+        "stem_l": 24.0,
+        "collar_t": 6.0,
+        "ring_w": 1.1,
+        "ring_d": 15.2,
+        "ring_at": 20.2
+      }
+    },
+    {
       "id": "corner_90_rim",
       "mode": "block_corner",
       "label": {
@@ -900,11 +945,12 @@
         "side_gap": 1.5,
         "wall": 4.0,
         "foot": "rim",
-        "foot_h": 0.0,
+        "foot_h": 70.0,
         "foot_t": 6.0,
         "foot_bolt_d": 5.5,
         "foot_pa": 0.0,
-        "foot_pb": 16.0
+        "foot_pb": 40.0,
+        "foot_shift": 0.0
       }
     },
     {
@@ -923,11 +969,36 @@
         "side_gap": 1.0,
         "wall": 4.0,
         "foot": "rim",
-        "foot_h": 45.0,
+        "foot_h": 55.0,
         "foot_t": 6.0,
         "foot_bolt_d": 5.5,
         "foot_pa": 40.0,
-        "foot_pb": 30.0
+        "foot_pb": 30.0,
+        "foot_shift": 0.0
+      }
+    },
+    {
+      "id": "corner_90_rim_shifted",
+      "mode": "block_corner",
+      "label": {
+        "en": "Corner block · 90 mm sheave · foot shifted 20 mm",
+        "es": "Garrucha de esquina · roldana 90 mm · pie desplazado 20 mm"
+      },
+      "values": {
+        "sheave_d": 90.0,
+        "sheave_w": 16.0,
+        "axle_d": 8.0,
+        "pitch_d": 80.0,
+        "rim_gap": 4.0,
+        "side_gap": 1.5,
+        "wall": 4.0,
+        "foot": "rim",
+        "foot_h": 75.0,
+        "foot_t": 8.0,
+        "foot_bolt_d": 6.5,
+        "foot_pa": 40.0,
+        "foot_pb": 40.0,
+        "foot_shift": 20.0
       }
     },
     {
@@ -946,11 +1017,12 @@
         "side_gap": 1.0,
         "wall": 4.0,
         "foot": "cheek",
-        "foot_h": 30.0,
+        "foot_h": 35.0,
         "foot_t": 6.0,
         "foot_bolt_d": 5.5,
         "foot_pa": 40.0,
-        "foot_pb": 40.0
+        "foot_pb": 40.0,
+        "foot_shift": 0.0
       }
     }
   ],
@@ -1052,11 +1124,27 @@
       }
     },
     {
-      "expression": "foot_h == 0 || foot_h - foot_t >= sheave_w / 2 + side_gap + wall + 4 || foot_h - foot_t >= sheave_d / 2 + rim_gap + 1",
+      "expression": "foot_h - foot_t >= sheave_w / 2 + side_gap + wall + 4 || foot_h - foot_t >= sheave_d / 2 + rim_gap + wall + 2",
       "severity": "error",
       "message": {
         "en": "The foot plate must sit clear of the block: raise the foot height, or set it to 0",
         "es": "La placa de pie debe quedar libre de la garrucha: aumenta la altura del pie, o ponla en 0"
+      }
+    },
+    {
+      "expression": "foot_shift <= 0.75 * (sheave_d / 2 + rim_gap + wall) && 0 - foot_shift <= 0.75 * (sheave_d / 2 + rim_gap + wall)",
+      "severity": "error",
+      "message": {
+        "en": "The foot must not be shifted past three quarters of the guard's radius, or it stops standing under the block",
+        "es": "El pie no debe desplazarse más de tres cuartos del radio de la guarda, o deja de quedar bajo la garrucha"
+      }
+    },
+    {
+      "expression": "foot_pa >= 4 * foot_bolt_d || foot_pb >= 4 * foot_bolt_d",
+      "severity": "error",
+      "message": {
+        "en": "One of the two foot pitches must be at least four hole diameters, to leave room for the foot's web between the bolt heads",
+        "es": "Uno de los dos pasos del pie debe ser de al menos cuatro diámetros de barreno, para dejar lugar al alma del pie entre las cabezas de los tornillos"
       }
     },
     {
@@ -1395,7 +1483,8 @@
           "foot_t",
           "foot_bolt_d",
           "foot_pa",
-          "foot_pb"
+          "foot_pb",
+          "foot_shift"
         ],
         "let": {
           "rim": {
@@ -1404,16 +1493,14 @@
               "rim": 1,
               "cheek": 0
             }
-          },
-          "low": "iif(rim, sheave_d / 2 + rim_gap + wall, sheave_w / 2 + side_gap + wall + 6) + foot_t",
-          "h": "iif(foot_h > 0, foot_h, low)"
+          }
         },
         "frame": {
           "part": "block_corner",
           "origin": [
-            "(rim - 1) * h",
-            0,
-            "-rim * h"
+            "(rim - 1) * foot_h",
+            "foot_shift",
+            "-rim * foot_h"
           ],
           "normal": [
             "rim - 1",
