@@ -2,7 +2,7 @@
 
 The body of a watch, round or rectangular, that keeps water out: a middle with lugs, a glass on a gasket, a back that screws in or is held by four screws, and the rings that seal it. It takes the dial from behind, against a ledge, with room above for the hands and below for the movement.
 
-**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how well it keeps time.
+**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how much water it keeps out.
 
 | Mode | What it is |
 | --- | --- |
@@ -69,7 +69,7 @@ y4d-spec check ./watch-case --render --require-openscad --parity --openscad-path
 
 El cuerpo de un reloj de pulso, redondo o rectangular, que no deja entrar el agua: una carrura con asas, un cristal sobre su junta, un fondo que se enrosca o va con cuatro tornillos, y los aros que lo sellan. Recibe la carátula por atrás, contra una cornisa, con espacio arriba para las manecillas y abajo para la máquina.
 
-**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre su exactitud.
+**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre cuánta agua detiene.
 
 | Modo | Qué es |
 | --- | --- |
