@@ -2,7 +2,7 @@
 
 The bowl, ring and box that keep a ship's clock level while the ship rolls. The bowl swings on one axis inside the ring and the ring on another inside the box, so together they follow every tilt. There is room all round for the bowl to turn right over, which is how it is wound from below.
 
-**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how well it keeps time.
+**Unmeasured.** No unit has been built from this cartridge. 
 
 | Mode | What it is |
 | --- | --- |
@@ -54,7 +54,7 @@ y4d-spec check ./chronometer-gimbal --render --require-openscad --parity --opens
 
 El cuenco, el aro y la caja que mantienen a nivel un reloj de barco mientras el barco se mece. El cuenco gira sobre un eje dentro del aro y el aro sobre otro dentro de la caja, así que juntos siguen cualquier inclinación. Hay espacio alrededor para que el cuenco se voltee por completo, que es como se le da cuerda por debajo.
 
-**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre su exactitud.
+**Sin medir.** No se ha construido ninguna unidad con este cartucho. 
 
 | Modo | Qué es |
 | --- | --- |
