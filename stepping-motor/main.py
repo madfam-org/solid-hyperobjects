@@ -41,22 +41,22 @@ def PARAM(getter, default):
 
 
 target_part = str(PARAM(lambda: target_part, "stator"))
-magnet_dia = int(PARAM(lambda: magnet_dia, 14))
-magnet_height = int(PARAM(lambda: magnet_height, 8))
+magnet_dia = float(PARAM(lambda: magnet_dia, 14))
+magnet_height = float(PARAM(lambda: magnet_height, 8))
 gap = float(PARAM(lambda: gap, 1.5))
 pivot_dia = float(PARAM(lambda: pivot_dia, 1.4))
-module = int(PARAM(lambda: module, 1))
+module = float(PARAM(lambda: module, 1))
 pinion_leaves = int(PARAM(lambda: pinion_leaves, 8))
 wheel_teeth = int(PARAM(lambda: wheel_teeth, 60))
-stator_length = int(PARAM(lambda: stator_length, 90))
-coil_offset = int(PARAM(lambda: coil_offset, 28))
-arm_width = int(PARAM(lambda: arm_width, 12))
+stator_length = float(PARAM(lambda: stator_length, 90))
+coil_offset = float(PARAM(lambda: coil_offset, 28))
+arm_width = float(PARAM(lambda: arm_width, 12))
 neck = float(PARAM(lambda: neck, 1.2))
-notch = int(PARAM(lambda: notch, 2))
-thickness = int(PARAM(lambda: thickness, 4))
-screw_dia = int(PARAM(lambda: screw_dia, 5))
-coil_dia = int(PARAM(lambda: coil_dia, 22))
-coil_length = int(PARAM(lambda: coil_length, 56))
+notch = float(PARAM(lambda: notch, 2))
+thickness = float(PARAM(lambda: thickness, 4))
+screw_dia = float(PARAM(lambda: screw_dia, 5))
+coil_dia = float(PARAM(lambda: coil_dia, 22))
+coil_length = float(PARAM(lambda: coil_length, 56))
 
 # inline-parts: clock_teeth clock_wheels
 
