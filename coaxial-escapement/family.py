@@ -40,18 +40,18 @@ def PARAM(getter, default):
 
 target_part = str(PARAM(lambda: target_part, "wheel"))
 teeth = int(PARAM(lambda: teeth, 12))
-outer_dia = int(PARAM(lambda: outer_dia, 100))
+outer_dia = float(PARAM(lambda: outer_dia, 100))
 drop = float(PARAM(lambda: drop, 1.6))
-swing = int(PARAM(lambda: swing, 10))
-lock = int(PARAM(lambda: lock, 2))
-arm_width = int(PARAM(lambda: arm_width, 5))
-pin_dia = int(PARAM(lambda: pin_dia, 4))
-roller_dia = int(PARAM(lambda: roller_dia, 34))
-balance_lift = int(PARAM(lambda: balance_lift, 46))
+swing = float(PARAM(lambda: swing, 10))
+lock = float(PARAM(lambda: lock, 2))
+arm_width = float(PARAM(lambda: arm_width, 5))
+pin_dia = float(PARAM(lambda: pin_dia, 4))
+roller_dia = float(PARAM(lambda: roller_dia, 34))
+balance_lift = float(PARAM(lambda: balance_lift, 46))
 play = float(PARAM(lambda: play, 0.4))
-hub_dia = int(PARAM(lambda: hub_dia, 12))
-bore = int(PARAM(lambda: bore, 3))
-thickness = int(PARAM(lambda: thickness, 3))
+hub_dia = float(PARAM(lambda: hub_dia, 12))
+bore = float(PARAM(lambda: bore, 3))
+thickness = float(PARAM(lambda: thickness, 3))
 
 # inline-parts: clock_teeth clock_wheels clock_levers
 
