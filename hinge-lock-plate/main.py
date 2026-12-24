@@ -10,7 +10,9 @@ circle they share: the pivot, the radius `lock_r` and the angle `lock_a`.
 Parts (dispatched via `target_part`):
   * "fixed_plate" — the plate that stands still: the pivot bore, two lock holes
                     `swing` degrees apart on the lock circle, and a foot flange
-                    that bolts down behind the hinge.
+                    that bolts down behind the hinge. Optionally two bolt
+                    holes round each lock hole (`keeper_bolt_d`), for a cover,
+                    a keeper or a switch behind it.
   * "swing_arm"   — the arm that turns with the folded panel: the pivot bore,
                     one lock hole, and a tail with a row of bolt holes. The
                     lock hole can be larger than the plate's (`arm_lock_d`),
@@ -74,6 +76,8 @@ FOOT_W = float(PARAM(lambda: foot_w, 40.0))
 FOOT_T = float(PARAM(lambda: foot_t, 6.0))
 FOOT_BOLTS = int(round(float(PARAM(lambda: foot_bolts, 3))))
 FOOT_BOLT_D = float(PARAM(lambda: foot_bolt_d, 8.5))
+KEEPER_BOLT_D = float(PARAM(lambda: keeper_bolt_d, 0.0))
+KEEPER_BOLT_R = float(PARAM(lambda: keeper_bolt_r, 17.0))
 ARM_T = float(PARAM(lambda: arm_t, 6.0))
 ARM_GAP = float(PARAM(lambda: arm_gap, 1.0))
 SIDE_BOLTS = int(round(float(PARAM(lambda: side_bolts, 3))))
@@ -211,6 +215,12 @@ def build_fixed_plate():
     plate = plate.cut(hole_x(PIVOT_D + BORE_CLR, 0.0, 0.0, x0, x1))
     for y, z in locks:
         plate = plate.cut(hole_x(LOCK_D, y, z, x0, x1))
+    if KEEPER_BOLT_D > 0.0:                  # two holes round each lock hole, 60 degrees either side of the pivot's direction
+        for a in (LOCK_A, LOCK_A + SWING):
+            y, z = on_circle(a)
+            for side in (-60.0, 60.0):
+                b = math.radians(a + 180.0 + side)
+                plate = plate.cut(hole_x(KEEPER_BOLT_D, y + KEEPER_BOLT_R * math.cos(b), z + KEEPER_BOLT_R * math.sin(b), x0, x1))
     n = max(1, FOOT_BOLTS)                   # the foot is cut in n equal lengths with a hole in the middle of each
     bx = SIDE * (PLATE_T + FOOT_W) / 2.0
     pts = [(bx, -FOOT_START - (i + 0.5) * FOOT_L / n) for i in range(n)]
