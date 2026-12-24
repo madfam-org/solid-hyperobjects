@@ -64,6 +64,9 @@ With `hood_seats` on, either cradle also carries four tapped holes through its
 base, in two rows along the shaft and centred under the drum: the seat of a
 fixed guard that stands on the base over the drum. It is off by default.
 
+With `rod_d` set, the Cradle also carries one hole through both plates, in line,
+for a rod parallel to the shaft. It is 0, no hole, by default.
+
 ## Parameters
 
 | Parameter | Range | Meaning |
@@ -77,6 +80,7 @@ fixed guard that stands on the base over the drum. It is off by default.
 | `compact_plate` | on / off | Size the plates on the bolts where they are instead of on the whole circle (smaller with 4 or 8 bolts) |
 | `mount_bolt_d` | 3.4–12.5 mm | Holes through the base: the clearance hole of the bolt (5.5 for M5, 6.5 for M6, 8.5 for M8, 10.5 for M10) |
 | `bearing_d` | 8–120 mm | Bore in the outboard plate (Cradle only; 22 seats a 608) |
+| `rod_d`, `rod_r`, `rod_angle` | 0 or 3–20 mm (default 0), 10–250 mm, 0–360° | A hole through both plates for a rod parallel to the shaft (Cradle only): its diameter, its distance from the shaft axis, and its angle about that axis from +Y toward +Z |
 | `hood_seats`, `hood_seat_px`, `hood_seat_py`, `hood_hole_d` | on / off, 0–340 mm, 20–480 mm, 2.5–6.8 mm | Tapped holes through the base for the feet of a hood over the drum: the pitch of the two holes of each row along the shaft (0 gives one hole per row), the spacing of the two rows, and the hole diameter (the tap drill: 4.2 for M5, 5 for M6, 6.8 for M8) |
 
 ## Constraints
@@ -91,6 +95,9 @@ fixed guard that stands on the base over the drum. It is off by default.
 - The hood seat holes stay on the base between the plates, 3 mm clear of each,
   and their rows lie between the two rows of mounting holes with 3 mm of base
   between the holes. Two holes in a row keep 3 mm between them.
+- The guide rod hole, when there is one, keeps 3 mm of plate on every side: the
+  pilot bore, the outboard bore, the face bolts, the sides and the top of the
+  plates, and the base. The rod passes at least 2 mm outside the drum.
 - Seat rows closer together than the drum is wide, and a base thinner than the
   seat hole, are flagged.
 
@@ -130,6 +137,26 @@ Three things the manifest cannot check, because they depend on the hood:
   runs through to the outboard plate, so the hood is a tunnel between the two
   plates. In the Overhung Cradle the end wall closes the free end of the drum.
 
+## A rod beside the drum
+
+A part that follows the rope along the drum, such as a rope guide that rides in
+the drum's groove, needs a rod parallel to the shaft to keep it from turning. A
+rod carried by both plates also gives a place for a tensioner or a switch.
+
+`rod_d` is the hole. Make it the rod's own diameter and hold the rod with a
+collar or a clip outside each plate, or a little less and ream it. `rod_r` and
+`rod_angle` place it from the shaft: 0° is level with the shaft on the +Y side,
+90° straight above it, 180° level on the -Y side. A part drawn about the drum's
+own axis, with its z along this cradle's x and its x along this cradle's y,
+measures the same angle.
+
+- The configurator's rules have no trigonometry. They follow the sine and the
+  cosine to within two thousandths and always on the safe side, so they may
+  refuse a rod that would leave a few tenths more than 3 mm.
+- **A hood sized to the drum alone may not clear the rod.** The manifest cannot
+  see the hood: check that the rod and what slides on it pass outside the hood,
+  or that the hood is wide enough to cover both.
+
 ## Making it
 
 The cradle is one profile across its width: a U or an L. It is cut from a
@@ -150,6 +177,10 @@ fasteners, and has to be established by whoever builds and uses it.
   the face is given by four parameters and a size key reads one.
 - **Outboard bearing bore** (`outboard_bore`): a 608 seat when `bearing_d`
   is 22.
+- **Guide rod hole** (`guide_rod_bore`): the outside of the outboard plate, on
+  the rod's axis, facing out. Polarity female. The size key follows `rod_d`:
+  `shaft-8mm` at 8, `pin-10mm` at 10. With `rod_d` at 0 there is no hole and no
+  key, and the frame rests on the shaft axis.
 - **Base mounting holes** (`base_mount`, `overhung_base_mount`): the
   underside of the base. The size key follows `mount_bolt_d`:
   `m5-screw-joint` at 5.5, `m6-screw-joint` at 6.5, `m8-screw-joint` at 8.5,
