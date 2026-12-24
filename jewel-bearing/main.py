@@ -43,10 +43,10 @@ def PARAM(getter, default):
 
 target_part = str(PARAM(lambda: target_part, "hole_jewel"))
 pivot_dia = float(PARAM(lambda: pivot_dia, 1.2))
-shoulder_dia = int(PARAM(lambda: shoulder_dia, 3))
+shoulder_dia = float(PARAM(lambda: shoulder_dia, 3))
 play = float(PARAM(lambda: play, 0.2))
-jewel_dia = int(PARAM(lambda: jewel_dia, 10))
-jewel_height = int(PARAM(lambda: jewel_height, 3))
+jewel_dia = float(PARAM(lambda: jewel_dia, 10))
+jewel_height = float(PARAM(lambda: jewel_height, 3))
 cap_height = float(PARAM(lambda: cap_height, 2.5))
 wall = float(PARAM(lambda: wall, 1.5))
 travel = float(PARAM(lambda: travel, 1.2))
