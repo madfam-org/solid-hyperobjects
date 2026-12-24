@@ -201,6 +201,22 @@ integers, so a 0-to-1 sweep written `1 → 0` renders only its two ends. Write a
 fractional sweep's endpoints as floats (`1.0 → 0.0`; `hex-tile-set` is a worked
 example).
 
+### What a part is drawn as
+
+A part can say what the real object is made of, so that a viewer draws it that way:
+
+```jsonc
+{ "id": "rivet", "label": { "en": "Rivet", "es": "Remache" }, "color": "#c8794a", "look": "metal" }
+```
+
+`look` is `print` (printed plastic, the default), `metal`, `wood`, `clear` (glass or acrylic),
+`fabric` or `plain` (no texture). Add it only when the cartridge's own text says what the object is
+made of, or what it replaces: a bracket *for* a steel tube is still plastic. The part's colour tints
+the look, so give metal the metal's own colour: steel `#c9ced3`, copper `#c8794a`, brass `#d0a944`.
+`"look_grain": "frame"` is for a flat frame whose sides meet at the corners.
+
+It is appearance only. It does not say what to print the part in, and it changes no geometry.
+
 ### The gotchas that keep recurring
 
 Forty-one are recorded across the wave reports; these are the ones that catch
