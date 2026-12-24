@@ -42,18 +42,18 @@ def PARAM(getter, default):
 
 
 target_part = str(PARAM(lambda: target_part, "wheel"))
-drop_height = int(PARAM(lambda: drop_height, 130))
-leg_length = int(PARAM(lambda: leg_length, 86))
-lift = int(PARAM(lambda: lift, 3))
+drop_height = float(PARAM(lambda: drop_height, 130))
+leg_length = float(PARAM(lambda: leg_length, 86))
+lift = float(PARAM(lambda: lift, 3))
 lock = float(PARAM(lambda: lock, 1.5))
-pin_dia = int(PARAM(lambda: pin_dia, 3))
-apart = int(PARAM(lambda: apart, 9))
-leg_width = int(PARAM(lambda: leg_width, 8))
-arm_width = int(PARAM(lambda: arm_width, 5))
-bore = int(PARAM(lambda: bore, 3))
-thickness = int(PARAM(lambda: thickness, 3))
-fly_length = int(PARAM(lambda: fly_length, 120))
-fly_height = int(PARAM(lambda: fly_height, 24))
+pin_dia = float(PARAM(lambda: pin_dia, 3))
+apart = float(PARAM(lambda: apart, 9))
+leg_width = float(PARAM(lambda: leg_width, 8))
+arm_width = float(PARAM(lambda: arm_width, 5))
+bore = float(PARAM(lambda: bore, 3))
+thickness = float(PARAM(lambda: thickness, 3))
+fly_length = float(PARAM(lambda: fly_length, 120))
+fly_height = float(PARAM(lambda: fly_height, 24))
 
 # inline-parts: clock_teeth clock_wheels
 
