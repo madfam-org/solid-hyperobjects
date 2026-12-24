@@ -183,6 +183,14 @@ jobs:
           .venv/bin/pip install --quiet pytest
           .venv/bin/python -m pytest commons-lib/hardware/tests -q
 
+      # Two cartridges can each be a good solid and still not work together. This turns the
+      # escape wheel and its anchor through a whole period and measures their overlap, then
+      # makes deliberate faults and requires them to be caught. Same job: it needs the kernel.
+      - name: dead-beat escapement (the wheel and the anchor turn without overlapping)
+        run: |
+          .venv/bin/pip install --quiet "shapely==2.1.2"
+          .venv/bin/python tools/escapement/verify_deadbeat.py --random 12
+
       - name: y4d-spec assembly check (every assembly)
         # The catalog is the one inside the pinned keystone, so a green run names the
         # exact catalog revision it judged. --collision (ASM-1 §3.7, keystone 0.9.0)

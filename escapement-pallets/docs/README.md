@@ -31,6 +31,10 @@ The frame: millimetres, the origin on the pallet arbor's axis on the lower face,
 3. The **locking faces** are arcs about the arbor. While a tooth rests on one, the anchor can swing on and the wheel does not move. That is the "dead" in dead beat; in the older recoil anchor the wheel is pushed back.
 4. The **impulse face** joins the two corners of a pallet. Each corner is put exactly where a tooth's tip is when the anchor begins and ends its impulse, so the push lasts `impulse` degrees, and the next tooth lands `lock` degrees past the corner of the other pallet.
 
+## Checking it against the wheel
+
+`tools/escapement/verify_deadbeat.py` builds the wheel and the anchor from their own sources, turns both through a whole period by the contact law above and measures the overlap of their outlines at every step. It also makes deliberate mistakes, a wheel or an anchor turned one degree too far, and requires them to be caught. Then it draws random pairs that both manifests accept and checks those too. CI runs it on every pull request. It is a check of shape, not of friction, wear or timekeeping.
+
 ## Reproduction
 
 ```sh
@@ -65,3 +69,5 @@ El marco: milímetros, con el origen en el eje del áncora sobre la cara inferio
 2. Cada paleta mide medio paso de diente, menos la caída.
 3. Las **caras de reposo** son arcos alrededor del eje: mientras un diente descansa en una, el áncora sigue y la rueda no se mueve. En el áncora de retroceso, más antigua, la rueda es empujada hacia atrás.
 4. La **cara de impulso** une las dos esquinas de la paleta. Cada esquina queda justo donde está la punta del diente cuando el impulso empieza y termina.
+
+`tools/escapement/verify_deadbeat.py` construye las dos piezas desde sus propias fuentes, las gira un periodo completo y mide si se enciman en cada paso; también comete errores a propósito y exige detectarlos. Después toma pares al azar que ambos manifiestos aceptan y los comprueba igual. Comprueba la forma, no la fricción, el desgaste ni la marcha.
