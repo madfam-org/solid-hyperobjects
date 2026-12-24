@@ -98,8 +98,42 @@ something else can stand close beside it.
 One web (rim) or post (cheek) joins the plate to the block. It stands between the
 bolt heads and keeps one hole diameter from the centre of every hole: that is why
 one of the two pitches has to be at least four hole diameters. Every hole passes
-through the plate. Look at how a screw and its tool reach the holes that lie under
-the block: the clear height there is `foot_h - foot_t` less the block.
+through the plate.
+
+Look at how a screw and its tool reach the holes that lie under the block: the clear
+height there is `foot_h - foot_t` less the block. Do not count on nuts there. The web or
+post stands one hole diameter from the holes, and an open spanner needs a 60° swing to
+its next grip on a nut, or 30° if its head is set at an angle and it is turned over each
+time. Beside that wall it can have less than either.
+
+#### Two halves, bolted down from inside
+
+The mouth is narrower than the sheave, so a machined corner block is made as two
+halves that close round it. `half` gives each one, split at x = 0.
+
+With `foot` = cheek the foot is on the −X half alone, and that half can be bolted down
+before the sheave goes in:
+
+1. `foot_access_d` opens a hole through the −X cheek over each foot hole. A socket
+   screw goes down through it and its key stands straight in it. Make it a little wider
+   than the screw's head: 1.65 × `foot_bolt_d` passes a socket head from M5 to M10.
+2. The sheave goes on its axle, then the +X half goes over it.
+3. Nothing but the axle holds the +X half on, because no foot bolt reaches it. `axle_tap_d`
+   carries the axle's bore on through the post and the plate at a smaller diameter, to
+   be tapped: the axle's threaded end screws in there and seats on the step, and a nut
+   or a screw at its other end clamps the +X cheek. Fill the pocket's width with the
+   sheave's bearing and spacers, or the clamp bends the cheeks.
+4. `half_pin_d` puts two dowel holes in the guard's wall, in both halves, so the +X half
+   can neither turn about the axle nor go on askew. Each is 2.5 dowel diameters deep and
+   0.5 mm more.
+
+With `foot` = rim each half has its own share of the foot and of its holes, so the
+foot bolts hold both; `foot_access_d` and `axle_tap_d` do nothing there.
+
+The access holes leave openings on the foot's side of the block, facing the plate. Each
+opens on the flat of the sheave and never in the guard's wall: the source refuses that.
+Judge whether a finger can get behind the block to reach them. On a whole block they
+are drawn too, but the +X cheek is then in the way of the key.
 
 ## Parameters
 
@@ -122,6 +156,8 @@ the block: the clear height there is `foot_h - foot_t` less the block.
 | `foot_h`, `foot_t` | 0–110 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
 | `foot_bolt_d`, `foot_pa`, `foot_pb` | 2.5–13 mm, 0–150 mm, 0–150 mm | Foot holes: diameter, pitch across the block and pitch along Y (corner mode) |
 | `foot_shift` | −60–60 mm | Moves the foot plate and its holes along +Y (corner mode) |
+| `foot_access_d`, `axle_tap_d` | 0–24 mm, 0–18 mm | Hole through the −X cheek over each foot hole, and thread hole on from the axle bore; 0 for none (corner mode, `foot` = cheek) |
+| `half`, `half_pin_d` | whole, minus_x, plus_x; 0–6 mm | Whole block or one half, and the dowel holes between the halves; 0 for none (corner mode) |
 | `pivot_d`, `lug_rise` | 4–16 mm, 6–40 mm | Pivot bore, and its height above the outside of the guard (hanging mode) |
 | `mount_bolt_d`, `plate_t` | 3.5–10.5 mm, 3–12 mm | Bolt clearance hole and plate thickness (fixed mode) |
 
@@ -152,6 +188,9 @@ yoke needs between its ears.
   three quarters of the guard's outer radius, so its web or post always meets the
   block with real volume. A web too narrow to reach the cheeks also has to meet the
   guard past the lane of the −Y leg; the source refuses a foot shifted too far that way.
+- An access hole is at most 2 × `foot_bolt_d` − 1 wide, so it misses the post, and it
+  opens inside the sheave pocket, 2 mm or more from the axle's bore. The axle's thread
+  hole is at least 1 mm under the bore, and a dowel hole at most `wall` − 2.
 
 ## Making it
 
@@ -174,7 +213,7 @@ builds and uses it.
 - **Mounting plate bolts** (`mount_plate`): `mount_bolt_d`, `plate_t`.
 - **Swivel stem and seat** (`swivel_stem`): `stem_d`, `stem_l`, `collar_t` and the ring groove.
 - **Axles of the new blocks** (`swivel_axle`, `corner_axle`): as `sheave_pocket`; the swivel block has no flares.
-- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`, `flare_b`.
+- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`, `foot_access_d`, `half`, `flare_b`.
 
 ## Mating frames (assemblies)
 
@@ -216,6 +255,8 @@ Limits:
   fails and names the slider value.
 - **The sheave is not mated to the block.** A sheave rides on a bearing on the
   axle; the assembly places the axle in this bore and the rest follows from it.
+- **The +X half of a corner block with its foot beside a cheek has no foot.** Both of the
+  corner block's frames belong to the whole block and to its −X half.
 - **`block_fixed` has no frame yet.** Its mounting plate (`mount_plate`) is
   declared without one.
 - **Side play.** The frame of `hang_pivot` is on the lug's face. A yoke wider

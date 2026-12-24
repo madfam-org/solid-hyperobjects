@@ -18,6 +18,7 @@ Parts (dispatched via `target_part`):
                     `exit_up` above horizontal down to straight down.
   * "block_corner" — a quarter-turn redirect on a foot plate, either under the
                     guard (`foot` = rim) or out from the -X cheek (`foot` = cheek).
+                    Whole, or one of the two halves (`half`) it splits into at x = 0.
 
 Frame: the axle is on X. On the first two parts the mouth opens toward -Z and the
 attachment is at +Z, and the body is a prism along X, so it prints lying on one
@@ -90,6 +91,10 @@ FOOT_BOLT_D = float(PARAM(lambda: foot_bolt_d, 5.5))
 FOOT_PA = float(PARAM(lambda: foot_pa, 0.0))
 FOOT_PB = float(PARAM(lambda: foot_pb, 40.0))
 FOOT_SHIFT = float(PARAM(lambda: foot_shift, 0.0))
+FOOT_ACCESS_D = float(PARAM(lambda: foot_access_d, 0.0))
+AXLE_TAP_D = float(PARAM(lambda: axle_tap_d, 0.0))
+HALF = str(PARAM(lambda: half, "whole")).strip().lower()
+HALF_PIN_D = float(PARAM(lambda: half_pin_d, 0.0))
 PART = str(PARAM(lambda: target_part, "block"))
 
 EPS = 1.0                                   # through-cut overshoot
@@ -102,6 +107,8 @@ LIP_K = 1.25                                # radius of the rounded lip, in wall
 POST_K, POST_OFF = 0.35, 0.07               # least half-width of what joins the foot to the block
 WEB_IN = 0.9                                # the web under the guard stays inside this much of it
 CHEEK_GAP = 4.0                             # least length of the post, cheek to foot plate
+PIN_K, PIN_OFF = 2.5, 0.5                   # depth of a dowel hole in each half: in dowels, plus a little
+PIN_AT = 0.6                                # the dowels stand this far from the guard's middle to its ends
 SHEAVE_R = SHEAVE_D / 2.0
 IN_R = SHEAVE_R + RIM_GAP                   # guard inner radius: the rim gap all round
 OUT_R = IN_R + WALL
@@ -286,6 +293,12 @@ def swivel_pocket():
             .extrude(IN_W / 2.0, both=True))
 
 
+def corner_guard():
+    """The corner's guard as (middle, half its arc), angles about the axle from +Y."""
+    a, b = math.radians(FLARE_A), math.radians(FLARE_B)
+    return (b - a) / 2.0 - math.pi / 4.0, math.pi / 4.0 + math.acos(LEG_OUT / IN_R) - (a + b) / 2.0
+
+
 def corner_pocket(body):
     """Cut the pocket of the quarter turn: the guard keeps the outer corner, both legs are open.
 
@@ -297,7 +310,7 @@ def corner_pocket(body):
               (-FAR, -lane_depth(-FAR)), (-FAR, FAR),
               ((LEG_OUT + FAR * math.sin(a)) / math.cos(a), FAR),
               (LEG_OUT * math.cos(a) + s * math.sin(a), s * math.cos(a) - LEG_OUT * math.sin(a))]
-    return body.cut(prism(points, polar(IN_R, (b - a) / 2.0 - math.pi / 4.0), IN_W / 2.0))
+    return body.cut(prism(points, polar(IN_R, corner_guard()[0]), IN_W / 2.0))
 
 
 def lane_depth(y):
@@ -397,8 +410,37 @@ def build_corner_cheek():
                       .translate((-height + FOOT_T / 2.0, FOOT_SHIFT, 0)))
     # The axle enters from +X and stops behind the cheek, clear of the plate.
     body = corner_pocket(body).cut(cyl_x(AXLE_D, -side - min(WALL, post / 2.0), side + EPS))
+    if AXLE_TAP_D > 0:                                  # on through the post and the plate, for the axle's thread
+        if AXLE_TAP_D > AXLE_D - 1.0:
+            raise ValueError("axle_tap_d must be at least 1 mm under axle_d: the axle seats on the step")
+        body = body.cut(cyl_x(AXLE_TAP_D, -height - EPS, -side))
     for z, y in foot_holes():
         body = body.cut(cyl_x(FOOT_BOLT_D, -height - EPS, -height + FOOT_T + EPS, y=y, z=z))
+        if FOOT_ACCESS_D > 0:                           # the same hole, wider, through the cheek over it
+            reach = math.hypot(y, z)
+            if FOOT_ACCESS_D > 2.0 * FOOT_BOLT_D - 1.0:
+                raise ValueError("foot_access_d must be at most 2 x foot_bolt_d - 1, or it cuts the post")
+            if reach + FOOT_ACCESS_D / 2.0 > IN_R or reach - FOOT_ACCESS_D / 2.0 < AXLE_D / 2.0 + 2.0:
+                raise ValueError("foot_access_d: every access hole has to open inside the sheave pocket, "
+                                 "between the axle and the guard; change foot_pa, foot_pb or foot_shift")
+            body = body.cut(cyl_x(FOOT_ACCESS_D, -side - EPS, -IN_W / 2.0 + EPS, y=y, z=z))
+    return body
+
+
+def corner_half(body):
+    """One of the two halves the corner block splits into at x = 0, with a hole for each dowel in the guard."""
+    if HALF not in ("minus_x", "plus_x"):
+        return body
+    keep = -1.0 if HALF == "minus_x" else 1.0
+    body = body.cut(cq.Workplane("XY").box(2.0 * FAR, 4.0 * FAR, 4.0 * FAR).translate((-keep * FAR, 0, 0)))
+    if HALF_PIN_D > 0:
+        if HALF_PIN_D > WALL - 2.0:
+            raise ValueError("half_pin_d must leave 1 mm of guard on both sides of the dowel: at most wall - 2")
+        middle, reach = corner_guard()
+        deep = min(PIN_K * HALF_PIN_D + PIN_OFF, OUT_W / 2.0 - 2.0)
+        for turn in (-PIN_AT, PIN_AT):
+            y, z = polar((IN_R + OUT_R) / 2.0, middle + turn * reach)
+            body = body.cut(cyl_x(HALF_PIN_D, min(keep * deep, -keep * EPS), max(keep * deep, -keep * EPS), y=y, z=z))
     return body
 
 
@@ -407,6 +449,6 @@ if PART == "block_fixed":
 elif PART == "block_swivel":
     result = build_block_swivel()
 elif PART == "block_corner":
-    result = build_corner_cheek() if FOOT == "cheek" else build_corner_rim()
+    result = corner_half(build_corner_cheek() if FOOT == "cheek" else build_corner_rim())
 else:
     result = build_block()
