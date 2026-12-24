@@ -73,6 +73,15 @@ One leg runs toward -Y at z = -`pitch_d`/2 and the other toward +Z at
 y = +`pitch_d`/2. The guard covers the outer corner, where the rope bears on the
 sheave; the inner side is open between the cheeks.
 
+A leg that swings outward, because the rope lays itself along a drum or follows a
+moving load, needs room there too. `flare_a` lets the leg toward +Z lean over to +Y
+and `flare_b` lets the leg toward -Y lean down to -Z, each by the angle it states;
+the guard gives way on that side by the same angle. With the foot under the rim, a
+leg that leans down comes closer to the foot plate. The automatic height (`foot_h` =
+0) leaves room for it. A height you set yourself has to: the source refuses one at
+which the leg's lane would come within 2 mm of the plate, and the configurator warns.
+Leave the bolt heads out of the lane as well, with a `foot_pa` wider than the rope.
+
 - `foot` = rim puts the foot plate under the guard, its underside at z = -`foot_h`.
 - `foot` = cheek puts it beside the -X cheek, its underside at x = -`foot_h`. The
   axle bore then stops just behind that cheek: the axle goes in from the +X side.
@@ -102,8 +111,8 @@ the block: the clear height there is `foot_h - foot_t` less the block.
 | `rim_gap` | 1–12 mm | Fixed gap between the sheave rim and the guard (must stay under 9.5 mm) |
 | `side_gap` | 0.5–3 mm | Clearance between each face of the sheave and its cheek |
 | `wall` | 2.5–8 mm | Thickness of the cheeks and of the rim guard |
-| `flare_a` | 0–45° | How far the leg on the +Y side leans outward from parallel; opens the mouth on that side |
-| `flare_b` | 0–45° | The same for the leg on the −Y side |
+| `flare_a` | 0–45° | How far the leg on the +Y side leans outward from parallel; opens the mouth on that side (hanging, fixed and corner modes; on the corner block, the leg toward +Z) |
+| `flare_b` | 0–45° | The same for the leg on the −Y side (on the corner block, the leg toward −Y) |
 | `pitch_d` | 0–200 mm | Diameter of the rope's centre line on the sheave; 0 takes `sheave_d` − 10 (swivel and corner modes) |
 | `exit_up` | 0–80° | Highest angle above horizontal at which the rope leaves (swivel mode) |
 | `stem_d`, `stem_bore`, `stem_l` | 8–50 mm, 3–40 mm, 8–100 mm | Outside diameter, bore and length of the hollow stem (swivel mode) |
@@ -141,7 +150,8 @@ yoke needs between its ears.
   `sheave_w/2 + side_gap + wall + 4`).
 - One foot pitch is at least four hole diameters, and the foot shifts by at most
   three quarters of the guard's outer radius, so its web or post always meets the
-  block with real volume.
+  block with real volume. A web too narrow to reach the cheeks also has to meet the
+  guard past the lane of the −Y leg; the source refuses a foot shifted too far that way.
 
 ## Making it
 
@@ -163,8 +173,8 @@ builds and uses it.
 - **Hanging pivot** (`hang_pivot`): `pivot_d`, `lug_rise`, `wall`.
 - **Mounting plate bolts** (`mount_plate`): `mount_bolt_d`, `plate_t`.
 - **Swivel stem and seat** (`swivel_stem`): `stem_d`, `stem_l`, `collar_t` and the ring groove.
-- **Axles of the new blocks** (`swivel_axle`, `corner_axle`): as `sheave_pocket`.
-- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`.
+- **Axles of the new blocks** (`swivel_axle`, `corner_axle`): as `sheave_pocket`; the swivel block has no flares.
+- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`, `flare_b`.
 
 ## Mating frames (assemblies)
 
@@ -192,7 +202,7 @@ Two interfaces of the hanging `block`, two of `block_swivel` and two of
   needs one cannot be made yet.
 - **`corner_foot`**: in the middle of the hole pattern, on the underside of the
   foot. Rim: origin `(0, foot_shift, -foot_h)`, normal `-z`. Cheek: origin
-  `(-foot_h, foot_shift, 0)`, normal `-x`. With `foot_h` = 0 both use the height it stands for. `x_axis` `+y` on both. Symmetry 2. Polarity male
+  `(-foot_h, foot_shift, 0)`, normal `-x`. With `foot_h` = 0 both use the height it stands for, which on the rim foot grows with `flare_b`. `x_axis` `+y` on both. Symmetry 2. Polarity male
   (the clearance side of a screw joint). Size key by `foot_bolt_d`: 5.5, 6.5, 8.5
   and 10.5 mm are the M5, M6, M8 and M10 screw joints.
 

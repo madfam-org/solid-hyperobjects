@@ -30,7 +30,9 @@ derived, not chosen: with no flare it is just wide enough for two parallel legs
 leaving a sheave of the declared diameter (a wrap of 180 degrees or more). A
 block that turns the cable less than that (a redirect, a quarter turn) states how
 far each leg leans outward from parallel, `flare_a` on the +Y side and `flare_b`
-on the -Y side, and the mouth opens by exactly that angle on that side.
+on the -Y side, and the mouth opens by exactly that angle on that side. On
+`block_corner` they do the same for its two legs: `flare_a` leans the leg toward +Z
+over to +Y, `flare_b` leans the leg toward -Y down to -Z.
 
 Construction: `block` and `block_fixed` are ONE outline (guard circle plus
 attachment) extruded across the block width, then cut. Nothing is unioned, so no two
@@ -285,11 +287,23 @@ def swivel_pocket():
 
 
 def corner_pocket(body):
-    """Cut the pocket of the quarter turn: the guard keeps the outer corner, both legs are open."""
+    """Cut the pocket of the quarter turn: the guard keeps the outer corner, both legs are open.
+
+    A leg that leans outward turns its side of the pocket about the axle by the same angle.
+    """
     s = math.sqrt(IN_R ** 2 - LEG_OUT ** 2)
-    k = IN_R * math.sqrt(0.5)
-    points = [(-s, -LEG_OUT), (-FAR, -LEG_OUT), (-FAR, FAR), (LEG_OUT, FAR), (LEG_OUT, s)]
-    return body.cut(prism(points, (k, -k), IN_W / 2.0))
+    a, b = math.radians(FLARE_A), math.radians(FLARE_B)
+    points = [(LEG_OUT * math.sin(b) - s * math.cos(b), -s * math.sin(b) - LEG_OUT * math.cos(b)),
+              (-FAR, -lane_depth(-FAR)), (-FAR, FAR),
+              ((LEG_OUT + FAR * math.sin(a)) / math.cos(a), FAR),
+              (LEG_OUT * math.cos(a) + s * math.sin(a), s * math.cos(a) - LEG_OUT * math.sin(a))]
+    return body.cut(prism(points, polar(IN_R, (b - a) / 2.0 - math.pi / 4.0), IN_W / 2.0))
+
+
+def lane_depth(y):
+    """How far below the axle the lane of the corner's -Y leg reaches at `y`."""
+    b = math.radians(FLARE_B)
+    return (LEG_OUT - y * math.sin(b)) / math.cos(b)
 
 
 def foot_holes():
@@ -318,7 +332,9 @@ def foot_plate(half_a, half_y):
 
 def build_corner_rim():
     """Quarter turn over a foot plate under the guard: underside at z = -height."""
-    height = foot_height(OUT_R)
+    # A leg that leans down comes nearest the plate at its -Y edge; the automatic height clears it.
+    edge = FOOT_SHIFT - max(FOOT_PB / 2.0 + FOOT_BOLT_D, POST_K * OUT_R + POST_OFF + 1.0)
+    height = foot_height(max(OUT_R, lane_depth(edge)))
     if height - FOOT_T < OUT_R + 2.0:
         raise ValueError("foot = rim: foot_h - foot_t must be at least "
                          "sheave_d/2 + rim_gap + wall + 2")
@@ -331,8 +347,16 @@ def build_corner_rim():
     if half_y == 0.0 or (row_x == full and row_y > half_y):
         half_x, half_y = row_x, row_y
     plate_x, plate_y = foot_plate(half_x, half_y)
+    if height - FOOT_T < lane_depth(FOOT_SHIFT - plate_y) + 2.0:
+        raise ValueError("foot = rim: the leg toward -Y leans into the foot plate; raise foot_h, "
+                         "lower flare_b or move the foot toward +Y")
     y0 = max(FOOT_SHIFT - half_y, -WEB_IN * OUT_R)
     y1 = min(FOOT_SHIFT + half_y, WEB_IN * OUT_R)
+    b = math.radians(FLARE_B)                           # where the lane leaves the guard
+    lane_end = LEG_OUT * math.sin(b) - math.sqrt(OUT_R ** 2 - LEG_OUT ** 2) * math.cos(b)
+    if half_x < (IN_W + WALL) / 2.0 and y1 < lane_end + WALL:
+        raise ValueError("foot = rim: the web misses the guard beside the lane of the -Y leg; move "
+                         "the foot toward +Y, lower flare_b or widen foot_pb")
     base = -height + FOOT_T / 2.0                       # the web ends inside the plate
     if half_x == full:                                  # flush with the cheeks: one outline
         body = prism([(y0, -chord_z(y0)), (y0, base), (y1, base), (y1, -chord_z(y1))],
