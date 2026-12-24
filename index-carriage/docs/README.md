@@ -53,31 +53,35 @@ radius of that circle, and the boss above must clear it too.
 | `sleeve_h` | 30–200 mm | Length of the sleeve along the column |
 | `pin_d` | 4–16 mm | Index pin diameter; the bore is 0.4 mm larger |
 | `boss_l` | 8–40 mm | How far the guide boss stands out from the sleeve |
+| `boss_d` | 0–44 mm | Outer diameter of the pin boss; 0 makes it `pin_d` + 12 |
+| `boss_bore` | 0–30 mm | Bore through the boss and the sleeve wall; 0 makes it the pin plus 0.4 mm. Set it to a tap drill to screw in the body of a spring plunger |
 | `ear_h`, `ear_t` | 20–100 mm, 4–12 mm | Height of each ear where it meets the sleeve, and its thickness |
 | `yoke_gap` | 8–80 mm | Clear width between the two ears |
 | `ear_reach` | 10–80 mm | Distance from the sleeve face to the centre of the pivot bore |
 | `pivot_d` | 4–16 mm | Bore through both ears for the pivot pin |
-| `swivel_d`, `swivel_fit` | 8–50 mm, 0.05–1 mm | Diameter of the stem that turns in the lug, and what is added to it to give the bore (swivel mode) |
+| `swivel_d`, `swivel_fit` | 8–50 mm, 0–1 mm | Diameter of the stem that turns in the lug, and what is added to it to give the bore; 0 for a bush pressed in (swivel mode) |
 | `swivel_reach` | 8–100 mm | Distance from the sleeve face to the axis of the bore (swivel mode) |
 | `swivel_wall`, `lug_h` | 3–15 mm, 10–100 mm | Wall of the lug around the bore, and its height (swivel mode) |
 
-The pin axis is `3 + (pin_d + 12) ÷ 2` mm below the top of the sleeve, centred
-on the column width. The boss wall and the wall of the eye around the pivot bore
-are both 6 mm.
+The pin axis is 3 mm plus half the boss diameter below the top of the sleeve,
+centred on the column width. The wall of the eye around the pivot bore is 6 mm.
 
 ## Constraints
 
 - The sleeve is tall enough to stack the pin boss above the yoke
-  (`sleeve_h ≥ ear_h + pin_d + 22`).
+  (`sleeve_h ≥ ear_h + boss + 10`, where `boss` is `boss_d`, or `pin_d` + 12
+  when that is 0).
 - Neither the pin boss nor the yoke is wider than the sleeve.
+- The boss keeps at least 5 mm of material around its bore, and the bore is never
+  smaller than the pin.
 - The ears are at least as tall as the eye around the pivot bore, and the pivot
   stands far enough out for that eye to clear the sleeve face.
 - The sleeve is tall enough to stack the pin boss above the swivel lug
-  (`sleeve_h ≥ lug_h + pin_d + 22`), the lug is no wider than the sleeve, and at
+  (`sleeve_h ≥ lug_h + boss + 10`), the lug is no wider than the sleeve, and at
   least 2 mm of lug stays between the bore and the sleeve face.
 - The configurator reads every rule in both modes, at the default of a parameter
   the mode does not show. In swivel mode the yoke's two rules therefore still ask
-  for a sleeve at least `pin_d` + 72 mm tall and 44 mm wide.
+  for a sleeve at least `boss` + 60 mm tall and 44 mm wide.
 - Warnings: a clearance under 0.3 mm per side can bind a printed sleeve, and a
   sleeve shorter than the column is deep tilts and binds under an offset load.
 
@@ -97,7 +101,7 @@ has to be established by whoever builds and uses it.
 ## Interfaces
 
 - **Column section and sliding fit** (`column_sleeve`): `column_w`, `column_d`, `slide_clr`.
-- **Index pin bore** (`index_pin`): `pin_d`, `boss_l`.
+- **Index pin bore** (`index_pin`): `pin_d`, `boss_l`, `boss_d`, `boss_bore`.
 - **Yoke pivot** (`yoke_pivot`): `yoke_gap`, `pivot_d`, `ear_reach`.
 - **Swivel bore** (`swivel_bore`): `swivel_d`, `swivel_fit`, `swivel_reach`, `swivel_wall`, `lug_h`.
 
@@ -108,10 +112,11 @@ assembly: riding a column, with a block hung in its yoke and a pin in its boss.
 
 - **`column_sleeve`**: the inner face of the sleeve's rear wall, the face that
   bears on the column when the yoke is loaded. Origin
-  `(0, -(column_d/2 + slide_clr), sleeve_h/2 - 3 - (pin_d + 12)/2)`, at the height
+  `(0, -(column_d/2 + slide_clr), sleeve_h/2 - 3 - boss/2)`, at the height
   of the index pin; normal `+y`, out of the wall into the opening; `x_axis` `+z`,
   along the column. Symmetry 1. Polarity female. Size key
   `{param: column_w, map: {"80": square-tube-80mm}}`.
+- In both frames that name it, `boss` is `boss_d`, or `pin_d` + 12 when that is 0.
 - **`yoke_pivot`**: the pivot bore, framed where it opens in the inner face of
   one ear. Origin
   `(-yoke_gap/2, column_d/2 + slide_clr + sleeve_wall + ear_reach, -sleeve_h/2 + 3 + ear_h/2)`,
@@ -123,7 +128,7 @@ assembly: riding a column, with a block hung in its yoke and a pin in its boss.
 
 - **`index_pin`**: the pin bore, framed where it opens in the front face of the
   boss. Origin
-  `(0, column_d/2 + slide_clr + sleeve_wall + boss_l, sleeve_h/2 - 3 - (pin_d + 12)/2)`,
+  `(0, column_d/2 + slide_clr + sleeve_wall + boss_l, sleeve_h/2 - 3 - boss/2)`,
   normal `+y`, out of the boss toward the hand that holds the pin. Symmetry 0.
   Polarity female: the partner is the pin. Size key
   `{param: pin_d, map: {"10": pin-10mm}}`.
@@ -148,6 +153,9 @@ Limits:
 - **Sizes.** Each size key resolves at one value (`column_w` = 80, `pivot_d` = 8,
   `pin_d` = 10).
   Elsewhere the interface has no size key.
+- **The pin's key names the pin, not the bore.** With `boss_bore` set, `pin_d` = 10
+  still resolves to `pin-10mm`: that is the pin that reaches the column, and
+  whatever is screwed into the boss has to guide it.
 - **The key reads the width.** As on the column, a sleeve 80 mm wide and another
   depth would still resolve to the square's key.
 - **The pin frame says where the pin enters, not where it locks.** A mate on

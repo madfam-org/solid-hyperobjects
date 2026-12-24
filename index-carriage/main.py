@@ -49,6 +49,8 @@ SLEEVE_WALL = float(PARAM(lambda: sleeve_wall, 6.0))
 SLEEVE_H = float(PARAM(lambda: sleeve_h, 100.0))
 PIN_D = float(PARAM(lambda: pin_d, 10.0))
 BOSS_L = float(PARAM(lambda: boss_l, 18.0))
+BOSS_DIA = float(PARAM(lambda: boss_d, 0.0))
+BOSS_BORE = float(PARAM(lambda: boss_bore, 0.0))
 EAR_H = float(PARAM(lambda: ear_h, 50.0))
 EAR_T = float(PARAM(lambda: ear_t, 8.0))
 YOKE_GAP = float(PARAM(lambda: yoke_gap, 28.0))
@@ -72,7 +74,8 @@ SLEEVE_W = OPEN_W + 2.0 * SLEEVE_WALL
 SLEEVE_D = OPEN_D + 2.0 * SLEEVE_WALL
 FRONT = SLEEVE_D / 2.0                      # the front face
 SEAT = FRONT - SLEEVE_WALL / 2.0            # added features start here, inside the wall
-BOSS_D = PIN_D + 2.0 * BOSS_WALL
+BOSS_D = BOSS_DIA if BOSS_DIA > 0 else PIN_D + 2.0 * BOSS_WALL
+PIN_BORE = BOSS_BORE if BOSS_BORE > 0 else PIN_D + PIN_FIT
 BOSS_Z = SLEEVE_H / 2.0 - EDGE - BOSS_D / 2.0
 EAR_Z = -SLEEVE_H / 2.0 + EDGE + EAR_H / 2.0
 
@@ -88,7 +91,7 @@ def sleeve():
     body = cq.Workplane("XY").box(SLEEVE_W, SLEEVE_D, SLEEVE_H)
     body = body.cut(cq.Workplane("XY").box(OPEN_W, OPEN_D, SLEEVE_H + 2.0 * EPS))
     body = body.union(cyl_y(BOSS_D, SEAT, FRONT + BOSS_L, z=BOSS_Z))
-    return body.cut(cyl_y(PIN_D + PIN_FIT, FRONT - SLEEVE_WALL - EPS, FRONT + BOSS_L + EPS, z=BOSS_Z))
+    return body.cut(cyl_y(PIN_BORE, FRONT - SLEEVE_WALL - EPS, FRONT + BOSS_L + EPS, z=BOSS_Z))
 
 
 def ear(x_centre):

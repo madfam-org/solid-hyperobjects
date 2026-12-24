@@ -273,6 +273,48 @@
       }
     },
     {
+      "id": "boss_d",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 44.0,
+      "step": 0.5,
+      "group": "pin",
+      "modes": [
+        "carriage",
+        "carriage_swivel"
+      ],
+      "label": {
+        "en": "Pin Boss Diameter (mm)",
+        "es": "Diámetro del Buje (mm)"
+      },
+      "tooltip": {
+        "en": "Outer diameter of the pin boss; 0 makes it 12 mm wider than the pin",
+        "es": "Diámetro exterior del buje del perno; 0 lo hace 12 mm más ancho que el perno"
+      }
+    },
+    {
+      "id": "boss_bore",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 30.0,
+      "step": 0.1,
+      "group": "pin",
+      "modes": [
+        "carriage",
+        "carriage_swivel"
+      ],
+      "label": {
+        "en": "Boss Bore (mm)",
+        "es": "Barreno del Buje (mm)"
+      },
+      "tooltip": {
+        "en": "Bore through the boss and the sleeve wall, for example the tap drill of a spring plunger's body; 0 fits the pin",
+        "es": "Barreno a través del buje y de la pared de la camisa, por ejemplo la broca para machuelo del cuerpo de un émbolo de resorte; 0 ajusta al perno"
+      }
+    },
+    {
       "id": "ear_h",
       "type": "slider",
       "default": 50.0,
@@ -396,7 +438,7 @@
       "id": "swivel_fit",
       "type": "slider",
       "default": 0.2,
-      "min": 0.05,
+      "min": 0.0,
       "max": 1.0,
       "step": 0.05,
       "group": "swivel",
@@ -408,8 +450,8 @@
         "es": "Ajuste del Giratorio (mm)"
       },
       "tooltip": {
-        "en": "Added to the stem's diameter to give the bore",
-        "es": "Se suma al diámetro del vástago para dar el barreno"
+        "en": "Added to the stem's diameter to give the bore; 0 for a bush pressed in",
+        "es": "Se suma al diámetro del vástago para dar el barreno; 0 para un casquillo a presión"
       }
     },
     {
@@ -583,11 +625,35 @@
         "swivel_wall": 7.0,
         "lug_h": 30.0
       }
+    },
+    {
+      "id": "swivel_60_square_plunger",
+      "mode": "carriage_swivel",
+      "label": {
+        "en": "60 mm square column · 25 mm swivel · 16 mm boss bore",
+        "es": "Columna cuadrada 60 mm · giratorio 25 mm · barreno de buje 16 mm"
+      },
+      "values": {
+        "column_w": 60.0,
+        "column_d": 60.0,
+        "slide_clr": 0.5,
+        "sleeve_wall": 6.0,
+        "sleeve_h": 130.0,
+        "pin_d": 8.0,
+        "boss_l": 16.0,
+        "boss_d": 30.0,
+        "boss_bore": 16.0,
+        "swivel_d": 25.0,
+        "swivel_fit": 0.3,
+        "swivel_reach": 28.0,
+        "swivel_wall": 7.0,
+        "lug_h": 30.0
+      }
     }
   ],
   "constraints": [
     {
-      "expression": "sleeve_h >= ear_h + pin_d + 22",
+      "expression": "sleeve_h >= ear_h + (boss_d > 0 ? boss_d : pin_d + 12) + 10",
       "severity": "error",
       "message": {
         "en": "The sleeve must be tall enough to stack the pin boss above the yoke",
@@ -595,11 +661,27 @@
       }
     },
     {
-      "expression": "pin_d + 12 <= column_w + 2 * slide_clr + 2 * sleeve_wall",
+      "expression": "(boss_d > 0 ? boss_d : pin_d + 12) <= column_w + 2 * slide_clr + 2 * sleeve_wall",
       "severity": "error",
       "message": {
         "en": "The pin boss cannot be wider than the sleeve",
         "es": "El buje del perno no puede ser más ancho que la camisa"
+      }
+    },
+    {
+      "expression": "(boss_d > 0 ? boss_d : pin_d + 12) >= (boss_bore > 0 ? boss_bore : pin_d + 0.4) + 10",
+      "severity": "error",
+      "message": {
+        "en": "The pin boss must keep at least 5 mm of material around its bore",
+        "es": "El buje del perno debe conservar al menos 5 mm de material alrededor de su barreno"
+      }
+    },
+    {
+      "expression": "boss_bore == 0 || boss_bore >= pin_d",
+      "severity": "error",
+      "message": {
+        "en": "The boss bore must not be smaller than the index pin",
+        "es": "El barreno del buje no debe ser menor que el perno de posición"
       }
     },
     {
@@ -627,7 +709,7 @@
       }
     },
     {
-      "expression": "sleeve_h >= lug_h + pin_d + 22",
+      "expression": "sleeve_h >= lug_h + (boss_d > 0 ? boss_d : pin_d + 12) + 10",
       "severity": "error",
       "message": {
         "en": "The sleeve must be tall enough to stack the pin boss above the swivel lug",
@@ -742,7 +824,7 @@
           "origin": [
             0,
             "-(column_d / 2 + slide_clr)",
-            "sleeve_h / 2 - 3 - (pin_d + 12) / 2"
+            "sleeve_h / 2 - 3 - iif(boss_d > 0, boss_d, pin_d + 12) / 2"
           ],
           "normal": [
             0,
@@ -775,6 +857,8 @@
         "parameters": [
           "pin_d",
           "boss_l",
+          "boss_d",
+          "boss_bore",
           "column_d",
           "slide_clr",
           "sleeve_wall",
@@ -789,7 +873,7 @@
           "origin": [
             0,
             "column_d / 2 + slide_clr + sleeve_wall + boss_l",
-            "sleeve_h / 2 - 3 - (pin_d + 12) / 2"
+            "sleeve_h / 2 - 3 - iif(boss_d > 0, boss_d, pin_d + 12) / 2"
           ],
           "normal": [
             0,
@@ -907,7 +991,7 @@
           "origin": [
             0,
             "-(column_d / 2 + slide_clr)",
-            "sleeve_h / 2 - 3 - (pin_d + 12) / 2"
+            "sleeve_h / 2 - 3 - iif(boss_d > 0, boss_d, pin_d + 12) / 2"
           ],
           "normal": [
             0,
@@ -940,6 +1024,8 @@
         "parameters": [
           "pin_d",
           "boss_l",
+          "boss_d",
+          "boss_bore",
           "column_d",
           "slide_clr",
           "sleeve_wall",
@@ -954,7 +1040,7 @@
           "origin": [
             0,
             "column_d / 2 + slide_clr + sleeve_wall + boss_l",
-            "sleeve_h / 2 - 3 - (pin_d + 12) / 2"
+            "sleeve_h / 2 - 3 - iif(boss_d > 0, boss_d, pin_d + 12) / 2"
           ],
           "normal": [
             0,
