@@ -419,7 +419,7 @@
       "id": "socket_depth",
       "type": "slider",
       "default": 10.0,
-      "min": 3.0,
+      "min": 0.0,
       "max": 40.0,
       "step": 0.5,
       "group": "base",
@@ -432,8 +432,8 @@
         "es": "Profundidad del Alojamiento (mm)"
       },
       "tooltip": {
-        "en": "How deep each post sits in the base",
-        "es": "Cuánto entra cada poste en la base"
+        "en": "How deep each post sits in the base; 0 leaves the rail flat, for a post held by its collar",
+        "es": "Cuánto entra cada poste en la base; 0 deja el larguero plano, para un poste sostenido por su collar"
       }
     },
     {
@@ -881,6 +881,27 @@
       }
     },
     {
+      "id": "collar_screw_d",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 14.0,
+      "step": 0.1,
+      "group": "collar",
+      "modes": [
+        "base",
+        "base_ledged"
+      ],
+      "label": {
+        "en": "Clamping Screw Hole (mm)",
+        "es": "Barreno de Tornillo de Apriete (mm)"
+      },
+      "tooltip": {
+        "en": "Eight holes through the wall of each collar for screws that press the post against it and take out the fit: the tap drill, 6.8 for M8 or 8.5 for M10; 0 leaves them out",
+        "es": "Ocho barrenos en la pared de cada collar para tornillos que aprietan el poste y eliminan la holgura: el diámetro de broca para machuelo, 6.8 para M8 u 8.5 para M10; 0 los omite"
+      }
+    },
+    {
       "id": "mid_member",
       "type": "checkbox",
       "default": false,
@@ -1217,6 +1238,60 @@
         "mid_y": 150.0,
         "mid_d": 80.0
       }
+    },
+    {
+      "id": "rack_base_600_clamped_collars",
+      "mode": "base",
+      "label": {
+        "en": "Base · 50 mm posts 600 apart · 100 mm collars with clamping screws, no socket",
+        "es": "Base · postes de 50 mm a 600 · collares de 100 mm con tornillos de apriete, sin alojamiento"
+      },
+      "values": {
+        "spacing": 600.0,
+        "post_w": 50.0,
+        "post_d": 50.0,
+        "fit": 0.6,
+        "bolt_d": 8.5,
+        "base_depth": 500.0,
+        "post_y": 200.0,
+        "rail_margin": 20.0,
+        "rail_h": 50.0,
+        "rear_d": 100.0,
+        "front_d": 60.0,
+        "socket_depth": 0.0,
+        "foot_bolt_d": 8.5,
+        "collar_h": 100.0,
+        "collar_t": 8.0,
+        "collar_screw_d": 6.8
+      }
+    },
+    {
+      "id": "rack_base_600_thin_tube_clamped",
+      "mode": "base",
+      "label": {
+        "en": "Base · 50 mm posts 600 apart · 3 mm tube, clamped collars",
+        "es": "Base · postes de 50 mm a 600 · tubo de 3 mm, collares con apriete"
+      },
+      "values": {
+        "spacing": 600.0,
+        "post_w": 50.0,
+        "post_d": 50.0,
+        "fit": 0.6,
+        "bolt_d": 8.5,
+        "base_depth": 500.0,
+        "post_y": 200.0,
+        "rail_margin": 20.0,
+        "rail_h": 50.0,
+        "rear_d": 100.0,
+        "front_d": 60.0,
+        "socket_depth": 0.0,
+        "foot_bolt_d": 8.5,
+        "cap_depth": 0.0,
+        "tube_t": 3.0,
+        "collar_h": 80.0,
+        "collar_t": 8.0,
+        "collar_screw_d": 5.0
+      }
     }
   ],
   "constraints": [
@@ -1365,7 +1440,7 @@
       }
     },
     {
-      "expression": "tube_t == 0 || socket_depth + 2 <= tube_t",
+      "expression": "tube_t == 0 || socket_depth == 0 || socket_depth + 2 <= tube_t",
       "severity": "error",
       "message": {
         "en": "Hollow members: the post socket (Base mode) must be at least 2 mm shallower than the tube wall, or it breaks into the bore",
@@ -1373,7 +1448,7 @@
       }
     },
     {
-      "expression": "tube_t == 0 || cap_depth + 2 <= tube_t",
+      "expression": "tube_t == 0 || cap_depth == 0 || cap_depth + 2 <= tube_t",
       "severity": "error",
       "message": {
         "en": "Hollow members: the post cap (Crossbar mode) must be at least 2 mm shallower than the tube wall, or it breaks into the bore",
@@ -1442,6 +1517,22 @@
       "message": {
         "en": "The collar stands too close to the front edge: it would cover the foot hole",
         "es": "El collar queda demasiado cerca del borde delantero: taparía el barreno de la pata"
+      }
+    },
+    {
+      "expression": "collar_screw_d == 0 || collar_screw_d >= 3.3 && collar_h >= 2 * collar_screw_d + 8",
+      "severity": "error",
+      "message": {
+        "en": "The clamping screws need a hole of at least 3.3 mm and a collar tall enough to keep them clear of its edges",
+        "es": "Los tornillos de apriete necesitan un barreno de al menos 3.3 mm y un collar lo bastante alto para dejarlos lejos de sus bordes"
+      }
+    },
+    {
+      "expression": "collar_screw_d == 0 || post_w / 2 >= collar_screw_d + 3 && post_d / 2 >= collar_screw_d + 3",
+      "severity": "error",
+      "message": {
+        "en": "The two clamping screws in a wall of the collar are too close to each other for this post",
+        "es": "Los dos tornillos de apriete de una pared del collar quedan demasiado juntos para este poste"
       }
     },
     {
@@ -1535,6 +1626,7 @@
           "socket_depth",
           "collar_h",
           "collar_t",
+          "collar_screw_d",
           "tube_t"
         ],
         "compatible_with": [
@@ -1584,6 +1676,7 @@
           "socket_depth",
           "collar_h",
           "collar_t",
+          "collar_screw_d",
           "tube_t"
         ],
         "compatible_with": [
@@ -1846,6 +1939,7 @@
           "socket_depth",
           "collar_h",
           "collar_t",
+          "collar_screw_d",
           "tube_t"
         ],
         "compatible_with": [
@@ -1895,6 +1989,7 @@
           "socket_depth",
           "collar_h",
           "collar_t",
+          "collar_screw_d",
           "tube_t"
         ],
         "compatible_with": [

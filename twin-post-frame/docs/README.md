@@ -39,7 +39,14 @@ an edge.
   is further in).
 - **`collar_h`** and **`collar_t`** raise a collar round each post on top of
   its rail. Inside, it continues the socket: the post plus `fit` on each side.
-  It braces the post over its height, which a shallow socket cannot.
+  It braces the post over its height, which a shallow socket cannot. With
+  `socket_depth` 0 there is no pocket at all: the post stands on the full wall of
+  the rail and the collar alone holds it.
+- **`collar_screw_d`** puts eight holes in each collar, for screws that press the
+  post against the opposite wall and take out the `fit`, so it cannot rock. Each
+  wall has two, a quarter of the post either side of its axis: near the top in
+  the rear and the outboard walls, near the foot in the front and the inboard
+  ones. So the post is held at two heights in both directions.
 - **`mid_member`** joins the rails with a third cross member of depth `mid_d`,
   as high as the rails, centred on `mid_y`. That line is measured from the line
   of the posts, so 0 puts the member between them.
@@ -63,7 +70,7 @@ an edge.
 | `base_depth`, `post_y` | 200–1000 mm, 40–800 mm | Length of the rails, and distance from the rear edge to the post axis |
 | `rail_margin`, `rail_h` | 8–60 mm, 20–120 mm | How much wider than the post each rail is per side, and the height of the base |
 | `rear_d`, `front_d` | 40–300 mm | Depth of the rear and the front member |
-| `socket_depth` | 3–40 mm | How deep each post sits in the base |
+| `socket_depth` | 0–40 mm | How deep each post sits in the base; 0 leaves the rail flat |
 | `foot_bolt_d` | 4.5–12.5 mm | Hole for each levelling-foot stud |
 | `bar_h`, `bar_margin`, `cap_depth` | 15–120 mm, 0–20 mm, 0–30 mm | Crossbar height, its margin round the post section, and the depth of the caps |
 | `arm_mount`, `arm_bolt_span`, `arm_hole_d`, `arm_mount_drop` | on / off, 20–200 mm, 3.3–10.5 mm, 8–100 mm | Two blind holes in the crossbar's front face: their spacing, their diameter (the tap drill: 6.8 for M8, 4.2 for M5) and how far below the top face they sit |
@@ -72,6 +79,7 @@ an edge.
 | `rear_seats`, `rear_seat_x`, `rear_seat_px`, `rear_seat_py`, `rear_hole_d` | on / off, 0–700 mm, 10–300 mm, 10–280 mm, 3.3–10.5 mm | Rectangles of four blind holes in the top of the rear member, on either base: the offset of each of the two seats from the centre line (0 gives one seat), the pattern across and front to back, and the hole diameter (the tap drill: 6.8 for M8) |
 | `tube_t` | 0–12 mm | Wall of the hollow members, base and crossbar (0 leaves them solid) |
 | `collar_h`, `collar_t` | 0–200 mm, 3–20 mm | Height of the collar round each post above the rail (0 leaves it out), and its wall |
+| `collar_screw_d` | 0 or 3.3–14 mm | Hole for each clamping screw through the collar's wall (the tap drill: 6.8 for M8, 8.5 for M10); 0 leaves them out |
 | `mid_member`, `mid_y`, `mid_d` | on / off, -700–900 mm, 30–300 mm | A third cross member: its centre line from the line of the posts (positive toward the front) and its depth |
 
 ## Constraints
@@ -85,12 +93,14 @@ an edge.
 - The arm holes stay between the two posts and inside the height of the bar.
 - A socket under 8 mm with no collar is flagged: it locates the post but barely
   braces it.
-- Hollow members: the socket and the cap stay 2 mm shallower than the wall, the
-  bores keep 8 mm of height and 1 mm to each side of the bolts that cross them,
-  and the rear seat and arm holes open into a bore, clear of its walls. A rule
+- Hollow members: the socket and the cap stay 2 mm shallower than the wall, or
+  are 0; the bores keep 8 mm of height and 1 mm to each side of the bolts that
+  cross them, and the rear seat and arm holes open into a bore, clear of its walls. A rule
   is checked in every mode, so `socket_depth` and `cap_depth` both have to suit
   `tube_t`, whichever member is on screen; the tube presets set both.
 - A collar and its fit stay within the rail margin, and clear of the foot holes.
+- The clamping screws keep 4 mm of collar above and below them, and 3 mm between
+  the two in a wall.
 - The middle member leaves 20 mm of window to the rear and front members.
 - The ledge stays at least 5 mm below the top of the rails; its seat holes keep
   3 mm of material to each edge, fit the width of the base and do not overlap.
@@ -103,7 +113,9 @@ The base is a flat frame: cut from plate or sheet goods on a router, welded
 from four lengths of tube with the sockets added as plates, or printed in
 sections for a small stand. The crossbar is a bar with two pockets and two
 holes. Bolt each post through the hole on its axis into a threaded insert or
-a plug in the end of the tube.
+a plug in the end of the tube. Tap the clamping screws' holes, or weld a nut over
+each where the collar's wall is thinner than the thread needs, and drive them
+against the post evenly.
 
 This cartridge is a geometry family, not a structural design. What a portal
 can carry depends on the posts, the material, the joints and the floor, and a
@@ -136,7 +148,8 @@ it is not.
   `ledged_rear_seat_b`.
 
 A collar has no interface of its own: it is the socket continued upward, and the
-post still seats on the socket floor. No frame moves when the members are hollow
+post still seats on the socket floor, which is the top of the rail when
+`socket_depth` is 0. Its clamping screws press on the post and mate nothing. No frame moves when the members are hollow
 or a member is added.
 
 The hole patterns are parameters, not a standard: a seat mates a partner only if
