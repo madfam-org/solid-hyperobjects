@@ -2,7 +2,7 @@
 
 Everything that passes through the wall of a watch case without letting water in: a crown that screws down on its tube, a button that springs back, and the one-way valve that lets helium out after a dive in a pressure chamber. Each with its gaskets, springs and clips.
 
-**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how well it keeps time.
+**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how much water it keeps out.
 
 | Mode | What it is |
 | --- | --- |
@@ -63,7 +63,7 @@ y4d-spec check ./watch-seals --render --require-openscad --parity --openscad-pat
 
 Todo lo que atraviesa la pared de una caja de reloj sin dejar entrar el agua: una corona que se enrosca en su tubo, un pulsador que regresa solo y la válvula de un solo sentido que deja salir el helio después de un buceo en cámara de presión. Cada uno con sus juntas, resortes y seguros.
 
-**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre su exactitud.
+**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre cuánta agua detiene.
 
 | Modo | Qué es |
 | --- | --- |
