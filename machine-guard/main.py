@@ -19,16 +19,21 @@ Parts (dispatched via `target_part`):
   * "box_cover" — a five-sided cover over a drive, a coupling, a resistor or a
                   terminal row, with vent slots in the top and a notch in one
                   end wall for a shaft or a cable. Up to two slots in the +Y wall
-                  let a cable or a belt leave through the face.
+                  let a cable or a belt leave through the face, and a slot in
+                  one end wall or in both lets a cable leave along the cover.
+                  With `slots_open` those slots run down to the mounting face,
+                  so the cover lifts off with the cable in place.
 
 Frame: the mounting face is Z = 0 and the guard stands on it. The drum axis is
 on X at height `axis_h`, centred on the origin; the box cover is centred on the
 origin too. The feet run along X on both sides (+Y and -Y).
 
 Every opening the guard leaves is held under a finger gap by the manifest: the
-gap to the drum, both cable slots, the face slots and the vent slots. The two
-cable slots of the hood never join: on the same wall the low one stays a land
-below the arch one.
+gap to the drum, both cable slots, the face slots, the end slots and the vent
+slots. The two cable slots of the hood never join: on the same wall the low one
+stays a land below the arch one. Two openings are not held: the notch, which the
+part that passes has to fill, and a face slot that `slots_open` turns into a gate
+as long as the slot.
 
 Construction: each part is ONE outline (feet, walls and top in a single closed
 wire) extruded along X, then cut: the cavity, the slot, the vents, the notch
@@ -88,6 +93,11 @@ FACE_SLOT_X = float(PARAM(lambda: face_slot_x, 45.0))
 FACE_SLOT_LEN = float(PARAM(lambda: face_slot_len, 40.0))
 FACE_SLOT_W = float(PARAM(lambda: face_slot_w, 8.0))
 FACE_SLOT_Z = float(PARAM(lambda: face_slot_z, 30.0))
+END_SLOTS = int(round(float(PARAM(lambda: end_slots, 0))))
+END_SLOT_Y = float(PARAM(lambda: end_slot_y, 40.0))
+END_SLOT_W = float(PARAM(lambda: end_slot_w, 8.0))
+END_SLOT_Z = float(PARAM(lambda: end_slot_z, 30.0))
+SLOTS_OPEN = as_bool(PARAM(lambda: slots_open, False))
 WALL = float(PARAM(lambda: wall, 3.0))
 FOOT_W = float(PARAM(lambda: foot_w, 16.0))
 FOOT_T = float(PARAM(lambda: foot_t, 4.0))
@@ -98,6 +108,7 @@ EPS = 1.0                                   # through-cut overshoot
 VENT_MARGIN = 8.0                           # solid top left at each end of a vent slot
 VENT_LAND = 2.0                             # least solid between two vent slots
 SLOT_LAND = 2.0                             # least wall between the low slot and the foot or the arch slot
+HOLE_LAND = 2.0                             # least foot between a bolt hole and an open slot
 
 
 def extrude_x(points, arc, x0, x1):
@@ -119,8 +130,12 @@ def box(x, y, z, cx=0.0, cy=0.0, cz=0.0):
     return cq.Workplane("XY").box(x, y, z).translate((cx, cy, cz))
 
 
-def foot_holes(body, half_len, row_y):
-    """Bolt holes through both feet: two near the ends, one more per 200 mm of length."""
+def foot_holes(body, half_len, row_y, gates=()):
+    """Bolt holes through both feet: two near the ends, one more per 200 mm of length.
+
+    `gates` are the (x0, x1) stretches where an open slot goes through the +Y foot; a hole
+    that would touch one is left out. The manifest keeps the gates off the two end holes.
+    """
     inset = max(BOLT_D, FOOT_W / 2.0)
     reach = half_len - inset
     count = max(2, int((2.0 * half_len) // 200.0) + 1)
@@ -128,7 +143,9 @@ def foot_holes(body, half_len, row_y):
         xs = [0.0]
     else:
         xs = [-reach + 2.0 * reach * i / (count - 1) for i in range(count)]
-    pts = [(x, sy * row_y) for x in xs for sy in (-1.0, 1.0)]
+    keep = BOLT_D / 2.0 + HOLE_LAND
+    pts = [(x, sy * row_y) for x in xs for sy in (-1.0, 1.0)
+           if sy < 0 or all(x + keep <= x0 or x - keep >= x1 for x0, x1 in gates)]
     holes = (cq.Workplane("XY").pushPoints(pts).circle(BOLT_D / 2.0)
              .extrude(FOOT_T + 2.0 * EPS).translate((0, 0, -EPS)))
     return body.cut(holes)
@@ -166,7 +183,7 @@ def build_drum_hood():
 
 
 def build_box_cover():
-    """Five-sided cover: vents across the top, a notch in the -X end wall, slots in the +Y wall."""
+    """Five-sided cover: vents in the top, a notch and slots in the end walls, slots in the +Y wall."""
     half_w = INNER_W / 2.0 + WALL
     half_d = INNER_D / 2.0 + WALL
     top = INNER_H + WALL
@@ -189,10 +206,19 @@ def build_box_cover():
         cover = cover.cut(box(WALL + 2.0 * EPS, width, height + EPS,
                               cx=-(INNER_W / 2.0 + WALL / 2.0), cz=(height - EPS) / 2.0))
     centres = {1: (0.0,), 2: (-FACE_SLOT_X, FACE_SLOT_X)}.get(FACE_SLOTS, ())
+    lo = -EPS if SLOTS_OPEN else FACE_SLOT_Z - FACE_SLOT_W / 2.0
+    hi = FACE_SLOT_Z + FACE_SLOT_W / 2.0
+    out = WALL + (FOOT_W if SLOTS_OPEN else 0.0)    # an open slot goes through the foot too
     for cx in centres:                       # slots through the +Y wall
-        cover = cover.cut(box(FACE_SLOT_LEN, WALL + 2.0 * EPS, FACE_SLOT_W,
-                              cx=cx, cy=(INNER_D + WALL) / 2.0, cz=FACE_SLOT_Z))
-    return foot_holes(cover, half_w, half_d + FOOT_W / 2.0)
+        cover = cover.cut(box(FACE_SLOT_LEN, out + 2.0 * EPS, hi - lo,
+                              cx=cx, cy=(INNER_D + out) / 2.0, cz=(lo + hi) / 2.0))
+    lo = -EPS if SLOTS_OPEN else END_SLOT_Z - END_SLOT_W / 2.0
+    hi = END_SLOT_Z + END_SLOT_W / 2.0
+    for sx in {1: (-1.0,), 2: (-1.0, 1.0)}.get(END_SLOTS, ()):      # slots through the end walls
+        cover = cover.cut(box(WALL + 2.0 * EPS, END_SLOT_W, hi - lo,
+                              cx=sx * (INNER_W + WALL) / 2.0, cy=END_SLOT_Y, cz=(lo + hi) / 2.0))
+    gates = [(cx - FACE_SLOT_LEN / 2.0, cx + FACE_SLOT_LEN / 2.0) for cx in centres] if SLOTS_OPEN else []
+    return foot_holes(cover, half_w, half_d + FOOT_W / 2.0, gates)
 
 
 BUILDERS = {"drum_hood": build_drum_hood, "box_cover": build_box_cover}
