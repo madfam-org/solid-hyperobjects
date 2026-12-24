@@ -12,7 +12,9 @@ Parts (dispatched via `target_part`):
                     `swing` degrees apart on the lock circle, and a foot flange
                     that bolts down behind the hinge.
   * "swing_arm"   — the arm that turns with the folded panel: the pivot bore,
-                    one lock hole, and a tail with a row of bolt holes.
+                    one lock hole, and a tail with a row of bolt holes. The
+                    lock hole can be larger than the plate's (`arm_lock_d`),
+                    for the body of a spring plunger.
 
 A pin through the arm and the first hole of the plate holds the panel down;
 through the second, folded.
@@ -59,6 +61,7 @@ def PARAM(getter, default):
 HAND = str(PARAM(lambda: hand, "right"))
 PIVOT_D = float(PARAM(lambda: pivot_d, 8.0))
 LOCK_D = float(PARAM(lambda: lock_d, 10.0))
+ARM_LOCK_D = float(PARAM(lambda: arm_lock_d, 0.0))
 LOCK_R = float(PARAM(lambda: lock_r, 90.0))
 LOCK_A = float(PARAM(lambda: lock_a, 45.0))
 SWING = float(PARAM(lambda: swing, 90.0))
@@ -87,6 +90,7 @@ FAR = 2000.0                                # reach of a trimming cut, past any 
 SIDE = -1.0 if HAND == "left" else 1.0      # +1 puts the foot toward +X
 EYE = PIVOT_D + LAND                        # radius of the pivot eye: hole radius + hole radius + 4
 LOCK_EYE = LOCK_D + LAND
+ARM_HOLE = ARM_LOCK_D if ARM_LOCK_D > 0.0 else LOCK_D      # the arm's lock hole; 0 = the plate's
 
 
 def on_circle(deg):
@@ -197,10 +201,10 @@ def build_swing_arm():
     row = [(SIDE_BOLT_FIRST + i * SIDE_BOLT_PITCH, -SIDE_BOLT_Z) for i in range(max(2, SIDE_BOLTS))]
     ly, lz = on_circle(LOCK_A)
     land = SIDE_BOLT_D + LAND
-    arm = slab([(0.0, 0.0, EYE), (ly, lz, LOCK_EYE), row[0] + (land,), row[-1] + (land,)], x0, x1)
+    arm = slab([(0.0, 0.0, EYE), (ly, lz, ARM_HOLE + LAND), row[0] + (land,), row[-1] + (land,)], x0, x1)
     keep_out = stand(x0, x1, FOLD_CLR)       # trimmed as it lies, and as it stands when folded
     arm = arm.cut(keep_out).cut(keep_out.rotate((0, 0, 0), (1, 0, 0), -SWING))
-    arm = arm.cut(hole_x(PIVOT_D + BORE_CLR, 0.0, 0.0, x0, x1)).cut(hole_x(LOCK_D, ly, lz, x0, x1))
+    arm = arm.cut(hole_x(PIVOT_D + BORE_CLR, 0.0, 0.0, x0, x1)).cut(hole_x(ARM_HOLE, ly, lz, x0, x1))
     for y, z in row:
         arm = arm.cut(hole_x(SIDE_BOLT_D, y, z, x0, x1))
     return arm

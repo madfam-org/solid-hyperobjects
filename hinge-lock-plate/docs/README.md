@@ -47,6 +47,10 @@ and panel folded.
 Make a right-hand and a left-hand pair for the two sides of a panel. Give both
 modes the same lock values.
 
+The lock can be a loose pull pin through both plates, or a spring plunger that
+stays on the arm: give the arm a larger hole for its body with `arm_lock_d`, and
+leave `lock_d` in the plate for its pin.
+
 ## Parameters
 
 | Parameter | Range | Meaning |
@@ -55,11 +59,12 @@ modes the same lock values.
 | `pivot_d` | 4–20 mm | The hinge pin; the bores are made 0.4 mm larger |
 | `lock_d` | 4–24 mm | Each lock hole as drilled, for the pull pin or for its bushing |
 | `lock_r`, `lock_a` | 60–300 mm, 20–80° | Radius of the lock circle, and the angle of the first hole above +Y |
-| `swing` | 60–120° | Angle between the two locked positions |
+| `swing` | 60–130° | Angle between the two locked positions |
 | `plate_t` | 3–20 mm | Thickness of the fixed plate |
 | `foot_z`, `foot_start` | -150–60 mm, 0–100 mm | Height of the face the foot stands on, from the axis, and how far behind the axis it begins |
 | `foot_l`, `foot_w`, `foot_t` | 40–400 mm, 20–120 mm, 4–20 mm | The foot: length, width from the inner face of the plate, and thickness |
 | `foot_bolts`, `foot_bolt_d` | 1–6, 3.4–14 mm | One row of clearance holes. The foot is divided in that many equal lengths with a hole in the middle of each, so the pitch is `foot_l / foot_bolts` |
+| `arm_lock_d` | 0–30 mm | The lock hole in the arm. 0 makes it the same as `lock_d`; larger, it takes the body of a spring plunger whose pin enters the plate |
 | `arm_t`, `arm_gap` | 3–20 mm, 0.2–10 mm | Thickness of the arm, and its gap to the fixed plate |
 | `side_bolts`, `side_bolt_d` | 2–6, 3.4–14 mm | The row of clearance holes that fixes the arm to the panel |
 | `side_bolt_first`, `side_bolt_pitch` | 15–600 mm, 10–300 mm | Distance from the axis to the first bolt, and between bolts |
@@ -81,7 +86,9 @@ screw. For M8 that is 6.8 there and 8.5 here; for M10, 8.5 and 10.5.
   the face the foot stands on.
 - The pivot eye keeps 2 mm to that face: the foot starts behind the eye, or lies
   below it.
-- The manifest's rules have no trigonometry, so four of them use a close lower
+- A lock hole of its own in the arm is at least as large as the plate's, so the
+  pin passes, and keeps the same land and clearances.
+- The manifest's rules have no trigonometry, so some of them use a close lower
   bound for the sine. They can refuse a tight arrangement that would just fit;
   they do not accept one that would not.
 
@@ -90,7 +97,7 @@ screw. For M8 that is 6.8 there and 8.5 here; for M10, 8.5 and 10.5.
 The arm is flat: cut it from sheet on a laser, a waterjet or a router and drill
 it. The fixed plate is a flat plate and a strip welded or bolted on as its foot.
 Drill the pivot and the lock holes of the plate and the arm clamped together, so
-the pin goes in at both angles. `lock_d` is the same in both plates.
+the pin goes in at both angles. Open the arm's hole to `arm_lock_d` afterwards.
 
 This cartridge is a geometry family, not a rated lock. What the pair holds
 depends on the sheet, the pins, the bolts and what they are fixed to, and a
@@ -103,9 +110,13 @@ that each pin is home before trusting it.
 - **Pivot bores** (`plate_pivot`, `arm_pivot`): the hinge pin, on the faces that
   look at each other. `shaft-8mm` at `pivot_d` 8, `pin-10mm` at 10, as on
   `hinged-platform`.
-- **Lock holes** (`plate_lock_down`, `plate_lock_folded`, `arm_lock`): on the
-  face the pull pin comes in from. Female; `pin-10mm` when `lock_d` is 10.
+- **Lock holes in the plate** (`plate_lock_down`, `plate_lock_folded`): on the
+  plate's face away from the arm, the side the foot is on. Female; `pin-10mm` when `lock_d` is 10.
   Other sizes have no key yet.
+- **Lock hole in the arm** (`arm_lock` on the face toward the plate,
+  `arm_lock_outer` on the face away from it, where a plunger's body goes in).
+  Female. The key follows `arm_lock_d`: `pin-10mm` when it is 10, none when it is
+  0, even if `lock_d` is 10, because a key can follow only one parameter.
 - **Foot** (`plate_foot`): the underside at the middle of the bolt row, facing
   down, with the frame's x axis along the row. Male; `m5-screw-joint` at a 5.5 mm
   hole, `m6-screw-joint` at 6.5, `m8-screw-joint` at 8.5, `m10-screw-joint` at
