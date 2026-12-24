@@ -141,7 +141,7 @@
       "type": "slider",
       "default": 2.0,
       "min": 1.0,
-      "max": 4.0,
+      "max": 3.0,
       "step": 0.05,
       "group": "action",
       "label": {
@@ -159,7 +159,7 @@
       "type": "slider",
       "default": 0.75,
       "min": 0.25,
-      "max": 1.5,
+      "max": 1.25,
       "step": 0.05,
       "group": "action",
       "label": {
@@ -296,6 +296,18 @@
       ]
     },
     {
+      "expression": "drop >= 0.8 + 0.85 * lock",
+      "message": {
+        "en": "Too little drop for this lock: the pallet would come down on the tooth that has just left",
+        "es": "Muy poca caída para este reposo: la paleta bajaría sobre el diente que acaba de salir"
+      },
+      "severity": "error",
+      "applies_to": [
+        "drop",
+        "lock"
+      ]
+    },
+    {
       "expression": "180 / teeth - drop >= 1.5",
       "message": {
         "en": "The drop leaves no pallet: use less drop or fewer teeth",
@@ -334,7 +346,7 @@
       ]
     },
     {
-      "expression": "outer_dia / 2 * ((span + 0.5) * nib_length * 0.0537 / teeth - nib_length * nib_length * 0.0001523) >= arm_width / 2 + 1",
+      "expression": "outer_dia / 2 * (0.0537 * (span + 0.5) / teeth * (nib_length - 3 - impulse / 2 - lock / 2) - 0.0001523 * (nib_length - 3 - impulse / 2 - lock / 2) * (nib_length - 3 - impulse / 2 - lock / 2)) >= arm_width / 2 + 1",
       "message": {
         "en": "The arms come too close to the wheel: make them narrower or the pallets longer",
         "es": "Los brazos quedan muy cerca de la rueda: hazlos más angostos o alarga las paletas"
@@ -345,7 +357,9 @@
         "span",
         "teeth",
         "nib_length",
-        "arm_width"
+        "arm_width",
+        "impulse",
+        "lock"
       ]
     },
     {
