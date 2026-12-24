@@ -86,6 +86,9 @@ screw. For M8 that is 6.8 there and 8.5 here; for M10, 8.5 and 10.5.
   the face the foot stands on.
 - The pivot eye keeps 2 mm to that face: the foot starts behind the eye, or lies
   below it.
+- The arm is trimmed for the whole swing, not only for its two ends. At every angle
+  it stays 2 mm above the face the foot stands on, and 1 mm in front of that face's
+  edge, as long as the face begins no nearer to the pivot than `pivot_d` + 6 mm.
 - A lock hole of its own in the arm is at least as large as the plate's, so the
   pin passes, and keeps the same land and clearances.
 - The manifest's rules have no trigonometry, so some of them use a close lower

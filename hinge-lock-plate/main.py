@@ -29,8 +29,9 @@ assembled.
 
 The face the foot stands on is Z = `foot_z`, from Y = -`foot_start` back; it may
 be above the hinge axis or below it. Neither plate reaches into it: the fixed
-plate is trimmed there, and the arm is trimmed so that it stays 2 mm above that
-face in both positions.
+plate is trimmed there, and the arm is trimmed by all that passes over it while
+it turns: at every angle of the swing it stays 2 mm above that face and 1 mm in
+front of its edge.
 
 Construction: each profile is the convex outline round a few circles, one wire of
 tangent lines and arcs, extruded along X and cut. Each circle is a hole plus one
@@ -85,7 +86,7 @@ PART = str(PARAM(lambda: target_part, "fixed_plate"))
 EPS = 1.0                                   # through-cut overshoot
 BORE_CLR = 0.4                              # running clearance of the pivot bore on its pin, on the diameter
 LAND = 4.0                                  # material round a hole, beyond one hole radius
-FOLD_CLR = 2.0                              # the arm stays this far above the face the foot stands on
+FOLD_CLR = 2.0                              # the arm stays this far above the face the foot stands on, at every angle
 FAR = 2000.0                                # reach of a trimming cut, past any plate
 SIDE = -1.0 if HAND == "left" else 1.0      # +1 puts the foot toward +X
 EYE = PIVOT_D + LAND                        # radius of the pivot eye: hole radius + hole radius + 4
@@ -162,9 +163,30 @@ def hole_x(d, y, z, x0, x1):
     return cq.Workplane("YZ").circle(d / 2.0).extrude(x1 - x0 + 2.0 * EPS).translate((x0 - EPS, y, z))
 
 
-def stand(x0, x1, clear):
-    """What the foot stands on, `clear` higher: everything behind the pivot eye and below the foot."""
-    return block(x0 - EPS, x1 + EPS, -FAR, -(EYE + 1.0), -FAR, FOOT_Z + clear)
+def stand(x0, x1):
+    """What the foot stands on: everything behind the pivot eye and below the foot."""
+    return block(x0 - EPS, x1 + EPS, -FAR, -(EYE + 1.0), -FAR, FOOT_Z)
+
+
+def swept_stand(x0, x1):
+    """Everything the stand, FOLD_CLR higher, passes through while the arm turns, seen from the arm.
+
+    Seen from the arm the stand turns the other way, by -`swing`. Its front face runs down from the point
+    nearest to the pivot; that point draws an arc. What is left of the arm is clear at every angle."""
+    front, top = -(EYE + 1.0), FOOT_Z + FOLD_CLR
+
+    def turned(y, z, part=1.0):
+        a = -math.radians(SWING) * part
+        return (y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a))
+
+    near = (front, min(top, 0.0))            # on the front face, level with the pivot or as high as the face goes
+    wp = (cq.Workplane("YZ").moveTo(front, -FAR).lineTo(*near)
+          .threePointArc(turned(*near, 0.5), turned(*near)))
+    if top > 0.0:
+        wp = wp.lineTo(*turned(front, top))
+    for y, z, part in ((-FAR, top, 1.0), (-FAR, -FAR, 1.0), (-FAR, -FAR, 0.5), (-FAR, -FAR, 0.0)):
+        wp = wp.lineTo(*turned(y, z, part))
+    return wp.close().extrude(x1 - x0 + 2.0 * EPS).translate((x0 - EPS, 0, 0))
 
 
 def sided(x0, x1):
@@ -183,7 +205,7 @@ def build_fixed_plate():
     locks = [on_circle(LOCK_A), on_circle(LOCK_A + SWING)]
     plate = slab([(0.0, 0.0, EYE)] + [(y, z, LOCK_EYE) for y, z in locks] + corners, x0, x1)
     if trimmed:
-        plate = plate.cut(stand(x0, x1, 0.0))
+        plate = plate.cut(stand(x0, x1))
     fx0, fx1 = sided(PLATE_T / 2.0, FOOT_W)
     plate = plate.union(block(fx0, fx1, rear, -FOOT_START, FOOT_Z, FOOT_Z + FOOT_T))
     plate = plate.cut(hole_x(PIVOT_D + BORE_CLR, 0.0, 0.0, x0, x1))
@@ -202,8 +224,7 @@ def build_swing_arm():
     ly, lz = on_circle(LOCK_A)
     land = SIDE_BOLT_D + LAND
     arm = slab([(0.0, 0.0, EYE), (ly, lz, ARM_HOLE + LAND), row[0] + (land,), row[-1] + (land,)], x0, x1)
-    keep_out = stand(x0, x1, FOLD_CLR)       # trimmed as it lies, and as it stands when folded
-    arm = arm.cut(keep_out).cut(keep_out.rotate((0, 0, 0), (1, 0, 0), -SWING))
+    arm = arm.cut(swept_stand(x0, x1))
     arm = arm.cut(hole_x(PIVOT_D + BORE_CLR, 0.0, 0.0, x0, x1)).cut(hole_x(ARM_HOLE, ly, lz, x0, x1))
     for y, z in row:
         arm = arm.cut(hole_x(SIDE_BOLT_D, y, z, x0, x1))
