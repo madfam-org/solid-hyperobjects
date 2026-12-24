@@ -12,16 +12,27 @@ Parts (dispatched via `target_part`):
                  optionally a cross hole in the knob for a lanyard or a ring.
   * "tee_pin"  — the same shank and collar under a T-handle, for a pin that is
                  pulled against friction or with a gloved hand.
+  * "plunger_body", "plunger_pin", "plunger_knob" — a spring pull pin that stays
+                 on the machine: a threaded body, the pin that slides in it with
+                 its collar inside the body's chamber, and the knob that screws
+                 on the pin's stem. The spring and the cap that closes the
+                 chamber are bought.
 
-Either pin can carry a cross hole near the tip for a spring clip, which keeps a
+Either loose pin can carry a cross hole near the tip for a spring clip, which keeps a
 pin that passes right through from working out.
 
 Frame: the pin axis is Z. The underside of the collar is Z = 0; the shank runs
-down to Z = -engage_l and the grip stands above the collar.
+down to Z = -engage_l and the grip stands above the collar. The plunger is drawn
+assembled, with the pin home: Z = 0 is the seat of the body, the face under its
+hexagon or flats that stands on the machine; the thread runs down to
+Z = -thread_l, the pin reaches engage_l further, and the knob is at the top.
 
 Construction: the shank, the collar and the grip are ONE profile revolved about
 the axis, so no two coaxial cylinders are ever fused. The T-handle is a bar
 across the top of the stem, which ends inside it. Cross holes are cut through.
+The plunger's three parts are one revolved profile each, bores included; the
+wrench flats are cut. Threads are drawn as plain cylinders: the body's and the
+stem's at their nominal diameter, the hole in the knob at its tapping size.
 
 Sandbox contract (apps/api/services/engine/cq_runner.py):
   - `cq` and `math` are pre-injected globals.
@@ -64,12 +75,37 @@ HANDLE_RISE = float(PARAM(lambda: handle_rise, 16.0))
 CLIP_HOLE = as_bool(PARAM(lambda: clip_hole, False))
 CLIP_D = float(PARAM(lambda: clip_d, 2.0))
 CLIP_OFFSET = float(PARAM(lambda: clip_offset, 6.0))
+THREAD_D = float(PARAM(lambda: thread_d, 0.0))
+THREAD_L = float(PARAM(lambda: thread_l, 20.0))
+BARREL_D = float(PARAM(lambda: barrel_d, 0.0))
+BARREL_L = float(PARAM(lambda: barrel_l, 0.0))
+BARREL_AF = float(PARAM(lambda: barrel_af, 0.0))
+BARREL_FLATS = int(round(float(PARAM(lambda: barrel_flats, "6"))))
+CHAMBER_D = float(PARAM(lambda: chamber_d, 0.0))
+CHAMBER_L = float(PARAM(lambda: chamber_l, 0.0))
+SHOULDER_D = float(PARAM(lambda: shoulder_d, 0.0))
+SPRING_SOLID = float(PARAM(lambda: spring_solid, 10.0))
+STEM_D = float(PARAM(lambda: stem_d, 6.0))
+STEM_L = float(PARAM(lambda: stem_l, 5.0))
 PART = str(PARAM(lambda: target_part, "pull_pin"))
 
 EPS = 1.0                                   # through-cut overshoot
 RP = max(1.0, (PIN_D - FIT) / 2.0)          # shank radius: the nominal hole less the fit
 RC = max(COLLAR_D / 2.0, RP + 0.5)          # the collar always stands proud of the shank
 CHAMFER = min(max(TIP_CHAMFER, 0.0), RP - 0.5)
+
+# The plunger. 0 in the manifest asks for the size that follows from the pin.
+THREAD = THREAD_D or PIN_D + 6.0
+SHOULDER = SHOULDER_D or COLLAR_D           # the pin's collar, which runs in the chamber
+CHAMBER = CHAMBER_D or SHOULDER + 1.0
+DEPTH = CHAMBER_L or COLLAR_T + SPRING_SOLID + ENGAGE_L + 2.0       # leaves engage_l + 2 of travel
+FLATS = BARREL_AF or (BARREL_D / 1.1 if BARREL_D else max(CHAMBER + 5.0, THREAD + 4.0))
+BARREL = BARREL_D or 1.1 * FLATS
+HEIGHT = BARREL_L or DEPTH + 3.0
+FLOOR = HEIGHT - DEPTH                      # the chamber's floor, where the collar rests when the pin is home
+KNOB_Z = HEIGHT + STEM_L                    # underside of the knob
+SCREW_L = 1.5 * STEM_D                      # length of stem inside the knob
+TAP = 0.85 * STEM_D                         # tapping size of a coarse thread, M5 to M16, to 0.1 mm or so
 
 
 def revolve_z(profile):
@@ -84,14 +120,14 @@ def cross_hole(d, z, length):
             .translate((-length / 2.0, 0, z)))
 
 
-def shank_profile():
+def shank_profile(tip=-ENGAGE_L, under=0.0, rc=RC):
     """The shank and the collar, from the tip up to the top of the collar, as (radius, z)."""
-    pts = [(0.0, -ENGAGE_L)]
+    pts = [(0.0, tip)]
     if CHAMFER > 0.05:
-        pts += [(RP - CHAMFER, -ENGAGE_L), (RP, -ENGAGE_L + CHAMFER)]
+        pts += [(RP - CHAMFER, tip), (RP, tip + CHAMFER)]
     else:
-        pts.append((RP, -ENGAGE_L))
-    return pts + [(RP, 0.0), (RC, 0.0), (RC, COLLAR_T)]
+        pts.append((RP, tip))
+    return pts + [(RP, under), (rc, under), (rc, under + COLLAR_T)]
 
 
 def with_clip(body):
@@ -130,5 +166,35 @@ def build_tee_pin():
     return with_clip(pin.union(bar))
 
 
-BUILDERS = {"pull_pin": build_pull_pin, "tee_pin": build_tee_pin}
+def build_plunger_body():
+    body = revolve_z([(PIN_D / 2.0, -THREAD_L), (THREAD / 2.0, -THREAD_L), (THREAD / 2.0, 0.0),
+                      (BARREL / 2.0, 0.0), (BARREL / 2.0, HEIGHT), (CHAMBER / 2.0, HEIGHT),
+                      (CHAMBER / 2.0, FLOOR), (PIN_D / 2.0, FLOOR)])
+    n = 2 if BARREL_FLATS == 2 else 6
+    beyond = (cq.Workplane("XY").box(BARREL, 2.0 * BARREL, HEIGHT + 2.0 * EPS)
+              .translate(((FLATS + BARREL) / 2.0, 0, HEIGHT / 2.0)))
+    for i in range(n):
+        body = body.cut(beyond.rotate((0, 0, 0), (0, 0, 1), i * 360.0 / n))
+    return body
+
+
+def build_plunger_pin():
+    rs, top = STEM_D / 2.0, KNOB_Z + SCREW_L
+    return revolve_z(shank_profile(-THREAD_L - ENGAGE_L, FLOOR, SHOULDER / 2.0)
+                     + [(rs, FLOOR + COLLAR_T), (rs, top), (0.0, top)])
+
+
+def build_plunger_knob():
+    rg = GRIP_D / 2.0
+    rn = 0.55 * rg                                    # the same waist as the loose pin's knob
+    neck_h = 0.3 * GRIP_H
+    flare = min(rg - rn, 0.3 * GRIP_H)
+    end = SCREW_L + 1.0                               # the hole is 1 mm deeper than the stem reaches
+    pts = [(TAP / 2.0, 0.0), (rn, 0.0), (rn, neck_h), (rg, neck_h + flare), (rg, GRIP_H),
+           (0.0, GRIP_H), (0.0, end), (TAP / 2.0, end)]
+    return revolve_z([(r, KNOB_Z + z) for r, z in pts])
+
+
+BUILDERS = {"pull_pin": build_pull_pin, "tee_pin": build_tee_pin, "plunger_body": build_plunger_body,
+            "plunger_pin": build_plunger_pin, "plunger_knob": build_plunger_knob}
 result = BUILDERS.get(PART, build_pull_pin)()
