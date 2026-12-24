@@ -47,6 +47,47 @@ state the flare the cable needs and no more.
 | :--- | :--- | :--- |
 | **Hanging Block** | `block` | A rounded lug above the guard with a pivot bore parallel to the axle, so the block swings in a yoke or a shackle. |
 | **Fixed Block** | `block_fixed` | The same guard under a mounting plate with one bolt hole at each end, for a beam, a wall or a bench. |
+| **Swivel Block** | `block_swivel` | The same guard on a hollow stem that turns in a round bore. The rope comes up through the stem, goes over the sheave and leaves on the other side. |
+| **Corner Block** | `block_corner` | A quarter-turn redirect on a foot plate, under the guard or beside a cheek. |
+
+### The swivel block
+
+The rope runs up the middle of the stem, and the stem's axis is the rope's own
+line, so the block can turn to follow the rope without changing the length of
+rope below it. The incoming leg is the vertical line y = -`pitch_d`/2; the
+outgoing one leaves toward +Y anywhere from `exit_up` degrees above horizontal
+down to straight down. The guard covers the rest of the rim, and its lip above the
+outgoing leg is rounded to 1.25 × `wall`, so a rope that swings up past `exit_up`
+bends over a curve and not over an edge.
+
+The block rests on its seat, the plane `sheave_d/2 + rim_gap + wall + 1` below
+the axle: a round collar 4.1 mm wider all round than the stem bears on whatever
+the stem passes through. A groove for an external retaining ring keeps the stem
+from lifting out: `ring_at` is measured from the seat to the near edge of the
+groove, `ring_w` is its width and `ring_d` the diameter at its bottom. Take the
+last two from the ring's own standard; the defaults suit a 16 mm shaft ring.
+
+### The corner block
+
+One leg runs toward -Y at z = -`pitch_d`/2 and the other toward +Z at
+y = +`pitch_d`/2. The guard covers the outer corner, where the rope bears on the
+sheave; the inner side is open between the cheeks.
+
+- `foot` = rim puts the foot plate under the guard, its underside at z = -`foot_h`.
+- `foot` = cheek puts it beside the -X cheek, its underside at x = -`foot_h`. The
+  axle bore then stops just behind that cheek: the axle goes in from the +X side.
+
+The holes are `foot_pa` apart across the block (along the axle, or up the cheek)
+and `foot_pb` apart along Y; a pitch of 0 gives one row. `foot_shift` moves the
+plate and its holes together along +Y. The plate reaches one hole diameter past the
+centres of its outer holes, or 1 mm past what stands on it where that is wider, so
+something else can stand close beside it.
+
+One web (rim) or post (cheek) joins the plate to the block. It stands between the
+bolt heads and keeps one hole diameter from the centre of every hole: that is why
+one of the two pitches has to be at least four hole diameters. Every hole passes
+through the plate. Look at how a screw and its tool reach the holes that lie under
+the block: the clear height there is `foot_h - foot_t` less the block.
 
 ## Parameters
 
@@ -60,6 +101,15 @@ state the flare the cable needs and no more.
 | `wall` | 2.5–8 mm | Thickness of the cheeks and of the rim guard |
 | `flare_a` | 0–45° | How far the leg on the +Y side leans outward from parallel; opens the mouth on that side |
 | `flare_b` | 0–45° | The same for the leg on the −Y side |
+| `pitch_d` | 0–200 mm | Diameter of the rope's centre line on the sheave; 0 takes `sheave_d` − 10 (swivel and corner modes) |
+| `exit_up` | 0–80° | Highest angle above horizontal at which the rope leaves (swivel mode) |
+| `stem_d`, `stem_bore`, `stem_l` | 8–50 mm, 3–40 mm, 8–100 mm | Outside diameter, bore and length of the hollow stem (swivel mode) |
+| `collar_t` | 4–20 mm | Thickness of the collar above the seat (swivel mode) |
+| `ring_w`, `ring_d`, `ring_at` | 0.8–4 mm, 5–50 mm, 3–95 mm | Width, bottom diameter and position of the retaining-ring groove (swivel mode) |
+| `foot` | rim, cheek | Where the foot plate is (corner mode) |
+| `foot_h`, `foot_t` | 20–110 mm, 3–20 mm | Height of the foot's underside from the axis of the block, and thickness of its plate (corner mode) |
+| `foot_bolt_d`, `foot_pa`, `foot_pb` | 2.5–13 mm, 0–150 mm, 0–150 mm | Foot holes: diameter, pitch across the block and pitch along Y (corner mode) |
+| `foot_shift` | −60–60 mm | Moves the foot plate and its holes along +Y (corner mode) |
 | `pivot_d`, `lug_rise` | 4–16 mm, 6–40 mm | Pivot bore, and its height above the outside of the guard (hanging mode) |
 | `mount_bolt_d`, `plate_t` | 3.5–10.5 mm, 3–12 mm | Bolt clearance hole and plate thickness (fixed mode) |
 
@@ -74,6 +124,21 @@ yoke needs between its ears.
 - The pivot bore clears the guard by at least 2 mm.
 - The bolt hole is at most half the width of the block, so the plate keeps a
   wall on both sides of it.
+- The rope's centre line runs at least 2.5 mm under the rim, and no deeper than
+  0.65 of the sheave diameter.
+- The stem bore opens into the sheave pocket without touching the guard or the
+  cheeks, and the stem stays clear of the leg that hangs straight down.
+- The stem keeps 2 mm of wall under the ring groove and 1 mm below it, and the
+  collar stays below the axle.
+- The foot plate stands clear of the block, and two foot holes keep 4 mm between
+  them. The configurator's rules cannot read a choice such as `foot`, so its rule
+  on `foot_h` is the looser of the two; the exact one is in the source, which
+  refuses to build a foot that would touch the guard (rim: `foot_h − foot_t` ≥
+  `sheave_d/2 + rim_gap + wall + 2`; cheek: `foot_h − foot_t` ≥
+  `sheave_w/2 + side_gap + wall + 4`).
+- One foot pitch is at least four hole diameters, and the foot shifts by at most
+  three quarters of the guard's outer radius, so its web or post always meets the
+  block with real volume.
 
 ## Making it
 
@@ -94,11 +159,14 @@ builds and uses it.
 - **Sheave pocket and axle** (`sheave_pocket`): `sheave_d`, `sheave_w`, `rim_gap`, `side_gap`, `axle_d`, `flare_a`, `flare_b`.
 - **Hanging pivot** (`hang_pivot`): `pivot_d`, `lug_rise`, `wall`.
 - **Mounting plate bolts** (`mount_plate`): `mount_bolt_d`, `plate_t`.
+- **Swivel stem and seat** (`swivel_stem`): `stem_d`, `stem_l`, `collar_t` and the ring groove.
+- **Axles of the new blocks** (`swivel_axle`, `corner_axle`): as `sheave_pocket`.
+- **Corner foot** (`corner_foot`): `foot`, `foot_h`, `foot_t`, `foot_bolt_d`, `foot_pa`, `foot_pb`, `foot_shift`.
 
 ## Mating frames (assemblies)
 
-Two interfaces of the hanging `block` carry a SEM-1 frame, so the block can be
-placed in an assembly: hung from a yoke, with an axle through its cheeks.
+Two interfaces of the hanging `block`, two of `block_swivel` and two of
+`block_corner` carry a SEM-1 frame, so each can be placed in an assembly.
 
 - **`hang_pivot`**: the pivot bore of the lug, framed where it enters the lug's
   side face. Origin `(-(sheave_w + 2*side_gap + 2*wall)/2, 0, sheave_d/2 + rim_gap + wall + lug_rise)`,
@@ -110,15 +178,28 @@ placed in an assembly: hung from a yoke, with an axle through its cheeks.
   the axle leaves the cheek and enters the pocket. Origin
   `(-(sheave_w + 2*side_gap)/2, 0, 0)`, normal `+x` (into the pocket), `x_axis`
   `-z` (toward the mouth). Symmetry 0. Polarity female: the bore takes the axle.
-  Size key `{param: axle_d, map: {"8": shaft-8mm}}`.
+  Size key `{param: axle_d, map: {"8": shaft-8mm, "10": pin-10mm}}`.
+- **`swivel_axle`**, **`corner_axle`**: the same frame and key on `block_swivel`
+  and on `block_corner`.
+- **`swivel_stem`**: on the stem's axis in the seat plane. Origin
+  `(0, -pitch/2, -(sheave_d/2 + rim_gap + wall + 1))`, where `pitch` is `pitch_d`,
+  or `sheave_d - 10` when `pitch_d` is 0; normal `-z`, down the stem; `x_axis`
+  `+x`. Symmetry 0: the block turns freely. Polarity male. It has no size key: the
+  shared vocabulary has none for a plain round swivel of this kind, so a mate that
+  needs one cannot be made yet.
+- **`corner_foot`**: in the middle of the hole pattern, on the underside of the
+  foot. Rim: origin `(0, foot_shift, -foot_h)`, normal `-z`. Cheek: origin
+  `(-foot_h, foot_shift, 0)`, normal `-x`. `x_axis` `+y` on both. Symmetry 2. Polarity male
+  (the clearance side of a screw joint). Size key by `foot_bolt_d`: 5.5, 6.5, 8.5
+  and 10.5 mm are the M5, M6, M8 and M10 screw joints.
 
-Both frames are verified against the rendered part at the defaults and every
+The frames are verified against the rendered part at the defaults and every
 preset (`y4d-spec check --render`).
 
 Limits:
 
-- **Bore sizes.** Each size key resolves only at exactly 8 mm. At any other
-  `pivot_d` or `axle_d` the interface has no size key, so a mate that needs one
+- **Bore sizes.** `pivot_d` has a size key only at exactly 8 mm, and `axle_d` only
+  at 8 and 10 mm. At any other value the interface has no size key, so a mate that needs one
   fails and names the slider value.
 - **The sheave is not mated to the block.** A sheave rides on a bearing on the
   axle; the assembly places the axle in this bore and the rest follows from it.
