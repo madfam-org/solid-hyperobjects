@@ -1,0 +1,284 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Escape wheel (native graph)",
+    "notes": "The same solid as main.py from the same parameters; y4d-spec --parity compares the two at the defaults."
+  },
+  "parameters": {
+    "teeth": {
+      "default": 30
+    },
+    "outer_dia": {
+      "default": 80.0
+    },
+    "tooth_height": {
+      "default": 8.0
+    },
+    "tip_width": {
+      "default": 0.5
+    },
+    "undercut": {
+      "default": 1.6
+    },
+    "tooth_base": {
+      "default": 5.0
+    },
+    "rim_width": {
+      "default": 4.0
+    },
+    "spokes": {
+      "default": 5
+    },
+    "spoke_width": {
+      "default": 4.0
+    },
+    "hub_dia": {
+      "default": 14.0
+    },
+    "bore": {
+      "default": 3.0
+    },
+    "thickness": {
+      "default": 3.0
+    }
+  },
+  "nodes": [
+    {
+      "id": "tooth_plan",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "outer_dia / 2"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "outer_dia / 2 - tip_width * tip_width / outer_dia"
+            },
+            {
+              "expr": "tip_width"
+            }
+          ],
+          [
+            {
+              "expr": "(outer_dia / 2 - tooth_height) - 1"
+            },
+            {
+              "expr": "undercut * (tooth_height + 1) / tooth_height + tooth_base"
+            }
+          ],
+          [
+            {
+              "expr": "(outer_dia / 2 - tooth_height) - 1"
+            },
+            {
+              "expr": "undercut * (tooth_height + 1) / tooth_height"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tooth",
+      "type": "extrude",
+      "inputs": {
+        "profile": "tooth_plan"
+      },
+      "params": {
+        "height": {
+          "expr": "thickness"
+        }
+      }
+    },
+    {
+      "id": "all_teeth",
+      "type": "pattern_polar",
+      "inputs": {
+        "shape": "tooth"
+      },
+      "params": {
+        "count": {
+          "expr": "teeth"
+        },
+        "angle": {
+          "expr": "360 / teeth"
+        }
+      }
+    },
+    {
+      "id": "rim_disc_c",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "(outer_dia / 2 - tooth_height)"
+        },
+        "h": {
+          "expr": "thickness"
+        }
+      }
+    },
+    {
+      "id": "rim_disc",
+      "type": "translate",
+      "inputs": {
+        "shape": "rim_disc_c"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "rim_void",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "(outer_dia / 2 - tooth_height - rim_width)"
+        },
+        "h": {
+          "expr": "thickness * 4"
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "type": "cut",
+      "inputs": {
+        "a": "rim_disc",
+        "b": "rim_void"
+      },
+      "params": {}
+    },
+    {
+      "id": "toothed_rim",
+      "type": "union",
+      "inputs": {
+        "a": "rim",
+        "b": "all_teeth"
+      },
+      "params": {}
+    },
+    {
+      "id": "spoke_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "(outer_dia / 2 - tooth_height - rim_width) + 1"
+        },
+        "d": {
+          "expr": "spoke_width"
+        },
+        "h": {
+          "expr": "thickness"
+        }
+      }
+    },
+    {
+      "id": "spoke",
+      "type": "translate",
+      "inputs": {
+        "shape": "spoke_box"
+      },
+      "params": {
+        "x": {
+          "expr": "((outer_dia / 2 - tooth_height - rim_width) + 1) / 2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "all_spokes",
+      "type": "pattern_polar",
+      "inputs": {
+        "shape": "spoke"
+      },
+      "params": {
+        "count": {
+          "expr": "spokes"
+        },
+        "angle": {
+          "expr": "360 / spokes"
+        }
+      }
+    },
+    {
+      "id": "spoked",
+      "type": "union",
+      "inputs": {
+        "a": "toothed_rim",
+        "b": "all_spokes"
+      },
+      "params": {}
+    },
+    {
+      "id": "hub_c",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "hub_dia / 2"
+        },
+        "h": {
+          "expr": "thickness"
+        }
+      }
+    },
+    {
+      "id": "hub",
+      "type": "translate",
+      "inputs": {
+        "shape": "hub_c"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "solid_wheel",
+      "type": "union",
+      "inputs": {
+        "a": "spoked",
+        "b": "hub"
+      },
+      "params": {}
+    },
+    {
+      "id": "bore_void",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bore / 2"
+        },
+        "h": {
+          "expr": "thickness * 4"
+        }
+      }
+    },
+    {
+      "id": "wheel",
+      "type": "cut",
+      "inputs": {
+        "a": "solid_wheel",
+        "b": "bore_void"
+      },
+      "params": {}
+    }
+  ],
+  "outputs": {
+    "wheel": "wheel"
+  }
+}
