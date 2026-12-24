@@ -38,16 +38,16 @@ def PARAM(getter, default):
 
 
 target_part = str(PARAM(lambda: target_part, "dial"))
-dial_dia = int(PARAM(lambda: dial_dia, 120))
-thickness = int(PARAM(lambda: thickness, 2))
+dial_dia = float(PARAM(lambda: dial_dia, 120))
+thickness = float(PARAM(lambda: thickness, 2))
 relief = float(PARAM(lambda: relief, 0.8))
-centre_bore = int(PARAM(lambda: centre_bore, 10))
-feet = int(PARAM(lambda: feet, 3))
+centre_bore = float(PARAM(lambda: centre_bore, 10))
+feet = float(PARAM(lambda: feet, 3))
 dial_hours = int(PARAM(lambda: dial_hours, 12))
-mark_length = int(PARAM(lambda: mark_length, 6))
-mark_width = int(PARAM(lambda: mark_width, 2))
+mark_length = float(PARAM(lambda: mark_length, 6))
+mark_width = float(PARAM(lambda: mark_width, 2))
 numerals = int(PARAM(lambda: numerals, 2))
-figure_size = int(PARAM(lambda: figure_size, 11))
+figure_size = float(PARAM(lambda: figure_size, 11))
 date_window = int(PARAM(lambda: date_window, 0))
 
 # inline-parts: clock_wheels clock_marks
