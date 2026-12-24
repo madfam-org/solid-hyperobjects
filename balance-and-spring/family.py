@@ -41,22 +41,22 @@ def PARAM(getter, default):
 
 
 target_part = str(PARAM(lambda: target_part, "balance"))
-rim_dia = int(PARAM(lambda: rim_dia, 70))
-rim_width = int(PARAM(lambda: rim_width, 4))
-rim_height = int(PARAM(lambda: rim_height, 4))
+rim_dia = float(PARAM(lambda: rim_dia, 70))
+rim_width = float(PARAM(lambda: rim_width, 4))
+rim_height = float(PARAM(lambda: rim_height, 4))
 arms = int(PARAM(lambda: arms, 2))
 screws = int(PARAM(lambda: screws, 12))
-screw_dia = int(PARAM(lambda: screw_dia, 3))
-hub_dia = int(PARAM(lambda: hub_dia, 12))
-staff_dia = int(PARAM(lambda: staff_dia, 5))
+screw_dia = float(PARAM(lambda: screw_dia, 3))
+hub_dia = float(PARAM(lambda: hub_dia, 12))
+staff_dia = float(PARAM(lambda: staff_dia, 5))
 pivot_dia = float(PARAM(lambda: pivot_dia, 1.2))
-staff_length = int(PARAM(lambda: staff_length, 44))
-collet_dia = int(PARAM(lambda: collet_dia, 9))
+staff_length = float(PARAM(lambda: staff_length, 44))
+collet_dia = float(PARAM(lambda: collet_dia, 9))
 coils = int(PARAM(lambda: coils, 8))
 coil_pitch = float(PARAM(lambda: coil_pitch, 2.4))
 strip = float(PARAM(lambda: strip, 0.6))
-strip_height = int(PARAM(lambda: strip_height, 2))
-tall_dia = int(PARAM(lambda: tall_dia, 22))
+strip_height = float(PARAM(lambda: strip_height, 2))
+tall_dia = float(PARAM(lambda: tall_dia, 22))
 
 # inline-parts: clock_wheels clock_springs
 
