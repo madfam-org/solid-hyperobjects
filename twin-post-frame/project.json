@@ -2,7 +2,7 @@
   "project": {
     "name": "Twin-Post Frame",
     "slug": "twin-post-frame",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -395,6 +395,27 @@
       }
     },
     {
+      "id": "rear_gap",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 200.0,
+      "step": 1.0,
+      "group": "base",
+      "modes": [
+        "base",
+        "base_ledged"
+      ],
+      "label": {
+        "en": "Rear Slot (mm)",
+        "es": "Ranura Trasera (mm)"
+      },
+      "tooltip": {
+        "en": "Width of an open slot that splits the rear member into two, midway in its depth: for a belt, a strap, cables or a plate; 0 leaves it whole",
+        "es": "Ancho de una ranura abierta que parte el miembro trasero en dos, a la mitad de su fondo: para una banda, una correa, cables o una placa; 0 lo deja entero"
+      }
+    },
+    {
       "id": "front_d",
       "type": "slider",
       "default": 60.0,
@@ -515,6 +536,26 @@
       "tooltip": {
         "en": "Depth of the pocket that caps each post top; 0 leaves the underside flat",
         "es": "Profundidad de la caja que tapa cada extremo de poste; 0 deja plana la cara inferior"
+      }
+    },
+    {
+      "id": "bolt_access_d",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 60.0,
+      "step": 0.5,
+      "group": "bar",
+      "modes": [
+        "crossbar"
+      ],
+      "label": {
+        "en": "Bolt Access Hole (mm)",
+        "es": "Barreno de Acceso al Tornillo (mm)"
+      },
+      "tooltip": {
+        "en": "Hollow crossbar: a larger hole through the top wall over each post bolt, so that a socket reaches the nut or the head on the lower wall; 0 leaves it out",
+        "es": "Travesaño hueco: un barreno mayor en la pared superior sobre cada tornillo de poste, para que un dado llegue a la tuerca o a la cabeza en la pared inferior; 0 lo omite"
       }
     },
     {
@@ -1292,6 +1333,60 @@
         "collar_t": 8.0,
         "collar_screw_d": 5.0
       }
+    },
+    {
+      "id": "stand_base_900_split_rear",
+      "mode": "base",
+      "label": {
+        "en": "Base · 60 mm posts 900 apart · 4 mm tube · 30 mm slot in the rear member",
+        "es": "Base · postes de 60 mm a 900 · tubo de 4 mm · ranura de 30 mm en el miembro trasero"
+      },
+      "values": {
+        "spacing": 900.0,
+        "post_w": 60.0,
+        "post_d": 60.0,
+        "fit": 0.5,
+        "bolt_d": 10.5,
+        "base_depth": 600.0,
+        "post_y": 250.0,
+        "rail_margin": 15.0,
+        "rail_h": 60.0,
+        "rear_d": 160.0,
+        "front_d": 60.0,
+        "socket_depth": 0.0,
+        "foot_bolt_d": 10.5,
+        "cap_depth": 0.0,
+        "tube_t": 4.0,
+        "collar_h": 90.0,
+        "collar_t": 8.0,
+        "rear_gap": 30.0,
+        "rear_seats": true,
+        "rear_seat_x": 200.0,
+        "rear_seat_px": 80.0,
+        "rear_seat_py": 100.0,
+        "rear_hole_d": 6.8
+      }
+    },
+    {
+      "id": "stand_crossbar_900_access",
+      "mode": "crossbar",
+      "label": {
+        "en": "Crossbar · 60 mm posts 900 apart · 4 mm tube · 26 mm bolt access",
+        "es": "Travesaño · postes de 60 mm a 900 · tubo de 4 mm · acceso de 26 mm al tornillo"
+      },
+      "values": {
+        "spacing": 900.0,
+        "post_w": 60.0,
+        "post_d": 60.0,
+        "fit": 0.5,
+        "bolt_d": 10.5,
+        "bar_h": 60.0,
+        "bar_margin": 0.0,
+        "cap_depth": 0.0,
+        "socket_depth": 0.0,
+        "tube_t": 4.0,
+        "bolt_access_d": 26.0
+      }
     }
   ],
   "constraints": [
@@ -1549,6 +1644,46 @@
       "message": {
         "en": "The middle member must leave at least 20 mm of window in front of it, to the front member",
         "es": "El miembro intermedio debe dejar al menos 20 mm de ventana delante, hasta el miembro delantero"
+      }
+    },
+    {
+      "expression": "rear_gap == 0 || rear_gap >= 3 && (rear_d - rear_gap) / 2 >= 15 && (rear_d - rear_gap) / 2 >= 2 * tube_t + 8",
+      "severity": "error",
+      "message": {
+        "en": "The slot must be at least 3 mm wide and leave two rear members of at least 15 mm each, with 8 mm of bore when they are hollow",
+        "es": "La ranura debe medir al menos 3 mm de ancho y dejar dos miembros traseros de al menos 15 mm cada uno, con 8 mm de hueco cuando son huecos"
+      }
+    },
+    {
+      "expression": "rear_gap == 0 || !rear_seats || rear_seat_py - rear_hole_d >= rear_gap + 6 && rear_seat_py - rear_hole_d >= rear_gap + 2 * tube_t + 2",
+      "severity": "error",
+      "message": {
+        "en": "The rear seat holes must stay on the two rear members, clear of the slot and of the walls beside it: use a wider pattern front to back or a narrower slot",
+        "es": "Los barrenos de los asientos traseros deben quedar sobre los dos miembros traseros, libres de la ranura y de las paredes junto a ella: usa un patrón con más fondo o una ranura más angosta"
+      }
+    },
+    {
+      "expression": "bolt_access_d == 0 || bolt_access_d >= bolt_d + 1",
+      "severity": "error",
+      "message": {
+        "en": "The access hole must be at least 1 mm larger than the bolt hole, or 0",
+        "es": "El barreno de acceso debe ser al menos 1 mm mayor que el del tornillo, o 0"
+      }
+    },
+    {
+      "expression": "bolt_access_d == 0 || bolt_access_d + 2 * tube_t + 2 <= post_d + 2 * bar_margin && bolt_access_d + 6 <= post_w + 2 * bar_margin",
+      "severity": "error",
+      "message": {
+        "en": "The access hole must open into the bore of the crossbar, clear of its front and rear walls and 3 mm from its end",
+        "es": "El barreno de acceso debe abrir al hueco del travesaño, libre de sus paredes delantera y trasera y a 3 mm de su extremo"
+      }
+    },
+    {
+      "expression": "bolt_access_d == 0 || tube_t > 0",
+      "severity": "warning",
+      "message": {
+        "en": "The access hole is only made in a hollow crossbar: set the tube wall",
+        "es": "El barreno de acceso sólo se hace en un travesaño hueco: define la pared del tubo"
       }
     }
   ],
