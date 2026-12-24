@@ -9,8 +9,8 @@ configurator: [Yantra4D](https://app.yantra4d.com).
 
 ## What the mount decides
 
-A bar (bending beam) load cell is a short metal bar with two bolt holes at each
-end and a thinned section in the middle. It measures by bending. Three things
+A bar (bending beam) load cell is a short metal bar with one or two bolt holes
+at each end and a thinned section in the middle. It measures by bending. Three things
 about the mount decide whether it reads true:
 
 - **The bar must be free.** Only the fixed end touches the base. The riser
@@ -29,6 +29,17 @@ are declared separately because on many bars they differ. The defaults are an
 80 mm bar, 12.7 mm wide, with holes 15 mm apart starting 5 mm from each end.
 Read the real values from the data sheet of the load cell at hand.
 
+## Bars with one hole at each end
+
+Many short bars have a single hole at each end. Set `end_bolts` to 1: each seat
+is then centred on its hole, `end_margin` and `live_margin` are the distances
+from the bar's ends to the holes, and the two pitches are not used. One bolt
+does not stop a bar from turning, so give both seats side lips with `lip_h`.
+A lip is 2.5 mm thick and stands 0.15 mm from the bar.
+
+Two bars of the same length and capacity can have different holes. Check the
+drawing before the mount is made.
+
 ## Modes
 
 | Mode | Part | Description |
@@ -41,6 +52,8 @@ Read the real values from the data sheet of the load cell at hand.
 | Parameter | Range | Meaning |
 | :--- | :--- | :--- |
 | `beam_l`, `beam_w` | 40–250 mm, 8–60 mm | Length and width of the bar |
+| `end_bolts` | 1 or 2 | Holes at each end of the bar |
+| `lip_h` | 0–8 mm | Height of the two lips beside the bar on both seats; 0 is a flat seat |
 | `hole_pitch`, `end_margin` | 8–60 mm, 3–20 mm | Fixed end: distance between its two holes, and from the end to the first |
 | `live_pitch`, `live_margin` | 8–60 mm, 3–20 mm | Live end: the same two distances |
 | `fixed_bolt_d`, `live_bolt_d` | 3.4–10.5 mm | Clearance holes for the bolts into the fixed and the live end |
@@ -56,6 +69,9 @@ Read the real values from the data sheet of the load cell at hand.
 - The stop gap is smaller than the riser, or there is no stop.
 - The two bolted ends leave at least 10 mm of free bar between them.
 - Each pair of holes keeps 2 mm between its holes and stays inside the bar.
+- With one hole at each end, each seat reaches 2 mm past it on both sides. A flat
+  seat (no lips) is flagged, because the bar can turn on its bolt.
+- Lips are at most half as tall as the bar is wide.
 - The plate margin leaves 2 mm of material on each side of a mounting hole.
 - The yoke is wide enough for the bolt heads, and the axle passes above them.
 - A riser under 3 mm is flagged: dirt under the bar can carry part of the load.
