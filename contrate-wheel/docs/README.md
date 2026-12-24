@@ -2,7 +2,7 @@
 
 A wheel whose teeth stand up from its face, and the pinion that meets it at a right angle. It is how a train of flat wheels comes to drive an upright shaft: the crown wheel of a verge watch, the platform of a carriage clock.
 
-**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how well it keeps time.
+**Unmeasured.** No unit has been built from this cartridge. 
 
 | Mode | What it is |
 | --- | --- |
@@ -47,7 +47,7 @@ y4d-spec check ./contrate-wheel --render --require-openscad --parity --openscad-
 
 Una rueda cuyos dientes se levantan de su cara, y el piñón que la encuentra en ángulo recto. Así un rodaje de ruedas planas llega a mover un eje vertical: la rueda de corona de un reloj de paletas, la plataforma de un reloj de viaje.
 
-**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada de lo que se dice aquí es una afirmación sobre su exactitud.
+**Sin medir.** No se ha construido ninguna unidad con este cartucho. 
 
 | Modo | Qué es |
 | --- | --- |
