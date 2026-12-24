@@ -25,6 +25,25 @@ in front of them; one that reaches both ways stands under a load on either
 side. The manifest warns when the posts sit within a fifth of the depth from
 an edge.
 
+## Solid or hollow, and two optional members
+
+- **`tube_t`** makes the members hollow, as if welded from rectangular tube
+  with that wall. In both bases one connected bore runs through the rails and
+  the cross members and comes out at the rear end of each rail; the front ends
+  are closed. The ledge stays solid. The crossbar's bore is open at both ends.
+  At 0, the default, everything is solid. A socket or a cap is then a shallow
+  locating step in the wall: it has to be 2 mm shallower than `tube_t`, and the
+  bolt on the post axis passes through both walls. The foot holes move in a
+  little when they would otherwise touch the closed front end
+  (`tube_t + foot_bolt_d / 2 + 1` from the edge, or their usual place if that
+  is further in).
+- **`collar_h`** and **`collar_t`** raise a collar round each post on top of
+  its rail. Inside, it continues the socket: the post plus `fit` on each side.
+  It braces the post over its height, which a shallow socket cannot.
+- **`mid_member`** joins the rails with a third cross member of depth `mid_d`,
+  as high as the rails, centred on `mid_y`. That line is measured from the line
+  of the posts, so 0 puts the member between them.
+
 ## Modes
 
 | Mode | Part | Description |
@@ -51,6 +70,9 @@ an edge.
 | `ledge_h`, `ledge_d` | 5–60 mm, 20–200 mm | Height of the ledge above the floor and how far it reaches in front of the base (ledged base only) |
 | `ledge_seat_span`, `ledge_seat_pitch`, `ledge_seat_y`, `ledge_hole_d` | 50–1400 mm, 10–100 mm, 8–190 mm, 3.3–10.5 mm | The two ledge seats: distance between their centres, spacing of the two holes of each, distance of the hole line from the front face of the base, and the hole diameter (the tap drill: 5 for M6) |
 | `rear_seats`, `rear_seat_x`, `rear_seat_px`, `rear_seat_py`, `rear_hole_d` | on / off, 0–700 mm, 10–300 mm, 10–280 mm, 3.3–10.5 mm | Rectangles of four blind holes in the top of the rear member, on either base: the offset of each of the two seats from the centre line (0 gives one seat), the pattern across and front to back, and the hole diameter (the tap drill: 6.8 for M8) |
+| `tube_t` | 0–12 mm | Wall of the hollow members, base and crossbar (0 leaves them solid) |
+| `collar_h`, `collar_t` | 0–200 mm, 3–20 mm | Height of the collar round each post above the rail (0 leaves it out), and its wall |
+| `mid_member`, `mid_y`, `mid_d` | on / off, -700–900 mm, 30–300 mm | A third cross member: its centre line from the line of the posts (positive toward the front) and its depth |
 
 ## Constraints
 
@@ -61,7 +83,15 @@ an edge.
   above it.
 - A cap needs 3 mm of wall round the post; with no margin, set the cap to 0.
 - The arm holes stay between the two posts and inside the height of the bar.
-- A socket under 8 mm is flagged: it locates the post but barely braces it.
+- A socket under 8 mm with no collar is flagged: it locates the post but barely
+  braces it.
+- Hollow members: the socket and the cap stay 2 mm shallower than the wall, the
+  bores keep 8 mm of height and 1 mm to each side of the bolts that cross them,
+  and the rear seat and arm holes open into a bore, clear of its walls. A rule
+  is checked in every mode, so `socket_depth` and `cap_depth` both have to suit
+  `tube_t`, whichever member is on screen; the tube presets set both.
+- A collar and its fit stay within the rail margin, and clear of the foot holes.
+- The middle member leaves 20 mm of window to the rear and front members.
 - The ledge stays at least 5 mm below the top of the rails; its seat holes keep
   3 mm of material to each edge, fit the width of the base and do not overlap.
 - The rear seats fit the depth of the rear member, stay between the rails
@@ -104,6 +134,10 @@ it is not.
 - The ledged base repeats the base's own interfaces under its part:
   `ledged_socket_a`, `ledged_socket_b`, `ledged_floor`, `ledged_rear_seat_a`,
   `ledged_rear_seat_b`.
+
+A collar has no interface of its own: it is the socket continued upward, and the
+post still seats on the socket floor. No frame moves when the members are hollow
+or a member is added.
 
 The hole patterns are parameters, not a standard: a seat mates a partner only if
 the partner's own bolt pattern has the same pitches, which the size key does not
