@@ -1,10 +1,13 @@
 """
 Escapement Pallets — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-The part of an escapement that stops the escape wheel and lets it go. This is the anchor of a
-dead-beat escapement: two pallets on one arbor. Each has a locking face that is an arc about
-that arbor, so the wheel stands still while the pendulum swings on, and a short sloping
-impulse face on which a tooth pushes the pendulum as it leaves.
+The part of an escapement that stops the escape wheel and lets it go: two pallets on one arbor,
+each with a short sloping impulse face on which a tooth pushes the pendulum as it leaves.
+
+`anchor` is the dead-beat anchor. Its locking faces are arcs about the arbor, so the wheel stands
+still while the pendulum swings on. `recoil_anchor` is the older one, of long-case and wall
+clocks: past the same corner its faces keep rising, so the pendulum drives the wheel back a
+little at the end of each swing.
 
 The pallets are cut for one wheel. `teeth`, `outer_dia` and `span` must be the wheel's.
 
@@ -14,7 +17,7 @@ Seen from +z the wheel turns CLOCKWISE; the entry pallet is on -x. The anchor is
 middle of its swing.
 
 Sandbox contract: `cq` and `math` are pre-injected, manifest parameters arrive as bare
-globals, and the solid is assigned to `result`.
+globals, `target_part` names the anchor to build, and the solid is assigned to `result`.
 """
 
 import cadquery as cq
@@ -30,12 +33,14 @@ def PARAM(getter, default):
         return default
 
 
+target_part = str(PARAM(lambda: target_part, "anchor"))
 teeth = int(PARAM(lambda: teeth, 30))
 outer_dia = float(PARAM(lambda: outer_dia, 80.0))
 span = int(PARAM(lambda: span, 7))
 impulse = float(PARAM(lambda: impulse, 2.0))
 lock = float(PARAM(lambda: lock, 0.75))
 drop = float(PARAM(lambda: drop, 1.5))
+recoil = float(PARAM(lambda: recoil, 0.45))
 nib_length = float(PARAM(lambda: nib_length, 16.0))
 arm_width = float(PARAM(lambda: arm_width, 7.0))
 hub_dia = float(PARAM(lambda: hub_dia, 16.0))
@@ -49,6 +54,7 @@ r_mean = R * math.tan(half)                         # arbor to the middle of a p
 width = R * math.radians(180.0 / teeth - drop)      # a pallet, across the tooth's path
 r_far, r_near = r_mean + width / 2.0, r_mean - width / 2.0
 start = (impulse - lock) / 2.0                      # anchor angle where an impulse begins
+RISE, RISE_STEPS = 6.0, 6                           # the recoil faces rise over this turn of the anchor
 
 
 def tip_direction(r):
@@ -62,6 +68,43 @@ def at(r, angle, side):
     """The point `r` from the arbor, `angle` degrees from -y toward the pallet's side."""
     a = math.radians(angle)
     return (side * r * math.sin(a), -r * math.cos(a))
+
+
+def recoil_face(side):
+    """The rising face of the recoil anchor, from the corner of its impulse face outward.
+
+    For every degree the anchor turns past the corner, the tooth's tip goes back `recoil` degrees
+    round the wheel; each point is where that tip is, put into the anchor's own frame."""
+    r_lock = r_far if side < 0 else r_near
+    corner = side * math.degrees(math.acos((R * R + D * D - r_lock * r_lock) / (2.0 * R * D)))
+    points = []
+    for i in range(RISE_STEPS + 1):
+        past = RISE * i / RISE_STEPS
+        w = math.radians(corner - recoil * past)       # clockwise from +y about the wheel
+        r = math.sqrt(R * R + D * D - 2.0 * R * D * math.cos(w))
+        points.append((r, tip_direction(r) + start + past))
+    return points
+
+
+def recoil_pallet(side):
+    """One pallet of the recoil anchor and its arm: the dead-beat pallet with a rising face."""
+    r_let = r_near if side < 0 else r_far
+    a_let = tip_direction(r_let) + start - impulse
+    face = recoil_face(side)
+    r_end, a_end = face[-1]
+    last = min(face[0][1], a_let) + nib_length
+    outline = [at(r, a, side) for r, a in face]
+    outline += [at(r_end, a_end + (last - a_end) * i / 4.0, side) for i in range(1, 5)]
+    outline += [at(r_let, last + (a_let - last) * i / 12.0, side) for i in range(13)]
+    nib = cq.Workplane("XY").polyline(outline).close().extrude(thickness)
+    reach = max(r_end, r_far)
+    arm = (
+        cq.Workplane("XY")
+        .box(reach + 1.0, arm_width, thickness, centered=(False, True, False))
+        .intersect(cq.Workplane("XY").circle(reach).extrude(thickness))
+        .rotate((0, 0, 0), (0, 0, 1), -90.0 + side * last)
+    )
+    return arm.union(nib)
 
 
 def pallet(side):
@@ -98,4 +141,5 @@ def pallet(side):
 
 hub = cq.Workplane("XY").circle(hub_dia / 2.0).extrude(thickness)
 hole = cq.Workplane("XY").circle(bore / 2.0).extrude(thickness)
-result = hub.union(pallet(-1)).union(pallet(1)).cut(hole)
+make = recoil_pallet if target_part == "recoil_anchor" else pallet
+result = hub.union(make(-1)).union(make(1)).cut(hole)
