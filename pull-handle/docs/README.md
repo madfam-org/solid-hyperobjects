@@ -30,7 +30,7 @@ are.
 | Mode | Part | Description |
 | :--- | :--- | :--- |
 | **Grip** | `grip` | A flanged tube with a bore along its axis. An optional pocket in its side holds a small module: a switch, a sensor, a tag. |
-| **Bar** | `bar` | A solid two-hand bar with flanged ends and one or two cross holes for the eye bolts or the pin it is pulled by. |
+| **Bar** | `bar` | A two-hand bar with flanged ends and one or two cross holes for the eye bolts or the pin it is pulled by. Solid, or a tube. |
 
 ## Parameters
 
@@ -42,6 +42,7 @@ are.
 | `cord_d` | 3–12 mm | Bore along the axis |
 | `pocket`, `pocket_l`, `pocket_w`, `pocket_depth` | on / off, 10–60 mm, 6–16 mm, 1–12 mm | The module pocket |
 | `bar_l` | 250–1300 mm | Length of the bar between the flanges |
+| `bar_bore` | 0–36 mm | Bore along the bar's axis, open at both ends; under 1 the bar is solid |
 | `eye_d`, `eye_spacing` | 4–12 mm, 0–1200 mm | Cross holes and the distance between them (0 gives one in the middle) |
 
 ## Constraints
@@ -50,7 +51,7 @@ are.
 - With the pocket on: it leaves 2 mm of wall above the bore, fits the grip's
   width, and keeps 10 mm of grip at each end.
 - The bar keeps 4 mm of material beside each cross hole, and the holes sit
-  10 mm inside its ends.
+  10 mm inside its ends. Made from tube, it keeps 2 mm of wall.
 - A grip over 40 mm and a flange under 3 mm are flagged.
 
 ## Making it
@@ -58,7 +59,10 @@ are.
 Both parts are turned: one profile about the axis, plus a drilled hole or a
 milled pocket. Printed, the grip stands on a flange and needs no support; the
 bar prints lying down in two halves or is cut from tube with printed end
-flanges. Leave the surface as it prints, knurl it, or wrap it: the cartridge
+flanges: set `flange_h` to 0 and `bar_bore` to the tube's inside diameter, and
+the length is `bar_l` plus twice `flange_t`. A tube of the same diameter weighs
+less than a solid bar and is nearly as stiff, but its wall is thin beside a cross
+hole: put a bushing or a spacer in the bore where a bolt is tightened through it. Leave the surface as it prints, knurl it, or wrap it: the cartridge
 models the shape under the wrap.
 
 This cartridge is a geometry family, not a rated component. A handle people

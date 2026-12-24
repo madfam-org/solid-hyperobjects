@@ -11,8 +11,9 @@ Parts (dispatched via `target_part`):
   * "grip" — a tube with a flange at each end and a bore along its axis for the
              cord, strap or tie rod it is hung by. An optional pocket in its
              side takes a small module: a switch, a sensor, a tag.
-  * "bar"  — a solid bar for two hands, flanged at the ends, with one or two
-             cross holes for the eye bolts or the pin it is pulled by.
+  * "bar"  — a bar for two hands, flanged at the ends, with one or two cross
+             holes for the eye bolts or the pin it is pulled by. Solid, or a
+             tube with a bore along its axis (`bar_bore`).
 
 Frame: the axis of the grip is X, centred on the origin. The pocket of the grip
 and the entry of the bar's cross holes face +Z.
@@ -58,6 +59,7 @@ POCKET_DEPTH = float(PARAM(lambda: pocket_depth, 3.0))
 BAR_L = float(PARAM(lambda: bar_l, 500.0))
 EYE_D = float(PARAM(lambda: eye_d, 8.5))
 EYE_SPACING = float(PARAM(lambda: eye_spacing, 100.0))
+BAR_BORE = float(PARAM(lambda: bar_bore, 0.0))
 PART = str(PARAM(lambda: target_part, "grip"))
 
 EPS = 1.0                                   # through-cut overshoot
@@ -91,7 +93,8 @@ def build_grip():
 
 
 def build_bar():
-    bar = revolve_x(body_profile(BAR_L / 2.0, 0.0))
+    bore = min(BAR_BORE, GRIP_D - 4.0) if BAR_BORE >= 1.0 else 0.0     # under 1 mm: a solid bar
+    bar = revolve_x(body_profile(BAR_L / 2.0, bore / 2.0))
     xs = [0.0] if EYE_SPACING < 1.0 else [-EYE_SPACING / 2.0, EYE_SPACING / 2.0]
     eyes = (cq.Workplane("XY").pushPoints([(x, 0.0) for x in xs]).circle(EYE_D / 2.0)
             .extrude(2.0 * RF + 2.0 * EPS).translate((0, 0, -RF - EPS)))
