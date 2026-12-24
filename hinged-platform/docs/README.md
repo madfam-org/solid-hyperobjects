@@ -61,6 +61,19 @@ is `side_bolt_first` from the hinge axis, the rest follow at `side_bolt_pitch`.
 the row has to stay inside the edge; in a cored one it can go down into the
 deep part of the rails.
 
+## The pad screws
+
+A skid is one long edge and a floor is not flat, so the panel can rock on two
+points. `pad_screws` puts one, two or three vertical holes near each end of the
+skid, right through the panel, in the middle of `skid_d`. Tapped, they take set
+screws that are turned from above, with the panel down, and press a **foot
+strip** (a flat bar or a rubber-faced slat under the skid) on the floor until the
+panel stands still and level. The first hole is `pad_first` from the side edge, the
+rest follow at `pad_pitch` toward the middle. A skid that carries a strip has to be
+lower by the strip's thickness.
+
+Choose set screws shorter than the hole, so that none stands proud of the top.
+
 ## Modes
 
 | Mode | Part | Description |
@@ -91,6 +104,8 @@ sits in the panel as modelled.
 | `side_bolts`, `side_bolt_d` | 0–6, 3.3–14 mm | Blind holes in each side edge, and their diameter (the tap drill: 5 for M6, 6.8 for M8, 8.5 for M10) |
 | `side_bolt_first`, `side_bolt_pitch` | 15–600 mm, 10–300 mm | Distance from the hinge axis to the first side hole, and between holes |
 | `side_bolt_z`, `side_bolt_l` | 0–60 mm, 5–60 mm | How far the row sits below the mid-plane, and the depth of each hole |
+| `pad_screws`, `pad_screw_d` | 0–3, 3.3–14 mm | Vertical through holes at each end of the skid, and their diameter (the tap drill, as above) |
+| `pad_first`, `pad_pitch` | 6–300 mm, 10–300 mm | Distance from the side edge to the first pad screw, and between them |
 
 ## Constraints
 
@@ -106,6 +121,8 @@ sits in the panel as modelled.
   the rails go down somewhere between the hinge edge and the skid.
 - Each side hole keeps 3 mm of edge round it, 4 mm to its neighbour, to the free
   edge and to the notches, and 2 mm of rail behind it.
+- Pad screws need a skid. Each hole keeps 3 mm of skid on every side, 4 mm to its
+  neighbour and 2 mm to the side holes, and the rows of the two ends do not meet.
 - A lock on a block set more than 150 mm in from the edge is flagged: the
   lock pin has to be that long.
 
@@ -142,6 +159,7 @@ enough and guard the gap at the hinge.
   whether or not the holes are drilled. The key does not check that a partner's
   row has the same count and pitch.
 - **Deck face** (`deck_face`): the top of the panel.
+- The pad screws have no interface: they press on a loose strip and mate nothing.
 - **Block flange bolts** (`block_mount`): the underside of the block at the
   centre of its bolt pair (mid-way along the flange, behind the barrel), so a
   seat framed on its own hole pair puts the holes in line. Its

@@ -26,7 +26,9 @@ of what the blocks are bolted to. The hinge edge stays solid from the barrel to
 8 mm past the notches, and so does the skid.
 
 With `side_bolts` above 0, a row of blind holes runs along each side edge, for
-an arm, a stay, a handle or a side wall.
+an arm, a stay, a handle or a side wall. With `pad_screws` above 0, vertical holes
+near each end of the skid take set screws, turned from above, that press a foot
+strip on the floor.
 
 Frame, both parts: the hinge axis is X through the origin. The panel lies flat
 toward +Y with its mid-plane on Z = 0; folding turns +Y toward +Z. The block's
@@ -92,6 +94,10 @@ SIDE_BOLT_FIRST = float(PARAM(lambda: side_bolt_first, 60.0))
 SIDE_BOLT_PITCH = float(PARAM(lambda: side_bolt_pitch, 60.0))
 SIDE_BOLT_Z = float(PARAM(lambda: side_bolt_z, 0.0))
 SIDE_BOLT_L = float(PARAM(lambda: side_bolt_l, 20.0))
+PAD_SCREWS = int(round(float(PARAM(lambda: pad_screws, 0))))
+PAD_SCREW_D = float(PARAM(lambda: pad_screw_d, 6.8))
+PAD_FIRST = float(PARAM(lambda: pad_first, 40.0))
+PAD_PITCH = float(PARAM(lambda: pad_pitch, 60.0))
 PART = str(PARAM(lambda: target_part, "panel"))
 
 EPS = 1.0                                   # through-cut overshoot
@@ -170,6 +176,11 @@ def build_panel():
         y = SIDE_BOLT_FIRST + i * SIDE_BOLT_PITCH
         for x0, x1 in ((-edge - EPS, -edge + SIDE_BOLT_L), (edge - SIDE_BOLT_L, edge + EPS)):
             panel = panel.cut(hole_x(SIDE_BOLT_D, y, -SIDE_BOLT_Z, x0, x1))
+    if PAD_SCREWS > 0 and SKID_H > 0.5:      # from the top of the panel to the bottom of the skid
+        xs = [edge - PAD_FIRST - i * PAD_PITCH for i in range(PAD_SCREWS)]
+        pts = [(side * x, PANEL_L - SKID_D / 2.0) for x in xs for side in (-1.0, 1.0)]
+        panel = panel.cut(cq.Workplane("XY").pushPoints(pts).circle(PAD_SCREW_D / 2.0)
+                          .extrude(PANEL_T + SKID_H + 2.0 * EPS).translate((0, 0, -R - SKID_H - EPS)))
     return panel
 
 
