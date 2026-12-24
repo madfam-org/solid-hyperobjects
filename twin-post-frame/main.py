@@ -29,7 +29,9 @@ With `tube_t` above 0 the members are hollow, as if welded from rectangular
 tube with that wall: one connected bore runs through the rails and the cross
 members of the base and comes out at the rear end of both rails; the crossbar's
 bore is open at both ends. The ledge stays solid. With `collar_h` above 0 a
-collar stands round each post on top of its rail and braces it higher up. With
+collar stands round each post on top of its rail and braces it higher up; with
+`collar_screw_d` above 0 it takes eight clamping screws that press the post
+against its walls, and `socket_depth` can then be 0: no pocket in the rail. With
 `mid_member` on, a third cross member joins the rails between the rear and the
 front ones.
 
@@ -42,7 +44,7 @@ between the rails as inner wires) extruded once, then cut. The ledged base
 extrudes the outline one ledge deeper and cuts the block above the ledge away. The crossbar is a
 box, cut. The hollow of the base is ONE outline too (the windows grown by the
 wall are its inner wires), so its bores join without a seam. Only the collars
-are unioned: each is a box that starts 1 mm inside the rail. Each socket and
+are unioned: each is a box that starts up to 1 mm inside the rail. Each socket and
 each cap is a blind pocket open to one face and the hollow is open at the rear,
 so no body holds a sealed void.
 
@@ -105,6 +107,7 @@ REAR_HOLE_D = float(PARAM(lambda: rear_hole_d, 6.8))
 TUBE_T = float(PARAM(lambda: tube_t, 0.0))
 COLLAR_H = float(PARAM(lambda: collar_h, 0.0))
 COLLAR_T = float(PARAM(lambda: collar_t, 8.0))
+COLLAR_SCREW_D = float(PARAM(lambda: collar_screw_d, 0.0))
 MID_MEMBER = as_bool(PARAM(lambda: mid_member, False))
 MID_Y = float(PARAM(lambda: mid_y, 70.0))
 MID_D = float(PARAM(lambda: mid_d, 60.0))
@@ -163,6 +166,26 @@ def pocket_depth(depth, height):
     return min(depth, max(TUBE_T - 2.0, TUBE_T / 2.0)) if HOLLOW else min(depth, height - 2.0)
 
 
+def collar_screws(px, z0, z1):
+    """Holes through the four walls of the collar at `px`, two in each, a quarter of the post either side of its axis.
+
+    The rear and the outboard walls have theirs near the top, the front and the inboard walls near the foot,
+    so that each pair of facing walls holds the post at two heights."""
+    out = 1.0 if px > 0 else -1.0
+    low, high = z0 + COLLAR_SCREW_D + 4.0, z1 - COLLAR_SCREW_D - 4.0
+    reach = COLLAR_T + 2.0 * EPS             # from inside the pocket to outside the collar
+    tool = None
+    for along_x, side, z in ((False, -1.0, high), (False, 1.0, low), (True, out, high), (True, -out, low)):
+        size, across = (POST_W, POST_D) if along_x else (POST_D, POST_W)
+        for s in (-1.0, 1.0):
+            hole = (cq.Workplane("YZ").circle(COLLAR_SCREW_D / 2.0).extrude(reach)
+                    .translate((size / 2.0 + FIT - EPS, s * across / 4.0, z))
+                    .rotate((0, 0, 0), (0, 0, 1), {(True, 1.0): 0, (False, 1.0): 90, (True, -1.0): 180, (False, -1.0): 270}[along_x, side])
+                    .translate((px, 0, 0)))
+            tool = hole if tool is None else tool.union(hole)
+    return tool
+
+
 def build_base(ledged=False):
     rail_w = POST_W + 2.0 * RAIL_MARGIN
     span = SPACING + rail_w
@@ -192,12 +215,17 @@ def build_base(ledged=False):
     if HOLLOW:
         base = base.cut(base_bore(span, win_w, y_rear, y_front))
     rise = COLLAR_H if COLLAR_H > 0.5 else 0.0
-    if rise:                                 # a block round each post, rooted 1 mm in the rail; the pocket opens it
+    if rise:                                 # a block round each post, rooted in the rail's top wall; the pocket opens it
+        root = min(1.0, TUBE_T / 2.0) if HOLLOW else 1.0
         for px in POSTS:
-            base = base.union(box(POST_W + 2.0 * (FIT + COLLAR_T), POST_D + 2.0 * (FIT + COLLAR_T), rise + 1.0,
-                                  cx=px, cz=RAIL_H + (rise - 1.0) / 2.0))
+            base = base.union(box(POST_W + 2.0 * (FIT + COLLAR_T), POST_D + 2.0 * (FIT + COLLAR_T), rise + root,
+                                  cx=px, cz=RAIL_H + (rise - root) / 2.0))
     depth = pocket_depth(SOCKET_DEPTH, RAIL_H)
-    base = base.cut(post_pockets(RAIL_H - depth, RAIL_H + rise + EPS))
+    if depth > 0.0 or rise:                  # at 0 the post stands on the rail, held by the collar alone
+        base = base.cut(post_pockets(RAIL_H - depth, RAIL_H + rise + EPS))
+    if rise and COLLAR_SCREW_D > 0.0:
+        for px in POSTS:
+            base = base.cut(collar_screws(px, RAIL_H, RAIL_H + rise))
     base = base.cut(holes_z([(px, 0.0) for px in POSTS], BOLT_D, -EPS, RAIL_H + EPS))
     inset = max(10.0, FOOT_BOLT_D, TUBE_T + FOOT_BOLT_D / 2.0 + 1.0 if HOLLOW else 0.0)    # clear of the end wall
     fx = span / 2.0 - rail_w / 2.0           # on the rail centre line, clear of the socket in Y
