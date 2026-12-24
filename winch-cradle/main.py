@@ -18,6 +18,10 @@ base, in two rows along the shaft: the seat of a fixed guard that stands over
 the drum on the base and is bolted down by two feet. A pitch of 0 along the
 shaft gives one hole per row.
 
+With a guide rod diameter set, the cradle that has both plates carries one hole
+through the two of them, in line, for a rod parallel to the shaft: what a rope
+guide, a limit switch or a tensioner beside the drum slides on or hangs from.
+
 The plates are square. By default their side is the bolt circle plus the bolt
 hole plus the margin on both sides. With the compact plate on, the side follows
 the bolts where they actually are (they sit half a step off the vertical, so
@@ -27,11 +31,11 @@ reach 0.924), and is never less than the pilot bore plus the margin.
 Frame: the mounting face is Z = 0. The shaft axis is on X at height `axis_h`.
 The motor sits outside the plate at -X and its shaft enters through the pilot
 bore; the outboard plate is at +X. The cradle is centred on the origin in X
-and Y.
+and Y. The rod's angle is measured about the shaft axis from +Y toward +Z.
 
 Construction: ONE outline (the U or the L, seen from the side) extruded across
 the width, then cut: the pilot, the bolt circle, the outboard bore, the
-mounting holes and, when asked for, the hood seats. Nothing is unioned.
+mounting holes and, when asked for, the guide rod and the hood seats. Nothing is unioned.
 
 Sandbox contract (apps/api/services/engine/cq_runner.py):
   - `cq` and `math` are pre-injected globals.
@@ -74,6 +78,9 @@ HOOD_SEATS = as_bool(PARAM(lambda: hood_seats, False))
 HOOD_SEAT_PX = float(PARAM(lambda: hood_seat_px, 60.0))
 HOOD_SEAT_PY = float(PARAM(lambda: hood_seat_py, 130.0))
 HOOD_HOLE_D = float(PARAM(lambda: hood_hole_d, 4.2))
+ROD_D = float(PARAM(lambda: rod_d, 0.0))
+ROD_R = float(PARAM(lambda: rod_r, 60.0))
+ROD_ANGLE = math.radians(float(PARAM(lambda: rod_angle, 135.0)))
 COMPACT = as_bool(PARAM(lambda: compact_plate, False))
 PART = str(PARAM(lambda: target_part, "cradle"))
 OUTBOARD = PART != "cradle_overhung"
@@ -112,6 +119,9 @@ def build_cradle():
                                    AXIS_H + BOLT_CIRCLE / 2.0 * math.sin(a), x0, x1))
     if OUTBOARD:
         cradle = cradle.cut(hole_x(BEARING_D, 0.0, AXIS_H, h - t - EPS, h + EPS))
+        if ROD_D > 0.0:                      # one tool through both plates, so the two holes are in line
+            cradle = cradle.cut(hole_x(ROD_D, ROD_R * math.cos(ROD_ANGLE),
+                                       AXIS_H + ROD_R * math.sin(ROD_ANGLE), -h - EPS, h + EPS))
     inset = MOUNT_BOLT_D + 4.0
     mx, my = INNER / 2.0 - inset, SIDE / 2.0 - inset
     xs = [-mx, mx] if mx > MOUNT_BOLT_D else [0.0]

@@ -1,0 +1,158 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Pendulum (native graph)",
+    "notes": "The same solid as main.py from the same parameters; y4d-spec --parity compares the two at the defaults."
+  },
+  "parameters": {
+    "length": {
+      "default": 248.5
+    },
+    "bob_dia": {
+      "default": 50.0
+    },
+    "bob_thickness": {
+      "default": 12.0
+    },
+    "bob_chamfer": {
+      "default": 3.0
+    },
+    "rod_width": {
+      "default": 6.0
+    },
+    "rod_thickness": {
+      "default": 3.0
+    },
+    "eye_dia": {
+      "default": 14.0
+    },
+    "bore": {
+      "default": 3.0
+    }
+  },
+  "nodes": [
+    {
+      "id": "bob_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bob_dia / 2"
+        },
+        "h": {
+          "expr": "bob_thickness"
+        }
+      }
+    },
+    {
+      "id": "bob_edged",
+      "type": "chamfer",
+      "inputs": {
+        "shape": "bob_blank"
+      },
+      "params": {
+        "edges": "%CIRCLE",
+        "distance": {
+          "expr": "bob_chamfer"
+        }
+      }
+    },
+    {
+      "id": "bob",
+      "type": "translate",
+      "inputs": {
+        "shape": "bob_edged"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-length"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "rod_bar",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "rod_width"
+        },
+        "d": {
+          "expr": "length"
+        },
+        "h": {
+          "expr": "rod_thickness"
+        }
+      }
+    },
+    {
+      "id": "rod",
+      "type": "translate",
+      "inputs": {
+        "shape": "rod_bar"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-length / 2"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "eye",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "eye_dia / 2"
+        },
+        "h": {
+          "expr": "rod_thickness"
+        }
+      }
+    },
+    {
+      "id": "rod_and_bob",
+      "type": "union",
+      "inputs": {
+        "a": "rod",
+        "b": "bob"
+      },
+      "params": {}
+    },
+    {
+      "id": "solid",
+      "type": "union",
+      "inputs": {
+        "a": "rod_and_bob",
+        "b": "eye"
+      },
+      "params": {}
+    },
+    {
+      "id": "bore_void",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bore / 2"
+        },
+        "h": {
+          "expr": "rod_thickness * 4"
+        }
+      }
+    },
+    {
+      "id": "pendulum",
+      "type": "cut",
+      "inputs": {
+        "a": "solid",
+        "b": "bore_void"
+      },
+      "params": {}
+    }
+  ],
+  "outputs": {
+    "pendulum": "pendulum"
+  }
+}

@@ -11,6 +11,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | Slug | Kind | What it composes |
 | :-- | :-- | :-- |
 | [`voron-2-4-class-350-motion-frame`](./voron-2-4-class-350-motion-frame/) | producer | the full Voron 2.4-class 350 motion system, posable (ASM-1 §9): the blind-jointed 350 frame cube, four top corners with GT2 Z idlers, four MGN9 Z rails, four belt-reduction Z drives, the fixed bed and plate, the flying gantry on four Z joints, the MGN12 X rail, X carriage and toolhead proxy; joints `x_carriage`, `gantry_y`, `gantry_z` bound to Klipper's corexy axes; A/B, Z and reduction belts as paths. 235 components, 292 mates, 25 joints, 10 belt paths, 23 poses, collision-clean; its ten printed cartridges carry graph twins |
+| [`fretted-neck-assembly`](./fretted-neck-assembly/) | product | the neck of a guitar of classical size: the neck, the fingerboard and the nut, with 19 frets, six strings and six tuning machines from the standard-parts catalogue. 34 components, 33 mates; unmeasured |
 | [`fpv-5in-freestyle`](./fpv-5in-freestyle/) | product | a 5-inch X frame (catalog class), four 2207 motors on TPU soft-mount pods, the camera cage (TPU intended) on the side plates with a micro camera in its cradle, stack standoffs, a battery pad, the antenna chain (mount on the rear VTX pattern, SMA jack, antenna) |
 
 Rules for a document here:

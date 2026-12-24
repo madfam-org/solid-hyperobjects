@@ -2,7 +2,7 @@
   "project": {
     "name": "Winch Cradle",
     "slug": "winch-cradle",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -107,6 +107,13 @@
       "label": {
         "en": "Frame",
         "es": "Bastidor"
+      }
+    },
+    {
+      "id": "rod",
+      "label": {
+        "en": "Guide Rod",
+        "es": "Varilla Guía"
       }
     },
     {
@@ -271,7 +278,7 @@
       "default": 75.0,
       "min": 20.0,
       "max": 300.0,
-      "step": 1.0,
+      "step": 0.1,
       "group": "frame",
       "modes": [
         "cradle",
@@ -385,6 +392,66 @@
       "tooltip": {
         "en": "Bore in the outboard plate: the seat of the bearing that carries the far end of the shaft (22 for a 608)",
         "es": "Barreno en la placa exterior: el asiento del rodamiento que sostiene el extremo lejano de la flecha (22 para un 608)"
+      }
+    },
+    {
+      "id": "rod_d",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 20.0,
+      "step": 0.1,
+      "group": "rod",
+      "modes": [
+        "cradle"
+      ],
+      "label": {
+        "en": "Guide Rod Hole (mm)",
+        "es": "Barreno de la Varilla Guía (mm)"
+      },
+      "tooltip": {
+        "en": "Diameter of a hole through both plates, in line, for a rod parallel to the shaft; 0 drills none",
+        "es": "Diámetro de un barreno a través de las dos placas, alineado, para una varilla paralela a la flecha; 0 no barrena ninguno"
+      }
+    },
+    {
+      "id": "rod_r",
+      "type": "slider",
+      "default": 60.0,
+      "min": 10.0,
+      "max": 250.0,
+      "step": 0.5,
+      "group": "rod",
+      "modes": [
+        "cradle"
+      ],
+      "label": {
+        "en": "Rod Distance (mm)",
+        "es": "Distancia de la Varilla (mm)"
+      },
+      "tooltip": {
+        "en": "From the shaft axis to the rod's axis; the rod has to pass outside the drum",
+        "es": "Del eje de la flecha al eje de la varilla; la varilla debe pasar por fuera del tambor"
+      }
+    },
+    {
+      "id": "rod_angle",
+      "type": "slider",
+      "default": 135.0,
+      "min": 0.0,
+      "max": 360.0,
+      "step": 1.0,
+      "group": "rod",
+      "modes": [
+        "cradle"
+      ],
+      "label": {
+        "en": "Rod Angle (°)",
+        "es": "Ángulo de la Varilla (°)"
+      },
+      "tooltip": {
+        "en": "Where the rod is about the shaft axis, from +Y toward +Z: 90 is straight above the shaft",
+        "es": "Dónde está la varilla alrededor del eje de la flecha, de +Y hacia +Z: 90 es justo encima de la flecha"
       }
     },
     {
@@ -561,6 +628,31 @@
         "hood_seat_py": 130.0,
         "hood_hole_d": 4.2
       }
+    },
+    {
+      "id": "face_75_drum_100_guide_rod",
+      "mode": "cradle",
+      "label": {
+        "en": "Cradle · 60 mm pilot, 4 on 75 mm · 100 mm drum · 10 mm guide rod",
+        "es": "Cuna · piloto de 60 mm, 4 en 75 mm · tambor de 100 mm · varilla guía de 10 mm"
+      },
+      "values": {
+        "pilot_d": 60.0,
+        "bolt_circle": 75.0,
+        "bolt_d": 5.5,
+        "bolt_count": 4,
+        "drum_d": 100.0,
+        "drum_w": 70.0,
+        "end_gap": 10.0,
+        "axis_h": 75.0,
+        "plate_t": 8.0,
+        "plate_margin": 22.0,
+        "mount_bolt_d": 6.5,
+        "bearing_d": 22.0,
+        "rod_d": 10.0,
+        "rod_r": 64.0,
+        "rod_angle": 125.0
+      }
     }
   ],
   "constraints": [
@@ -650,6 +742,70 @@
       "message": {
         "en": "The two holes of each hood seat row need 3 mm between them; set the pitch to 0 for one hole per row",
         "es": "Los dos barrenos de cada fila de asientos necesitan 3 mm entre ellos; pon el paso en 0 para un barreno por fila"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_d >= 3",
+      "severity": "error",
+      "message": {
+        "en": "A guide rod hole is at least 3 mm across; 0 drills none",
+        "es": "El barreno de la varilla guía mide al menos 3 mm; 0 no barrena ninguno"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_r - rod_d/2 >= pilot_d/2 + 3",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate before the pilot bore: move the rod out",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa antes del barreno piloto: aleja la varilla"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_r - rod_d/2 >= bearing_d/2 + 3",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate before the outboard bore: move the rod out",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa antes del barreno exterior: aleja la varilla"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_r - rod_d/2 >= drum_d/2 + 2",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod must pass at least 2 mm outside the drum",
+        "es": "La varilla guía debe pasar al menos 2 mm por fuera del tambor"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || 4*rod_r*rod_r + bolt_circle*bolt_circle - rod_r*bolt_circle*(4 - ((rod_angle + 90)%(360/bolt_count) - 180/bolt_count)*((rod_angle + 90)%(360/bolt_count) - 180/bolt_count)/1800) >= (rod_d + bolt_d + 6)*(rod_d + bolt_d + 6)",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate before the face bolts: turn the rod or change its distance",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa antes de los tornillos de cara: gira la varilla o cambia su distancia"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_r*(162000/(32400 + ((rod_angle + 90)%180 - 90)*((rod_angle + 90)%180 - 90)) - 3.998) + rod_d/2 + 3 <= bolt_circle/2 * (!compact_plate ? 1 : bolt_count == 4 ? 0.7071 : bolt_count == 8 ? 0.9238 : 1) + bolt_d/2 + plate_margin",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate at the side: widen the plate margin or turn the rod",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa al costado: aumenta el margen de placa o gira la varilla"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_angle >= 180 || rod_r*(162000/(40500 - rod_angle*(180 - rod_angle)) - 3.998) + rod_d/2 + 3 <= bolt_circle/2 * (!compact_plate ? 1 : bolt_count == 4 ? 0.7071 : bolt_count == 8 ? 0.9238 : 1) + bolt_d/2 + plate_margin",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate above it: widen the plate margin or turn the rod",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa encima: aumenta el margen de placa o gira la varilla"
+      }
+    },
+    {
+      "expression": "rod_d == 0 || rod_angle <= 180 || axis_h - rod_r*(162000/(40500 - (rod_angle - 180)*(360 - rod_angle)) - 3.998) - rod_d/2 - 3 >= plate_t",
+      "severity": "error",
+      "message": {
+        "en": "The guide rod hole must leave 3 mm of plate above the base: raise the axis or turn the rod",
+        "es": "El barreno de la varilla guía debe dejar 3 mm de placa sobre la base: sube el eje o gira la varilla"
       }
     },
     {
@@ -815,6 +971,44 @@
           "param": "bearing_d",
           "map": {
             "22": "bearing-608"
+          }
+        },
+        "symmetry": 0
+      },
+      {
+        "id": "guide_rod_bore",
+        "label": {
+          "en": "Guide Rod Hole",
+          "es": "Barreno de la Varilla Guía"
+        },
+        "geometry_type": "socket",
+        "standard": "plain rod through both plates, parallel to the shaft; 8 mm shaft at rod_d 8, 10 mm pin at rod_d 10",
+        "parameters": [
+          "rod_d",
+          "rod_r",
+          "rod_angle",
+          "axis_h",
+          "plate_t"
+        ],
+        "frame": {
+          "part": "cradle",
+          "origin": [
+            "(drum_w + 2 * end_gap + 2 * plate_t) / 2",
+            "iif(rod_d > 0, rod_r * cos(rod_angle), 0)",
+            "axis_h + iif(rod_d > 0, rod_r * sin(rod_angle), 0)"
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": {
+          "param": "rod_d",
+          "map": {
+            "8": "shaft-8mm",
+            "10": "pin-10mm"
           }
         },
         "symmetry": 0

@@ -59,6 +59,15 @@ would never see the change.
 | :-- | :-- | :-- |
 | `cables.py` | `cable_section`, `connector_plug`, `strain_relief`, `cable_path`, `cable_jacket`, `coil_cord`, `cable_ferrite`, `coil_with_leads` | — |
 | `case_flexure.py` | `flexure_pose`, `flexure_web`, `flexure_lid`, `media_pocket_frame`, `outer_sleeve_lips` | `media_cases` |
+| `clock_bars.py` | `bar_corners`, `bent_bar` | — |
+| `clock_cams.py` | `lever_tip`, `cam_track`, `cam_edge`, `stepped` | — |
+| `clock_drives.py` | `face_saw`, `crown_teeth`, `knurled` | `clock_wheels` |
+| `clock_jumps.py` | `star_points`, `star_flank`, `nose_for`, `nose_place`, `nose_lift`, `jumper`, `finger`, `finger_axis` | `clock_wheels` |
+| `clock_levers.py` | `fork_sizes`, `lever_fork`, `double_roller` | `clock_wheels` |
+| `clock_marks.py` | `dial_point`, `dial_marks`, `dial_figures` | — |
+| `clock_springs.py` | `spiral_distances`, `spiral_end`, `coil` | — |
+| `clock_teeth.py` | `polar`, `turn`, `repeat`, `epicycloid`, `wheel_addendum`, `clock_wheel_outline`, `pinion_root`, `clock_pinion_outline`, `lantern_wheel_outline`, `saw_outline`, `star_outline` | — |
+| `clock_wheels.py` | `flat`, `disc`, `tube`, `turned`, `arbor`, `capsule`, `sector`, `crossings`, `cut_all`, `drill`, `around` | — |
 | `connectors.py` | `port_receptacle` (`port_cutout`), `cartridge_slot` (`cartridge_slot`) | — |
 | `console_io.py` | `media_cartridge_slot`, `card_slot`, `disc_lid_seat`, `disc_lid`, `disc_tray_bay`, `disc_tray`, `slot_loader`, `slot_door`, `slot_blank`, `slide_switch`, `controller_port`, `port_row` | `console_shell` |
 | `console_shell.py` | `face_plane`, `face_frame`, `section_profile`, `shell_body`, `upper_tier`, `side_cover`, `vent_field`, `foot_set`, `stand_seat`, `handle` | — |
@@ -80,6 +89,9 @@ The first twelve components were lifted unchanged from
 `clamshell-dual-screen-handheld` (geometry-identical at its defaults and original
 13 presets). The inventory now includes console and controller bodies, optical
 and plug-in media, handhelds, cases, cables, power adapters, docks and stands.
+The `clock_*` modules make the parts of clocks and watches: teeth, wheels, springs,
+levers and dials, star wheels that jump, cams computed from what they must do, and
+the teeth and knurls of a winding stem, and bars bent in space.
 Public helpers share the same flat inline namespace as components; private
 helpers are omitted from this table but still participate in collision checks.
 Python names are not CDG IDs: interface bindings belong to each component's

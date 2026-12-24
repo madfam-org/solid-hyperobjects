@@ -1,6 +1,6 @@
 # Contributing a cartridge
 
-Last Updated: 2026-09-29
+Last Updated: 2026-12-18
 
 ## One cartridge per PR
 
@@ -47,7 +47,7 @@ Never ship a `LICENSE` that contradicts your manifest's declared licence:
 ## The bar your PR has to clear
 
 ```bash
-pip install "hyperobjects-spec[geometry] @ git+https://github.com/madfam-org/hyperobjects-spec@c102717d2040af03ad5582b91c68ed320df65a23"
+pip install "hyperobjects-spec[geometry] @ git+https://github.com/madfam-org/hyperobjects-spec@3d7e5ca6e16f62cd55ca50760d870ec8d8178c58"
 
 y4d-spec check ./<slug>            # manifest + files
 y4d-spec check ./<slug> --render --require-openscad --parity \
@@ -192,8 +192,30 @@ the cartridge from the kernel at each step.
 Both states must name real parameters of that `mode`, and every intermediate
 point has to be renderable — an interpolation that walks through an infeasible
 parameter set is a broken animation. Exploded views are not a manifest feature:
-they exist only where the source itself reads an explode variable. 20 cartridges
-are animated today.
+they exist only where the source itself reads an explode variable. 41 cartridges
+are animated (counted 2026-12-18).
+
+**Integer endpoints stay integers.** The API's flipbook and the landing's
+prerender (`render_commons_models.py`) round every frame when both endpoints are
+integers, so a 0-to-1 sweep written `1 → 0` renders only its two ends. Write a
+fractional sweep's endpoints as floats (`1.0 → 0.0`; `hex-tile-set` is a worked
+example).
+
+### What a part is drawn as
+
+A part can say what the real object is made of, so that a viewer draws it that way:
+
+```jsonc
+{ "id": "rivet", "label": { "en": "Rivet", "es": "Remache" }, "color": "#c8794a", "look": "metal" }
+```
+
+`look` is `print` (printed plastic, the default), `metal`, `wood`, `clear` (glass or acrylic),
+`fabric` or `plain` (no texture). Add it only when the cartridge's own text says what the object is
+made of, or what it replaces: a bracket *for* a steel tube is still plastic. The part's colour tints
+the look, so give metal the metal's own colour: steel `#c9ced3`, copper `#c8794a`, brass `#d0a944`.
+`"look_grain": "frame"` is for a flat frame whose sides meet at the corners.
+
+It is appearance only. It does not say what to print the part in, and it changes no geometry.
 
 ### The gotchas that keep recurring
 
@@ -226,6 +248,13 @@ almost every new cartridge:
 - **BOSL2 is `include`-only** (see above), and **rotation composes**: OpenSCAD's
   `twist=+a` rotates the top by −a where CadQuery's `twistExtrude` rotates by
   +a. A herringbone whose halves point the same way is this bug.
+- **An exposed pole fails the mesh check.** A CadQuery `sphere()`, or a profile
+  revolved until it closes on its axis, leaves a pole that tessellates into a
+  zero-area triangle and a non-manifold edge: the B-Rep is valid and the
+  watertight check still fails, one edge per pole. Cover each pole with a boss,
+  a plug or a hole, or build round ends from `makeCone`/`makeCylinder` and
+  extrusions (`submersible-hide`, `airship-planter` and `lighthouse-lamp` show
+  all three).
 
 ## Sign-off (DCO)
 

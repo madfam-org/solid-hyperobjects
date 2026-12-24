@@ -1,6 +1,6 @@
 # Magnetic Clasp
 
-A 3D-printed **the two-part magnetic snap of bags, jackets, and jewellery** — generated with **CadQuery** (B-Rep). The rigid hard good Fashion
+A 3D-printed **the two-part magnetic snap of bags, jackets, and jewelry** — generated with **CadQuery** (B-Rep). The rigid hard good Fashion
 Cabinet's `magnetic-clasp` notion places and bridges to **here** for its geometry.
 
 Part of the **Yantra4D Hyperobjects Commons** (a Fashion Cabinet FC-200 co-created finding).

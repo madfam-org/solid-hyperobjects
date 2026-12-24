@@ -57,7 +57,7 @@ env:
   # The verification bar is the hyperobjects-spec package, never platform code
   # (RFC 0038 §9, the keystone rule). Pinned by sha: a commons that floats its
   # validator cannot say what bar a green run cleared.
-  SPEC_PIN: c102717d2040af03ad5582b91c68ed320df65a23
+  SPEC_PIN: 3d7e5ca6e16f62cd55ca50760d870ec8d8178c58
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: "2"
 
 jobs:
@@ -182,6 +182,14 @@ jobs:
         run: |
           .venv/bin/pip install --quiet pytest
           .venv/bin/python -m pytest commons-lib/hardware/tests -q
+
+      # Two cartridges can each be a good solid and still not work together. This turns the
+      # escape wheel and its anchor through a whole period and measures their overlap, then
+      # makes deliberate faults and requires them to be caught. Same job: it needs the kernel.
+      - name: dead-beat escapement (the wheel and the anchor turn without overlapping)
+        run: |
+          .venv/bin/pip install --quiet "shapely==2.1.2"
+          .venv/bin/python tools/escapement/verify_deadbeat.py --random 12
 
       - name: y4d-spec assembly check (every assembly)
         # The catalog is the one inside the pinned keystone, so a green run names the

@@ -1,0 +1,1281 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Seven-segment display (native graph)",
+    "notes": "The same solids as main.py from the same parameters; y4d-spec --parity compares the two at the defaults and at every preset."
+  },
+  "parameters": {
+    "figure": {
+      "default": 2
+    },
+    "segment_number": {
+      "default": 1
+    },
+    "digit_height": {
+      "default": 60.0
+    },
+    "digit_width": {
+      "default": 34.0
+    },
+    "stroke": {
+      "default": 8.0
+    },
+    "gap": {
+      "default": 1.0
+    },
+    "segment_height": {
+      "default": 3.0
+    },
+    "rest_height": {
+      "default": 0.6
+    },
+    "margin": {
+      "default": 8.0
+    },
+    "plate_thickness": {
+      "default": 2.0
+    }
+  },
+  "nodes": [
+    {
+      "id": "plate_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "digit_width + 2 * margin"
+        },
+        "d": {
+          "expr": "digit_height + 2 * margin"
+        },
+        "h": {
+          "expr": "plate_thickness"
+        }
+      }
+    },
+    {
+      "id": "plate",
+      "type": "translate",
+      "inputs": {
+        "shape": "plate_box"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "outline_1",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_1",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_1",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_1"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_1",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_1"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 1 || figure == 4 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_1"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_1",
+      "type": "union",
+      "inputs": {
+        "a": "plate",
+        "b": "standing_1"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_2",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_2",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_2",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_2"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_2",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_2"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 5 || figure == 6 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_2"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_2",
+      "type": "union",
+      "inputs": {
+        "a": "digit_1",
+        "b": "standing_2"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_3",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_3",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_3",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_3"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_3",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_3"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 2 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_3"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_3",
+      "type": "union",
+      "inputs": {
+        "a": "digit_2",
+        "b": "standing_3"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_4",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_4",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_4",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_4"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_4",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_4"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 1 || figure == 4 || figure == 7 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_4"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_4",
+      "type": "union",
+      "inputs": {
+        "a": "digit_3",
+        "b": "standing_4"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_5",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_5",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "-(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_5",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_5"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_5",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_5"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 1 || figure == 3 || figure == 4 || figure == 5 || figure == 7 || figure == 9 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_5",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_5"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_5",
+      "type": "union",
+      "inputs": {
+        "a": "digit_4",
+        "b": "standing_5"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_6",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_6",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(-stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(0))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711))"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (((digit_height - stroke) / 2 / 2 - gap * 0.70711) - stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "-(digit_width - stroke) / 2 + (-(stroke / 2))"
+            },
+            {
+              "expr": "(digit_height - stroke) / 2 / 2 + (-((digit_height - stroke) / 2 / 2 - gap * 0.70711) + stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_6",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_6"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_6",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_6"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 1 || figure == 2 || figure == 3 || figure == 7 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_6",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_6"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_6",
+      "type": "union",
+      "inputs": {
+        "a": "digit_5",
+        "b": "standing_6"
+      },
+      "params": {}
+    },
+    {
+      "id": "outline_7",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "0 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "0 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "0 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "0 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "0 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "0 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single_outline_7",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XY",
+        "points": [
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "0 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "0 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "0 + (-stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711))"
+            },
+            {
+              "expr": "0 + (0)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (((digit_width - stroke) / 2 - gap * 0.70711) - stroke / 2)"
+            },
+            {
+              "expr": "0 + (stroke / 2)"
+            }
+          ],
+          [
+            {
+              "expr": "0 + (-((digit_width - stroke) / 2 - gap * 0.70711) + stroke / 2)"
+            },
+            {
+              "expr": "0 + (stroke / 2)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "segment_7",
+      "type": "extrude",
+      "inputs": {
+        "profile": "single_outline_7"
+      },
+      "params": {
+        "height": {
+          "expr": "segment_height"
+        }
+      }
+    },
+    {
+      "id": "raised_7",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_7"
+      },
+      "params": {
+        "height": {
+          "expr": "(figure == 0 || figure == 1 || figure == 7 ? rest_height : segment_height) + plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "standing_7",
+      "type": "translate",
+      "inputs": {
+        "shape": "raised_7"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-plate_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "digit_7",
+      "type": "union",
+      "inputs": {
+        "a": "digit_6",
+        "b": "standing_7"
+      },
+      "params": {}
+    },
+    {
+      "id": "choice_6",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_6",
+        "if_false": "segment_7"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 6"
+        }
+      }
+    },
+    {
+      "id": "choice_5",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_5",
+        "if_false": "choice_6"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 5"
+        }
+      }
+    },
+    {
+      "id": "choice_4",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_4",
+        "if_false": "choice_5"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 4"
+        }
+      }
+    },
+    {
+      "id": "choice_3",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_3",
+        "if_false": "choice_4"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 3"
+        }
+      }
+    },
+    {
+      "id": "choice_2",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_2",
+        "if_false": "choice_3"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 2"
+        }
+      }
+    },
+    {
+      "id": "choice_1",
+      "type": "select",
+      "inputs": {
+        "if_true": "segment_1",
+        "if_false": "choice_2"
+      },
+      "params": {
+        "when": {
+          "expr": "segment_number == 1"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "digit": "digit_7",
+    "segment": "choice_1",
+    "plate": "plate"
+  }
+}
