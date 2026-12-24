@@ -2,7 +2,7 @@
   "project": {
     "name": "Escapement Pallets",
     "slug": "escapement-pallets",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -11,8 +11,8 @@
     "force_backend": true,
     "difficulty": "advanced",
     "description": {
-      "en": "The part of an escapement that stops the escape wheel and lets it go, one tooth at each swing of the pendulum. This is the anchor of a dead-beat escapement: each pallet has a locking face that is an arc about the anchor's own arbor, so the wheel stands still while the pendulum swings on, and a short sloping face on which a leaving tooth gives the pendulum its push. The faces are computed from the wheel, the span and the angles of impulse, lock and drop. It works with the escape wheel of this commons. No unit has been built from it and nothing is claimed about how well it keeps time.\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "La parte del escape que detiene la rueda y la deja ir, un diente en cada oscilación del péndulo. Es el áncora de un escape de reposo: cada paleta tiene una cara de reposo que es un arco alrededor del eje de la propia áncora, así que la rueda queda quieta mientras el péndulo sigue su camino, y una cara corta inclinada donde el diente que sale empuja al péndulo. Las caras se calculan a partir de la rueda, el abrazo y los ángulos de impulso, reposo y caída. Trabaja con la rueda de escape de estos comunes. No se ha construido ninguna unidad con ella y no se afirma nada sobre su exactitud.\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "The part of an escapement that stops the escape wheel and lets it go, one tooth at each swing of the pendulum. Two anchors are here. In the dead-beat one each pallet has a locking face that is an arc about the anchor's own arbor, so the wheel stands still while the pendulum swings on, and a short sloping face on which a leaving tooth gives the pendulum its push. In the recoil anchor, the older of the two and the one most long-case clocks have, the face keeps rising past that corner, so the pendulum drives the wheel back a little at the end of each swing. The faces are computed from the wheel, the span and the angles of impulse, lock, drop and recoil. It works with the escape wheel of this commons. No unit has been built from it and nothing is claimed about how well it keeps time.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "La parte del escape que detiene la rueda y la deja ir, un diente en cada oscilación del péndulo. Aquí hay dos áncoras. En la de reposo cada paleta tiene una cara que es un arco alrededor del eje de la propia áncora, así que la rueda queda quieta mientras el péndulo sigue su camino, y una cara corta inclinada donde el diente que sale empuja al péndulo. En la de retroceso, la más antigua y la que llevan casi todos los relojes de caja larga, la cara sigue subiendo después de esa esquina, así que el péndulo hace retroceder un poco la rueda al final de cada oscilación. Las caras se calculan a partir de la rueda, el abrazo y los ángulos de impulso, reposo, caída y retroceso. Trabaja con la rueda de escape de estos comunes. No se ha construido ninguna unidad con ella y no se afirma nada sobre su exactitud.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/escapement-pallets.webp",
     "tags": [
@@ -20,6 +20,7 @@
       "anchor",
       "escapement",
       "dead-beat",
+      "recoil",
       "pendulum",
       "horology",
       "clock",
@@ -47,6 +48,23 @@
         "per_unit": 2,
         "per_part": 10
       }
+    },
+    {
+      "id": "recoil_anchor",
+      "label": {
+        "en": "Recoil anchor",
+        "es": "Áncora de retroceso"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "recoil_anchor"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
     }
   ],
   "parts": [
@@ -58,6 +76,15 @@
       },
       "render_mode": 0,
       "color": "#8f9aa3"
+    },
+    {
+      "id": "recoil_anchor",
+      "label": {
+        "en": "Recoil anchor",
+        "es": "Áncora de retroceso"
+      },
+      "render_mode": 1,
+      "color": "#8a7f70"
     }
   ],
   "parameter_groups": [
@@ -191,6 +218,26 @@
       "unit": "deg"
     },
     {
+      "id": "recoil",
+      "type": "slider",
+      "default": 0.45,
+      "min": 0.2,
+      "max": 0.8,
+      "step": 0.05,
+      "group": "action",
+      "label": {
+        "en": "Recoil",
+        "es": "Retroceso"
+      },
+      "tooltip": {
+        "en": "Degrees the wheel is driven back for each degree the anchor swings on",
+        "es": "Grados que retrocede la rueda por cada grado que el áncora sigue girando"
+      },
+      "visible_in_modes": [
+        "recoil_anchor"
+      ]
+    },
+    {
       "id": "nib_length",
       "type": "slider",
       "default": 16.0,
@@ -305,6 +352,31 @@
       "applies_to": [
         "drop",
         "lock"
+      ]
+    },
+    {
+      "expression": "recoil <= 0.5 + drop - 0.8 - 0.85 * lock",
+      "message": {
+        "en": "Too much recoil for this drop: the wheel would be driven back against the other pallet",
+        "es": "Demasiado retroceso para esta caída: la rueda chocaría de regreso con la otra paleta"
+      },
+      "severity": "error",
+      "applies_to": [
+        "recoil",
+        "drop",
+        "lock"
+      ]
+    },
+    {
+      "expression": "2.6 * recoil <= drop + 0.2",
+      "message": {
+        "en": "Too much recoil: at the end of a wide swing the wheel would be driven back by more than the drop",
+        "es": "Demasiado retroceso: al final de una oscilación amplia la rueda retrocedería más que la caída"
+      },
+      "severity": "error",
+      "applies_to": [
+        "recoil",
+        "drop"
       ]
     },
     {
@@ -434,7 +506,8 @@
           "span",
           "impulse",
           "lock",
-          "drop"
+          "drop",
+          "recoil"
         ],
         "compatible_with": [
           "escape-wheel"
