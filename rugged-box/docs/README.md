@@ -160,7 +160,7 @@ arriba; los identificadores son los mismos.
 Imprime la base, la tapa, los pestillos y la junta. El modo `top` ya viene
 acostado con la corona abajo, así que la cara del sello queda arriba y el borde
 no necesita soportes. Las bisagras se imprimen en sitio con 0.5 mm de holgura:
-liéralas con un primer giro suave. Imprime la junta en TPU y presiónala en la
+libéralas con un primer giro suave. Imprime la junta en TPU y presiónala en la
 ranura de la base.
 
 ## Licencia
