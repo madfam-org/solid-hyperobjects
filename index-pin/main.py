@@ -16,7 +16,10 @@ Parts (dispatched via `target_part`):
                  on the machine: a threaded body, the pin that slides in it with
                  its collar inside the body's chamber, and the knob that screws
                  on the pin's stem. The spring and the cap that closes the
-                 chamber are bought.
+                 chamber are bought. Optionally a rest position (`rest`):
+                 two bought dowels, pressed into the knob, drop into two holes
+                 in the body; pulled and turned a quarter they stand on its top
+                 and hold the pin back.
 
 Either loose pin can carry a cross hole near the tip for a spring clip, which keeps a
 pin that passes right through from working out.
@@ -87,6 +90,9 @@ SHOULDER_D = float(PARAM(lambda: shoulder_d, 0.0))
 SPRING_SOLID = float(PARAM(lambda: spring_solid, 10.0))
 STEM_D = float(PARAM(lambda: stem_d, 6.0))
 STEM_L = float(PARAM(lambda: stem_l, 5.0))
+REST = as_bool(PARAM(lambda: rest, False))
+REST_PIN_D = float(PARAM(lambda: rest_pin_d, 4.0))
+REST_R = float(PARAM(lambda: rest_r, 0.0))
 PART = str(PARAM(lambda: target_part, "pull_pin"))
 
 EPS = 1.0                                   # through-cut overshoot
@@ -99,12 +105,15 @@ THREAD = THREAD_D or PIN_D + 6.0
 SHOULDER = SHOULDER_D or COLLAR_D           # the pin's collar, which runs in the chamber
 CHAMBER = CHAMBER_D or SHOULDER + 1.0
 DEPTH = CHAMBER_L or COLLAR_T + SPRING_SOLID + ENGAGE_L + 2.0       # leaves engage_l + 2 of travel
-FLATS = BARREL_AF or (BARREL_D / 1.1 if BARREL_D else max(CHAMBER + 5.0, THREAD + 4.0))
+REST_WALL = REST_PIN_D / 2.0 + 1.4          # from the centre of a dowel's hole in the body to 1.2 mm past its edge
+ROOM = max(CHAMBER + 4.0 * REST_WALL, 2.0 * (REST_R + REST_WALL)) if REST else 0.0     # across the flats, for the dowels
+FLATS = BARREL_AF or (BARREL_D / 1.1 if BARREL_D else max(CHAMBER + 5.0, THREAD + 4.0, ROOM))
 BARREL = BARREL_D or 1.1 * FLATS
 HEIGHT = BARREL_L or DEPTH + 3.0
 FLOOR = HEIGHT - DEPTH                      # the chamber's floor, where the collar rests when the pin is home
 KNOB_Z = HEIGHT + STEM_L                    # underside of the knob
 SCREW_L = 1.5 * STEM_D                      # length of stem inside the knob
+REST_AT = REST_R or (CHAMBER + BARREL) / 4.0            # midway between the chamber and the corner of the body
 TAP = 0.85 * STEM_D                         # tapping size of a coarse thread, M5 to M16, to 0.1 mm or so
 
 
@@ -118,6 +127,12 @@ def cross_hole(d, z, length):
     """A hole along X through the axis at height z."""
     return (cq.Workplane("YZ").circle(d / 2.0).extrude(length)
             .translate((-length / 2.0, 0, z)))
+
+
+def rest_holes(d, z0, z1):
+    """The two holes of the rest position, from z0 to z1, on opposite corners of the hexagon (where two flats leave the body whole)."""
+    return (cq.Workplane("XY").pushPoints([(0.0, REST_AT), (0.0, -REST_AT)]).circle(d / 2.0)
+            .extrude(z1 - z0).translate((0, 0, z0)))
 
 
 def shank_profile(tip=-ENGAGE_L, under=0.0, rc=RC):
@@ -175,6 +190,8 @@ def build_plunger_body():
               .translate(((FLATS + BARREL) / 2.0, 0, HEIGHT / 2.0)))
     for i in range(n):
         body = body.cut(beyond.rotate((0, 0, 0), (0, 0, 1), i * 360.0 / n))
+    if REST:                                          # home, the dowels end 0.5 mm above the bottom of these
+        body = body.cut(rest_holes(REST_PIN_D + 0.4, HEIGHT - ENGAGE_L - 1.5, HEIGHT + EPS))
     return body
 
 
@@ -190,9 +207,16 @@ def build_plunger_knob():
     neck_h = 0.3 * GRIP_H
     flare = min(rg - rn, 0.3 * GRIP_H)
     end = SCREW_L + 1.0                               # the hole is 1 mm deeper than the stem reaches
-    pts = [(TAP / 2.0, 0.0), (rn, 0.0), (rn, neck_h), (rg, neck_h + flare), (rg, GRIP_H),
-           (0.0, GRIP_H), (0.0, end), (TAP / 2.0, end)]
-    return revolve_z([(r, KNOB_Z + z) for r, z in pts])
+    if not REST:
+        pts = [(TAP / 2.0, 0.0), (rn, 0.0), (rn, neck_h), (rg, neck_h + flare), (rg, GRIP_H),
+               (0.0, GRIP_H), (0.0, end), (TAP / 2.0, end)]
+        return revolve_z([(r, KNOB_Z + z) for r, z in pts])
+    rd = max(REST_AT + REST_PIN_D / 2.0 + 2.0, rn + 1.0)          # a disc under the waist carries the two dowels
+    disc = REST_PIN_D + 2.0
+    pts = [(TAP / 2.0, 0.0), (rd, 0.0), (rd, disc), (rn, disc), (rn, disc + neck_h), (rg, disc + neck_h + flare),
+           (rg, disc + GRIP_H), (0.0, disc + GRIP_H), (0.0, end), (TAP / 2.0, end)]
+    knob = revolve_z([(r, KNOB_Z + z) for r, z in pts])
+    return knob.cut(rest_holes(REST_PIN_D, KNOB_Z - EPS, KNOB_Z + REST_PIN_D))
 
 
 BUILDERS = {"pull_pin": build_pull_pin, "tee_pin": build_tee_pin, "plunger_body": build_plunger_body,
