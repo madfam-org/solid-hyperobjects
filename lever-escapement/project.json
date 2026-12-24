@@ -1,0 +1,953 @@
+{
+  "project": {
+    "name": "Lever Escapement",
+    "slug": "lever-escapement",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "The escapement in nearly every mechanical watch: a wheel with club-shaped teeth, a lever with two pallets, and the roller on the balance that the lever drives. The wheel and the pallets share the push between them, the locking faces lean so that the wheel itself holds the lever still, and for most of its swing the balance touches nothing. The pallets are computed from the wheel, the lift, the lock, the drop and the draw, and the fork from the balance's own angle of lift. It is drawn about ten times the size of a watch's. No unit has been built from it and nothing is claimed about how well it keeps time.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "El escape de casi todos los relojes mecánicos de pulsera: una rueda con dientes en forma de palo, un áncora con dos paletas y el platillo del volante que el áncora empuja. La rueda y las paletas se reparten el impulso, las caras de reposo están inclinadas para que la propia rueda sujete el áncora, y durante casi todo su giro el volante no toca nada. Las paletas se calculan a partir de la rueda, el levante, el reposo, la caída y el tiro, y la horquilla a partir del ángulo de levante del volante. Está dibujado unas diez veces más grande que el de un reloj de pulsera. No se ha construido ninguna unidad con él y no se afirma nada sobre su exactitud.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/lever-escapement.webp",
+    "tags": [
+      "lever-escapement",
+      "swiss-lever",
+      "escapement",
+      "pallets",
+      "watch",
+      "horology",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "wheel",
+      "label": {
+        "en": "Escape wheel",
+        "es": "Rueda de escape"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "wheel"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    },
+    {
+      "id": "lever",
+      "label": {
+        "en": "Lever",
+        "es": "Áncora"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "lever"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    },
+    {
+      "id": "roller",
+      "label": {
+        "en": "Double roller",
+        "es": "Platillo doble"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "roller"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "wheel",
+      "label": {
+        "en": "Escape wheel",
+        "es": "Rueda de escape"
+      },
+      "render_mode": 0,
+      "color": "#c9a24a"
+    },
+    {
+      "id": "lever",
+      "label": {
+        "en": "Lever",
+        "es": "Áncora"
+      },
+      "render_mode": 1,
+      "color": "#b9bec6"
+    },
+    {
+      "id": "roller",
+      "label": {
+        "en": "Double roller",
+        "es": "Platillo doble"
+      },
+      "render_mode": 2,
+      "color": "#8fa7c4"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "wheel",
+      "label": {
+        "en": "Wheel",
+        "es": "Rueda"
+      }
+    },
+    {
+      "id": "act",
+      "label": {
+        "en": "How it acts",
+        "es": "Cómo actúa"
+      }
+    },
+    {
+      "id": "lever",
+      "label": {
+        "en": "Lever and roller",
+        "es": "Áncora y platillo"
+      }
+    },
+    {
+      "id": "body",
+      "label": {
+        "en": "Bodies",
+        "es": "Cuerpos"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "teeth",
+      "type": "slider",
+      "default": 15,
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "group": "wheel",
+      "label": {
+        "en": "Teeth",
+        "es": "Dientes"
+      },
+      "tooltip": {
+        "en": "Fifteen is the usual number in a watch",
+        "es": "Quince es el número usual en un reloj de pulsera"
+      },
+      "visible_in_modes": [
+        "wheel",
+        "lever"
+      ]
+    },
+    {
+      "id": "outer_dia",
+      "type": "slider",
+      "default": 80,
+      "min": 50,
+      "max": 160,
+      "step": 1,
+      "group": "wheel",
+      "label": {
+        "en": "Diameter",
+        "es": "Diámetro"
+      },
+      "tooltip": {
+        "en": "Across the locking corners of the teeth",
+        "es": "Entre las esquinas de reposo de los dientes"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "wheel",
+        "lever"
+      ]
+    },
+    {
+      "id": "tooth_width",
+      "type": "slider",
+      "default": 4.0,
+      "min": 2.5,
+      "max": 6,
+      "step": 0.1,
+      "group": "wheel",
+      "label": {
+        "en": "Tooth face",
+        "es": "Cara del diente"
+      },
+      "tooltip": {
+        "en": "Angle the end of a tooth takes up on the wheel",
+        "es": "Ángulo que ocupa la punta de un diente en la rueda"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "wheel",
+        "lever"
+      ]
+    },
+    {
+      "id": "tooth_height",
+      "type": "slider",
+      "default": 11,
+      "min": 5,
+      "max": 24,
+      "step": 0.5,
+      "group": "wheel",
+      "label": {
+        "en": "Tooth height",
+        "es": "Altura del diente"
+      },
+      "tooltip": {
+        "en": "From the rim to the locking corner",
+        "es": "Del aro a la esquina de reposo"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "wheel"
+      ]
+    },
+    {
+      "id": "rim_width",
+      "type": "slider",
+      "default": 4,
+      "min": 2,
+      "max": 10,
+      "step": 0.5,
+      "group": "wheel",
+      "label": {
+        "en": "Rim width",
+        "es": "Ancho del aro"
+      },
+      "tooltip": {
+        "en": "Thickness of the ring the teeth stand on",
+        "es": "Espesor del anillo que lleva los dientes"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "wheel"
+      ]
+    },
+    {
+      "id": "swing",
+      "type": "slider",
+      "default": 10,
+      "min": 8,
+      "max": 14,
+      "step": 0.5,
+      "group": "act",
+      "label": {
+        "en": "Lever swing",
+        "es": "Giro del áncora"
+      },
+      "tooltip": {
+        "en": "Whole angle the lever turns from one rest to the other",
+        "es": "Ángulo completo que gira el áncora de un reposo al otro"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "lever",
+        "roller"
+      ]
+    },
+    {
+      "id": "lock",
+      "type": "slider",
+      "default": 1.75,
+      "min": 1,
+      "max": 3,
+      "step": 0.25,
+      "group": "act",
+      "label": {
+        "en": "Lock",
+        "es": "Reposo"
+      },
+      "tooltip": {
+        "en": "Part of that swing in which the wheel is still held",
+        "es": "Parte de ese giro en que la rueda sigue detenida"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "lever"
+      ]
+    },
+    {
+      "id": "tooth_lift",
+      "type": "slider",
+      "default": 3.0,
+      "min": 1.5,
+      "max": 5,
+      "step": 0.25,
+      "group": "act",
+      "label": {
+        "en": "Lift on the tooth",
+        "es": "Levante en el diente"
+      },
+      "tooltip": {
+        "en": "Part of the push that the slope of the tooth gives; the pallet gives the rest",
+        "es": "Parte del impulso que da la pendiente del diente; la paleta da el resto"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "wheel",
+        "lever"
+      ]
+    },
+    {
+      "id": "drop",
+      "type": "slider",
+      "default": 1.5,
+      "min": 1,
+      "max": 3,
+      "step": 0.25,
+      "group": "act",
+      "label": {
+        "en": "Drop",
+        "es": "Caída"
+      },
+      "tooltip": {
+        "en": "Free turn of the wheel between one pallet and the other",
+        "es": "Giro libre de la rueda entre una paleta y la otra"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "lever"
+      ]
+    },
+    {
+      "id": "draw",
+      "type": "slider",
+      "default": 13,
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "group": "act",
+      "label": {
+        "en": "Draw",
+        "es": "Tiro"
+      },
+      "tooltip": {
+        "en": "Lean of the locking faces, which pulls the pallets toward the wheel",
+        "es": "Inclinación de las caras de reposo, que jala las paletas hacia la rueda"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "lever"
+      ]
+    },
+    {
+      "id": "balance_lift",
+      "type": "slider",
+      "default": 52,
+      "min": 38,
+      "max": 60,
+      "step": 1,
+      "group": "act",
+      "label": {
+        "en": "Balance lift",
+        "es": "Levante del volante"
+      },
+      "tooltip": {
+        "en": "Angle of the balance while the pin is in the fork",
+        "es": "Ángulo del volante mientras la elipse está en la horquilla"
+      },
+      "unit": "deg",
+      "visible_in_modes": [
+        "lever",
+        "roller"
+      ]
+    },
+    {
+      "id": "stone_length",
+      "type": "slider",
+      "default": 14,
+      "min": 8,
+      "max": 28,
+      "step": 0.5,
+      "group": "lever",
+      "label": {
+        "en": "Pallet length",
+        "es": "Largo de las paletas"
+      },
+      "tooltip": {
+        "en": "From the push face back into the lever",
+        "es": "De la cara de impulso hacia el áncora"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "lever"
+      ]
+    },
+    {
+      "id": "fork_length",
+      "type": "slider",
+      "default": 56,
+      "min": 36,
+      "max": 120,
+      "step": 1,
+      "group": "lever",
+      "label": {
+        "en": "Fork length",
+        "es": "Largo de la horquilla"
+      },
+      "tooltip": {
+        "en": "From the lever's arbor to the pin as it enters",
+        "es": "Del eje del áncora a la elipse cuando entra"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "lever",
+        "roller"
+      ]
+    },
+    {
+      "id": "arm_width",
+      "type": "slider",
+      "default": 6,
+      "min": 3,
+      "max": 14,
+      "step": 0.5,
+      "group": "lever",
+      "label": {
+        "en": "Arm width",
+        "es": "Ancho de los brazos"
+      },
+      "tooltip": {
+        "en": "Of the two arms that carry the pallets",
+        "es": "De los dos brazos que llevan las paletas"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "lever"
+      ]
+    },
+    {
+      "id": "pin_dia",
+      "type": "slider",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "step": 0.2,
+      "group": "lever",
+      "label": {
+        "en": "Impulse pin",
+        "es": "Elipse"
+      },
+      "tooltip": {
+        "en": "Diameter of the pin before its flat is cut",
+        "es": "Diámetro de la elipse antes de cortarle la cara plana"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "lever",
+        "roller"
+      ]
+    },
+    {
+      "id": "play",
+      "type": "slider",
+      "default": 0.4,
+      "min": 0.2,
+      "max": 0.8,
+      "step": 0.05,
+      "group": "lever",
+      "label": {
+        "en": "Clearance",
+        "es": "Holgura"
+      },
+      "tooltip": {
+        "en": "Between parts that must pass without touching",
+        "es": "Entre piezas que deben pasar sin tocarse"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "lever",
+        "roller"
+      ]
+    },
+    {
+      "id": "hub_dia",
+      "type": "slider",
+      "default": 8,
+      "min": 4,
+      "max": 24,
+      "step": 0.5,
+      "group": "body",
+      "label": {
+        "en": "Hub diameter",
+        "es": "Diámetro del cubo"
+      },
+      "tooltip": {
+        "en": "Of the wheel and of the lever",
+        "es": "De la rueda y del áncora"
+      },
+      "unit": "mm",
+      "visible_in_modes": [
+        "wheel",
+        "lever"
+      ]
+    },
+    {
+      "id": "bore",
+      "type": "slider",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "group": "body",
+      "label": {
+        "en": "Bore",
+        "es": "Barreno"
+      },
+      "tooltip": {
+        "en": "Hole for each arbor",
+        "es": "Orificio para cada eje"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "thickness",
+      "type": "slider",
+      "default": 3,
+      "min": 1.5,
+      "max": 8,
+      "step": 0.1,
+      "group": "body",
+      "label": {
+        "en": "Thickness",
+        "es": "Espesor"
+      },
+      "tooltip": {
+        "en": "Of the wheel, the lever and the roller table",
+        "es": "De la rueda, del áncora y de la mesa del platillo"
+      },
+      "unit": "mm"
+    }
+  ],
+  "presets": [
+    {
+      "id": "watch-15",
+      "mode": "wheel",
+      "label": {
+        "en": "Watch, 15 teeth, ten times",
+        "es": "Reloj de pulsera, 15 dientes, diez veces"
+      },
+      "values": {
+        "teeth": 15,
+        "outer_dia": 50,
+        "tooth_height": 7,
+        "rim_width": 2.5,
+        "hub_dia": 5,
+        "bore": 2,
+        "arm_width": 4,
+        "stone_length": 10,
+        "fork_length": 36,
+        "pin_dia": 2.6,
+        "play": 0.3
+      }
+    },
+    {
+      "id": "clock-15",
+      "mode": "lever",
+      "label": {
+        "en": "Large carriage-clock size",
+        "es": "Tamaño grande, de reloj de carruaje"
+      },
+      "values": {
+        "outer_dia": 120,
+        "tooth_height": 16,
+        "stone_length": 21,
+        "arm_width": 9,
+        "hub_dia": 13,
+        "bore": 5,
+        "fork_length": 84,
+        "pin_dia": 6
+      }
+    },
+    {
+      "id": "wide-lift",
+      "mode": "roller",
+      "label": {
+        "en": "Low lift at the balance",
+        "es": "Poco levante en el volante"
+      },
+      "values": {
+        "balance_lift": 44
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "expression": "180 / teeth - tooth_width - drop >= 4.0",
+      "message": {
+        "en": "The pallets would be too thin: use a narrower tooth or less drop",
+        "es": "Las paletas quedarían muy delgadas: usa un diente más angosto o menos caída"
+      },
+      "severity": "error",
+      "applies_to": [
+        "teeth",
+        "tooth_width",
+        "drop"
+      ]
+    },
+    {
+      "expression": "180 / teeth - tooth_width - drop <= 9.5",
+      "message": {
+        "en": "The pallets would be too wide for the space between the teeth: use a wider tooth or more drop",
+        "es": "Las paletas quedarían muy anchas para el espacio entre dientes: usa un diente más ancho o más caída"
+      },
+      "severity": "error",
+      "applies_to": [
+        "teeth",
+        "tooth_width",
+        "drop"
+      ]
+    },
+    {
+      "expression": "drop >= 0.4 + lock * (0.15 + 0.0177 * draw * (7.85 / teeth + 161 / (teeth * teeth * teeth)))",
+      "message": {
+        "en": "Too little drop for this lock and draw: a pallet would come down on the tooth that has just left",
+        "es": "Muy poca caída para este reposo y este tiro: una paleta bajaría sobre el diente que acaba de salir"
+      },
+      "severity": "error",
+      "applies_to": [
+        "drop",
+        "lock",
+        "draw",
+        "teeth"
+      ]
+    },
+    {
+      "expression": "tooth_height >= 0.10 * outer_dia",
+      "message": {
+        "en": "The teeth are too short for the pallets to come down between them",
+        "es": "Los dientes son muy cortos para que las paletas bajen entre ellos"
+      },
+      "severity": "error",
+      "applies_to": [
+        "tooth_height",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "tooth_height <= 0.20 * outer_dia",
+      "message": {
+        "en": "The teeth are too long: they would run into each other at the rim",
+        "es": "Los dientes son muy largos: se encontrarían en el aro"
+      },
+      "severity": "error",
+      "applies_to": [
+        "tooth_height",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "outer_dia / 2 - tooth_height - rim_width >= hub_dia / 2 + 4",
+      "message": {
+        "en": "The rim runs into the hub",
+        "es": "El aro llega al cubo"
+      },
+      "severity": "error",
+      "applies_to": [
+        "outer_dia",
+        "tooth_height",
+        "rim_width",
+        "hub_dia"
+      ]
+    },
+    {
+      "expression": "bore + 2.4 <= hub_dia",
+      "message": {
+        "en": "The hub is too thin around the bore",
+        "es": "El cubo queda muy delgado alrededor del barreno"
+      },
+      "severity": "error",
+      "applies_to": [
+        "bore",
+        "hub_dia"
+      ]
+    },
+    {
+      "expression": "hub_dia + 0.8 <= outer_dia * (30.8 / (teeth * teeth) + 790 / (teeth * teeth * teeth * teeth) - 0.01745 * tooth_lift * (7.85 / teeth + 161 / (teeth * teeth * teeth)))",
+      "message": {
+        "en": "The lever's hub would touch the wheel: use a smaller hub, a larger wheel or fewer teeth",
+        "es": "El cubo del áncora tocaría la rueda: usa un cubo menor, una rueda mayor o menos dientes"
+      },
+      "severity": "error",
+      "applies_to": [
+        "hub_dia",
+        "outer_dia",
+        "teeth",
+        "tooth_lift"
+      ]
+    },
+    {
+      "expression": "arm_width <= hub_dia",
+      "message": {
+        "en": "The arms are wider than the hub",
+        "es": "Los brazos son más anchos que el cubo"
+      },
+      "severity": "error",
+      "applies_to": [
+        "arm_width",
+        "hub_dia"
+      ]
+    },
+    {
+      "expression": "tooth_lift + lock <= swing - 2",
+      "message": {
+        "en": "The tooth and the lock leave no push for the pallet",
+        "es": "El diente y el reposo no dejan impulso para la paleta"
+      },
+      "severity": "error",
+      "applies_to": [
+        "tooth_lift",
+        "lock",
+        "swing"
+      ]
+    },
+    {
+      "expression": "stone_length >= 0.6 * arm_width + 0.0062 * swing * outer_dia + 0.01 * outer_dia + 2",
+      "message": {
+        "en": "The pallets are too short for these arms",
+        "es": "Las paletas son muy cortas para estos brazos"
+      },
+      "severity": "error",
+      "applies_to": [
+        "stone_length",
+        "arm_width",
+        "swing",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "stone_length <= 0.3 * outer_dia",
+      "message": {
+        "en": "The pallets are too long for this wheel",
+        "es": "Las paletas son muy largas para esta rueda"
+      },
+      "severity": "error",
+      "applies_to": [
+        "stone_length",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "arm_width >= 0.04 * outer_dia",
+      "message": {
+        "en": "The arms are too thin for this wheel",
+        "es": "Los brazos son muy delgados para esta rueda"
+      },
+      "severity": "error",
+      "applies_to": [
+        "arm_width",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "fork_length >= 0.6 * outer_dia",
+      "message": {
+        "en": "The fork is too short for this wheel",
+        "es": "La horquilla es muy corta para esta rueda"
+      },
+      "severity": "error",
+      "applies_to": [
+        "fork_length",
+        "outer_dia"
+      ]
+    },
+    {
+      "expression": "pin_dia >= 0.055 * fork_length && pin_dia <= 0.085 * fork_length",
+      "message": {
+        "en": "The impulse pin does not suit this fork: keep it between 5.5 % and 8.5 % of the fork's length",
+        "es": "La elipse no corresponde a esta horquilla: mantenla entre 5.5 % y 8.5 % de su largo"
+      },
+      "severity": "error",
+      "applies_to": [
+        "pin_dia",
+        "fork_length"
+      ]
+    },
+    {
+      "expression": "play <= 0.12 * pin_dia",
+      "message": {
+        "en": "Too much clearance for this pin",
+        "es": "Demasiada holgura para esta elipse"
+      },
+      "severity": "error",
+      "applies_to": [
+        "play",
+        "pin_dia"
+      ]
+    },
+    {
+      "expression": "bore + 2.4 <= 0.15 * fork_length",
+      "message": {
+        "en": "The bore is too large for the roller",
+        "es": "El barreno es muy grande para el platillo"
+      },
+      "severity": "error",
+      "applies_to": [
+        "bore",
+        "fork_length"
+      ]
+    },
+    {
+      "expression": "swing * 5.6 >= balance_lift",
+      "message": {
+        "en": "The lever turns too little for so much lift at the balance",
+        "es": "El áncora gira muy poco para tanto levante del volante"
+      },
+      "severity": "error",
+      "applies_to": [
+        "swing",
+        "balance_lift"
+      ]
+    },
+    {
+      "expression": "swing * 4 <= balance_lift",
+      "message": {
+        "en": "The lever turns too much for so little lift at the balance",
+        "es": "El áncora gira demasiado para tan poco levante del volante"
+      },
+      "severity": "error",
+      "applies_to": [
+        "swing",
+        "balance_lift"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        66.0,
+        -77.0,
+        77.0
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        0,
+        0,
+        143.0
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "cdg_interfaces": [
+      {
+        "id": "tooth_corners",
+        "label": {
+          "en": "Locking corners",
+          "es": "Esquinas de reposo"
+        },
+        "geometry_type": "spline",
+        "standard": "internal",
+        "parameters": [
+          "teeth",
+          "outer_dia",
+          "tooth_width"
+        ]
+      },
+      {
+        "id": "impulse_pin",
+        "label": {
+          "en": "Impulse pin",
+          "es": "Elipse"
+        },
+        "geometry_type": "boss",
+        "standard": "internal",
+        "parameters": [
+          "pin_dia",
+          "fork_length",
+          "balance_lift"
+        ]
+      },
+      {
+        "id": "arbor_bore",
+        "label": {
+          "en": "Arbor bore",
+          "es": "Barreno del eje"
+        },
+        "geometry_type": "socket",
+        "standard": "internal",
+        "parameters": [
+          "bore"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "This is the part that makes a mechanical watch tick, and it is almost too small to see. At a size the hand can turn, a school or an apprentice can follow lock, impulse and drop one at a time.",
+      "es": "Es la parte que hace el tictac de un reloj mecánico, y casi no se alcanza a ver. A un tamaño que la mano puede girar, una escuela o quien aprende puede seguir el reposo, el impulso y la caída uno por uno."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
