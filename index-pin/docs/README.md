@@ -66,6 +66,39 @@ the shoulder is the collar, the chamber 1 mm larger than the shoulder and deep
 enough for 2 mm of travel to spare, the flats leave 2.5 mm of wall, and the body
 is 3 mm taller than the chamber. Set any of them to use what is at hand.
 
+### A rest position
+
+Turn on `rest` and the plunger can be parked with the pin back, so that both hands
+are free while something is moved. Two **dowels** stand down from the underside of
+the knob. With the pin home they sit in two blind holes in the top of the body.
+Pull the knob until they are out, turn it a quarter, and let go: they stand on the
+body's top, and the pin's tip stays 1 mm inside the end of the thread. Turn it back
+and the spring sends the pin home.
+
+- **The dowels are bought**, `rest_pin_d` in diameter, and pressed into the knob. Their
+  length is `rest_pin_d + stem_l + engage_l + 1`: from the bottom of the press hole down
+  to 0.5 mm above the bottom of the body's hole with the pin home. The preset takes two
+  4 × 24 mm dowels. The press hole is drawn at `rest_pin_d` and is as deep as that;
+  ream it for the press fit, and add retaining compound for a long dowel.
+- **The holes in the body** are `rest_pin_d` + 0.4 mm wide and `engage_l` + 1.5 mm deep.
+  They stand at `rest_r` from the axis, on two opposite corners of the hexagon, where
+  the wall is thickest; with two flats, midway between the flats. `rest_r` 0 puts them
+  midway between the chamber and the outside of the body there.
+- **The body grows** to make room, if its size is left at 0: across the flats it is at
+  least the chamber + 2 × `rest_pin_d` + 5.6 mm. If `rest_r` is given, it is also at
+  least 2 × `rest_r` + `rest_pin_d` + 2.8 mm.
+- **The knob gets a disc** below the waist, `rest_pin_d` + 2 mm thick, and is that much
+  taller. The disc's radius is `rest_r` + `rest_pin_d` / 2 + 2 mm, or 1 mm more than
+  the waist if that is larger.
+- **The cap must leave the ring clear** on which the dowels stand: put it inside the
+  chamber, or make it no wider than the chamber + 2 mm.
+- **Line the knob up** when it is screwed on. The stem does not reach the bottom of its
+  hole in the knob, so turn the knob until the dowels drop into the body, and let thread
+  locker hold it there.
+
+The dowels hold only the spring. They are not a lock: a knock can turn the knob, so
+do not rely on the rest position where a pin that drops would hurt someone.
+
 ## Parameters
 
 | Parameter | Range | Meaning |
@@ -92,6 +125,7 @@ The plunger uses `pin_d`, `fit`, `engage_l`, `tip_chamfer`, `collar_d`, `collar_
 | `shoulder_d` | 0–46 mm | The shoulder on the pin, if it is not to be the collar's diameter |
 | `spring_solid` | 3–40 mm | Height of the spring pressed solid |
 | `stem_d`, `stem_l` | 5–16 mm, 1–30 mm | The stem, and how much of it shows between body and knob: room for the cap |
+| `rest`, `rest_pin_d`, `rest_r` | on / off, 2–8 mm, 0–33 mm | The rest position: its two dowels, and their distance from the axis |
 
 ## Constraints
 
@@ -108,6 +142,11 @@ The plunger uses `pin_d`, `fit`, `engage_l`, `tip_chamfer`, `collar_d`, `collar_
   spring, is at least 1 mm longer than `engage_l`.
 - The shoulder has 0.2 mm all round in the chamber, and carries the spring on a
   ring at least 1 mm wide.
+
+- With the rest position, the dowels' holes keep 1.2 mm of wall to the chamber and to the
+  outside of the body, the dowels stand on the body with their centre at least 0.5 mm
+  inside the flats, the travel takes them at least 0.5 mm clear of their holes, and the
+  knob is no smaller than the disc.
 
 ## Making it
 
