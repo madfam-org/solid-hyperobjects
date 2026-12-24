@@ -1,0 +1,67 @@
+# Escapement pallets
+
+The part of an escapement that stops the escape wheel and lets it go. This is the anchor of a **dead-beat** escapement, for `escape-wheel`: two pallets on one arbor, rocked by the pendulum.
+
+**Unmeasured.** No unit has been built from this cartridge. Nothing here is a claim about how well it keeps time.
+
+The frame: millimetres, the origin on the pallet arbor's axis on the lower face, +z toward the viewer. The wheel's axis is on −y, at `(outer_dia / 2) / cos(half the embraced angle)`; at the defaults that is 56.569 mm. Seen from +z the wheel turns **clockwise** and the entry pallet is on −x. The anchor is drawn at the middle of its swing.
+
+## Parameters
+
+| Parameter | Default | Range | Meaning |
+| --- | ---: | --- | --- |
+| `teeth` | 30 | 24–60 | Wheel teeth: tooth count of the escape wheel |
+| `outer_dia` | 80 | 40–160 mm | Wheel diameter: across the tips of the wheel's teeth |
+| `span` | 7 | 4–15 | Teeth embraced: the pallets embrace this many teeth and a half |
+| `impulse` | 2 | 1–4° | Impulse: angle the anchor turns while a tooth pushes it |
+| `lock` | 0.75 | 0.25–1.5° | Lock: how far past the corner a tooth lands, as an angle of the anchor |
+| `drop` | 1.5 | 1–3° | Drop: angle the wheel turns free between two pallets |
+| `nib_length` | 16 | 10–24° | Pallet length: length of the locking arcs, as an angle about the arbor |
+| `arm_width` | 7 | 2.5–14 mm | Arm width: width of the arms |
+| `hub_dia` | 16 | 5–40 mm | Hub diameter: the disc around the arbor |
+| `bore` | 3 | 1–12 mm | Bore: hole for the pallet arbor |
+| `thickness` | 4 | 1–10 mm | Thickness: a little more than the wheel's |
+
+`teeth` and `outer_dia` must be the wheel's own.
+
+## How the faces are computed
+
+1. The pallets embrace `span` teeth and a half. The arbor sits where the tangents to the tooth circle meet, so a tooth pushes each pallet square to its arm.
+2. Each pallet is as wide as half a tooth space, less the drop.
+3. The **locking faces** are arcs about the arbor. While a tooth rests on one, the anchor can swing on and the wheel does not move. That is the "dead" in dead beat; in the older recoil anchor the wheel is pushed back.
+4. The **impulse face** joins the two corners of a pallet. Each corner is put exactly where a tooth's tip is when the anchor begins and ends its impulse, so the push lasts `impulse` degrees, and the next tooth lands `lock` degrees past the corner of the other pallet.
+
+## Reproduction
+
+```sh
+y4d-spec check ./escapement-pallets --render --require-openscad --parity --openscad-path libs --openscad-path .
+```
+
+## En español
+
+La parte del escape que detiene la rueda y la deja ir. Es el áncora de un escape **de reposo**, para `escape-wheel`: dos paletas en un mismo eje, que el péndulo balancea.
+
+**Sin medir.** No se ha construido ninguna unidad con este cartucho. Nada aquí afirma su exactitud.
+
+El marco: milímetros, con el origen en el eje del áncora sobre la cara inferior y +z hacia quien mira. El eje de la rueda está en −y, a `(outer_dia / 2) / cos(mitad del ángulo abrazado)`. Vista desde +z, la rueda gira **en el sentido de las agujas del reloj** y la paleta de entrada está en −x. El áncora se dibuja a la mitad de su recorrido.
+
+| Parámetro | Valor | Rango | Significado |
+| --- | ---: | --- | --- |
+| `teeth` | 30 | 24–60 | Dientes de la rueda: número de dientes de la rueda de escape |
+| `outer_dia` | 80 | 40–160 mm | Diámetro de la rueda: entre las puntas de los dientes de la rueda |
+| `span` | 7 | 4–15 | Dientes abrazados: las paletas abrazan este número de dientes y medio |
+| `impulse` | 2 | 1–4° | Impulso: ángulo que gira el áncora mientras un diente la empuja |
+| `lock` | 0.75 | 0.25–1.5° | Reposo: cuánto más allá de la esquina cae un diente, como ángulo del áncora |
+| `drop` | 1.5 | 1–3° | Caída: ángulo que la rueda gira libre entre dos paletas |
+| `nib_length` | 16 | 10–24° | Largo de las paletas: largo de los arcos de reposo, como ángulo alrededor del eje |
+| `arm_width` | 7 | 2.5–14 mm | Ancho de los brazos: ancho de los brazos |
+| `hub_dia` | 16 | 5–40 mm | Diámetro del cubo: el disco alrededor del eje |
+| `bore` | 3 | 1–12 mm | Barreno: orificio para el eje del áncora |
+| `thickness` | 4 | 1–10 mm | Espesor: un poco más que el de la rueda |
+
+`teeth` y `outer_dia` deben ser los de la rueda.
+
+1. Las paletas abrazan `span` dientes y medio. El eje va donde se cruzan las tangentes al círculo de los dientes, así cada diente empuja a escuadra con el brazo.
+2. Cada paleta mide medio paso de diente, menos la caída.
+3. Las **caras de reposo** son arcos alrededor del eje: mientras un diente descansa en una, el áncora sigue y la rueda no se mueve. En el áncora de retroceso, más antigua, la rueda es empujada hacia atrás.
+4. La **cara de impulso** une las dos esquinas de la paleta. Cada esquina queda justo donde está la punta del diente cuando el impulso empieza y termina.
