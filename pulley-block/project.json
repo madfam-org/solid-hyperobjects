@@ -349,19 +349,20 @@
       "default": 0.0,
       "min": 0.0,
       "max": 45.0,
-      "step": 5.0,
+      "step": 1.0,
       "group": "guard",
       "modes": [
         "block",
-        "block_fixed"
+        "block_fixed",
+        "block_corner"
       ],
       "label": {
         "en": "Leg Flare, +Y Side (°)",
         "es": "Apertura del Ramal, Lado +Y (°)"
       },
       "tooltip": {
-        "en": "How far the cable leg on the +Y side leans outward from parallel; the mouth opens by this angle on that side. 0 is a half-turn wrap",
-        "es": "Cuánto se abre hacia afuera el ramal del lado +Y respecto al paralelo; la boca se abre ese ángulo de ese lado. 0 es una vuelta de media circunferencia"
+        "en": "How far the cable leg on the +Y side leans outward from parallel; the mouth opens by this angle on that side. 0 is a half-turn wrap. On the corner block it is the leg toward +Z, which leans over to +Y",
+        "es": "Cuánto se abre hacia afuera el ramal del lado +Y respecto al paralelo; la boca se abre ese ángulo de ese lado. 0 es una vuelta de media circunferencia. En la garrucha de esquina es el ramal hacia +Z, que se inclina hacia +Y"
       }
     },
     {
@@ -370,19 +371,20 @@
       "default": 0.0,
       "min": 0.0,
       "max": 45.0,
-      "step": 5.0,
+      "step": 1.0,
       "group": "guard",
       "modes": [
         "block",
-        "block_fixed"
+        "block_fixed",
+        "block_corner"
       ],
       "label": {
         "en": "Leg Flare, −Y Side (°)",
         "es": "Apertura del Ramal, Lado −Y (°)"
       },
       "tooltip": {
-        "en": "How far the cable leg on the −Y side leans outward from parallel; the mouth opens by this angle on that side. 0 is a half-turn wrap",
-        "es": "Cuánto se abre hacia afuera el ramal del lado −Y respecto al paralelo; la boca se abre ese ángulo de ese lado. 0 es una vuelta de media circunferencia"
+        "en": "How far the cable leg on the −Y side leans outward from parallel; the mouth opens by this angle on that side. 0 is a half-turn wrap. On the corner block it is the leg toward −Y, which leans down toward −Z",
+        "es": "Cuánto se abre hacia afuera el ramal del lado −Y respecto al paralelo; la boca se abre ese ángulo de ese lado. 0 es una vuelta de media circunferencia. En la garrucha de esquina es el ramal hacia −Y, que se inclina hacia −Z"
       }
     },
     {
@@ -1024,6 +1026,32 @@
         "foot_pb": 40.0,
         "foot_shift": 0.0
       }
+    },
+    {
+      "id": "corner_90_rim_flared",
+      "mode": "block_corner",
+      "label": {
+        "en": "Corner · 90 mm sheave · foot under the rim · legs free to swing 15° and 20°",
+        "es": "Esquina · roldana de 90 mm · pie bajo el borde · ramales libres de oscilar 15° y 20°"
+      },
+      "values": {
+        "sheave_d": 90.0,
+        "sheave_w": 16.0,
+        "axle_d": 8.0,
+        "pitch_d": 80.0,
+        "rim_gap": 4.0,
+        "side_gap": 1.5,
+        "wall": 4.0,
+        "foot": "rim",
+        "foot_h": 80.0,
+        "foot_t": 8.0,
+        "foot_bolt_d": 6.5,
+        "foot_pa": 40.0,
+        "foot_pb": 40.0,
+        "foot_shift": 20.0,
+        "flare_a": 15.0,
+        "flare_b": 20.0
+      }
     }
   ],
   "constraints": [
@@ -1177,6 +1205,14 @@
       "message": {
         "en": "A plate thinner than half the bolt diameter gives the bolt head little to bear on",
         "es": "Una placa más delgada que la mitad del diámetro del tornillo da poco apoyo a su cabeza"
+      }
+    },
+    {
+      "expression": "flare_b == 0 || foot_h == 0 || foot_h - foot_t < (sheave_d / 2 + rim_gap + wall) + 2 || foot_h - foot_t - 2 >= (sheave_d + rim_gap) / 2 * (1 + 0.000205 * flare_b * flare_b) + (foot_pb / 2 + foot_bolt_d - foot_shift) * flare_b / 45",
+      "severity": "warning",
+      "message": {
+        "en": "On a corner block with its foot under the rim, the leg toward −Y leans into the foot plate: raise the foot height, set it to 0, or move the foot toward +Y",
+        "es": "En una garrucha de esquina con el pie bajo el borde, el ramal hacia −Y se inclina hasta la placa de pie: aumenta la altura del pie, ponla en 0 o mueve el pie hacia +Y"
       }
     }
   ],
@@ -1439,7 +1475,9 @@
           "rim_gap",
           "side_gap",
           "axle_d",
-          "pitch_d"
+          "pitch_d",
+          "flare_a",
+          "flare_b"
         ],
         "frame": {
           "part": "block_corner",
@@ -1484,7 +1522,8 @@
           "foot_bolt_d",
           "foot_pa",
           "foot_pb",
-          "foot_shift"
+          "foot_shift",
+          "flare_b"
         ],
         "let": {
           "rim": {
@@ -1494,7 +1533,10 @@
               "cheek": 0
             }
           },
-          "h": "iif(foot_h > 0, foot_h, iif(rim, sheave_d / 2 + rim_gap, sheave_w / 2 + side_gap) + wall + foot_t + 2 * foot_bolt_d)"
+          "out_r": "sheave_d / 2 + rim_gap + wall",
+          "edge": "foot_shift - max(foot_pb / 2 + foot_bolt_d, 0.35 * out_r + 1.07)",
+          "lane": "((sheave_d + rim_gap) / 2 - edge * sin(flare_b)) / cos(flare_b)",
+          "h": "iif(foot_h > 0, foot_h, iif(rim, max(out_r, lane), sheave_w / 2 + side_gap + wall) + foot_t + 2 * foot_bolt_d)"
         },
         "frame": {
           "part": "block_corner",
