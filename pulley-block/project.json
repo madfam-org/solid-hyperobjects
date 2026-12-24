@@ -661,8 +661,8 @@
     {
       "id": "foot_h",
       "type": "slider",
-      "default": 70.0,
-      "min": 20.0,
+      "default": 0.0,
+      "min": 0.0,
       "max": 110.0,
       "step": 0.1,
       "group": "foot",
@@ -674,8 +674,8 @@
         "es": "Altura del Pie (mm)"
       },
       "tooltip": {
-        "en": "Distance from the axle (rim) or from the middle of the block (cheek) to the underside of the foot plate",
-        "es": "Distancia del eje (borde) o del centro de la garrucha (cacha) a la cara inferior de la placa de pie"
+        "en": "Distance from the axle (rim) or from the middle of the block (cheek) to the underside of the foot plate. 0 leaves two hole diameters between the plate and the block",
+        "es": "Distancia del eje (borde) o del centro de la garrucha (cacha) a la cara inferior de la placa de pie. 0 deja dos diámetros de barreno entre la placa y la garrucha"
       }
     },
     {
@@ -945,7 +945,7 @@
         "side_gap": 1.5,
         "wall": 4.0,
         "foot": "rim",
-        "foot_h": 70.0,
+        "foot_h": 0.0,
         "foot_t": 6.0,
         "foot_bolt_d": 5.5,
         "foot_pa": 0.0,
@@ -1124,7 +1124,7 @@
       }
     },
     {
-      "expression": "foot_h - foot_t >= sheave_w / 2 + side_gap + wall + 4 || foot_h - foot_t >= sheave_d / 2 + rim_gap + wall + 2",
+      "expression": "foot_h == 0 || foot_h - foot_t >= sheave_w / 2 + side_gap + wall + 4 || foot_h - foot_t >= sheave_d / 2 + rim_gap + wall + 2",
       "severity": "error",
       "message": {
         "en": "The foot plate must sit clear of the block: raise the foot height, or set it to 0",
@@ -1493,14 +1493,15 @@
               "rim": 1,
               "cheek": 0
             }
-          }
+          },
+          "h": "iif(foot_h > 0, foot_h, iif(rim, sheave_d / 2 + rim_gap, sheave_w / 2 + side_gap) + wall + foot_t + 2 * foot_bolt_d)"
         },
         "frame": {
           "part": "block_corner",
           "origin": [
-            "(rim - 1) * foot_h",
+            "(rim - 1) * h",
             "foot_shift",
-            "-rim * foot_h"
+            "-rim * h"
           ],
           "normal": [
             "rim - 1",
