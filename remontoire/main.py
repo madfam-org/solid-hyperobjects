@@ -253,12 +253,12 @@ def stop_fork():
 
 def spring_wheel():
     z = thickness + 1.0
-    rim = spring_dia - 2.0 * max(1.6, 0.07 * spring_dia)
-    hub = bore + 0.16 * spring_dia
-    body = disc(spring_dia, thickness, z).cut(crossings(hub, rim, 3, max(1.4, 0.09 * spring_dia), thickness + 2.0, z - 1.0))
-    post = max(2.4, 0.09 * spring_dia)
-    body = body.union(disc(post, 2.2 * thickness, z, (rim + spring_dia) / 4.0 - 0.1 * post, 0.0))
-    slot = cq.Workplane("XY").rect(0.3 * post, 2.0 * post).extrude(1.2 * thickness + 1.0).translate(((rim + spring_dia) / 4.0 - 0.1 * post, 0, z + 1.2 * thickness))
+    edge, wide = spring_dia / 2.0, max(1.8, 0.05 * spring_dia)
+    body = disc(spring_dia, thickness, z)
+    body = cut_all(body, crossings(bore / 2.0 + 0.08 * spring_dia, edge - wide, 3, max(1.4, 0.09 * spring_dia), thickness + 2.0, z - 1.0))
+    post = 0.8 * wide
+    body = body.union(disc(post, 2.2 * thickness, z, edge - wide / 2.0, 0.0))
+    slot = cq.Workplane("XY").rect(0.3 * post, 2.0 * post).extrude(1.2 * thickness + 1.0).translate((edge - wide / 2.0, 0, z + 1.2 * thickness))
     return drill(body.cut(slot), bore + 0.3)
 
 
