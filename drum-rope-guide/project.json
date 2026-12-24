@@ -288,11 +288,32 @@
       }
     },
     {
+      "id": "joint_angle",
+      "type": "slider",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 360.0,
+      "step": 1.0,
+      "group": "ring",
+      "modes": [
+        "half_plain",
+        "half_slot"
+      ],
+      "label": {
+        "en": "Joint Angle (°)",
+        "es": "Ángulo de la Unión (°)"
+      },
+      "tooltip": {
+        "en": "Where the ring is split, from +X toward +Y; the slot half lies past it and the rod half before it. Turn it until the slot is 75 to 145° past the joint and the rod is on the other half",
+        "es": "Dónde se parte el anillo, de +X hacia +Y; la mitad de la ranura queda después y la de la varilla antes. Gíralo hasta que la ranura quede de 75 a 145° después de la unión y la varilla en la otra mitad"
+      }
+    },
+    {
       "id": "slot_angle",
       "type": "slider",
       "default": 110.0,
-      "min": 75.0,
-      "max": 145.0,
+      "min": 0.0,
+      "max": 360.0,
       "step": 1.0,
       "group": "slot",
       "modes": [
@@ -375,8 +396,8 @@
       "id": "rod_angle",
       "type": "slider",
       "default": 270.0,
-      "min": 225.0,
-      "max": 315.0,
+      "min": 0.0,
+      "max": 360.0,
       "step": 1.0,
       "group": "rod",
       "modes": [
@@ -531,6 +552,54 @@
         "rod_angle": 240.0,
         "joint_bolt_d": 3.4
       }
+    },
+    {
+      "id": "guide_80_turned_rod_half",
+      "mode": "half_plain",
+      "label": {
+        "en": "80 mm drum · 5 mm rope · rope out below, rod above it · rod half",
+        "es": "Tambor 80 mm · cuerda 5 mm · cuerda por abajo, varilla arriba · mitad de varilla"
+      },
+      "values": {
+        "drum_d": 80.0,
+        "cable_d": 5.0,
+        "groove_pitch": 5.5,
+        "groove_depth": 1.75,
+        "ring_w": 18.0,
+        "wall": 6.0,
+        "run_clr": 0.3,
+        "slot_angle": 255.0,
+        "exit_r": 3.0,
+        "rod_d": 10.0,
+        "rod_r": 66.0,
+        "rod_angle": 130.0,
+        "joint_angle": 175.0,
+        "joint_bolt_d": 4.5
+      }
+    },
+    {
+      "id": "guide_80_turned_slot_half",
+      "mode": "half_slot",
+      "label": {
+        "en": "80 mm drum · 5 mm rope · rope out below, rod above it · slot half",
+        "es": "Tambor 80 mm · cuerda 5 mm · cuerda por abajo, varilla arriba · mitad de ranura"
+      },
+      "values": {
+        "drum_d": 80.0,
+        "cable_d": 5.0,
+        "groove_pitch": 5.5,
+        "groove_depth": 1.75,
+        "ring_w": 18.0,
+        "wall": 6.0,
+        "run_clr": 0.3,
+        "slot_angle": 255.0,
+        "exit_r": 3.0,
+        "rod_d": 10.0,
+        "rod_r": 66.0,
+        "rod_angle": 130.0,
+        "joint_angle": 175.0,
+        "joint_bolt_d": 4.5
+      }
     }
   ],
   "constraints": [
@@ -607,11 +676,35 @@
       }
     },
     {
-      "expression": "(slot_angle - 36) * (slot_angle - 36) * (drum_d / 2 + cable_d + run_clr + wall) >= 7300 * (wall + cable_d + 2 * run_clr)",
+      "expression": "((slot_angle - joint_angle + 360) % 360) >= 75 && ((slot_angle - joint_angle + 360) % 360) <= 145",
       "severity": "error",
       "message": {
-        "en": "The exit slot would reach the joint on the +X side; use a larger exit angle or a thinner wall",
-        "es": "La ranura de salida llegaría a la unión del lado +X; usa un ángulo de salida mayor o una pared más delgada"
+        "en": "The rope must leave the drum 75 to 145° past the joint: turn the joint",
+        "es": "La cuerda debe dejar el tambor de 75 a 145° después de la unión: gira la unión"
+      }
+    },
+    {
+      "expression": "((rod_angle - joint_angle + 540) % 360) >= 20 && ((rod_angle - joint_angle + 540) % 360) <= 160",
+      "severity": "error",
+      "message": {
+        "en": "The rod must be on the half opposite the slot, at least 20° from the joint: turn the joint",
+        "es": "La varilla debe estar en la mitad opuesta a la ranura, al menos a 20° de la unión: gira la unión"
+      }
+    },
+    {
+      "expression": "(((slot_angle - joint_angle + 360) % 360) < 90 ? (drum_d / 2 + cable_d + run_clr + wall + 2 * joint_bolt_d + 2) * (90 - ((slot_angle - joint_angle + 360) % 360)) * 0.0175 : 0) + 2.2 * joint_bolt_d + 3 <= drum_d / 2",
+      "severity": "error",
+      "message": {
+        "en": "The rope would touch the joint lug as it leaves: use smaller joint bolts or a larger drum, or turn the joint back",
+        "es": "La cuerda tocaría la oreja de unión al salir: usa tornillos de unión más chicos o un tambor más grande, o regresa la unión"
+      }
+    },
+    {
+      "expression": "(((slot_angle - joint_angle + 360) % 360) - 36) * (((slot_angle - joint_angle + 360) % 360) - 36) * (drum_d / 2 + cable_d + run_clr + wall) >= 7300 * (wall + cable_d + 2 * run_clr)",
+      "severity": "error",
+      "message": {
+        "en": "The exit slot would reach the joint; turn the joint back or use a thinner wall",
+        "es": "La ranura de salida llegaría a la unión; regresa la unión o usa una pared más delgada"
       }
     },
     {
@@ -623,11 +716,11 @@
       }
     },
     {
-      "expression": "0.7 * rod_r >= rod_d / 2 + run_clr + 1.2 * joint_bolt_d + joint_bolt_d + 6",
+      "expression": "(drum_d / 2 + cable_d + run_clr + wall) * ((rod_angle - joint_angle + 540) % 360) * (180 - ((rod_angle - joint_angle + 540) % 360)) >= 9420 * (rod_d / 2 + run_clr + 2.2 * joint_bolt_d + 6)",
       "severity": "error",
       "message": {
-        "en": "The rod's ear must stay clear of the joint lugs and their bolts",
-        "es": "La oreja de la varilla debe librar las orejas de unión y sus tornillos"
+        "en": "The rod's ear must stay clear of the joint lugs and their bolts: turn the joint away from the rod",
+        "es": "La oreja de la varilla debe librar las orejas de unión y sus tornillos: aleja la unión de la varilla"
       }
     },
     {
@@ -787,7 +880,8 @@
         "parameters": [
           "joint_bolt_d",
           "ring_w",
-          "wall"
+          "wall",
+          "joint_angle"
         ],
         "frame": {
           "part": "half_plain",
@@ -797,8 +891,8 @@
             "ring_w / 2"
           ],
           "normal": [
-            0,
-            1,
+            "-sin(joint_angle)",
+            "cos(joint_angle)",
             0
           ],
           "x_axis": [
@@ -821,7 +915,8 @@
         "parameters": [
           "joint_bolt_d",
           "ring_w",
-          "wall"
+          "wall",
+          "joint_angle"
         ],
         "frame": {
           "part": "half_slot",
@@ -831,8 +926,8 @@
             "ring_w / 2"
           ],
           "normal": [
-            0,
-            -1,
+            "sin(joint_angle)",
+            "-cos(joint_angle)",
             0
           ],
           "x_axis": [

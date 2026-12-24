@@ -27,11 +27,17 @@ The ring is split in two, so it goes on a drum that already has its flanges.
 
 | Mode | Part | Description |
 | :--- | :--- | :--- |
-| **Half with Rod Ear** | `half_plain` | The half on the -y side, with the ear that slides along the rod. |
-| **Half with Exit Slot** | `half_slot` | The half on the +y side, with the slot the rope leaves through. |
+| **Half with Rod Ear** | `half_plain` | The half with the ear that slides along the rod. |
+| **Half with Exit Slot** | `half_slot` | The half with the slot the rope leaves through. |
 
 Give both halves the same numbers. They meet on two lugs, with one bolt and nut
 through each, and the rib runs on from one into the other.
+
+`joint_angle` says where the ring is split. At 0 the split is along x, the slot half
+is on the +y side and the rod half on the -y side. The slot has to be 75 to 145° past
+the joint, and the rod on the other half, clear of the lugs. Turn the joint until both
+hold; the rules say which one does not. At the defaults and at every preset a joint
+exists for any rod 70 to 245° past the slot. A rod nearer the slot than that has none.
 
 ## Fitting it to a drum
 
@@ -50,6 +56,10 @@ can therefore be wound down to 1.2 turns from the end of the groove on that side
 ring reaches `ring_w` less that height to the other side: keep it narrow where the
 drum is short, and keep the turns there as the dead turns every drum needs.
 
+**Angles** are all measured about the drum's axis from +x toward +y. On a winch whose
+shaft is drawn along x and stands over a base, put the ring's z along the shaft and its
+x along the frame's y: the angles then count from the frame's y up toward its z.
+
 **Where the rope leaves.** At the angle `slot_angle`, measured from +x toward +y, on
 the rope's centre radius `drum_d`/2 + `cable_d`/2, in the direction
 (sin `slot_angle`, -cos `slot_angle`). The slot opens from there round to where the
@@ -58,7 +68,7 @@ are rounded to `exit_r`.
 
 **The rod** has to pass outside the drum's flanges, and the ear and the lugs have to
 clear whatever stands beside the drum: the lugs reach `drum_d`/2 + `cable_d` +
-`run_clr` + `wall` + 2 × `joint_bolt_d` + 2 mm from the axis along x. If the drum is
+`run_clr` + `wall` + 2 × `joint_bolt_d` + 2 mm from the axis along the joint. If the drum is
 wound with its anchor at the lower flange, turn the ring over: a right-hand helix
 stays right-handed.
 
@@ -73,9 +83,10 @@ stays right-handed.
 | `wall` | 3–15 mm | Wall of the ring outside the wound rope |
 | `run_clr` | 0.1–1 mm | Gap on each side between the ring and the drum, the groove, the rope and the rod |
 | `joint_bolt_d` | 2.5–8.5 mm | Clearance hole of the two joint bolts |
-| `slot_angle` | 75–145° | Where on the drum the rope leaves |
+| `joint_angle` | 0–360° (default 0) | Where the ring is split; the slot half lies past it |
+| `slot_angle` | 0–360° | Where on the drum the rope leaves |
 | `exit_r` | 1–10 mm | Radius of the slot's outer edges |
-| `rod_d`, `rod_r`, `rod_angle` | 4–25 mm, 15–200 mm, 225–315° | The rod: diameter, distance from the drum's axis, and angle |
+| `rod_d`, `rod_r`, `rod_angle` | 4–25 mm, 15–200 mm, 0–360° | The rod: diameter, distance from the drum's axis, and angle |
 
 ## Constraints
 
@@ -85,13 +96,15 @@ stays right-handed.
   still fills the groove.
 - The ring is wide enough for one turn of rib, the slot and 2 mm of wall beside it,
   and at least 2 mm of ring stays below the slot.
-- The slot stays clear of both joints, and the ring is not so thick for its drum that
+- The slot is 75 to 145° past the joint and stays clear of both lugs, the leaving rope
+  clears the lug and its bolt head, and the ring is not so thick for its drum that
   the slot would cut more than 65° round it.
-- The bolts, the edge radius and the rod's ear keep clear of each other and of the
-  ring.
+- The rod is on the half opposite the slot, at least 20° from the joint, and the rod's
+  ear clears the lugs and their bolts.
+- The bolts and the edge radius suit the ring, and the rod passes outside it.
 - A drum under 8 rope diameters is flagged, as on `cable-spool` (warning).
 
-The configurator's rules have no trigonometry, so the two on angles are a little
+The configurator's rules have no trigonometry, so those on angles are a little
 stricter than the geometry needs.
 
 ## Making it
@@ -109,7 +122,7 @@ has to be considered by whoever builds and uses the machine.
 ## Interfaces
 
 - **Drum axis and groove** (`guide_face`, `slot_guide_face`): `drum_d`, `cable_d`, `groove_pitch`, `groove_depth`, `run_clr`.
-- **Joint** (`plain_joint`, `slot_joint`): `joint_bolt_d`, `ring_w`, `wall`.
+- **Joint** (`plain_joint`, `slot_joint`): `joint_bolt_d`, `ring_w`, `wall`, `joint_angle`.
 - **Rod** (`rod_bore`): `rod_d`, `rod_r`, `rod_angle`, `run_clr`.
 
 ## Mating frames (assemblies)
@@ -118,8 +131,9 @@ has to be considered by whoever builds and uses the machine.
   drum's axis, in the plane of the ring's lower face. Origin `(0, 0, 0)`, normal `-z`,
   `x_axis` `+x`. Symmetry 1. Polarity female.
 - **`plain_joint`** and **`slot_joint`**: on the drum's axis, in the plane where the
-  halves meet. Origin `(0, 0, ring_w/2)`; normal `+y` on `half_plain` and `-y` on
-  `half_slot`; `x_axis` `+z`. Symmetry 1. Polarity neutral. Mated to each other they
+  halves meet. Origin `(0, 0, ring_w/2)`; normal
+  `(-sin(joint_angle), cos(joint_angle), 0)` on `half_plain` and its opposite on
+  `half_slot` (`+y` and `-y` at 0); `x_axis` `+z`. Symmetry 1. Polarity neutral. Mated to each other they
   close the ring.
 - **`rod_bore`** (on `half_plain`): the bore for the rod, where it opens in the ear's
   upper face. Origin `(rod_r·cos(rod_angle), rod_r·sin(rod_angle), ring_w - 1)`,
