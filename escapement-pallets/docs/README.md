@@ -13,8 +13,8 @@ The frame: millimetres, the origin on the pallet arbor's axis on the lower face,
 | `teeth` | 30 | 24–60 | Wheel teeth: tooth count of the escape wheel |
 | `outer_dia` | 80 | 40–160 mm | Wheel diameter: across the tips of the wheel's teeth |
 | `span` | 7 | 4–15 | Teeth embraced: the pallets embrace this many teeth and a half |
-| `impulse` | 2 | 1–4° | Impulse: angle the anchor turns while a tooth pushes it |
-| `lock` | 0.75 | 0.25–1.5° | Lock: how far past the corner a tooth lands, as an angle of the anchor |
+| `impulse` | 2 | 1–3° | Impulse: angle the anchor turns while a tooth pushes it |
+| `lock` | 0.75 | 0.25–1.25° | Lock: how far past the corner a tooth lands, as an angle of the anchor |
 | `drop` | 1.5 | 1–3° | Drop: angle the wheel turns free between two pallets |
 | `nib_length` | 16 | 10–24° | Pallet length: length of the locking arcs, as an angle about the arbor |
 | `arm_width` | 7 | 2.5–14 mm | Arm width: width of the arms |
@@ -22,7 +22,7 @@ The frame: millimetres, the origin on the pallet arbor's axis on the lower face,
 | `bore` | 3 | 1–12 mm | Bore: hole for the pallet arbor |
 | `thickness` | 4 | 1–10 mm | Thickness: a little more than the wheel's |
 
-`teeth` and `outer_dia` must be the wheel's own.
+`teeth` and `outer_dia` must be the wheel's own. The constraints of the two manifests are written together: any wheel and any anchor they accept, for the same teeth and diameter, turn without touching where they should not, for a swing of up to three degrees each side.
 
 ## How the faces are computed
 
@@ -54,8 +54,8 @@ El marco: milímetros, con el origen en el eje del áncora sobre la cara inferio
 | `teeth` | 30 | 24–60 | Dientes de la rueda: número de dientes de la rueda de escape |
 | `outer_dia` | 80 | 40–160 mm | Diámetro de la rueda: entre las puntas de los dientes de la rueda |
 | `span` | 7 | 4–15 | Dientes abrazados: las paletas abrazan este número de dientes y medio |
-| `impulse` | 2 | 1–4° | Impulso: ángulo que gira el áncora mientras un diente la empuja |
-| `lock` | 0.75 | 0.25–1.5° | Reposo: cuánto más allá de la esquina cae un diente, como ángulo del áncora |
+| `impulse` | 2 | 1–3° | Impulso: ángulo que gira el áncora mientras un diente la empuja |
+| `lock` | 0.75 | 0.25–1.25° | Reposo: cuánto más allá de la esquina cae un diente, como ángulo del áncora |
 | `drop` | 1.5 | 1–3° | Caída: ángulo que la rueda gira libre entre dos paletas |
 | `nib_length` | 16 | 10–24° | Largo de las paletas: largo de los arcos de reposo, como ángulo alrededor del eje |
 | `arm_width` | 7 | 2.5–14 mm | Ancho de los brazos: ancho de los brazos |
@@ -63,7 +63,7 @@ El marco: milímetros, con el origen en el eje del áncora sobre la cara inferio
 | `bore` | 3 | 1–12 mm | Barreno: orificio para el eje del áncora |
 | `thickness` | 4 | 1–10 mm | Espesor: un poco más que el de la rueda |
 
-`teeth` y `outer_dia` deben ser los de la rueda.
+`teeth` y `outer_dia` deben ser los de la rueda. Las restricciones de los dos manifiestos se escribieron juntas: cualquier rueda y cualquier áncora que acepten, con los mismos dientes y diámetro, giran sin tocarse donde no deben, con una oscilación de hasta tres grados por lado.
 
 1. Las paletas abrazan `span` dientes y medio. El eje va donde se cruzan las tangentes al círculo de los dientes, así cada diente empuja a escuadra con el brazo.
 2. Cada paleta mide medio paso de diente, menos la caída.
