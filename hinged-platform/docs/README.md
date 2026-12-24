@@ -144,7 +144,7 @@ enough and guard the gap at the hinge.
 
 - **Panel hinge bore** (`panel_hinge`) and **block hinge bore**
   (`block_hinge`): the pin bore, an 8 mm ground shaft (`shaft-8mm`) when `pin_d`
-  is 8 and a pin of its own size at 10, 12, 14 and 16 (`pin-10mm` to `pin-16mm`).
+  is 8 and a 10 mm pin (`pin-10mm`) at 10.
 - **Panel hinge at the outer blocks** (`panel_hinge_a`, `panel_hinge_b`): the
   same axis, framed where a block's own `block_hinge` frame falls when the block
   sits centred in its notch. A block mates the panel here directly, with no
