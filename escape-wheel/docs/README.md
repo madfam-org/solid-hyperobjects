@@ -28,7 +28,7 @@ The frame is shared with `escapement-pallets`: millimetres, the origin on the wh
 ## What the shape is for
 
 - **The undercut.** A tooth that is still being held must touch the pallet at one point only. If its leading face were radial, the pallet would meet it below the tip as the anchor swings on. The manifest refuses an undercut below 15 % of the tooth height.
-- **The narrow tip.** The pallet corner has to pass behind the tooth that has just left. A wide tip needs more drop, and drop is lost motion.
+- **The narrow tip.** The pallet comes down behind the tooth that has just left. A wide tip needs more drop, and drop is lost motion.
 - **The spokes.** The wheel starts and stops at every beat, so a light rim matters more than a stiff one.
 
 ## Reproduction
@@ -65,5 +65,5 @@ El marco es común con `escapement-pallets`: milímetros, con el origen en el ej
 | `thickness` | 3 | 1–8 mm | Espesor: de toda la rueda |
 
 - **El rebaje.** El diente detenido debe tocar la paleta en un solo punto. Con una cara radial, la paleta lo tocaría debajo de la punta mientras el áncora sigue su camino. El manifiesto rechaza un rebaje menor que el 15 % de la altura del diente.
-- **La punta angosta.** La esquina de la paleta tiene que pasar detrás del diente que acaba de salir. Una punta ancha pide más caída, y la caída es movimiento perdido.
+- **La punta angosta.** La paleta baja detrás del diente que acaba de salir. Una punta ancha pide más caída, y la caída es movimiento perdido.
 - **Los rayos.** La rueda arranca y se detiene en cada golpe, así que importa más un aro ligero que uno rígido.
