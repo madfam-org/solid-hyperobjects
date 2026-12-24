@@ -84,11 +84,13 @@ def pallet(side):
         .extrude(thickness)
     )
     # The arm is centred on the pallet's far end, so its lower edge clears the teeth when the
-    # anchor has swung three degrees; the manifest's constraint on the arms states that margin.
+    # anchor has swung three degrees; the manifest's constraint on the arms states that margin. Its
+    # end is an arc about the arbor, flush with the pallet's far face.
     lean = min(a_lock, a_let) + nib_length
     arm = (
         cq.Workplane("XY")
-        .box(r_mean, arm_width, thickness, centered=(False, True, False))
+        .box(r_far + 1.0, arm_width, thickness, centered=(False, True, False))
+        .intersect(cq.Workplane("XY").circle(r_far).extrude(thickness))
         .rotate((0, 0, 0), (0, 0, 1), -90.0 + side * lean)
     )
     return arm.union(nib)
