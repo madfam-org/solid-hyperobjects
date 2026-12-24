@@ -25,15 +25,26 @@ With the rear seats on, either base carries one or two rectangular patterns of
 four blind holes in the top of the rear member, for what bolts down behind the
 posts: a drive, a ballast box, a controller.
 
+With `tube_t` above 0 the members are hollow, as if welded from rectangular
+tube with that wall: one connected bore runs through the rails and the cross
+members of the base and comes out at the rear end of both rails; the crossbar's
+bore is open at both ends. The ledge stays solid. With `collar_h` above 0 a
+collar stands round each post on top of its rail and braces it higher up. With
+`mid_member` on, a third cross member joins the rails between the rear and the
+front ones.
+
 Frame, base: the floor is Z = 0, the two posts stand at X = -spacing/2 and
 +spacing/2 on the line Y = 0, the rear of the base is toward -Y. Frame,
 crossbar: its underside is Z = 0 and the posts meet it on the same two points.
 
-Construction: the base is ONE outline (the outer rectangle with the window
-between the rails as an inner wire) extruded once, then cut. The ledged base
+Construction: the base is ONE outline (the outer rectangle with the windows
+between the rails as inner wires) extruded once, then cut. The ledged base
 extrudes the outline one ledge deeper and cuts the block above the ledge away. The crossbar is a
-box, cut. Nothing is unioned. Each socket and each cap is a blind pocket open
-to one face, so no body holds a sealed void.
+box, cut. The hollow of the base is ONE outline too (the windows grown by the
+wall are its inner wires), so its bores join without a seam. Only the collars
+are unioned: each is a box that starts 1 mm inside the rail. Each socket and
+each cap is a blind pocket open to one face and the hollow is open at the rear,
+so no body holds a sealed void.
 
 Sandbox contract (apps/api/services/engine/cq_runner.py):
   - `cq` and `math` are pre-injected globals.
@@ -91,10 +102,17 @@ REAR_SEAT_X = float(PARAM(lambda: rear_seat_x, 150.0))
 REAR_SEAT_PX = float(PARAM(lambda: rear_seat_px, 60.0))
 REAR_SEAT_PY = float(PARAM(lambda: rear_seat_py, 60.0))
 REAR_HOLE_D = float(PARAM(lambda: rear_hole_d, 6.8))
+TUBE_T = float(PARAM(lambda: tube_t, 0.0))
+COLLAR_H = float(PARAM(lambda: collar_h, 0.0))
+COLLAR_T = float(PARAM(lambda: collar_t, 8.0))
+MID_MEMBER = as_bool(PARAM(lambda: mid_member, False))
+MID_Y = float(PARAM(lambda: mid_y, 70.0))
+MID_D = float(PARAM(lambda: mid_d, 60.0))
 PART = str(PARAM(lambda: target_part, "base"))
 
 EPS = 1.0                                   # through-cut overshoot
 POSTS = (-SPACING / 2.0, SPACING / 2.0)
+HOLLOW = TUBE_T > 0.2
 
 
 def box(x, y, z, cx=0.0, cy=0.0, cz=0.0):
@@ -116,6 +134,35 @@ def post_pockets(z0, z1):
     return pocket
 
 
+def windows(y_rear, y_front):
+    """(y0, y1) of each opening between the rails, rear to front."""
+    y0, y1 = y_rear + REAR_D, y_front - FRONT_D
+    if MID_MEMBER:
+        return [(y0, MID_Y - MID_D / 2.0), (MID_Y + MID_D / 2.0, y1)]
+    return [(y0, y1)]
+
+
+def rect(x0, x1, y0, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def base_bore(span, win_w, y_rear, y_front):
+    """The hollow of the base: a bore along each rail, open at the rear, joined by one in each cross member."""
+    xo, xi = span / 2.0 - TUBE_T, win_w / 2.0 + TUBE_T
+    mouth, back = y_rear - EPS, y_rear + TUBE_T
+    bore = cq.Workplane("XY").polyline([
+        (-xo, mouth), (-xi, mouth), (-xi, back), (xi, back), (xi, mouth), (xo, mouth),
+        (xo, y_front - TUBE_T), (-xo, y_front - TUBE_T)]).close()
+    for y0, y1 in windows(y_rear, y_front):  # the wall round each window stays
+        bore = bore.polyline(rect(-xi, xi, y0 - TUBE_T, y1 + TUBE_T)).close()
+    return bore.extrude(RAIL_H - 2.0 * TUBE_T).translate((0, 0, TUBE_T))
+
+
+def pocket_depth(depth, height):
+    """A blind pocket stops 2 mm short of the far face, or of the bore behind a hollow member's wall."""
+    return min(depth, max(TUBE_T - 2.0, TUBE_T / 2.0)) if HOLLOW else min(depth, height - 2.0)
+
+
 def build_base(ledged=False):
     rail_w = POST_W + 2.0 * RAIL_MARGIN
     span = SPACING + rail_w
@@ -127,8 +174,8 @@ def build_base(ledged=False):
     win_d = BASE_DEPTH - REAR_D - FRONT_D
     outline = cq.Workplane("XY").center(0, mid_y).rect(span, BASE_DEPTH + ledge_d)
     if win_w > 1.0 and win_d > 1.0:
-        win_y = (y_rear + REAR_D + y_front - FRONT_D) / 2.0
-        outline = outline.center(0, win_y - mid_y).rect(win_w, win_d)
+        for y0, y1 in windows(y_rear, y_front):
+            outline = outline.moveTo(0, (y0 + y1) / 2.0 - mid_y).rect(win_w, y1 - y0)
     base = outline.extrude(RAIL_H)
     if ledged:                               # cut the block above the ledge away, clean through three faces
         base = base.cut(box(span + 2.0 * EPS, ledge_d + EPS, RAIL_H - ledge_h + EPS,
@@ -137,15 +184,22 @@ def build_base(ledged=False):
                  for sx in (-1.0, 1.0) for sp in (-1.0, 1.0)]
         base = base.cut(holes_z(seats, LEDGE_HOLE_D, -EPS, ledge_h + EPS))
     if REAR_SEATS:                           # blind holes in the top of the rear member
-        reach = min(20.0, RAIL_H - 3.0)
+        reach = min(20.0, RAIL_H / 2.0 if HOLLOW else RAIL_H - 3.0)     # hollow: through the wall, into the bore
         centres = (-REAR_SEAT_X, REAR_SEAT_X) if REAR_SEAT_X > 0.5 else (0.0,)
         pts = [(cx + sx * REAR_SEAT_PX / 2.0, y_rear + REAR_D / 2.0 + sy * REAR_SEAT_PY / 2.0)
                for cx in centres for sx in (-1.0, 1.0) for sy in (-1.0, 1.0)]
         base = base.cut(holes_z(pts, REAR_HOLE_D, RAIL_H - reach, RAIL_H + EPS))
-    depth = min(SOCKET_DEPTH, RAIL_H - 2.0)
-    base = base.cut(post_pockets(RAIL_H - depth, RAIL_H + EPS))
+    if HOLLOW:
+        base = base.cut(base_bore(span, win_w, y_rear, y_front))
+    rise = COLLAR_H if COLLAR_H > 0.5 else 0.0
+    if rise:                                 # a block round each post, rooted 1 mm in the rail; the pocket opens it
+        for px in POSTS:
+            base = base.union(box(POST_W + 2.0 * (FIT + COLLAR_T), POST_D + 2.0 * (FIT + COLLAR_T), rise + 1.0,
+                                  cx=px, cz=RAIL_H + (rise - 1.0) / 2.0))
+    depth = pocket_depth(SOCKET_DEPTH, RAIL_H)
+    base = base.cut(post_pockets(RAIL_H - depth, RAIL_H + rise + EPS))
     base = base.cut(holes_z([(px, 0.0) for px in POSTS], BOLT_D, -EPS, RAIL_H + EPS))
-    inset = max(10.0, FOOT_BOLT_D)
+    inset = max(10.0, FOOT_BOLT_D, TUBE_T + FOOT_BOLT_D / 2.0 + 1.0 if HOLLOW else 0.0)    # clear of the end wall
     fx = span / 2.0 - rail_w / 2.0           # on the rail centre line, clear of the socket in Y
     feet = [(sx * fx, y) for sx in (-1.0, 1.0) for y in (y_rear + inset, y_front - inset)]
     return base.cut(holes_z(feet, FOOT_BOLT_D, -EPS, RAIL_H + EPS))
@@ -155,12 +209,14 @@ def build_crossbar():
     length = SPACING + POST_W + 2.0 * BAR_MARGIN
     depth = POST_D + 2.0 * BAR_MARGIN
     bar = box(length, depth, BAR_H, cz=BAR_H / 2.0)
-    cap = min(CAP_DEPTH, BAR_H - 2.0)
+    if HOLLOW:
+        bar = bar.cut(box(length + 2.0 * EPS, depth - 2.0 * TUBE_T, BAR_H - 2.0 * TUBE_T, cz=BAR_H / 2.0))
+    cap = pocket_depth(CAP_DEPTH, BAR_H)
     if cap > 0.2 and BAR_MARGIN >= 1.0:
         bar = bar.cut(post_pockets(-EPS, cap))
     bar = bar.cut(holes_z([(px, 0.0) for px in POSTS], BOLT_D, -EPS, BAR_H + EPS))
     if ARM_MOUNT:                            # two blind holes in the front face (+Y), open to it
-        reach = min(20.0, depth - 3.0)
+        reach = min(20.0, depth / 2.0 if HOLLOW else depth - 3.0)
         z = BAR_H - ARM_MOUNT_DROP
         for sx in (-1.0, 1.0):
             hole = (cq.Workplane("XZ").circle(ARM_HOLE_D / 2.0).extrude(reach + EPS)     # XZ extrudes toward -Y
