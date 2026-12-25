@@ -1,0 +1,3414 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Drum shell (native graph)",
+    "notes": "The same solids as main.py from the same parameters. One wall outline of 21 stations is turned about the z axis; r0 to r20 are its outside radii and d0 to d20 their depths below the head. A stave is a sector of the wall, a ring is a slice of it. Tongues and grooves are cut from one band in the middle of the wall, the groove wider by joint_clearance. Options that are off are left out by select nodes; their tools then take a harmless size so that they can still be built."
+  },
+  "parameters": {
+    "head_diameter": {
+      "default": 180.0
+    },
+    "shell_height": {
+      "default": 165.0
+    },
+    "shell_wall": {
+      "default": 10.0
+    },
+    "taper": {
+      "default": 30.0
+    },
+    "belly": {
+      "default": 0.0
+    },
+    "goblet": {
+      "default": false
+    },
+    "waist_diameter": {
+      "default": 110.0
+    },
+    "waist_depth": {
+      "default": 95.0
+    },
+    "crest_radius": {
+      "default": 1.5
+    },
+    "crest_offset": {
+      "default": 3.0
+    },
+    "edge_inner_depth": {
+      "default": 6.0
+    },
+    "edge_outer_depth": {
+      "default": 3.0
+    },
+    "second_edge": {
+      "default": false
+    },
+    "floor_thickness": {
+      "default": 0.0
+    },
+    "rod_count": {
+      "default": 4
+    },
+    "lug_hole_diameter": {
+      "default": 5.0
+    },
+    "lug_hole_depth": {
+      "default": 60.0
+    },
+    "lug_hole_spacing": {
+      "default": 0.0
+    },
+    "vent_diameter": {
+      "default": 0.0
+    },
+    "cross_hole_diameter": {
+      "default": 0.0
+    },
+    "cross_hole_depth": {
+      "default": 60.0
+    },
+    "stave_count": {
+      "default": 12
+    },
+    "ring_count": {
+      "default": 3
+    },
+    "ring_number": {
+      "default": 2
+    },
+    "tongue_width": {
+      "default": 3.0
+    },
+    "tongue_depth": {
+      "default": 4.0
+    },
+    "joint_clearance": {
+      "default": 0.15
+    }
+  },
+  "derived": [
+    {
+      "id": "head_r",
+      "expr": "head_diameter / 2"
+    },
+    {
+      "id": "foot_r",
+      "expr": "head_r - taper / 2"
+    },
+    {
+      "id": "waist_r",
+      "expr": "waist_diameter / 2"
+    },
+    {
+      "id": "collar",
+      "expr": "(edge_inner_depth > edge_outer_depth ? edge_inner_depth : edge_outer_depth) + 1"
+    },
+    {
+      "id": "foot_collar",
+      "expr": "collar > floor_thickness + 1 ? collar : floor_thickness + 1"
+    },
+    {
+      "id": "body_end",
+      "expr": "shell_height - foot_collar"
+    },
+    {
+      "id": "break_depth",
+      "expr": "goblet ? waist_depth : collar + 0.6 * (body_end - collar)"
+    },
+    {
+      "id": "d0",
+      "expr": "collar + (break_depth - collar) * 0 / 12"
+    },
+    {
+      "id": "d1",
+      "expr": "collar + (break_depth - collar) * 1 / 12"
+    },
+    {
+      "id": "d2",
+      "expr": "collar + (break_depth - collar) * 2 / 12"
+    },
+    {
+      "id": "d3",
+      "expr": "collar + (break_depth - collar) * 3 / 12"
+    },
+    {
+      "id": "d4",
+      "expr": "collar + (break_depth - collar) * 4 / 12"
+    },
+    {
+      "id": "d5",
+      "expr": "collar + (break_depth - collar) * 5 / 12"
+    },
+    {
+      "id": "d6",
+      "expr": "collar + (break_depth - collar) * 6 / 12"
+    },
+    {
+      "id": "d7",
+      "expr": "collar + (break_depth - collar) * 7 / 12"
+    },
+    {
+      "id": "d8",
+      "expr": "collar + (break_depth - collar) * 8 / 12"
+    },
+    {
+      "id": "d9",
+      "expr": "collar + (break_depth - collar) * 9 / 12"
+    },
+    {
+      "id": "d10",
+      "expr": "collar + (break_depth - collar) * 10 / 12"
+    },
+    {
+      "id": "d11",
+      "expr": "collar + (break_depth - collar) * 11 / 12"
+    },
+    {
+      "id": "d12",
+      "expr": "collar + (break_depth - collar) * 12 / 12"
+    },
+    {
+      "id": "d13",
+      "expr": "break_depth + (body_end - break_depth) * 1 / 8"
+    },
+    {
+      "id": "d14",
+      "expr": "break_depth + (body_end - break_depth) * 2 / 8"
+    },
+    {
+      "id": "d15",
+      "expr": "break_depth + (body_end - break_depth) * 3 / 8"
+    },
+    {
+      "id": "d16",
+      "expr": "break_depth + (body_end - break_depth) * 4 / 8"
+    },
+    {
+      "id": "d17",
+      "expr": "break_depth + (body_end - break_depth) * 5 / 8"
+    },
+    {
+      "id": "d18",
+      "expr": "break_depth + (body_end - break_depth) * 6 / 8"
+    },
+    {
+      "id": "d19",
+      "expr": "break_depth + (body_end - break_depth) * 7 / 8"
+    },
+    {
+      "id": "d20",
+      "expr": "break_depth + (body_end - break_depth) * 8 / 8"
+    },
+    {
+      "id": "s0",
+      "expr": "goblet ? 0 / 12 : (d0 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r0",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s0 * s0 * (3 - 2 * s0) : head_r + (foot_r - head_r) * s0) + 2 * belly * s0 * (1 - s0)"
+    },
+    {
+      "id": "s1",
+      "expr": "goblet ? 1 / 12 : (d1 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r1",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s1 * s1 * (3 - 2 * s1) : head_r + (foot_r - head_r) * s1) + 2 * belly * s1 * (1 - s1)"
+    },
+    {
+      "id": "s2",
+      "expr": "goblet ? 2 / 12 : (d2 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r2",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s2 * s2 * (3 - 2 * s2) : head_r + (foot_r - head_r) * s2) + 2 * belly * s2 * (1 - s2)"
+    },
+    {
+      "id": "s3",
+      "expr": "goblet ? 3 / 12 : (d3 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r3",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s3 * s3 * (3 - 2 * s3) : head_r + (foot_r - head_r) * s3) + 2 * belly * s3 * (1 - s3)"
+    },
+    {
+      "id": "s4",
+      "expr": "goblet ? 4 / 12 : (d4 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r4",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s4 * s4 * (3 - 2 * s4) : head_r + (foot_r - head_r) * s4) + 2 * belly * s4 * (1 - s4)"
+    },
+    {
+      "id": "s5",
+      "expr": "goblet ? 5 / 12 : (d5 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r5",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s5 * s5 * (3 - 2 * s5) : head_r + (foot_r - head_r) * s5) + 2 * belly * s5 * (1 - s5)"
+    },
+    {
+      "id": "s6",
+      "expr": "goblet ? 6 / 12 : (d6 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r6",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s6 * s6 * (3 - 2 * s6) : head_r + (foot_r - head_r) * s6) + 2 * belly * s6 * (1 - s6)"
+    },
+    {
+      "id": "s7",
+      "expr": "goblet ? 7 / 12 : (d7 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r7",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s7 * s7 * (3 - 2 * s7) : head_r + (foot_r - head_r) * s7) + 2 * belly * s7 * (1 - s7)"
+    },
+    {
+      "id": "s8",
+      "expr": "goblet ? 8 / 12 : (d8 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r8",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s8 * s8 * (3 - 2 * s8) : head_r + (foot_r - head_r) * s8) + 2 * belly * s8 * (1 - s8)"
+    },
+    {
+      "id": "s9",
+      "expr": "goblet ? 9 / 12 : (d9 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r9",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s9 * s9 * (3 - 2 * s9) : head_r + (foot_r - head_r) * s9) + 2 * belly * s9 * (1 - s9)"
+    },
+    {
+      "id": "s10",
+      "expr": "goblet ? 10 / 12 : (d10 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r10",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s10 * s10 * (3 - 2 * s10) : head_r + (foot_r - head_r) * s10) + 2 * belly * s10 * (1 - s10)"
+    },
+    {
+      "id": "s11",
+      "expr": "goblet ? 11 / 12 : (d11 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r11",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s11 * s11 * (3 - 2 * s11) : head_r + (foot_r - head_r) * s11) + 2 * belly * s11 * (1 - s11)"
+    },
+    {
+      "id": "s12",
+      "expr": "goblet ? 12 / 12 : (d12 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r12",
+      "expr": "(goblet ? head_r + (waist_r - head_r) * s12 * s12 * (3 - 2 * s12) : head_r + (foot_r - head_r) * s12) + 2 * belly * s12 * (1 - s12)"
+    },
+    {
+      "id": "s13",
+      "expr": "goblet ? 1 / 8 : (d13 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r13",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s13 * s13 : head_r + (foot_r - head_r) * s13 + 2 * belly * s13 * (1 - s13)"
+    },
+    {
+      "id": "s14",
+      "expr": "goblet ? 2 / 8 : (d14 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r14",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s14 * s14 : head_r + (foot_r - head_r) * s14 + 2 * belly * s14 * (1 - s14)"
+    },
+    {
+      "id": "s15",
+      "expr": "goblet ? 3 / 8 : (d15 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r15",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s15 * s15 : head_r + (foot_r - head_r) * s15 + 2 * belly * s15 * (1 - s15)"
+    },
+    {
+      "id": "s16",
+      "expr": "goblet ? 4 / 8 : (d16 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r16",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s16 * s16 : head_r + (foot_r - head_r) * s16 + 2 * belly * s16 * (1 - s16)"
+    },
+    {
+      "id": "s17",
+      "expr": "goblet ? 5 / 8 : (d17 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r17",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s17 * s17 : head_r + (foot_r - head_r) * s17 + 2 * belly * s17 * (1 - s17)"
+    },
+    {
+      "id": "s18",
+      "expr": "goblet ? 6 / 8 : (d18 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r18",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s18 * s18 : head_r + (foot_r - head_r) * s18 + 2 * belly * s18 * (1 - s18)"
+    },
+    {
+      "id": "s19",
+      "expr": "goblet ? 7 / 8 : (d19 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r19",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s19 * s19 : head_r + (foot_r - head_r) * s19 + 2 * belly * s19 * (1 - s19)"
+    },
+    {
+      "id": "s20",
+      "expr": "goblet ? 8 / 8 : (d20 - collar) / (body_end - collar)"
+    },
+    {
+      "id": "r20",
+      "expr": "goblet ? waist_r + (foot_r - waist_r) * s20 * s20 : head_r + (foot_r - head_r) * s20 + 2 * belly * s20 * (1 - s20)"
+    },
+    {
+      "id": "lug_d",
+      "expr": "lug_hole_depth < collar ? collar : (lug_hole_depth > body_end ? body_end : lug_hole_depth)"
+    },
+    {
+      "id": "lug_s",
+      "expr": "goblet ? (lug_d <= waist_depth ? (lug_d - collar) / (break_depth - collar) : (lug_d - break_depth) / (body_end - break_depth)) : (lug_d - collar) / (body_end - collar)"
+    },
+    {
+      "id": "lug_bow",
+      "expr": "2 * belly * lug_s * (1 - lug_s)"
+    },
+    {
+      "id": "lug_r",
+      "expr": "goblet ? (lug_d <= waist_depth ? head_r + (waist_r - head_r) * lug_s * lug_s * (3 - 2 * lug_s) + lug_bow : waist_r + (foot_r - waist_r) * lug_s * lug_s) : head_r + (foot_r - head_r) * lug_s + lug_bow"
+    },
+    {
+      "id": "lug2_depth",
+      "expr": "lug_hole_depth + lug_hole_spacing"
+    },
+    {
+      "id": "lug2_d",
+      "expr": "lug2_depth < collar ? collar : (lug2_depth > body_end ? body_end : lug2_depth)"
+    },
+    {
+      "id": "lug2_s",
+      "expr": "goblet ? (lug2_d <= waist_depth ? (lug2_d - collar) / (break_depth - collar) : (lug2_d - break_depth) / (body_end - break_depth)) : (lug2_d - collar) / (body_end - collar)"
+    },
+    {
+      "id": "lug2_bow",
+      "expr": "2 * belly * lug2_s * (1 - lug2_s)"
+    },
+    {
+      "id": "lug2_r",
+      "expr": "goblet ? (lug2_d <= waist_depth ? head_r + (waist_r - head_r) * lug2_s * lug2_s * (3 - 2 * lug2_s) + lug2_bow : waist_r + (foot_r - waist_r) * lug2_s * lug2_s) : head_r + (foot_r - head_r) * lug2_s + lug2_bow"
+    },
+    {
+      "id": "vent_at",
+      "expr": "shell_height / 2"
+    },
+    {
+      "id": "vent_d",
+      "expr": "vent_at < collar ? collar : (vent_at > body_end ? body_end : vent_at)"
+    },
+    {
+      "id": "vent_s",
+      "expr": "goblet ? (vent_d <= waist_depth ? (vent_d - collar) / (break_depth - collar) : (vent_d - break_depth) / (body_end - break_depth)) : (vent_d - collar) / (body_end - collar)"
+    },
+    {
+      "id": "vent_bow",
+      "expr": "2 * belly * vent_s * (1 - vent_s)"
+    },
+    {
+      "id": "vent_r",
+      "expr": "goblet ? (vent_d <= waist_depth ? head_r + (waist_r - head_r) * vent_s * vent_s * (3 - 2 * vent_s) + vent_bow : waist_r + (foot_r - waist_r) * vent_s * vent_s) : head_r + (foot_r - head_r) * vent_s + vent_bow"
+    },
+    {
+      "id": "crest_r",
+      "expr": "head_r - crest_offset"
+    },
+    {
+      "id": "crest2_r",
+      "expr": "foot_r - crest_offset"
+    },
+    {
+      "id": "mid_r",
+      "expr": "head_r - shell_wall / 2"
+    },
+    {
+      "id": "stave_share",
+      "expr": "360 / stave_count"
+    },
+    {
+      "id": "reach",
+      "expr": "tongue_depth / mid_r * 57.29577951308232"
+    },
+    {
+      "id": "play",
+      "expr": "joint_clearance / mid_r * 57.29577951308232"
+    },
+    {
+      "id": "tongue_half",
+      "expr": "tongue_width / 2"
+    },
+    {
+      "id": "groove_half",
+      "expr": "tongue_width / 2 + joint_clearance"
+    },
+    {
+      "id": "ring_share",
+      "expr": "shell_height / ring_count"
+    },
+    {
+      "id": "last_ring",
+      "expr": "ring_number >= ring_count"
+    },
+    {
+      "id": "first_ring",
+      "expr": "ring_number <= 1"
+    },
+    {
+      "id": "ring_top",
+      "expr": "first_ring ? -10 : (ring_number - 1) * ring_share"
+    },
+    {
+      "id": "ring_bottom",
+      "expr": "last_ring ? shell_height + 10 : ring_number * ring_share"
+    },
+    {
+      "id": "tongue_joint",
+      "expr": "last_ring ? ring_share : ring_bottom"
+    },
+    {
+      "id": "groove_joint",
+      "expr": "first_ring ? ring_share : ring_top"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wall_outline",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "head_r"
+            },
+            {
+              "expr": "-(edge_outer_depth)"
+            }
+          ],
+          [
+            {
+              "expr": "r0"
+            },
+            {
+              "expr": "-(d0)"
+            }
+          ],
+          [
+            {
+              "expr": "r1"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r2"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r3"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r4"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r5"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r6"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r7"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r8"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r9"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r10"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r11"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r12"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r13"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r14"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r15"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r16"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r17"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r18"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r19"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r20"
+            },
+            {
+              "expr": "-(d20)"
+            }
+          ],
+          [
+            {
+              "expr": "foot_r"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - edge_outer_depth : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (1.0) : foot_r - shell_wall * 1 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 1.0 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (0.8660254037844386) : foot_r - shell_wall * 2 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 0.5 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (0.5) : foot_r - shell_wall * 3 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 0.1339745962155614 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (0.0) : foot_r - shell_wall * 4 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 0.0 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (-0.5) : foot_r - shell_wall * 5 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 0.1339745962155614 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (-0.8660254037844386) : foot_r - shell_wall * 6 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 0.5 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "second_edge ? crest2_r + crest_radius * (-1.0) : foot_r - shell_wall * 7 / 8"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - crest_radius * 1.0 : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "foot_r - shell_wall"
+            },
+            {
+              "expr": "-(second_edge ? shell_height - edge_inner_depth : shell_height)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall"
+            },
+            {
+              "expr": "-(d20)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r0 - shell_wall"
+            },
+            {
+              "expr": "-(d0)"
+            }
+          ],
+          [
+            {
+              "expr": "head_r - shell_wall"
+            },
+            {
+              "expr": "-(edge_inner_depth)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (-1.0)"
+            },
+            {
+              "expr": "-(crest_radius * 1.0)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (-0.8660254037844386)"
+            },
+            {
+              "expr": "-(crest_radius * 0.5)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (-0.5)"
+            },
+            {
+              "expr": "-(crest_radius * 0.1339745962155614)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (0.0)"
+            },
+            {
+              "expr": "-(crest_radius * 0.0)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (0.5)"
+            },
+            {
+              "expr": "-(crest_radius * 0.1339745962155614)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (0.8660254037844386)"
+            },
+            {
+              "expr": "-(crest_radius * 0.5)"
+            }
+          ],
+          [
+            {
+              "expr": "crest_r + crest_radius * (1.0)"
+            },
+            {
+              "expr": "-(crest_radius * 1.0)"
+            }
+          ]
+        ]
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: wall",
+          "es": "Contorno: pared"
+        }
+      }
+    },
+    {
+      "id": "wall",
+      "type": "revolve",
+      "inputs": {
+        "profile": "wall_outline"
+      },
+      "params": {
+        "angle": 360,
+        "axis": "z"
+      },
+      "meta": {
+        "label": {
+          "en": "Wall",
+          "es": "Pared"
+        }
+      }
+    },
+    {
+      "id": "floor_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "foot_r - shell_wall / 2"
+        },
+        "h": {
+          "expr": "floor_thickness > 0 ? floor_thickness : 1"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: floor",
+          "es": "Sin colocar: fondo"
+        }
+      }
+    },
+    {
+      "id": "floor",
+      "type": "translate",
+      "inputs": {
+        "shape": "floor_blank"
+      },
+      "params": {
+        "z": {
+          "expr": "(floor_thickness > 0 ? floor_thickness : 1) / 2 - shell_height"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Floor",
+          "es": "Fondo"
+        }
+      }
+    },
+    {
+      "id": "wall_and_floor",
+      "type": "union",
+      "inputs": {
+        "a": "wall",
+        "b": "floor"
+      },
+      "meta": {
+        "label": {
+          "en": "Wall with floor",
+          "es": "Pared con fondo"
+        }
+      }
+    },
+    {
+      "id": "closed_wall",
+      "type": "select",
+      "inputs": {
+        "if_true": "wall_and_floor",
+        "if_false": "wall"
+      },
+      "params": {
+        "when": {
+          "expr": "floor_thickness > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Wall, closed below if asked",
+          "es": "Pared, cerrada abajo si se pide"
+        }
+      }
+    },
+    {
+      "id": "lug_upper_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "lug_hole_diameter > 0 ? lug_hole_diameter / 2 : 1"
+        },
+        "h": {
+          "expr": "shell_wall + lug_hole_diameter + 4"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: lug hole",
+          "es": "Sin colocar: agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_upper_flat",
+      "type": "rotate",
+      "inputs": {
+        "shape": "lug_upper_blank"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      },
+      "meta": {
+        "label": {
+          "en": "Lying: lug hole",
+          "es": "Acostado: agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_upper",
+      "type": "translate",
+      "inputs": {
+        "shape": "lug_upper_flat"
+      },
+      "params": {
+        "x": {
+          "expr": "lug_r - shell_wall / 2"
+        },
+        "z": {
+          "expr": "-(lug_hole_depth)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Lug hole",
+          "es": "Agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_lower_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "lug_hole_diameter > 0 ? lug_hole_diameter / 2 : 1"
+        },
+        "h": {
+          "expr": "shell_wall + lug_hole_diameter + 4"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: second lug hole",
+          "es": "Sin colocar: segundo agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_lower_flat",
+      "type": "rotate",
+      "inputs": {
+        "shape": "lug_lower_blank"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      },
+      "meta": {
+        "label": {
+          "en": "Lying: second lug hole",
+          "es": "Acostado: segundo agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_lower",
+      "type": "translate",
+      "inputs": {
+        "shape": "lug_lower_flat"
+      },
+      "params": {
+        "x": {
+          "expr": "lug2_r - shell_wall / 2"
+        },
+        "z": {
+          "expr": "-(lug2_depth)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Second lug hole",
+          "es": "Segundo agujero de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_both",
+      "type": "union",
+      "inputs": {
+        "a": "lug_upper",
+        "b": "lug_lower"
+      },
+      "meta": {
+        "label": {
+          "en": "Pair of lug holes",
+          "es": "Par de agujeros de la oreja"
+        }
+      }
+    },
+    {
+      "id": "lug",
+      "type": "select",
+      "inputs": {
+        "if_true": "lug_both",
+        "if_false": "lug_upper"
+      },
+      "params": {
+        "when": {
+          "expr": "lug_hole_spacing > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Holes of one lug",
+          "es": "Agujeros de una oreja"
+        }
+      }
+    },
+    {
+      "id": "lug_first",
+      "type": "rotate",
+      "inputs": {
+        "shape": "lug"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "180 / (rod_count > 0 ? rod_count : 1)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Holes of the first lug",
+          "es": "Agujeros de la primera oreja"
+        }
+      }
+    },
+    {
+      "id": "lugs",
+      "type": "pattern_polar",
+      "inputs": {
+        "shape": "lug_first"
+      },
+      "params": {
+        "count": {
+          "expr": "rod_count > 0 ? rod_count : 1"
+        },
+        "angle": {
+          "expr": "360 / (rod_count > 0 ? rod_count : 1)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Holes of every lug",
+          "es": "Agujeros de todas las orejas"
+        }
+      }
+    },
+    {
+      "id": "vent_x_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "vent_diameter > 0 ? vent_diameter / 2 : 1"
+        },
+        "h": {
+          "expr": "shell_wall + vent_diameter + 4"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: vent, before turning",
+          "es": "Sin colocar: respiradero, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "vent_x_flat",
+      "type": "rotate",
+      "inputs": {
+        "shape": "vent_x_blank"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      },
+      "meta": {
+        "label": {
+          "en": "Lying: vent, before turning",
+          "es": "Acostado: respiradero, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "vent_x",
+      "type": "translate",
+      "inputs": {
+        "shape": "vent_x_flat"
+      },
+      "params": {
+        "x": {
+          "expr": "vent_r - shell_wall / 2"
+        },
+        "z": {
+          "expr": "-(vent_at)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Vent, before turning",
+          "es": "Respiradero, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "vent",
+      "type": "rotate",
+      "inputs": {
+        "shape": "vent_x"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 90
+      },
+      "meta": {
+        "label": {
+          "en": "Vent",
+          "es": "Respiradero"
+        }
+      }
+    },
+    {
+      "id": "across_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "cross_hole_diameter > 0 ? cross_hole_diameter / 2 : 1"
+        },
+        "h": {
+          "expr": "1000"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: hole across",
+          "es": "Sin colocar: agujero pasante"
+        }
+      }
+    },
+    {
+      "id": "across_flat",
+      "type": "rotate",
+      "inputs": {
+        "shape": "across_blank"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      },
+      "meta": {
+        "label": {
+          "en": "Lying: hole across",
+          "es": "Acostado: agujero pasante"
+        }
+      }
+    },
+    {
+      "id": "across",
+      "type": "translate",
+      "inputs": {
+        "shape": "across_flat"
+      },
+      "params": {
+        "x": {
+          "expr": "0"
+        },
+        "z": {
+          "expr": "-(cross_hole_depth)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Hole across",
+          "es": "Agujero pasante"
+        }
+      }
+    },
+    {
+      "id": "shell_lugs_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "closed_wall",
+        "b": "lugs"
+      },
+      "meta": {
+        "label": {
+          "en": "Shell: lug holes cut",
+          "es": "Casco: agujeros de orejas hechos"
+        }
+      }
+    },
+    {
+      "id": "shell_lugs",
+      "type": "select",
+      "inputs": {
+        "if_true": "shell_lugs_cut",
+        "if_false": "closed_wall"
+      },
+      "params": {
+        "when": {
+          "expr": "rod_count > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Shell: lug holes if asked",
+          "es": "Casco: agujeros de orejas si se pide"
+        }
+      }
+    },
+    {
+      "id": "shell_vent_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "shell_lugs",
+        "b": "vent"
+      },
+      "meta": {
+        "label": {
+          "en": "Shell: vent cut",
+          "es": "Casco: respiradero hecho"
+        }
+      }
+    },
+    {
+      "id": "shell_vent",
+      "type": "select",
+      "inputs": {
+        "if_true": "shell_vent_cut",
+        "if_false": "shell_lugs"
+      },
+      "params": {
+        "when": {
+          "expr": "vent_diameter > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Shell: vent if asked",
+          "es": "Casco: respiradero si se pide"
+        }
+      }
+    },
+    {
+      "id": "shell_across_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "shell_vent",
+        "b": "across"
+      },
+      "meta": {
+        "label": {
+          "en": "Shell: hole across cut",
+          "es": "Casco: agujero pasante hecho"
+        }
+      }
+    },
+    {
+      "id": "shell",
+      "type": "select",
+      "inputs": {
+        "if_true": "shell_across_cut",
+        "if_false": "shell_vent"
+      },
+      "params": {
+        "when": {
+          "expr": "cross_hole_diameter > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Shell",
+          "es": "Casco"
+        }
+      }
+    },
+    {
+      "id": "stave_tongue_outline",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "r0 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(collar)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(body_end)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(body_end)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r0 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(collar)"
+            }
+          ]
+        ]
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: tongue of the stave",
+          "es": "Contorno: lengüeta (duela)"
+        }
+      }
+    },
+    {
+      "id": "stave_groove_outline",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "r0 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(collar - joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(body_end + joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(body_end + joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r0 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(collar - joint_clearance)"
+            }
+          ]
+        ]
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: groove of the stave",
+          "es": "Contorno: ranura (duela)"
+        }
+      }
+    },
+    {
+      "id": "ring_tongue_outline",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "r0 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(collar)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 + tongue_half"
+            },
+            {
+              "expr": "-(body_end)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(body_end)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r0 - shell_wall / 2 - tongue_half"
+            },
+            {
+              "expr": "-(collar)"
+            }
+          ]
+        ]
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: tongue of the ring",
+          "es": "Contorno: lengüeta (anillo)"
+        }
+      }
+    },
+    {
+      "id": "ring_groove_outline",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "r0 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(collar - joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 + groove_half"
+            },
+            {
+              "expr": "-(body_end + joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r20 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(body_end + joint_clearance)"
+            }
+          ],
+          [
+            {
+              "expr": "r19 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d19)"
+            }
+          ],
+          [
+            {
+              "expr": "r18 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d18)"
+            }
+          ],
+          [
+            {
+              "expr": "r17 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d17)"
+            }
+          ],
+          [
+            {
+              "expr": "r16 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d16)"
+            }
+          ],
+          [
+            {
+              "expr": "r15 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d15)"
+            }
+          ],
+          [
+            {
+              "expr": "r14 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d14)"
+            }
+          ],
+          [
+            {
+              "expr": "r13 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d13)"
+            }
+          ],
+          [
+            {
+              "expr": "r12 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d12)"
+            }
+          ],
+          [
+            {
+              "expr": "r11 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d11)"
+            }
+          ],
+          [
+            {
+              "expr": "r10 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d10)"
+            }
+          ],
+          [
+            {
+              "expr": "r9 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d9)"
+            }
+          ],
+          [
+            {
+              "expr": "r8 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d8)"
+            }
+          ],
+          [
+            {
+              "expr": "r7 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d7)"
+            }
+          ],
+          [
+            {
+              "expr": "r6 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d6)"
+            }
+          ],
+          [
+            {
+              "expr": "r5 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d5)"
+            }
+          ],
+          [
+            {
+              "expr": "r4 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d4)"
+            }
+          ],
+          [
+            {
+              "expr": "r3 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d3)"
+            }
+          ],
+          [
+            {
+              "expr": "r2 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d2)"
+            }
+          ],
+          [
+            {
+              "expr": "r1 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(d1)"
+            }
+          ],
+          [
+            {
+              "expr": "r0 - shell_wall / 2 - groove_half"
+            },
+            {
+              "expr": "-(collar - joint_clearance)"
+            }
+          ]
+        ]
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: groove of the ring",
+          "es": "Contorno: ranura (anillo)"
+        }
+      }
+    },
+    {
+      "id": "wedge_outline",
+      "type": "profile_rect",
+      "params": {
+        "plane": "XZ",
+        "x": 200.5,
+        "y": {
+          "expr": "-shell_height / 2"
+        },
+        "w": 399,
+        "d": {
+          "expr": "shell_height + 40"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Outline: share of one stave",
+          "es": "Contorno: porción de una duela"
+        }
+      }
+    },
+    {
+      "id": "wedge_turned",
+      "type": "revolve",
+      "inputs": {
+        "profile": "wedge_outline"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "stave_share"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Share of one stave, before turning",
+          "es": "Porción de una duela, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "wedge",
+      "type": "rotate",
+      "inputs": {
+        "shape": "wedge_turned"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "-stave_share / 2"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Share of one stave",
+          "es": "Porción de una duela"
+        }
+      }
+    },
+    {
+      "id": "stave_plain",
+      "type": "intersect",
+      "inputs": {
+        "a": "wall",
+        "b": "wedge"
+      },
+      "meta": {
+        "label": {
+          "en": "Stave without joints",
+          "es": "Duela sin uniones"
+        }
+      }
+    },
+    {
+      "id": "stave_tongue_turned",
+      "type": "revolve",
+      "inputs": {
+        "profile": "stave_tongue_outline"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "1.5 * reach"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Tongue of the stave, before turning",
+          "es": "Lengüeta de la duela, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "stave_tongue",
+      "type": "rotate",
+      "inputs": {
+        "shape": "stave_tongue_turned"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "stave_share / 2 - 0.5 * reach"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Tongue of the stave",
+          "es": "Lengüeta de la duela"
+        }
+      }
+    },
+    {
+      "id": "stave_groove_turned",
+      "type": "revolve",
+      "inputs": {
+        "profile": "stave_groove_outline"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "reach + play + 1"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Groove of the stave, before turning",
+          "es": "Ranura de la duela, antes de girar"
+        }
+      }
+    },
+    {
+      "id": "stave_groove",
+      "type": "rotate",
+      "inputs": {
+        "shape": "stave_groove_turned"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "-stave_share / 2 - 1"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Groove of the stave",
+          "es": "Ranura de la duela"
+        }
+      }
+    },
+    {
+      "id": "stave_with_tongue",
+      "type": "union",
+      "inputs": {
+        "a": "stave_plain",
+        "b": "stave_tongue"
+      },
+      "meta": {
+        "label": {
+          "en": "Stave with tongue",
+          "es": "Duela con lengüeta"
+        }
+      }
+    },
+    {
+      "id": "stave",
+      "type": "cut",
+      "inputs": {
+        "a": "stave_with_tongue",
+        "b": "stave_groove"
+      },
+      "meta": {
+        "label": {
+          "en": "Stave",
+          "es": "Duela"
+        }
+      }
+    },
+    {
+      "id": "ring_slice_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 450,
+        "h": {
+          "expr": "(ring_bottom) - (ring_top)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: slice of the ring",
+          "es": "Sin colocar: tajada del anillo"
+        }
+      }
+    },
+    {
+      "id": "ring_slice",
+      "type": "translate",
+      "inputs": {
+        "shape": "ring_slice_blank"
+      },
+      "params": {
+        "z": {
+          "expr": "-((ring_top) + (ring_bottom)) / 2"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Slice of the ring",
+          "es": "Tajada del anillo"
+        }
+      }
+    },
+    {
+      "id": "ring_plain",
+      "type": "intersect",
+      "inputs": {
+        "a": "closed_wall",
+        "b": "ring_slice"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring without joints",
+          "es": "Anillo sin uniones"
+        }
+      }
+    },
+    {
+      "id": "tongue_band",
+      "type": "revolve",
+      "inputs": {
+        "profile": "ring_tongue_outline"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      },
+      "meta": {
+        "label": {
+          "en": "Tongue band, all round",
+          "es": "Banda de la lengüeta, completa"
+        }
+      }
+    },
+    {
+      "id": "tongue_slice_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 450,
+        "h": {
+          "expr": "(tongue_joint + tongue_depth) - (tongue_joint - tongue_depth)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: slice of the tongue",
+          "es": "Sin colocar: tajada de la lengüeta"
+        }
+      }
+    },
+    {
+      "id": "tongue_slice",
+      "type": "translate",
+      "inputs": {
+        "shape": "tongue_slice_blank"
+      },
+      "params": {
+        "z": {
+          "expr": "-((tongue_joint - tongue_depth) + (tongue_joint + tongue_depth)) / 2"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Slice of the tongue",
+          "es": "Tajada de la lengüeta"
+        }
+      }
+    },
+    {
+      "id": "ring_tongue",
+      "type": "intersect",
+      "inputs": {
+        "a": "tongue_band",
+        "b": "tongue_slice"
+      },
+      "meta": {
+        "label": {
+          "en": "Tongue of the ring",
+          "es": "Lengüeta del anillo"
+        }
+      }
+    },
+    {
+      "id": "ring_tongued",
+      "type": "union",
+      "inputs": {
+        "a": "ring_plain",
+        "b": "ring_tongue"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring with tongue",
+          "es": "Anillo con lengüeta"
+        }
+      }
+    },
+    {
+      "id": "ring_below",
+      "type": "select",
+      "inputs": {
+        "if_true": "ring_plain",
+        "if_false": "ring_tongued"
+      },
+      "params": {
+        "when": {
+          "expr": "last_ring"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Ring, tongue unless it is the last",
+          "es": "Anillo, con lengüeta salvo el último"
+        }
+      }
+    },
+    {
+      "id": "groove_band",
+      "type": "revolve",
+      "inputs": {
+        "profile": "ring_groove_outline"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      },
+      "meta": {
+        "label": {
+          "en": "Groove band, all round",
+          "es": "Banda de la ranura, completa"
+        }
+      }
+    },
+    {
+      "id": "groove_slice_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 450,
+        "h": {
+          "expr": "(groove_joint + tongue_depth + joint_clearance) - (groove_joint - 1)"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Unplaced: slice of the groove",
+          "es": "Sin colocar: tajada de la ranura"
+        }
+      }
+    },
+    {
+      "id": "groove_slice",
+      "type": "translate",
+      "inputs": {
+        "shape": "groove_slice_blank"
+      },
+      "params": {
+        "z": {
+          "expr": "-((groove_joint - 1) + (groove_joint + tongue_depth + joint_clearance)) / 2"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Slice of the groove",
+          "es": "Tajada de la ranura"
+        }
+      }
+    },
+    {
+      "id": "ring_groove",
+      "type": "intersect",
+      "inputs": {
+        "a": "groove_band",
+        "b": "groove_slice"
+      },
+      "meta": {
+        "label": {
+          "en": "Groove of the ring",
+          "es": "Ranura del anillo"
+        }
+      }
+    },
+    {
+      "id": "ring_grooved",
+      "type": "cut",
+      "inputs": {
+        "a": "ring_below",
+        "b": "ring_groove"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring with groove",
+          "es": "Anillo con ranura"
+        }
+      }
+    },
+    {
+      "id": "ring_whole",
+      "type": "select",
+      "inputs": {
+        "if_true": "ring_below",
+        "if_false": "ring_grooved"
+      },
+      "params": {
+        "when": {
+          "expr": "first_ring"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Ring, groove unless it is the first",
+          "es": "Anillo, con ranura salvo el primero"
+        }
+      }
+    },
+    {
+      "id": "ring_lugs_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "ring_whole",
+        "b": "lugs"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring: lug holes cut",
+          "es": "Anillo: agujeros de orejas hechos"
+        }
+      }
+    },
+    {
+      "id": "ring_lugs",
+      "type": "select",
+      "inputs": {
+        "if_true": "ring_lugs_cut",
+        "if_false": "ring_whole"
+      },
+      "params": {
+        "when": {
+          "expr": "rod_count > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Ring: lug holes if asked",
+          "es": "Anillo: agujeros de orejas si se pide"
+        }
+      }
+    },
+    {
+      "id": "ring_vent_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "ring_lugs",
+        "b": "vent"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring: vent cut",
+          "es": "Anillo: respiradero hecho"
+        }
+      }
+    },
+    {
+      "id": "ring_vent",
+      "type": "select",
+      "inputs": {
+        "if_true": "ring_vent_cut",
+        "if_false": "ring_lugs"
+      },
+      "params": {
+        "when": {
+          "expr": "vent_diameter > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Ring: vent if asked",
+          "es": "Anillo: respiradero si se pide"
+        }
+      }
+    },
+    {
+      "id": "ring_across_cut",
+      "type": "cut",
+      "inputs": {
+        "a": "ring_vent",
+        "b": "across"
+      },
+      "meta": {
+        "label": {
+          "en": "Ring: hole across cut",
+          "es": "Anillo: agujero pasante hecho"
+        }
+      }
+    },
+    {
+      "id": "ring",
+      "type": "select",
+      "inputs": {
+        "if_true": "ring_across_cut",
+        "if_false": "ring_vent"
+      },
+      "params": {
+        "when": {
+          "expr": "cross_hole_diameter > 0"
+        }
+      },
+      "meta": {
+        "label": {
+          "en": "Ring",
+          "es": "Anillo"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "shell": "shell",
+    "stave": "stave",
+    "ring": "ring"
+  }
+}
