@@ -1,0 +1,1611 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Servo Horn"
+ },
+ "parameters": {
+  "spline": {
+   "default": "24T",
+   "map": {
+    "24T": 0,
+    "25T": 1
+   }
+  },
+  "hub_d": {
+   "default": 10.0
+  },
+  "horn_t": {
+   "default": 4.0
+  },
+  "screw_d": {
+   "default": 2.5
+  },
+  "tooth_h": {
+   "default": 0.35
+  },
+  "arm_len": {
+   "default": 22.0
+  },
+  "arm_w": {
+   "default": 7.0
+  },
+  "hole_d": {
+   "default": 2.0
+  },
+  "hole_count": {
+   "default": 4
+  },
+  "hole_pitch": {
+   "default": 3.0
+  },
+  "wheel_d": {
+   "default": 32.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pitch_r",
+   "expr": "(spline == 0 ? 5.8 : 6) / 2"
+  },
+  {
+   "id": "hub_r",
+   "expr": "max(pitch_r + 1.6, hub_d / 2)"
+  },
+  {
+   "id": "tooth_h_2",
+   "expr": "max(0.15, min(tooth_h, 0.8))"
+  },
+  {
+   "id": "step",
+   "expr": "spline == 0 ? 24 : 25"
+  },
+  {
+   "id": "tooth_w",
+   "expr": "6.283185307179586 * pitch_r / step * 0.5"
+  },
+  {
+   "id": "screw_r",
+   "expr": "max(0.6, screw_d / 2)"
+  },
+  {
+   "id": "root_w",
+   "expr": "max(arm_w, hub_r * 1.4)"
+  },
+  {
+   "id": "hole_r",
+   "expr": "max(0.5, hole_d / 2)"
+  },
+  {
+   "id": "x_out",
+   "expr": "arm_len - (hole_r + 1)"
+  },
+  {
+   "id": "step_2",
+   "expr": "hub_r + hole_r"
+  },
+  {
+   "id": "x",
+   "expr": "x_out - hole_pitch"
+  },
+  {
+   "id": "step_3",
+   "expr": "x_out < step_2 ? 0 : 1"
+  },
+  {
+   "id": "hole_count_2",
+   "expr": "max(1, min(hole_count, 10))"
+  },
+  {
+   "id": "x_2",
+   "expr": "x_out - 2 * hole_pitch"
+  },
+  {
+   "id": "step_4",
+   "expr": "x < step_2 ? 0 : step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "hole_count_2 > 1 ? step_4 : step_3"
+  },
+  {
+   "id": "x_3",
+   "expr": "x_out - 3 * hole_pitch"
+  },
+  {
+   "id": "step_6",
+   "expr": "x_2 < step_2 ? 0 : step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "hole_count_2 > 2 ? step_6 : step_5"
+  },
+  {
+   "id": "x_4",
+   "expr": "x_out - 4 * hole_pitch"
+  },
+  {
+   "id": "step_8",
+   "expr": "x_3 < step_2 ? 0 : step_7"
+  },
+  {
+   "id": "step_9",
+   "expr": "hole_count_2 > 3 ? step_8 : step_7"
+  },
+  {
+   "id": "x_5",
+   "expr": "x_out - 5 * hole_pitch"
+  },
+  {
+   "id": "step_10",
+   "expr": "x_4 < step_2 ? 0 : step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "hole_count_2 > 4 ? step_10 : step_9"
+  },
+  {
+   "id": "x_6",
+   "expr": "x_out - 6 * hole_pitch"
+  },
+  {
+   "id": "step_12",
+   "expr": "x_5 < step_2 ? 0 : step_11"
+  },
+  {
+   "id": "step_13",
+   "expr": "hole_count_2 > 5 ? step_12 : step_11"
+  },
+  {
+   "id": "x_7",
+   "expr": "x_out - 7 * hole_pitch"
+  },
+  {
+   "id": "step_14",
+   "expr": "x_6 < step_2 ? 0 : step_13"
+  },
+  {
+   "id": "step_15",
+   "expr": "hole_count_2 > 6 ? step_14 : step_13"
+  },
+  {
+   "id": "x_8",
+   "expr": "x_out - 8 * hole_pitch"
+  },
+  {
+   "id": "step_16",
+   "expr": "x_7 < step_2 ? 0 : step_15"
+  },
+  {
+   "id": "step_17",
+   "expr": "hole_count_2 > 7 ? step_16 : step_15"
+  },
+  {
+   "id": "x_9",
+   "expr": "x_out - 9 * hole_pitch"
+  },
+  {
+   "id": "step_18",
+   "expr": "x_8 < step_2 ? 0 : step_17"
+  },
+  {
+   "id": "step_19",
+   "expr": "hole_count_2 > 8 ? step_18 : step_17"
+  },
+  {
+   "id": "bc_r",
+   "expr": "max(hub_r + 2, wheel_d / 2 - (hole_r + 2))"
+  },
+  {
+   "id": "n",
+   "expr": "max(4, hole_count_2 * 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hub_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.6, pitch_r - tooth_h_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "spline_cutter_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tooth_h_2 + 0.4"
+    },
+    "d": {
+     "expr": "tooth_w"
+    },
+    "h": {
+     "expr": "horn_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "spline_cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "spline_cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pitch_r - tooth_h_2 / 2"
+    },
+    "z": {
+     "expr": "(horn_t + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "spline_cutter_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "spline_cutter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "step"
+    },
+    "angle": {
+     "expr": "360 / step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "spline_cutter",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "spline_cutter_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "boss_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "spline_cutter"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: boss",
+     "es": "Parte de: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "boss_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss 2",
+     "es": "Contorno: resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-min(horn_t - 1, horn_t * 0.6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "horn_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: boss 2",
+     "es": "Parte de: resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_2",
+    "b": "boss_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "bar_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-root_w / 2"
+      }
+     ],
+     [
+      {
+       "expr": "arm_len"
+      },
+      {
+       "expr": "-arm_w / 2"
+      }
+     ],
+     [
+      {
+       "expr": "arm_len"
+      },
+      {
+       "expr": "arm_w / 2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "root_w / 2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar",
+     "es": "Contorno: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "arm_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "arm_bar",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm bar",
+     "es": "Barra de brazo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_out"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "cut",
+   "inputs": {
+    "a": "arm_bar",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "arm_bar",
+    "if_false": "bar_2"
+   },
+   "params": {
+    "when": {
+     "expr": "x_out < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar",
+     "es": "Parte de: barra"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "bar_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  },
+  {
+   "id": "bar_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part",
+    "if_false": "bar_3"
+   },
+   "params": {
+    "when": {
+     "expr": "x < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 2",
+     "es": "Parte de: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_2",
+    "if_false": "bar_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 3",
+     "es": "Parte de: barra 3"
+    }
+   }
+  },
+  {
+   "id": "bar_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_3",
+    "if_false": "bar_part"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 4",
+     "es": "Parte de: barra 4"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "bar_4",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_4",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 4",
+     "es": "Barra 4"
+    }
+   }
+  },
+  {
+   "id": "bar_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_4",
+    "if_false": "bar_4"
+   },
+   "params": {
+    "when": {
+     "expr": "x_2 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 5",
+     "es": "Parte de: barra 5"
+    }
+   }
+  },
+  {
+   "id": "bar_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_5",
+    "if_false": "bar_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 6",
+     "es": "Parte de: barra 6"
+    }
+   }
+  },
+  {
+   "id": "bar_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_6",
+    "if_false": "bar_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 7",
+     "es": "Parte de: barra 7"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "bar_5",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_7",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 5",
+     "es": "Barra 5"
+    }
+   }
+  },
+  {
+   "id": "bar_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_7",
+    "if_false": "bar_5"
+   },
+   "params": {
+    "when": {
+     "expr": "x_3 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 8",
+     "es": "Parte de: barra 8"
+    }
+   }
+  },
+  {
+   "id": "bar_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_8",
+    "if_false": "bar_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 9",
+     "es": "Parte de: barra 9"
+    }
+   }
+  },
+  {
+   "id": "bar_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_9",
+    "if_false": "bar_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 10",
+     "es": "Parte de: barra 10"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "bar_6",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_10",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 6",
+     "es": "Barra 6"
+    }
+   }
+  },
+  {
+   "id": "bar_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_10",
+    "if_false": "bar_6"
+   },
+   "params": {
+    "when": {
+     "expr": "x_4 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 11",
+     "es": "Parte de: barra 11"
+    }
+   }
+  },
+  {
+   "id": "bar_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_11",
+    "if_false": "bar_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 12",
+     "es": "Parte de: barra 12"
+    }
+   }
+  },
+  {
+   "id": "bar_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_12",
+    "if_false": "bar_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 13",
+     "es": "Parte de: barra 13"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "bar_7",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_13",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 7",
+     "es": "Barra 7"
+    }
+   }
+  },
+  {
+   "id": "bar_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_13",
+    "if_false": "bar_7"
+   },
+   "params": {
+    "when": {
+     "expr": "x_5 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 14",
+     "es": "Parte de: barra 14"
+    }
+   }
+  },
+  {
+   "id": "bar_part_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_14",
+    "if_false": "bar_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 15",
+     "es": "Parte de: barra 15"
+    }
+   }
+  },
+  {
+   "id": "bar_part_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_15",
+    "if_false": "bar_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 16",
+     "es": "Parte de: barra 16"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "bar_8",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_16",
+    "b": "hole_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 8",
+     "es": "Barra 8"
+    }
+   }
+  },
+  {
+   "id": "bar_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_16",
+    "if_false": "bar_8"
+   },
+   "params": {
+    "when": {
+     "expr": "x_6 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 17",
+     "es": "Parte de: barra 17"
+    }
+   }
+  },
+  {
+   "id": "bar_part_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_17",
+    "if_false": "bar_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 18",
+     "es": "Parte de: barra 18"
+    }
+   }
+  },
+  {
+   "id": "bar_part_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_18",
+    "if_false": "bar_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 19",
+     "es": "Parte de: barra 19"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "bar_9",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_19",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 9",
+     "es": "Barra 9"
+    }
+   }
+  },
+  {
+   "id": "bar_part_20",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_19",
+    "if_false": "bar_9"
+   },
+   "params": {
+    "when": {
+     "expr": "x_7 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 20",
+     "es": "Parte de: barra 20"
+    }
+   }
+  },
+  {
+   "id": "bar_part_21",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_20",
+    "if_false": "bar_part_19"
+   },
+   "params": {
+    "when": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 21",
+     "es": "Parte de: barra 21"
+    }
+   }
+  },
+  {
+   "id": "bar_part_22",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_21",
+    "if_false": "bar_part_19"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 22",
+     "es": "Parte de: barra 22"
+    }
+   }
+  },
+  {
+   "id": "hole_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 9",
+     "es": "Agujero 9"
+    }
+   }
+  },
+  {
+   "id": "bar_10",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_22",
+    "b": "hole_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 10",
+     "es": "Barra 10"
+    }
+   }
+  },
+  {
+   "id": "bar_part_23",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_22",
+    "if_false": "bar_10"
+   },
+   "params": {
+    "when": {
+     "expr": "x_8 < step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 23",
+     "es": "Parte de: barra 23"
+    }
+   }
+  },
+  {
+   "id": "bar_part_24",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_23",
+    "if_false": "bar_part_22"
+   },
+   "params": {
+    "when": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 24",
+     "es": "Parte de: barra 24"
+    }
+   }
+  },
+  {
+   "id": "bar_part_25",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_part_24",
+    "if_false": "bar_part_22"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 25",
+     "es": "Parte de: barra 25"
+    }
+   }
+  },
+  {
+   "id": "hole_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_9"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 10",
+     "es": "Agujero 10"
+    }
+   }
+  },
+  {
+   "id": "bar_11",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part_25",
+    "b": "hole_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 11",
+     "es": "Barra 11"
+    }
+   }
+  },
+  {
+   "id": "arm_holes_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "bar_11",
+    "if_false": "bar_part_25"
+   },
+   "params": {
+    "when": {
+     "expr": "step_19"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: arm hole",
+     "es": "Parte de: agujero de brazo"
+    }
+   }
+  },
+  {
+   "id": "arm_holes",
+   "type": "select",
+   "inputs": {
+    "if_true": "arm_holes_part",
+    "if_false": "bar_part_25"
+   },
+   "params": {
+    "when": {
+     "expr": "hole_count_2 > 9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm hole",
+     "es": "Agujero de brazo"
+    }
+   }
+  },
+  {
+   "id": "single_arm",
+   "type": "union",
+   "inputs": {
+    "a": "boss_3",
+    "b": "arm_holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Arm",
+     "es": "Brazo Simple"
+    }
+   }
+  },
+  {
+   "id": "arm_b",
+   "type": "rotate",
+   "inputs": {
+    "shape": "arm_holes"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "double_arm",
+   "type": "union",
+   "inputs": {
+    "a": "single_arm",
+    "b": "arm_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Double Arm",
+     "es": "Brazo Doble"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(hub_r + 3, wheel_d / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "horn_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "wheel_horn_join",
+   "type": "union",
+   "inputs": {
+    "a": "boss_3",
+    "b": "disc"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wheel Horn",
+     "es": "Unión: Horn de Rueda"
+    }
+   }
+  },
+  {
+   "id": "wheel_horn_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wheel Horn",
+     "es": "Parte de: Horn de Rueda"
+    }
+   }
+  },
+  {
+   "id": "wheel_horn_blank",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "wheel_horn_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Wheel Horn",
+     "es": "Sin colocar: Horn de Rueda"
+    }
+   }
+  },
+  {
+   "id": "wheel_horn_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_horn_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wheel Horn 2",
+     "es": "Parte de: Horn de Rueda 2"
+    }
+   }
+  },
+  {
+   "id": "wheel_horn",
+   "type": "cut",
+   "inputs": {
+    "a": "wheel_horn_join",
+    "b": "wheel_horn_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wheel Horn",
+     "es": "Horn de Rueda"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "single_arm": "single_arm",
+  "double_arm": "double_arm",
+  "wheel_horn": "wheel_horn"
+ }
+}

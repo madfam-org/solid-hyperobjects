@@ -1,0 +1,2970 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bag Reseal & Pour Clip"
+ },
+ "parameters": {
+  "clip_width": {
+   "default": 90
+  },
+  "depth": {
+   "default": 18
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "channel": {
+   "default": 3.0
+  },
+  "lip": {
+   "default": 10.0
+  },
+  "grip_ribs": {
+   "default": true
+  },
+  "style": {
+   "default": "clamp",
+   "map": {
+    "clamp": 0,
+    "clamp_with_spout": 1
+   }
+  },
+  "spout_dia": {
+   "default": 10.0
+  },
+  "spout_len": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "depth_2",
+   "expr": "max(8, min(depth, 80))"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(4, min(lip, 40))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "LIP_X",
+   "expr": "wall_2 + lip_2"
+  },
+  {
+   "id": "channel_2",
+   "expr": "max(0.6, min(channel, 12))"
+  },
+  {
+   "id": "CH_LOW",
+   "expr": "(depth_2 - channel_2) / 2"
+  },
+  {
+   "id": "CH_HIGH",
+   "expr": "CH_LOW + channel_2"
+  },
+  {
+   "id": "clip_width_2",
+   "expr": "max(20, min(clip_width, 400))"
+  },
+  {
+   "id": "rib_h",
+   "expr": "min(0.9, channel_2 * 0.35)"
+  },
+  {
+   "id": "step",
+   "expr": "rib_h + 0.6"
+  },
+  {
+   "id": "x",
+   "expr": "wall_2 + 1.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "step / 2 + (CH_HIGH - rib_h)"
+  },
+  {
+   "id": "step_3",
+   "expr": "step / 2 + (CH_LOW - 0.6)"
+  },
+  {
+   "id": "x_2",
+   "expr": "x + 3"
+  },
+  {
+   "id": "x_3",
+   "expr": "x + 6"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, floor(lip_2 / 3))"
+  },
+  {
+   "id": "x_4",
+   "expr": "x + 9"
+  },
+  {
+   "id": "x_5",
+   "expr": "x + 12"
+  },
+  {
+   "id": "x_6",
+   "expr": "x + 15"
+  },
+  {
+   "id": "x_7",
+   "expr": "x + 18"
+  },
+  {
+   "id": "x_8",
+   "expr": "x + 21"
+  },
+  {
+   "id": "x_9",
+   "expr": "x + 24"
+  },
+  {
+   "id": "x_10",
+   "expr": "x + 27"
+  },
+  {
+   "id": "x_11",
+   "expr": "x + 30"
+  },
+  {
+   "id": "x_12",
+   "expr": "x + 33"
+  },
+  {
+   "id": "x_13",
+   "expr": "x + 36"
+  },
+  {
+   "id": "spout_dia_2",
+   "expr": "max(3, min(spout_dia, 24))"
+  },
+  {
+   "id": "step_4",
+   "expr": "spout_dia_2 / 2"
+  },
+  {
+   "id": "base_r",
+   "expr": "step_4 + wall_2"
+  },
+  {
+   "id": "tip_r",
+   "expr": "step_4 + max(1, wall_2 - 0.6)"
+  },
+  {
+   "id": "spout_len_2",
+   "expr": "max(6, min(spout_len, 50))"
+  },
+  {
+   "id": "zc",
+   "expr": "depth_2 / 2"
+  },
+  {
+   "id": "clip_width_3",
+   "expr": "clip_width * 1.8"
+  },
+  {
+   "id": "clip_width_4",
+   "expr": "max(20, min(clip_width_3, 400))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "c_profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "CH_HIGH"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "CH_HIGH"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "CH_LOW"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "CH_LOW"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "c_profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "c_profile",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_profile_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "top_rib_blank",
+   "type": "box",
+   "params": {
+    "w": 0.8,
+    "d": {
+     "expr": "clip_width_2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top rib",
+     "es": "Sin colocar: nervio de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib",
+     "es": "Nervio de parte superior"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join",
+   "type": "union",
+   "inputs": {
+    "a": "c_profile",
+    "b": "top_rib"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib",
+     "es": "Unión: nervio de agarre"
+    }
+   }
+  },
+  {
+   "id": "bot_rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib",
+     "es": "Nervio de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join",
+    "b": "bot_rib"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 2",
+     "es": "Unión: nervio de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "top_rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 2",
+     "es": "Nervio de parte superior 2"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_2",
+    "b": "top_rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 3",
+     "es": "Unión: nervio de agarre 3"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 2",
+     "es": "Nervio de parte inferior 2"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_3",
+    "b": "bot_rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 4",
+     "es": "Unión: nervio de agarre 4"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_2",
+    "if_false": "add_grip_ribs_join_4"
+   },
+   "params": {
+    "when": {
+     "expr": "x_2 > LIP_X - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib",
+     "es": "Parte de: nervio de agarre"
+    }
+   }
+  },
+  {
+   "id": "top_rib_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 3",
+     "es": "Nervio de parte superior 3"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part",
+    "b": "top_rib_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 5",
+     "es": "Unión: nervio de agarre 5"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 3",
+     "es": "Nervio de parte inferior 3"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_5",
+    "b": "bot_rib_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 6",
+     "es": "Unión: nervio de agarre 6"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_6",
+    "if_false": "add_grip_ribs_part"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 2",
+     "es": "Parte de: nervio de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "top_rib_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 4",
+     "es": "Nervio de parte superior 4"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_2",
+    "b": "top_rib_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 7",
+     "es": "Unión: nervio de agarre 7"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 4",
+     "es": "Nervio de parte inferior 4"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_7",
+    "b": "bot_rib_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 8",
+     "es": "Unión: nervio de agarre 8"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_8",
+    "if_false": "add_grip_ribs_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 3",
+     "es": "Parte de: nervio de agarre 3"
+    }
+   }
+  },
+  {
+   "id": "top_rib_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 5",
+     "es": "Nervio de parte superior 5"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_3",
+    "b": "top_rib_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 9",
+     "es": "Unión: nervio de agarre 9"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 5",
+     "es": "Nervio de parte inferior 5"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_9",
+    "b": "bot_rib_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 10",
+     "es": "Unión: nervio de agarre 10"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_10",
+    "if_false": "add_grip_ribs_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 4",
+     "es": "Parte de: nervio de agarre 4"
+    }
+   }
+  },
+  {
+   "id": "top_rib_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 6",
+     "es": "Nervio de parte superior 6"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_11",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_4",
+    "b": "top_rib_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 11",
+     "es": "Unión: nervio de agarre 11"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 6",
+     "es": "Nervio de parte inferior 6"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_12",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_11",
+    "b": "bot_rib_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 12",
+     "es": "Unión: nervio de agarre 12"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_12",
+    "if_false": "add_grip_ribs_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 5",
+     "es": "Parte de: nervio de agarre 5"
+    }
+   }
+  },
+  {
+   "id": "top_rib_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 7",
+     "es": "Nervio de parte superior 7"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_13",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_5",
+    "b": "top_rib_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 13",
+     "es": "Unión: nervio de agarre 13"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 7",
+     "es": "Nervio de parte inferior 7"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_14",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_13",
+    "b": "bot_rib_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 14",
+     "es": "Unión: nervio de agarre 14"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_14",
+    "if_false": "add_grip_ribs_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 6",
+     "es": "Parte de: nervio de agarre 6"
+    }
+   }
+  },
+  {
+   "id": "top_rib_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 8",
+     "es": "Nervio de parte superior 8"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_15",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_6",
+    "b": "top_rib_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 15",
+     "es": "Unión: nervio de agarre 15"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 8",
+     "es": "Nervio de parte inferior 8"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_16",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_15",
+    "b": "bot_rib_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 16",
+     "es": "Unión: nervio de agarre 16"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_16",
+    "if_false": "add_grip_ribs_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 7",
+     "es": "Parte de: nervio de agarre 7"
+    }
+   }
+  },
+  {
+   "id": "top_rib_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_9"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 9",
+     "es": "Nervio de parte superior 9"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_17",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_7",
+    "b": "top_rib_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 17",
+     "es": "Unión: nervio de agarre 17"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_9"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 9",
+     "es": "Nervio de parte inferior 9"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_18",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_17",
+    "b": "bot_rib_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 18",
+     "es": "Unión: nervio de agarre 18"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_18",
+    "if_false": "add_grip_ribs_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 8",
+     "es": "Parte de: nervio de agarre 8"
+    }
+   }
+  },
+  {
+   "id": "top_rib_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_10"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 10",
+     "es": "Nervio de parte superior 10"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_19",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_8",
+    "b": "top_rib_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 19",
+     "es": "Unión: nervio de agarre 19"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_10"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 10",
+     "es": "Nervio de parte inferior 10"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_20",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_19",
+    "b": "bot_rib_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 20",
+     "es": "Unión: nervio de agarre 20"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_20",
+    "if_false": "add_grip_ribs_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 9",
+     "es": "Parte de: nervio de agarre 9"
+    }
+   }
+  },
+  {
+   "id": "top_rib_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_11"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 11",
+     "es": "Nervio de parte superior 11"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_21",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_9",
+    "b": "top_rib_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 21",
+     "es": "Unión: nervio de agarre 21"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_11"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 11",
+     "es": "Nervio de parte inferior 11"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_22",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_21",
+    "b": "bot_rib_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 22",
+     "es": "Unión: nervio de agarre 22"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_22",
+    "if_false": "add_grip_ribs_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 10",
+     "es": "Parte de: nervio de agarre 10"
+    }
+   }
+  },
+  {
+   "id": "top_rib_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_12"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 12",
+     "es": "Nervio de parte superior 12"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_23",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_10",
+    "b": "top_rib_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 23",
+     "es": "Unión: nervio de agarre 23"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_12"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 12",
+     "es": "Nervio de parte inferior 12"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_24",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_23",
+    "b": "bot_rib_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 24",
+     "es": "Unión: nervio de agarre 24"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_24",
+    "if_false": "add_grip_ribs_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 11",
+     "es": "Parte de: nervio de agarre 11"
+    }
+   }
+  },
+  {
+   "id": "top_rib_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_13"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 13",
+     "es": "Nervio de parte superior 13"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_25",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_11",
+    "b": "top_rib_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 25",
+     "es": "Unión: nervio de agarre 25"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_13"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 13",
+     "es": "Nervio de parte inferior 13"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_26",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_25",
+    "b": "bot_rib_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 26",
+     "es": "Unión: nervio de agarre 26"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_26",
+    "if_false": "add_grip_ribs_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip rib",
+     "es": "Nervio de agarre"
+    }
+   }
+  },
+  {
+   "id": "build_clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs",
+    "if_false": "c_profile"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_ribs"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle",
+     "es": "Contorno: boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle 2",
+     "es": "Contorno: boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nozzle_outline",
+    "upper": "nozzle_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-1 + (spout_len_2 + 1) - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle 3",
+     "es": "Contorno: boquilla 3"
+    }
+   }
+  },
+  {
+   "id": "nozzle_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "nozzle_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nozzle",
+     "es": "Sin colocar: boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle",
+   "type": "translate",
+   "inputs": {
+    "shape": "nozzle_blank"
+   },
+   "params": {
+    "x": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Nozzle",
+     "es": "Boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_blank_2",
+   "type": "reflect",
+   "inputs": {
+    "shape": "nozzle"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nozzle 2",
+     "es": "Sin colocar: boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "nozzle_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nozzle 2",
+     "es": "Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "spout_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "build_clip",
+    "b": "nozzle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pour-Spout Clip",
+     "es": "Unión: Clip con Vertedor"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(spout_len_2 + wall_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "wall_2 + 1"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "spout_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "spout_clip_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Pour-Spout Clip",
+     "es": "Clip con Vertedor"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "spout_clip",
+    "if_false": "build_clip"
+   },
+   "params": {
+    "when": {
+     "expr": "style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Reseal Clip",
+     "es": "Clip de Resellado"
+    }
+   }
+  },
+  {
+   "id": "c_profile_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "CH_HIGH"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "CH_HIGH"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "CH_LOW"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      {
+       "expr": "CH_LOW"
+      }
+     ],
+     [
+      {
+       "expr": "LIP_X"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 2",
+     "es": "Contorno: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "c_profile_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_profile_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 2",
+     "es": "Sin colocar: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "c_profile_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_profile_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "top_rib_blank_2",
+   "type": "box",
+   "params": {
+    "w": 0.8,
+    "d": {
+     "expr": "clip_width_4"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top rib 2",
+     "es": "Sin colocar: nervio de parte superior 2"
+    }
+   }
+  },
+  {
+   "id": "top_rib_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 14",
+     "es": "Nervio de parte superior 14"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_27",
+   "type": "union",
+   "inputs": {
+    "a": "c_profile_2",
+    "b": "top_rib_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 27",
+     "es": "Unión: nervio de agarre 27"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 14",
+     "es": "Nervio de parte inferior 14"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_28",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_27",
+    "b": "bot_rib_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 28",
+     "es": "Unión: nervio de agarre 28"
+    }
+   }
+  },
+  {
+   "id": "top_rib_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 15",
+     "es": "Nervio de parte superior 15"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_29",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_28",
+    "b": "top_rib_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 29",
+     "es": "Unión: nervio de agarre 29"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 15",
+     "es": "Nervio de parte inferior 15"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_30",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_29",
+    "b": "bot_rib_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 30",
+     "es": "Unión: nervio de agarre 30"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_28",
+    "if_false": "add_grip_ribs_join_30"
+   },
+   "params": {
+    "when": {
+     "expr": "x_2 > LIP_X - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 12",
+     "es": "Parte de: nervio de agarre 12"
+    }
+   }
+  },
+  {
+   "id": "top_rib_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 16",
+     "es": "Nervio de parte superior 16"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_31",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_12",
+    "b": "top_rib_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 31",
+     "es": "Unión: nervio de agarre 31"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 16",
+     "es": "Nervio de parte inferior 16"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_32",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_31",
+    "b": "bot_rib_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 32",
+     "es": "Unión: nervio de agarre 32"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_32",
+    "if_false": "add_grip_ribs_part_12"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 13",
+     "es": "Parte de: nervio de agarre 13"
+    }
+   }
+  },
+  {
+   "id": "top_rib_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 17",
+     "es": "Nervio de parte superior 17"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_33",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_13",
+    "b": "top_rib_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 33",
+     "es": "Unión: nervio de agarre 33"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 17",
+     "es": "Nervio de parte inferior 17"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_34",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_33",
+    "b": "bot_rib_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 34",
+     "es": "Unión: nervio de agarre 34"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_34",
+    "if_false": "add_grip_ribs_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 14",
+     "es": "Parte de: nervio de agarre 14"
+    }
+   }
+  },
+  {
+   "id": "top_rib_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 18",
+     "es": "Nervio de parte superior 18"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_35",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_14",
+    "b": "top_rib_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 35",
+     "es": "Unión: nervio de agarre 35"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 18",
+     "es": "Nervio de parte inferior 18"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_36",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_35",
+    "b": "bot_rib_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 36",
+     "es": "Unión: nervio de agarre 36"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_36",
+    "if_false": "add_grip_ribs_part_14"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 15",
+     "es": "Parte de: nervio de agarre 15"
+    }
+   }
+  },
+  {
+   "id": "top_rib_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 19",
+     "es": "Nervio de parte superior 19"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_37",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_15",
+    "b": "top_rib_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 37",
+     "es": "Unión: nervio de agarre 37"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 19",
+     "es": "Nervio de parte inferior 19"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_38",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_37",
+    "b": "bot_rib_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 38",
+     "es": "Unión: nervio de agarre 38"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_38",
+    "if_false": "add_grip_ribs_part_15"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 16",
+     "es": "Parte de: nervio de agarre 16"
+    }
+   }
+  },
+  {
+   "id": "top_rib_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 20",
+     "es": "Nervio de parte superior 20"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_39",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_16",
+    "b": "top_rib_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 39",
+     "es": "Unión: nervio de agarre 39"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 20",
+     "es": "Nervio de parte inferior 20"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_40",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_39",
+    "b": "bot_rib_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 40",
+     "es": "Unión: nervio de agarre 40"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_40",
+    "if_false": "add_grip_ribs_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 17",
+     "es": "Parte de: nervio de agarre 17"
+    }
+   }
+  },
+  {
+   "id": "top_rib_21",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 21",
+     "es": "Nervio de parte superior 21"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_41",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_17",
+    "b": "top_rib_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 41",
+     "es": "Unión: nervio de agarre 41"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_21",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 21",
+     "es": "Nervio de parte inferior 21"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_42",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_41",
+    "b": "bot_rib_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 42",
+     "es": "Unión: nervio de agarre 42"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_42",
+    "if_false": "add_grip_ribs_part_17"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 18",
+     "es": "Parte de: nervio de agarre 18"
+    }
+   }
+  },
+  {
+   "id": "top_rib_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_9"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 22",
+     "es": "Nervio de parte superior 22"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_43",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_18",
+    "b": "top_rib_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 43",
+     "es": "Unión: nervio de agarre 43"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_9"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 22",
+     "es": "Nervio de parte inferior 22"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_44",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_43",
+    "b": "bot_rib_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 44",
+     "es": "Unión: nervio de agarre 44"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_44",
+    "if_false": "add_grip_ribs_part_18"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 19",
+     "es": "Parte de: nervio de agarre 19"
+    }
+   }
+  },
+  {
+   "id": "top_rib_23",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_10"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 23",
+     "es": "Nervio de parte superior 23"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_45",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_19",
+    "b": "top_rib_23"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 45",
+     "es": "Unión: nervio de agarre 45"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_23",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_10"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 23",
+     "es": "Nervio de parte inferior 23"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_46",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_45",
+    "b": "bot_rib_23"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 46",
+     "es": "Unión: nervio de agarre 46"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_20",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_46",
+    "if_false": "add_grip_ribs_part_19"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 20",
+     "es": "Parte de: nervio de agarre 20"
+    }
+   }
+  },
+  {
+   "id": "top_rib_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_11"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 24",
+     "es": "Nervio de parte superior 24"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_47",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_20",
+    "b": "top_rib_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 47",
+     "es": "Unión: nervio de agarre 47"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_11"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 24",
+     "es": "Nervio de parte inferior 24"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_48",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_47",
+    "b": "bot_rib_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 48",
+     "es": "Unión: nervio de agarre 48"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_21",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_48",
+    "if_false": "add_grip_ribs_part_20"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 21",
+     "es": "Parte de: nervio de agarre 21"
+    }
+   }
+  },
+  {
+   "id": "top_rib_25",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_12"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 25",
+     "es": "Nervio de parte superior 25"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_49",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_21",
+    "b": "top_rib_25"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 49",
+     "es": "Unión: nervio de agarre 49"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_25",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_12"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 25",
+     "es": "Nervio de parte inferior 25"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_50",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_49",
+    "b": "bot_rib_25"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 50",
+     "es": "Unión: nervio de agarre 50"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_part_22",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_50",
+    "if_false": "add_grip_ribs_part_21"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip rib 22",
+     "es": "Parte de: nervio de agarre 22"
+    }
+   }
+  },
+  {
+   "id": "top_rib_26",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_13"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top rib 26",
+     "es": "Nervio de parte superior 26"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_51",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_part_22",
+    "b": "top_rib_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 51",
+     "es": "Unión: nervio de agarre 51"
+    }
+   }
+  },
+  {
+   "id": "bot_rib_26",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_rib_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_13"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom rib 26",
+     "es": "Nervio de parte inferior 26"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_join_52",
+   "type": "union",
+   "inputs": {
+    "a": "add_grip_ribs_join_51",
+    "b": "bot_rib_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip rib 52",
+     "es": "Unión: nervio de agarre 52"
+    }
+   }
+  },
+  {
+   "id": "add_grip_ribs_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_join_52",
+    "if_false": "add_grip_ribs_part_22"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip rib 2",
+     "es": "Nervio de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "wide_clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_grip_ribs_2",
+    "if_false": "c_profile_2"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_ribs"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wide Clip",
+     "es": "Clip Ancho"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip",
+  "spout_clip": "spout_clip",
+  "wide_clip": "wide_clip"
+ }
+}

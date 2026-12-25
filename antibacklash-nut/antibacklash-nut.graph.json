@@ -1,0 +1,1335 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Lead Screw Anti-Backlash Nut"
+ },
+ "parameters": {
+  "screw": {
+   "default": "T8",
+   "map": {
+    "T8": 0,
+    "T8x8": 1,
+    "T10": 2,
+    "T12": 3
+   }
+  },
+  "body_dia": {
+   "default": 16.0
+  },
+  "height": {
+   "default": 18.0
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "spring_od": {
+   "default": 12.0
+  },
+  "spring_len": {
+   "default": 8.0
+  },
+  "flange_dia": {
+   "default": 28.0
+  },
+  "bolt_dia": {
+   "default": 3.4
+  },
+  "hole_count": {
+   "default": 4
+  }
+ },
+ "derived": [
+  {
+   "id": "major_d",
+   "expr": "screw == 2 ? 10 : (screw == 3 ? 12 : 8)"
+  },
+  {
+   "id": "min_body",
+   "expr": "major_d + 6"
+  },
+  {
+   "id": "body_dia_2",
+   "expr": "max(min_body, min(body_dia, 60))"
+  },
+  {
+   "id": "step",
+   "expr": "body_dia_2 / 2"
+  },
+  {
+   "id": "pitch",
+   "expr": "screw == 3 ? 3 : 2"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(pitch * 4, min(height, 60))"
+  },
+  {
+   "id": "flat_depth",
+   "expr": "min(body_dia_2 * 0.1, 1.8)"
+  },
+  {
+   "id": "step_2",
+   "expr": "height_2 + 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "step + flat_depth * 3 - flat_depth"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_2 / 2 + (-1)"
+  },
+  {
+   "id": "step_5",
+   "expr": "flat_depth - (step + flat_depth * 3)"
+  },
+  {
+   "id": "spring_od_2",
+   "expr": "max(major_d + 2, min(spring_od, body_dia_2 - 3))"
+  },
+  {
+   "id": "pocket_r",
+   "expr": "min(spring_od_2 / 2, step - 2)"
+  },
+  {
+   "id": "spring_len_2",
+   "expr": "max(2, min(spring_len, height_2 * 0.5))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.15, min(clearance, 0.8))"
+  },
+  {
+   "id": "major_r",
+   "expr": "(major_d + 2 * clearance_2) / 2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "major_r + 0.5"
+  },
+  {
+   "id": "half_root",
+   "expr": "pitch * 0.25"
+  },
+  {
+   "id": "step_6",
+   "expr": "-half_root"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "0.5 * pitch"
+  },
+  {
+   "id": "minor_r",
+   "expr": "max(1, major_r - thr_depth)"
+  },
+  {
+   "id": "half_crest",
+   "expr": "max(0.05, half_root - thr_depth * 0.2679491924311227)"
+  },
+  {
+   "id": "step_7",
+   "expr": "-half_crest"
+  },
+  {
+   "id": "band_top",
+   "expr": "max(pitch * 2.5, height_2 - spring_len_2)"
+  },
+  {
+   "id": "step_8",
+   "expr": "band_top / pitch"
+  },
+  {
+   "id": "raw",
+   "expr": "max(2.5, step_8)"
+  },
+  {
+   "id": "step_9",
+   "expr": "floor(raw)"
+  },
+  {
+   "id": "snapped",
+   "expr": "step_9 + 0.5"
+  },
+  {
+   "id": "step_10",
+   "expr": "snapped > raw"
+  },
+  {
+   "id": "step_11",
+   "expr": "snapped - 1"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_10 ? step_11 : snapped"
+  },
+  {
+   "id": "half_integer_turns",
+   "expr": "max(2.5, step_12)"
+  },
+  {
+   "id": "step_13",
+   "expr": "pitch * half_integer_turns"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 + pitch"
+  },
+  {
+   "id": "step_15",
+   "expr": "major_r + minor_r"
+  },
+  {
+   "id": "R0",
+   "expr": "step_15 / 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "-pitch * 0.5"
+  },
+  {
+   "id": "flange_dia_2",
+   "expr": "max(body_dia_2 + 6, min(flange_dia, 90))"
+  },
+  {
+   "id": "step_17",
+   "expr": "step + flange_dia_2"
+  },
+  {
+   "id": "flat_depth_2",
+   "expr": "min(body_dia_2 * 0.12, 2)"
+  },
+  {
+   "id": "step_18",
+   "expr": "step + flat_depth_2 * 3 - flat_depth_2"
+  },
+  {
+   "id": "step_19",
+   "expr": "flat_depth_2 - (step + flat_depth_2 * 3)"
+  },
+  {
+   "id": "raw_2",
+   "expr": "max(2.5, height_2 / pitch)"
+  },
+  {
+   "id": "snapped_2",
+   "expr": "floor(raw_2) + 0.5"
+  },
+  {
+   "id": "step_20",
+   "expr": "snapped_2 > raw_2"
+  },
+  {
+   "id": "step_21",
+   "expr": "step_20 ? snapped_2 - 1 : snapped_2"
+  },
+  {
+   "id": "half_integer_turns_2",
+   "expr": "max(2.5, step_21)"
+  },
+  {
+   "id": "step_22",
+   "expr": "pitch * half_integer_turns_2"
+  },
+  {
+   "id": "step_23",
+   "expr": "step_22 + pitch"
+  },
+  {
+   "id": "flange_th",
+   "expr": "max(3, pitch * 1.5)"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2, min(bolt_dia, 8))"
+  },
+  {
+   "id": "bhc_r",
+   "expr": "(step + flange_dia_2 / 2) / 2"
+  },
+  {
+   "id": "hole_count_2",
+   "expr": "max(2, min(hole_count, 8))"
+  },
+  {
+   "id": "total_h",
+   "expr": "flange_th + height_2"
+  },
+  {
+   "id": "raw_3",
+   "expr": "max(2.5, total_h / pitch)"
+  },
+  {
+   "id": "snapped_3",
+   "expr": "floor(raw_3) + 0.5"
+  },
+  {
+   "id": "step_24",
+   "expr": "snapped_3 > raw_3"
+  },
+  {
+   "id": "step_25",
+   "expr": "step_24 ? snapped_3 - 1 : snapped_3"
+  },
+  {
+   "id": "half_integer_turns_3",
+   "expr": "max(2.5, step_25)"
+  },
+  {
+   "id": "step_26",
+   "expr": "pitch * half_integer_turns_3"
+  },
+  {
+   "id": "step_27",
+   "expr": "step_26 + pitch"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "spring_nut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Spring Anti-Backlash Nut",
+     "es": "Contorno: Tuerca Anti-Holgura con Resorte"
+    }
+   }
+  },
+  {
+   "id": "spring_nut_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spring_nut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Spring Anti-Backlash Nut",
+     "es": "Parte de: Tuerca Anti-Holgura con Resorte"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_dia_2 + 4"
+    },
+    "d": {
+     "expr": "flat_depth * 6"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "spring_nut_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "spring_nut_part",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Spring Anti-Backlash Nut",
+     "es": "Corte: Tuerca Anti-Holgura con Resorte"
+    }
+   }
+  },
+  {
+   "id": "flat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "spring_nut_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "spring_nut_cut",
+    "b": "flat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Spring Anti-Backlash Nut 2",
+     "es": "Corte: Tuerca Anti-Holgura con Resorte 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pocket_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(spring_len_2 + 0.01)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height_2 + 0.005"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "spring_nut_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "spring_nut_cut_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Spring Anti-Backlash Nut 3",
+     "es": "Corte: Tuerca Anti-Holgura con Resorte 3"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "major_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "spring_nut_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "spring_nut_cut_3",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Spring Anti-Backlash Nut 4",
+     "es": "Corte: Tuerca Anti-Holgura con Resorte 4"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "step_7"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "half_crest"
+      }
+     ],
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "half_root"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "step_14"
+    },
+    "radius": {
+     "expr": "R0"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "thread_rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thread rib",
+     "es": "Nervio de rosca"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp",
+     "es": "Contorno: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "band_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp",
+     "es": "Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "thread_rib",
+    "b": "clamp"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "spring_nut",
+   "type": "union",
+   "inputs": {
+    "a": "spring_nut_cut_4",
+    "b": "rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Spring Anti-Backlash Nut",
+     "es": "Tuerca Anti-Holgura con Resorte"
+    }
+   }
+  },
+  {
+   "id": "flat_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_dia_2 + 4"
+    },
+    "d": {
+     "expr": "flat_depth_2 * 6"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block 2",
+     "es": "Sin colocar: bloque plano 2"
+    }
+   }
+  },
+  {
+   "id": "flat_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_18"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_nut_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "spring_nut_part",
+    "b": "flat_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Solid Nut",
+     "es": "Corte: Tuerca Sólida"
+    }
+   }
+  },
+  {
+   "id": "flat_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_19"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "solid_nut_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_nut_cut",
+    "b": "flat_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Solid Nut 2",
+     "es": "Corte: Tuerca Sólida 2"
+    }
+   }
+  },
+  {
+   "id": "solid_nut_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_nut_cut_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Solid Nut 3",
+     "es": "Corte: Tuerca Sólida 3"
+    }
+   }
+  },
+  {
+   "id": "rib_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "step_7"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "half_crest"
+      }
+     ],
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "half_root"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 2",
+     "es": "Contorno: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_3",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline_2"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "step_23"
+    },
+    "radius": {
+     "expr": "R0"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 3",
+     "es": "Nervio 3"
+    }
+   }
+  },
+  {
+   "id": "thread_rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thread rib 2",
+     "es": "Nervio de rosca 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp 2",
+     "es": "Contorno: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp 2",
+     "es": "Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "rib_4",
+   "type": "intersect",
+   "inputs": {
+    "a": "thread_rib_2",
+    "b": "clamp_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 4",
+     "es": "Nervio 4"
+    }
+   }
+  },
+  {
+   "id": "solid_nut",
+   "type": "union",
+   "inputs": {
+    "a": "solid_nut_cut_3",
+    "b": "rib_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Solid Nut",
+     "es": "Tuerca Sólida"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Flanged Nut",
+     "es": "Contorno: Tuerca con Brida"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flanged_nut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Flanged Nut",
+     "es": "Parte de: Tuerca con Brida"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "translate",
+   "inputs": {
+    "shape": "spring_nut_part"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_join",
+   "type": "union",
+   "inputs": {
+    "a": "flanged_nut_part",
+    "b": "barrel"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Flanged Nut",
+     "es": "Unión: Tuerca con Brida"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Flanged Nut 2",
+     "es": "Contorno: Tuerca con Brida 2"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flanged_nut_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_th + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Flanged Nut",
+     "es": "Sin colocar: Tuerca con Brida"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flanged_nut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bhc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Flanged Nut 2",
+     "es": "Parte de: Tuerca con Brida 2"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "flanged_nut_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "hole_count_2"
+    },
+    "angle": {
+     "expr": "360 / hole_count_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Flanged Nut 2",
+     "es": "Sin colocar: Tuerca con Brida 2"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "flanged_nut_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Flanged Nut 3",
+     "es": "Parte de: Tuerca con Brida 3"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "flanged_nut_join",
+    "b": "flanged_nut_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Flanged Nut",
+     "es": "Corte: Tuerca con Brida"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "major_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "flanged_nut_cut",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Flanged Nut 2",
+     "es": "Corte: Tuerca con Brida 2"
+    }
+   }
+  },
+  {
+   "id": "rib_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "step_7"
+      }
+     ],
+     [
+      {
+       "expr": "minor_r"
+      },
+      {
+       "expr": "half_crest"
+      }
+     ],
+     [
+      {
+       "expr": "outer_r"
+      },
+      {
+       "expr": "half_root"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 3",
+     "es": "Contorno: nervio 3"
+    }
+   }
+  },
+  {
+   "id": "rib_5",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline_3"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "step_27"
+    },
+    "radius": {
+     "expr": "R0"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 5",
+     "es": "Nervio 5"
+    }
+   }
+  },
+  {
+   "id": "thread_rib_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_5"
+   },
+   "params": {
+    "z": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thread rib 3",
+     "es": "Nervio de rosca 3"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp 3",
+     "es": "Contorno: abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "clamp_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp 3",
+     "es": "Abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "rib_6",
+   "type": "intersect",
+   "inputs": {
+    "a": "thread_rib_3",
+    "b": "clamp_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 6",
+     "es": "Nervio 6"
+    }
+   }
+  },
+  {
+   "id": "flanged_nut",
+   "type": "union",
+   "inputs": {
+    "a": "flanged_nut_cut_2",
+    "b": "rib_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Flanged Nut",
+     "es": "Tuerca con Brida"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "spring_nut": "spring_nut",
+  "solid_nut": "solid_nut",
+  "flanged_nut": "flanged_nut"
+ }
+}

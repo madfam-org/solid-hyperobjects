@@ -1,0 +1,1872 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cup-Holder Caddy Adapter"
+ },
+ "parameters": {
+  "holder_dia": {
+   "default": 74.0
+  },
+  "stem_depth": {
+   "default": 45.0
+  },
+  "taper": {
+   "default": 2.5
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "base_dia": {
+   "default": 0.0
+  },
+  "base_thick": {
+   "default": 4.0
+  },
+  "phone_thick": {
+   "default": 14.0
+  },
+  "phone_len": {
+   "default": 82.0
+  },
+  "slot_height": {
+   "default": 40.0
+  },
+  "coin_wells": {
+   "default": 3
+  },
+  "tray_depth": {
+   "default": 22.0
+  },
+  "pen_holes": {
+   "default": 2
+  },
+  "pen_dia": {
+   "default": 12.0
+  }
+ },
+ "derived": [
+  {
+   "id": "taper_2",
+   "expr": "max(0, taper)"
+  },
+  {
+   "id": "holder_dia_2",
+   "expr": "max(40, holder_dia)"
+  },
+  {
+   "id": "stem_top_r",
+   "expr": "holder_dia_2 / 2 - 0.4"
+  },
+  {
+   "id": "stem_tip_r",
+   "expr": "max(4, stem_top_r - taper_2)"
+  },
+  {
+   "id": "b",
+   "expr": "max(0.5, stem_tip_r)"
+  },
+  {
+   "id": "t",
+   "expr": "max(0.5, stem_top_r)"
+  },
+  {
+   "id": "step",
+   "expr": "abs(b - t) < 0.05"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, wall)"
+  },
+  {
+   "id": "bore_r",
+   "expr": "max(0, stem_tip_r - wall_2)"
+  },
+  {
+   "id": "bore_h",
+   "expr": "stem_depth - wall_2 + 1"
+  },
+  {
+   "id": "base_dia_2",
+   "expr": "holder_dia_2 + 16"
+  },
+  {
+   "id": "step_2",
+   "expr": "base_dia <= 0 ? base_dia_2 : base_dia"
+  },
+  {
+   "id": "base_r",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "base_thick_2",
+   "expr": "max(2, base_thick)"
+  },
+  {
+   "id": "outer_l",
+   "expr": "step_2 - 2 * wall_2"
+  },
+  {
+   "id": "ch_l",
+   "expr": "min(phone_len, outer_l)"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(6, phone_thick)"
+  },
+  {
+   "id": "outer_w",
+   "expr": "slot_w + 2 * wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "base_thick_2 + wall_2"
+  },
+  {
+   "id": "z_top",
+   "expr": "base_thick_2 + slot_height"
+  },
+  {
+   "id": "wall_h",
+   "expr": "min(tray_depth, 40)"
+  },
+  {
+   "id": "tray_r",
+   "expr": "base_r - wall_2"
+  },
+  {
+   "id": "span",
+   "expr": "2 * tray_r"
+  },
+  {
+   "id": "n",
+   "expr": "max(0, min(coin_wells - 1, 5))"
+  },
+  {
+   "id": "step_4",
+   "expr": "span / (n + 1)"
+  },
+  {
+   "id": "step_5",
+   "expr": "wall_2 - base_r"
+  },
+  {
+   "id": "x",
+   "expr": "step_5 + step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_3 + (wall_h - wall_2) / 2"
+  },
+  {
+   "id": "x_2",
+   "expr": "step_5 + 2 * step_4"
+  },
+  {
+   "id": "step_7",
+   "expr": "n + 1 - 1"
+  },
+  {
+   "id": "x_3",
+   "expr": "step_5 + 3 * step_4"
+  },
+  {
+   "id": "x_4",
+   "expr": "step_5 + 4 * step_4"
+  },
+  {
+   "id": "x_5",
+   "expr": "step_5 + 5 * step_4"
+  },
+  {
+   "id": "box_h",
+   "expr": "min(slot_height, 44)"
+  },
+  {
+   "id": "pr",
+   "expr": "max(2, pen_dia / 2)"
+  },
+  {
+   "id": "n_2",
+   "expr": "max(0, min(pen_holes, 4))"
+  },
+  {
+   "id": "span_2",
+   "expr": "outer_l * 0.6"
+  },
+  {
+   "id": "step_8",
+   "expr": "span_2 / max(1, n_2)"
+  },
+  {
+   "id": "x0",
+   "expr": "-span_2 / 2 + step_8 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tapered_stem_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "b"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tapered stem",
+     "es": "Contorno: vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tapered_stem_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stem_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tapered stem",
+     "es": "Parte de: vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "b"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tapered stem 2",
+     "es": "Contorno: vástago cónico 2"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tapered stem 3",
+     "es": "Contorno: vástago cónico 3"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_outline_4",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tapered_stem_outline_2",
+    "upper": "tapered_stem_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "-stem_depth + stem_depth + stem_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tapered stem 4",
+     "es": "Contorno: vástago cónico 4"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_part_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "tapered_stem_outline_4"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tapered stem 2",
+     "es": "Parte de: vástago cónico 2"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "tapered_stem_part",
+    "if_false": "tapered_stem_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tapered stem",
+     "es": "Sin colocar: vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "tapered_stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-stem_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tapered stem",
+     "es": "Vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-stem_depth - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "cut",
+   "inputs": {
+    "a": "tapered_stem",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.5, base_thick_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "base_assembly",
+   "type": "union",
+   "inputs": {
+    "a": "stem",
+    "b": "plate_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ch_l + 2 * wall_2"
+    },
+    "d": {
+     "expr": "outer_w"
+    },
+    "h": {
+     "expr": "slot_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 + slot_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "phone_caddy_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_assembly",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Phone Caddy",
+     "es": "Unión: Soporte de Teléfono"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ch_l"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "slot_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + slot_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "phone_caddy_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "phone_caddy_join",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Phone Caddy",
+     "es": "Corte: Soporte de Teléfono"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "box",
+   "params": {
+    "w": 20,
+    "d": {
+     "expr": "3 * wall_2"
+    },
+    "h": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-outer_w / 2"
+    },
+    "z": {
+     "expr": "z_top - 12 + 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "phone_caddy",
+   "type": "cut",
+   "inputs": {
+    "a": "phone_caddy_cut",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Phone Caddy",
+     "es": "Soporte de Teléfono"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tapered_stem_part"
+   },
+   "params": {
+    "z": {
+     "expr": "-stem_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tapered stem 2",
+     "es": "Vástago cónico 2"
+    }
+   }
+  },
+  {
+   "id": "stem_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tapered_stem_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Stem 2",
+     "es": "Vástago 2"
+    }
+   }
+  },
+  {
+   "id": "base_assembly_2",
+   "type": "union",
+   "inputs": {
+    "a": "stem_2",
+    "b": "plate_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "ring_outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer ring",
+     "es": "Contorno: anillo exterior"
+    }
+   }
+  },
+  {
+   "id": "ring_outer_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer ring",
+     "es": "Sin colocar: anillo exterior"
+    }
+   }
+  },
+  {
+   "id": "ring_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer ring",
+     "es": "Anillo exterior"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_assembly_2",
+    "b": "ring_outer"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray",
+     "es": "Unión: bandeja"
+    }
+   }
+  },
+  {
+   "id": "ring_inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tray_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner ring",
+     "es": "Contorno: anillo interior"
+    }
+   }
+  },
+  {
+   "id": "ring_inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner ring",
+     "es": "Sin colocar: anillo interior"
+    }
+   }
+  },
+  {
+   "id": "ring_inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inner ring",
+     "es": "Anillo interior"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "build_coin_tray_join",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: tray",
+     "es": "Corte: bandeja"
+    }
+   }
+  },
+  {
+   "id": "rib_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(1.2, wall_2 * 0.8)"
+    },
+    "d": {
+     "expr": "span"
+    },
+    "h": {
+     "expr": "wall_h - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray",
+     "es": "Parte de: bandeja"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_cut",
+    "b": "build_coin_tray_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 2",
+     "es": "Unión: bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib_2",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 2",
+     "es": "Parte de: bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_join_2",
+    "b": "build_coin_tray_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 3",
+     "es": "Unión: bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_3",
+    "if_false": "build_coin_tray_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 3",
+     "es": "Parte de: bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "rib_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 3",
+     "es": "Nervio 3"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_4",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib_3",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 4",
+     "es": "Parte de: bandeja 4"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_3",
+    "b": "build_coin_tray_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 4",
+     "es": "Unión: bandeja 4"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_4",
+    "if_false": "build_coin_tray_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 5",
+     "es": "Parte de: bandeja 5"
+    }
+   }
+  },
+  {
+   "id": "rib_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 4",
+     "es": "Nervio 4"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_6",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib_4",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 6",
+     "es": "Parte de: bandeja 6"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_5",
+    "b": "build_coin_tray_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 5",
+     "es": "Unión: bandeja 5"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_5",
+    "if_false": "build_coin_tray_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 7",
+     "es": "Parte de: bandeja 7"
+    }
+   }
+  },
+  {
+   "id": "rib_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 5",
+     "es": "Nervio 5"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_8",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib_5",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 8",
+     "es": "Parte de: bandeja 8"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_7",
+    "b": "build_coin_tray_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 6",
+     "es": "Unión: bandeja 6"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_6",
+    "if_false": "build_coin_tray_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tapered_stem_part_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-stem_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tapered stem 3",
+     "es": "Vástago cónico 3"
+    }
+   }
+  },
+  {
+   "id": "stem_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tapered_stem_3",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Stem 3",
+     "es": "Vástago 3"
+    }
+   }
+  },
+  {
+   "id": "base_assembly_3",
+   "type": "union",
+   "inputs": {
+    "a": "stem_3",
+    "b": "plate_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "base_assembly_3",
+    "b": "ring_outer"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 7",
+     "es": "Unión: bandeja 7"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "build_coin_tray_join_7",
+    "b": "ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: tray 2",
+     "es": "Corte: bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_cut_2",
+    "b": "build_coin_tray_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 8",
+     "es": "Unión: bandeja 8"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_join_8",
+    "b": "build_coin_tray_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 9",
+     "es": "Unión: bandeja 9"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_9",
+    "if_false": "build_coin_tray_join_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 9",
+     "es": "Parte de: bandeja 9"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_9",
+    "b": "build_coin_tray_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 10",
+     "es": "Unión: bandeja 10"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_10",
+    "if_false": "build_coin_tray_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 10",
+     "es": "Parte de: bandeja 10"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_11",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_10",
+    "b": "build_coin_tray_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 11",
+     "es": "Unión: bandeja 11"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_11",
+    "if_false": "build_coin_tray_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 11",
+     "es": "Parte de: bandeja 11"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_join_12",
+   "type": "union",
+   "inputs": {
+    "a": "build_coin_tray_part_11",
+    "b": "build_coin_tray_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray 12",
+     "es": "Unión: bandeja 12"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_join_12",
+    "if_false": "build_coin_tray_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 12",
+     "es": "Parte de: bandeja 12"
+    }
+   }
+  },
+  {
+   "id": "build_coin_tray_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray_part_12",
+    "if_false": "build_coin_tray_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "n > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 2",
+     "es": "Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "coin_tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coin_tray",
+    "if_false": "build_coin_tray_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Coin Tray",
+     "es": "Bandeja de Monedas"
+    }
+   }
+  },
+  {
+   "id": "shell_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_l"
+    },
+    "d": {
+     "expr": "outer_l"
+    },
+    "h": {
+     "expr": "box_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shell",
+     "es": "Sin colocar: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "translate",
+   "inputs": {
+    "shape": "shell_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 + box_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "shell"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(3, wall_2 + 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 2",
+     "es": "Cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "foot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: foot",
+     "es": "Contorno: pie"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "foot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "box_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "shell_3",
+   "type": "intersect",
+   "inputs": {
+    "a": "shell_2",
+    "b": "foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 3",
+     "es": "Cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_assembly_2",
+    "b": "shell_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: caddy",
+     "es": "Unión: organizador"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(phone_len, outer_l - 2 * wall_2)"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "box_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2 * 0.14"
+    },
+    "z": {
+     "expr": "step_3 + box_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: caddy",
+     "es": "Corte: organizador"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_l * 0.5"
+    },
+    "d": {
+     "expr": "step_2 * 0.22"
+    },
+    "h": {
+     "expr": "box_h - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-step_2 * 0.24"
+    },
+    "z": {
+     "expr": "step_3 + (box_h - wall_2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_cut",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: caddy 2",
+     "es": "Corte: organizador 2"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: caddy",
+     "es": "Contorno: organizador"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_multi_caddy_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "box_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: caddy",
+     "es": "Sin colocar: organizador"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_multi_caddy_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "-step_2 * 0.36"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: caddy",
+     "es": "Parte de: organizador"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_multi_caddy_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_2"
+    },
+    "dx": {
+     "expr": "step_8"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: caddy 2",
+     "es": "Parte de: organizador 2"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_cut_2",
+    "b": "build_multi_caddy_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Caddy",
+     "es": "Organizador"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_assembly_3",
+    "b": "shell_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: caddy 2",
+     "es": "Unión: organizador 2"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: caddy 3",
+     "es": "Corte: organizador 3"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_cut_3",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: caddy 4",
+     "es": "Corte: organizador 4"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "build_multi_caddy_cut_4",
+    "b": "build_multi_caddy_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: caddy 5",
+     "es": "Corte: organizador 5"
+    }
+   }
+  },
+  {
+   "id": "build_multi_caddy_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_multi_caddy_cut_5",
+    "if_false": "build_multi_caddy_cut_4"
+   },
+   "params": {
+    "when": {
+     "expr": "n_2 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Caddy 2",
+     "es": "Organizador 2"
+    }
+   }
+  },
+  {
+   "id": "multi_caddy",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_multi_caddy",
+    "if_false": "build_multi_caddy_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Multi Caddy",
+     "es": "Organizador Múltiple"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "phone_caddy": "phone_caddy",
+  "coin_tray": "coin_tray",
+  "multi_caddy": "multi_caddy"
+ }
+}

@@ -1,0 +1,483 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Gripper Finger"
+ },
+ "parameters": {
+  "reach": {
+   "default": 80.0
+  },
+  "finger_t": {
+   "default": 16.0
+  },
+  "finger_h": {
+   "default": 30.0
+  },
+  "jaw_pitch": {
+   "default": 20.0
+  },
+  "jaw_bolt_d": {
+   "default": 5.5
+  },
+  "root_margin": {
+   "default": 8.0
+  },
+  "vee": {
+   "default": true
+  },
+  "vee_x": {
+   "default": 58.0
+  },
+  "vee_w": {
+   "default": 24.0
+  },
+  "vee_depth": {
+   "default": 8.0
+  },
+  "pad_holes": {
+   "default": false
+  },
+  "pad_span": {
+   "default": 16.0
+  },
+  "pad_bolt_d": {
+   "default": 3.4
+  }
+ },
+ "derived": [
+  {
+   "id": "half",
+   "expr": "vee_w / 2"
+  },
+  {
+   "id": "depth",
+   "expr": "min(vee_depth, finger_t - 2)"
+  },
+  {
+   "id": "mid",
+   "expr": "finger_h / 2"
+  },
+  {
+   "id": "x",
+   "expr": "reach - max(6, pad_bolt_d + 3)"
+  },
+  {
+   "id": "as_bool",
+   "expr": "pad_holes == 1"
+  },
+  {
+   "id": "as_bool_2",
+   "expr": "vee == 1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "finger_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "vee_x - half"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "vee_x"
+      },
+      {
+       "expr": "depth"
+      }
+     ],
+     [
+      {
+       "expr": "vee_x + half"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "reach"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "reach"
+      },
+      {
+       "expr": "finger_t"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "finger_t"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Finger",
+     "es": "Contorno: Dedo"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "extrude",
+   "inputs": {
+    "profile": "finger_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "c_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "jaw_bolt_d / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "c_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "c",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "root_margin"
+    },
+    "y": {
+     "expr": "finger_t + 1"
+    },
+    "z": {
+     "expr": "mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "c_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "root_margin + jaw_pitch"
+    },
+    "y": {
+     "expr": "finger_t + 1"
+    },
+    "z": {
+     "expr": "mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "union",
+   "inputs": {
+    "a": "c",
+    "b": "c_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "finger_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "finger_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "reach"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "reach"
+      },
+      {
+       "expr": "finger_t"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "finger_t"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Finger 2",
+     "es": "Contorno: Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "finger_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "finger_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 3",
+     "es": "Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "finger_4",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_3",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 4",
+     "es": "Dedo 4"
+    }
+   }
+  },
+  {
+   "id": "c_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pad_bolt_d / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "c_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "c_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "finger_t + 1"
+    },
+    "z": {
+     "expr": "mid - pad_span / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "c_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "finger_t + 1"
+    },
+    "z": {
+     "expr": "mid + pad_span / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "union",
+   "inputs": {
+    "a": "c_3",
+    "b": "c_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "finger_5",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_4",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 5",
+     "es": "Dedo 5"
+    }
+   }
+  },
+  {
+   "id": "build_finger",
+   "type": "select",
+   "inputs": {
+    "if_true": "finger_5",
+    "if_false": "finger_4"
+   },
+   "params": {
+    "when": {
+     "expr": "as_bool"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 6",
+     "es": "Dedo 6"
+    }
+   }
+  },
+  {
+   "id": "finger_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "finger_2",
+    "if_false": "build_finger"
+   },
+   "params": {
+    "when": {
+     "expr": "as_bool_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 7",
+     "es": "Dedo 7"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "finger": "finger_6"
+ }
+}

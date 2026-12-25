@@ -1,0 +1,1359 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Endstop Mount"
+ },
+ "parameters": {
+  "hole_span": {
+   "default": 9.5
+  },
+  "switch_hole": {
+   "default": 2.2
+  },
+  "plate_t": {
+   "default": 3.0
+  },
+  "plate_w": {
+   "default": 14.0
+  },
+  "slot_len": {
+   "default": 12.0
+  },
+  "mount_d": {
+   "default": 5.2
+  },
+  "board_len": {
+   "default": 33.0
+  },
+  "board_hole": {
+   "default": 3.2
+  },
+  "foot_len": {
+   "default": 28.0
+  }
+ },
+ "derived": [
+  {
+   "id": "slot_len_2",
+   "expr": "max(4, slot_len)"
+  },
+  {
+   "id": "switch_r",
+   "expr": "max(0.8, switch_hole / 2)"
+  },
+  {
+   "id": "hole_span_2",
+   "expr": "max(4, hole_span)"
+  },
+  {
+   "id": "length",
+   "expr": "hole_span_2 + 2 * (switch_r + 3) + slot_len_2 + 6"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(10, plate_w)"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(2, plate_t)"
+  },
+  {
+   "id": "fr",
+   "expr": "switch_r + 1.5"
+  },
+  {
+   "id": "sx",
+   "expr": "-length / 2 + (switch_r + 4)"
+  },
+  {
+   "id": "mount_r",
+   "expr": "max(1.5, mount_d / 2)"
+  },
+  {
+   "id": "mx",
+   "expr": "length / 2 - (slot_len_2 / 2 + mount_r + 2)"
+  },
+  {
+   "id": "yc",
+   "expr": "2 - (plate_w_2 / 2 - mount_r)"
+  },
+  {
+   "id": "step",
+   "expr": "(plate_t_2 + 2) / 2 + (-1)"
+  },
+  {
+   "id": "yc_2",
+   "expr": "plate_w_2 / 2 - mount_r - 2"
+  },
+  {
+   "id": "board_r",
+   "expr": "max(1.2, board_hole / 2)"
+  },
+  {
+   "id": "length_2",
+   "expr": "board_len + 2 * (board_r + 4)"
+  },
+  {
+   "id": "width",
+   "expr": "max(plate_w_2, 12)"
+  },
+  {
+   "id": "fr_2",
+   "expr": "board_r + 1.5"
+  },
+  {
+   "id": "bx",
+   "expr": "board_len / 2"
+  },
+  {
+   "id": "win_l",
+   "expr": "min(board_len * 0.4, 12)"
+  },
+  {
+   "id": "win_w",
+   "expr": "min(width - 4 * board_r, width * 0.5)"
+  },
+  {
+   "id": "fr_3",
+   "expr": "mount_r + 1"
+  },
+  {
+   "id": "n",
+   "expr": "max(1, floor(foot_len / 20))"
+  },
+  {
+   "id": "start",
+   "expr": "-((n - 1) * 20) / 2"
+  },
+  {
+   "id": "up_h",
+   "expr": "hole_span_2 + 2 * (switch_r + 4)"
+  },
+  {
+   "id": "step_2",
+   "expr": "up_h / 2 + plate_t_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "plate_w_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "p",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "p_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "switch_r"
+    },
+    "x": {
+     "expr": "sx"
+    },
+    "y": {
+     "expr": "-hole_span_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "switch_r"
+    },
+    "x": {
+     "expr": "sx"
+    },
+    "y": {
+     "expr": "hole_span_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part",
+    "b": "cutter_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "drill",
+   "type": "cut",
+   "inputs": {
+    "a": "p_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill",
+     "es": "Perforación"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_len_2"
+    },
+    "d": {
+     "expr": "2 * mount_r"
+    },
+    "h": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx"
+    },
+    "y": {
+     "expr": "yc"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "drill_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "drill",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill",
+     "es": "Corte: perforación"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    },
+    "x": {
+     "expr": "mx - slot_len_2 / 2"
+    },
+    "y": {
+     "expr": "yc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    },
+    "x": {
+     "expr": "mx + slot_len_2 / 2"
+    },
+    "y": {
+     "expr": "yc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 4",
+     "es": "Contorno: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 4",
+     "es": "Parte de: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part_3",
+    "b": "cutter_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "drill_2",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 2",
+     "es": "Perforación 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx"
+    },
+    "y": {
+     "expr": "yc_2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "switch_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_2",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Switch Bracket",
+     "es": "Corte: Soporte de Interruptor"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    },
+    "x": {
+     "expr": "mx - slot_len_2 / 2"
+    },
+    "y": {
+     "expr": "yc_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 5",
+     "es": "Contorno: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 5",
+     "es": "Parte de: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    },
+    "x": {
+     "expr": "mx + slot_len_2 / 2"
+    },
+    "y": {
+     "expr": "yc_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 6",
+     "es": "Contorno: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 6",
+     "es": "Parte de: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part_5",
+    "b": "cutter_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "switch_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "switch_bracket_cut",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Switch Bracket",
+     "es": "Soporte de Interruptor"
+    }
+   }
+  },
+  {
+   "id": "p_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "p_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "p_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fr_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_r"
+    },
+    "x": {
+     "expr": "-bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 7",
+     "es": "Contorno: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 7",
+     "es": "Parte de: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_r"
+    },
+    "x": {
+     "expr": "bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 8",
+     "es": "Contorno: cortador 8"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 8",
+     "es": "Parte de: cortador 8"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_4",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part_7",
+    "b": "cutter_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 4",
+     "es": "Sin colocar: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "drill_3",
+   "type": "cut",
+   "inputs": {
+    "a": "p_4",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 3",
+     "es": "Perforación 3"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "win_l"
+    },
+    "d": {
+     "expr": "win_w"
+    },
+    "h": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "optical_endstop",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_3",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Optical Endstop",
+     "es": "Endstop Optico"
+    }
+   }
+  },
+  {
+   "id": "p_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_len"
+    },
+    "d": {
+     "expr": "plate_w_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "p_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "p_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fr_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 9",
+     "es": "Contorno: cortador 9"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_9"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 9",
+     "es": "Parte de: cortador 9"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_r"
+    },
+    "x": {
+     "expr": "start"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 10",
+     "es": "Contorno: cortador 10"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_10",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 10",
+     "es": "Parte de: cortador 10"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_11",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_10"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 20,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 11",
+     "es": "Parte de: cortador 11"
+    }
+   }
+  },
+  {
+   "id": "cutter_join",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part_9",
+    "b": "cutter_part_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cutter",
+     "es": "Unión: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_join",
+    "if_false": "cutter_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "n != 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 12",
+     "es": "Parte de: cortador 12"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_part_12",
+    "if_false": "cutter_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "n == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 5",
+     "es": "Sin colocar: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_5"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "drill_4",
+   "type": "cut",
+   "inputs": {
+    "a": "p_6",
+    "b": "cutter_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 4",
+     "es": "Perforación 4"
+    }
+   }
+  },
+  {
+   "id": "p_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "up_h"
+    },
+    "d": {
+     "expr": "plate_w_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "p_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "p_8",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_7"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 4",
+     "es": "Cuerpo redondeado 4"
+    }
+   }
+  },
+  {
+   "id": "up",
+   "type": "rotate",
+   "inputs": {
+    "shape": "p_8"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "up_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "up"
+   },
+   "params": {
+    "x": {
+     "expr": "-foot_len / 2 + plate_t_2 / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "extrusion_endstop_join",
+   "type": "union",
+   "inputs": {
+    "a": "drill_4",
+    "b": "up_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: 2020 Extrusion Endstop",
+     "es": "Unión: Endstop para Extrusion 2020"
+    }
+   }
+  },
+  {
+   "id": "hole_cut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "switch_r"
+    },
+    "x": {
+     "expr": "-hole_span_2 / 2"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole cut",
+     "es": "Contorno: corte de agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_cut_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_cut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole cut",
+     "es": "Parte de: corte de agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_cut_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "switch_r"
+    },
+    "x": {
+     "expr": "hole_span_2 / 2"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole cut 2",
+     "es": "Contorno: corte de agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_cut_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_cut_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole cut 2",
+     "es": "Parte de: corte de agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_cut_blank",
+   "type": "union",
+   "inputs": {
+    "a": "hole_cut_part",
+    "b": "hole_cut_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole cut",
+     "es": "Sin colocar: corte de agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-foot_len / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole cut",
+     "es": "Corte de agujero"
+    }
+   }
+  },
+  {
+   "id": "extrusion_endstop",
+   "type": "cut",
+   "inputs": {
+    "a": "extrusion_endstop_join",
+    "b": "hole_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "2020 Extrusion Endstop",
+     "es": "Endstop para Extrusion 2020"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "switch_bracket": "switch_bracket",
+  "optical_endstop": "optical_endstop",
+  "extrusion_endstop": "extrusion_endstop"
+ }
+}

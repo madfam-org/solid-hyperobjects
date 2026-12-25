@@ -1,0 +1,2525 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pinwheel Escapement"
+ },
+ "parameters": {
+  "pins": {
+   "default": 30
+  },
+  "pin_circle": {
+   "default": 100
+  },
+  "pin_dia": {
+   "default": 3
+  },
+  "pin_height": {
+   "default": 8
+  },
+  "arm": {
+   "default": 80
+  },
+  "lift": {
+   "default": 3
+  },
+  "lock": {
+   "default": 0.6
+  },
+  "drop": {
+   "default": 0.8
+  },
+  "arm_width": {
+   "default": 7
+  },
+  "toe_length": {
+   "default": 9
+  },
+  "pallet_hub": {
+   "default": 16
+  },
+  "pallet_bore": {
+   "default": 4
+  },
+  "rim_width": {
+   "default": 7
+  },
+  "hub_dia": {
+   "default": 16
+  },
+  "bore": {
+   "default": 4
+  },
+  "thickness": {
+   "default": 3
+  }
+ },
+ "derived": [
+  {
+   "id": "step",
+   "expr": "asin(2 * (hub_dia / 2) * 0.40673664307580015 / 2 / (pin_circle / 2 - rim_width / 2))"
+  },
+  {
+   "id": "step_2",
+   "expr": "asin(2 * (hub_dia / 2) * 0.40673664307580015 / 2 / (hub_dia / 2))"
+  },
+  {
+   "id": "step_3",
+   "expr": "hypot(pin_circle / 2, arm) * hypot(pin_circle / 2, arm)"
+  },
+  {
+   "id": "FIRST",
+   "expr": "arm - 3.141592653589793 * (pin_circle / 2) / pins / 2"
+  },
+  {
+   "id": "along",
+   "expr": "(pin_circle / 2 * (pin_circle / 2) - FIRST * FIRST + step_3) / (2 * hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_4",
+   "expr": "along * along"
+  },
+  {
+   "id": "step_5",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "max(0, step_5)"
+  },
+  {
+   "id": "off",
+   "expr": "sqrt(step_6)"
+  },
+  {
+   "id": "step_7",
+   "expr": "off * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_8",
+   "expr": "pin_circle / 2 / hypot(pin_circle / 2, arm)"
+  },
+  {
+   "id": "step_9",
+   "expr": "along * step_8"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 + step_7"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_10 - pin_circle / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "off * step_8"
+  },
+  {
+   "id": "step_13",
+   "expr": "along * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 - step_12"
+  },
+  {
+   "id": "step_15",
+   "expr": "arm - step_14"
+  },
+  {
+   "id": "step_16",
+   "expr": "atan2(step_11, step_15)"
+  },
+  {
+   "id": "path_angle",
+   "expr": "step_16 * 57.29577951308232"
+  },
+  {
+   "id": "corner",
+   "expr": "path_angle + (lock - lift / 2)"
+  },
+  {
+   "id": "a",
+   "expr": "corner * 0.017453292519943295"
+  },
+  {
+   "id": "step_17",
+   "expr": "sin(a)"
+  },
+  {
+   "id": "step_18",
+   "expr": "FIRST + pin_dia / 2"
+  },
+  {
+   "id": "step_19",
+   "expr": "step_18 * step_17"
+  },
+  {
+   "id": "step_20",
+   "expr": "cos(a)"
+  },
+  {
+   "id": "step_21",
+   "expr": "-step_18"
+  },
+  {
+   "id": "step_22",
+   "expr": "step_21 * step_20"
+  },
+  {
+   "id": "step_23",
+   "expr": "corner + -(toe_length / arm * 57.29577951308232) / 5"
+  },
+  {
+   "id": "a_2",
+   "expr": "step_23 * 0.017453292519943295"
+  },
+  {
+   "id": "step_24",
+   "expr": "sin(a_2)"
+  },
+  {
+   "id": "step_25",
+   "expr": "step_18 * step_24"
+  },
+  {
+   "id": "step_26",
+   "expr": "cos(a_2)"
+  },
+  {
+   "id": "step_27",
+   "expr": "step_21 * step_26"
+  },
+  {
+   "id": "step_28",
+   "expr": "corner + -(toe_length / arm * 57.29577951308232) * 2 / 5"
+  },
+  {
+   "id": "a_3",
+   "expr": "step_28 * 0.017453292519943295"
+  },
+  {
+   "id": "step_29",
+   "expr": "sin(a_3)"
+  },
+  {
+   "id": "step_30",
+   "expr": "step_18 * step_29"
+  },
+  {
+   "id": "step_31",
+   "expr": "cos(a_3)"
+  },
+  {
+   "id": "step_32",
+   "expr": "step_21 * step_31"
+  },
+  {
+   "id": "step_33",
+   "expr": "corner + -(toe_length / arm * 57.29577951308232) * 3 / 5"
+  },
+  {
+   "id": "a_4",
+   "expr": "step_33 * 0.017453292519943295"
+  },
+  {
+   "id": "step_34",
+   "expr": "sin(a_4)"
+  },
+  {
+   "id": "step_35",
+   "expr": "step_18 * step_34"
+  },
+  {
+   "id": "step_36",
+   "expr": "cos(a_4)"
+  },
+  {
+   "id": "step_37",
+   "expr": "step_21 * step_36"
+  },
+  {
+   "id": "step_38",
+   "expr": "corner + -(toe_length / arm * 57.29577951308232) * 4 / 5"
+  },
+  {
+   "id": "a_5",
+   "expr": "step_38 * 0.017453292519943295"
+  },
+  {
+   "id": "step_39",
+   "expr": "sin(a_5)"
+  },
+  {
+   "id": "step_40",
+   "expr": "step_18 * step_39"
+  },
+  {
+   "id": "step_41",
+   "expr": "cos(a_5)"
+  },
+  {
+   "id": "step_42",
+   "expr": "step_21 * step_41"
+  },
+  {
+   "id": "step_43",
+   "expr": "corner + -(toe_length / arm * 57.29577951308232) * 5 / 5"
+  },
+  {
+   "id": "a_6",
+   "expr": "step_43 * 0.017453292519943295"
+  },
+  {
+   "id": "step_44",
+   "expr": "sin(a_6)"
+  },
+  {
+   "id": "step_45",
+   "expr": "step_18 * step_44"
+  },
+  {
+   "id": "step_46",
+   "expr": "cos(a_6)"
+  },
+  {
+   "id": "step_47",
+   "expr": "step_21 * step_46"
+  },
+  {
+   "id": "step_48",
+   "expr": "step_18 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop)"
+  },
+  {
+   "id": "step_49",
+   "expr": "step_48 * step_48"
+  },
+  {
+   "id": "step_50",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_49"
+  },
+  {
+   "id": "step_51",
+   "expr": "step_50 + step_3"
+  },
+  {
+   "id": "along_2",
+   "expr": "step_51 / (2 * hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_52",
+   "expr": "along_2 * along_2"
+  },
+  {
+   "id": "step_53",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_52"
+  },
+  {
+   "id": "step_54",
+   "expr": "max(0, step_53)"
+  },
+  {
+   "id": "off_2",
+   "expr": "sqrt(step_54)"
+  },
+  {
+   "id": "step_55",
+   "expr": "off_2 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_56",
+   "expr": "along_2 * step_8"
+  },
+  {
+   "id": "step_57",
+   "expr": "step_56 + step_55"
+  },
+  {
+   "id": "step_58",
+   "expr": "step_57 - pin_circle / 2"
+  },
+  {
+   "id": "step_59",
+   "expr": "off_2 * step_8"
+  },
+  {
+   "id": "step_60",
+   "expr": "along_2 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_61",
+   "expr": "step_60 - step_59"
+  },
+  {
+   "id": "step_62",
+   "expr": "arm - step_61"
+  },
+  {
+   "id": "step_63",
+   "expr": "atan2(step_58, step_62)"
+  },
+  {
+   "id": "path_angle_2",
+   "expr": "step_63 * 57.29577951308232"
+  },
+  {
+   "id": "foot",
+   "expr": "path_angle_2 - (pin_dia / 2 / step_48 * 57.29577951308232 - lift / 2)"
+  },
+  {
+   "id": "step_64",
+   "expr": "corner - toe_length / arm * 57.29577951308232"
+  },
+  {
+   "id": "step_65",
+   "expr": "step_64 - foot"
+  },
+  {
+   "id": "step_66",
+   "expr": "step_65 * 4"
+  },
+  {
+   "id": "step_67",
+   "expr": "step_66 / 4"
+  },
+  {
+   "id": "step_68",
+   "expr": "foot + step_67"
+  },
+  {
+   "id": "a_7",
+   "expr": "step_68 * 0.017453292519943295"
+  },
+  {
+   "id": "step_69",
+   "expr": "sin(a_7)"
+  },
+  {
+   "id": "step_70",
+   "expr": "step_48 * step_69"
+  },
+  {
+   "id": "step_71",
+   "expr": "cos(a_7)"
+  },
+  {
+   "id": "step_72",
+   "expr": "-step_48"
+  },
+  {
+   "id": "step_73",
+   "expr": "step_72 * step_71"
+  },
+  {
+   "id": "step_74",
+   "expr": "step_65 * 3"
+  },
+  {
+   "id": "step_75",
+   "expr": "step_74 / 4"
+  },
+  {
+   "id": "step_76",
+   "expr": "foot + step_75"
+  },
+  {
+   "id": "a_8",
+   "expr": "step_76 * 0.017453292519943295"
+  },
+  {
+   "id": "step_77",
+   "expr": "sin(a_8)"
+  },
+  {
+   "id": "step_78",
+   "expr": "step_48 * step_77"
+  },
+  {
+   "id": "step_79",
+   "expr": "cos(a_8)"
+  },
+  {
+   "id": "step_80",
+   "expr": "step_72 * step_79"
+  },
+  {
+   "id": "step_81",
+   "expr": "step_65 * 2"
+  },
+  {
+   "id": "step_82",
+   "expr": "step_81 / 4"
+  },
+  {
+   "id": "step_83",
+   "expr": "foot + step_82"
+  },
+  {
+   "id": "a_9",
+   "expr": "step_83 * 0.017453292519943295"
+  },
+  {
+   "id": "step_84",
+   "expr": "sin(a_9)"
+  },
+  {
+   "id": "step_85",
+   "expr": "step_48 * step_84"
+  },
+  {
+   "id": "step_86",
+   "expr": "cos(a_9)"
+  },
+  {
+   "id": "step_87",
+   "expr": "step_72 * step_86"
+  },
+  {
+   "id": "step_88",
+   "expr": "step_65 / 4"
+  },
+  {
+   "id": "step_89",
+   "expr": "foot + step_88"
+  },
+  {
+   "id": "a_10",
+   "expr": "step_89 * 0.017453292519943295"
+  },
+  {
+   "id": "step_90",
+   "expr": "sin(a_10)"
+  },
+  {
+   "id": "step_91",
+   "expr": "step_48 * step_90"
+  },
+  {
+   "id": "step_92",
+   "expr": "cos(a_10)"
+  },
+  {
+   "id": "step_93",
+   "expr": "step_72 * step_92"
+  },
+  {
+   "id": "a_11",
+   "expr": "foot * 0.017453292519943295"
+  },
+  {
+   "id": "step_94",
+   "expr": "sin(a_11)"
+  },
+  {
+   "id": "step_95",
+   "expr": "step_48 * step_94"
+  },
+  {
+   "id": "step_96",
+   "expr": "cos(a_11)"
+  },
+  {
+   "id": "step_97",
+   "expr": "step_72 * step_96"
+  },
+  {
+   "id": "lean",
+   "expr": "path_angle - (lift / 2 - lock + (toe_length - arm_width / 2) / arm * 57.29577951308232)"
+  },
+  {
+   "id": "step_98",
+   "expr": "lean * 0.017453292519943295"
+  },
+  {
+   "id": "step_99",
+   "expr": "sin(step_98)"
+  },
+  {
+   "id": "step_100",
+   "expr": "(step_18 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop) / 2) * step_99"
+  },
+  {
+   "id": "step_101",
+   "expr": "cos(step_98)"
+  },
+  {
+   "id": "step_102",
+   "expr": "-(step_18 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop) / 2) * step_101"
+  },
+  {
+   "id": "length",
+   "expr": "hypot(step_100, step_102)"
+  },
+  {
+   "id": "step_103",
+   "expr": "length + arm_width"
+  },
+  {
+   "id": "step_104",
+   "expr": "atan2(step_102, step_100)"
+  },
+  {
+   "id": "step_105",
+   "expr": "step_104 * 57.29577951308232"
+  },
+  {
+   "id": "step_106",
+   "expr": "step_100 / 2"
+  },
+  {
+   "id": "step_107",
+   "expr": "step_102 / 2"
+  },
+  {
+   "id": "step_108",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - (FIRST + 3.141592653589793 * (pin_circle / 2) / pins) * (FIRST + 3.141592653589793 * (pin_circle / 2) / pins)"
+  },
+  {
+   "id": "step_109",
+   "expr": "step_108 + step_3"
+  },
+  {
+   "id": "along_3",
+   "expr": "step_109 / (2 * hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_110",
+   "expr": "along_3 * along_3"
+  },
+  {
+   "id": "step_111",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_110"
+  },
+  {
+   "id": "step_112",
+   "expr": "max(0, step_111)"
+  },
+  {
+   "id": "off_3",
+   "expr": "sqrt(step_112)"
+  },
+  {
+   "id": "step_113",
+   "expr": "off_3 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_114",
+   "expr": "along_3 * step_8"
+  },
+  {
+   "id": "step_115",
+   "expr": "step_114 + step_113"
+  },
+  {
+   "id": "step_116",
+   "expr": "step_115 - pin_circle / 2"
+  },
+  {
+   "id": "step_117",
+   "expr": "off_3 * step_8"
+  },
+  {
+   "id": "step_118",
+   "expr": "along_3 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_119",
+   "expr": "step_118 - step_117"
+  },
+  {
+   "id": "step_120",
+   "expr": "arm - step_119"
+  },
+  {
+   "id": "step_121",
+   "expr": "atan2(step_116, step_120)"
+  },
+  {
+   "id": "path_angle_3",
+   "expr": "step_121 * 57.29577951308232"
+  },
+  {
+   "id": "corner_2",
+   "expr": "path_angle_3 + (lift / 2 - lock)"
+  },
+  {
+   "id": "a_12",
+   "expr": "corner_2 * 0.017453292519943295"
+  },
+  {
+   "id": "step_122",
+   "expr": "sin(a_12)"
+  },
+  {
+   "id": "step_123",
+   "expr": "FIRST + 3.141592653589793 * (pin_circle / 2) / pins + pin_dia / 2"
+  },
+  {
+   "id": "step_124",
+   "expr": "step_123 * step_122"
+  },
+  {
+   "id": "step_125",
+   "expr": "cos(a_12)"
+  },
+  {
+   "id": "step_126",
+   "expr": "-step_123"
+  },
+  {
+   "id": "step_127",
+   "expr": "step_126 * step_125"
+  },
+  {
+   "id": "step_128",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232 / 5"
+  },
+  {
+   "id": "a_13",
+   "expr": "step_128 * 0.017453292519943295"
+  },
+  {
+   "id": "step_129",
+   "expr": "sin(a_13)"
+  },
+  {
+   "id": "step_130",
+   "expr": "step_123 * step_129"
+  },
+  {
+   "id": "step_131",
+   "expr": "cos(a_13)"
+  },
+  {
+   "id": "step_132",
+   "expr": "step_126 * step_131"
+  },
+  {
+   "id": "step_133",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232 * 2 / 5"
+  },
+  {
+   "id": "a_14",
+   "expr": "step_133 * 0.017453292519943295"
+  },
+  {
+   "id": "step_134",
+   "expr": "sin(a_14)"
+  },
+  {
+   "id": "step_135",
+   "expr": "step_123 * step_134"
+  },
+  {
+   "id": "step_136",
+   "expr": "cos(a_14)"
+  },
+  {
+   "id": "step_137",
+   "expr": "step_126 * step_136"
+  },
+  {
+   "id": "step_138",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232 * 3 / 5"
+  },
+  {
+   "id": "a_15",
+   "expr": "step_138 * 0.017453292519943295"
+  },
+  {
+   "id": "step_139",
+   "expr": "sin(a_15)"
+  },
+  {
+   "id": "step_140",
+   "expr": "step_123 * step_139"
+  },
+  {
+   "id": "step_141",
+   "expr": "cos(a_15)"
+  },
+  {
+   "id": "step_142",
+   "expr": "step_126 * step_141"
+  },
+  {
+   "id": "step_143",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232 * 4 / 5"
+  },
+  {
+   "id": "a_16",
+   "expr": "step_143 * 0.017453292519943295"
+  },
+  {
+   "id": "step_144",
+   "expr": "sin(a_16)"
+  },
+  {
+   "id": "step_145",
+   "expr": "step_123 * step_144"
+  },
+  {
+   "id": "step_146",
+   "expr": "cos(a_16)"
+  },
+  {
+   "id": "step_147",
+   "expr": "step_126 * step_146"
+  },
+  {
+   "id": "step_148",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232 * 5 / 5"
+  },
+  {
+   "id": "a_17",
+   "expr": "step_148 * 0.017453292519943295"
+  },
+  {
+   "id": "step_149",
+   "expr": "sin(a_17)"
+  },
+  {
+   "id": "step_150",
+   "expr": "step_123 * step_149"
+  },
+  {
+   "id": "step_151",
+   "expr": "cos(a_17)"
+  },
+  {
+   "id": "step_152",
+   "expr": "step_126 * step_151"
+  },
+  {
+   "id": "step_153",
+   "expr": "step_123 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop)"
+  },
+  {
+   "id": "step_154",
+   "expr": "lift / 2 - pin_dia / 2 / step_153 * 57.29577951308232"
+  },
+  {
+   "id": "step_155",
+   "expr": "step_153 * step_153"
+  },
+  {
+   "id": "step_156",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_155"
+  },
+  {
+   "id": "step_157",
+   "expr": "step_156 + step_3"
+  },
+  {
+   "id": "along_4",
+   "expr": "step_157 / (2 * hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_158",
+   "expr": "along_4 * along_4"
+  },
+  {
+   "id": "step_159",
+   "expr": "pin_circle / 2 * (pin_circle / 2) - step_158"
+  },
+  {
+   "id": "step_160",
+   "expr": "max(0, step_159)"
+  },
+  {
+   "id": "off_4",
+   "expr": "sqrt(step_160)"
+  },
+  {
+   "id": "step_161",
+   "expr": "off_4 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_162",
+   "expr": "along_4 * step_8"
+  },
+  {
+   "id": "step_163",
+   "expr": "step_162 + step_161"
+  },
+  {
+   "id": "step_164",
+   "expr": "step_163 - pin_circle / 2"
+  },
+  {
+   "id": "step_165",
+   "expr": "off_4 * step_8"
+  },
+  {
+   "id": "step_166",
+   "expr": "along_4 * (arm / hypot(pin_circle / 2, arm))"
+  },
+  {
+   "id": "step_167",
+   "expr": "step_166 - step_165"
+  },
+  {
+   "id": "step_168",
+   "expr": "arm - step_167"
+  },
+  {
+   "id": "step_169",
+   "expr": "atan2(step_164, step_168)"
+  },
+  {
+   "id": "path_angle_4",
+   "expr": "step_169 * 57.29577951308232"
+  },
+  {
+   "id": "foot_2",
+   "expr": "path_angle_4 - step_154"
+  },
+  {
+   "id": "step_170",
+   "expr": "corner_2 + toe_length / arm * 57.29577951308232"
+  },
+  {
+   "id": "step_171",
+   "expr": "step_170 - foot_2"
+  },
+  {
+   "id": "step_172",
+   "expr": "step_171 * 4"
+  },
+  {
+   "id": "step_173",
+   "expr": "step_172 / 4"
+  },
+  {
+   "id": "step_174",
+   "expr": "foot_2 + step_173"
+  },
+  {
+   "id": "a_18",
+   "expr": "step_174 * 0.017453292519943295"
+  },
+  {
+   "id": "step_175",
+   "expr": "sin(a_18)"
+  },
+  {
+   "id": "step_176",
+   "expr": "step_153 * step_175"
+  },
+  {
+   "id": "step_177",
+   "expr": "cos(a_18)"
+  },
+  {
+   "id": "step_178",
+   "expr": "-step_153"
+  },
+  {
+   "id": "step_179",
+   "expr": "step_178 * step_177"
+  },
+  {
+   "id": "step_180",
+   "expr": "step_171 * 3"
+  },
+  {
+   "id": "step_181",
+   "expr": "step_180 / 4"
+  },
+  {
+   "id": "step_182",
+   "expr": "foot_2 + step_181"
+  },
+  {
+   "id": "a_19",
+   "expr": "step_182 * 0.017453292519943295"
+  },
+  {
+   "id": "step_183",
+   "expr": "sin(a_19)"
+  },
+  {
+   "id": "step_184",
+   "expr": "step_153 * step_183"
+  },
+  {
+   "id": "step_185",
+   "expr": "cos(a_19)"
+  },
+  {
+   "id": "step_186",
+   "expr": "step_178 * step_185"
+  },
+  {
+   "id": "step_187",
+   "expr": "step_171 * 2"
+  },
+  {
+   "id": "step_188",
+   "expr": "step_187 / 4"
+  },
+  {
+   "id": "step_189",
+   "expr": "foot_2 + step_188"
+  },
+  {
+   "id": "a_20",
+   "expr": "step_189 * 0.017453292519943295"
+  },
+  {
+   "id": "step_190",
+   "expr": "sin(a_20)"
+  },
+  {
+   "id": "step_191",
+   "expr": "step_153 * step_190"
+  },
+  {
+   "id": "step_192",
+   "expr": "cos(a_20)"
+  },
+  {
+   "id": "step_193",
+   "expr": "step_178 * step_192"
+  },
+  {
+   "id": "step_194",
+   "expr": "step_171 / 4"
+  },
+  {
+   "id": "step_195",
+   "expr": "foot_2 + step_194"
+  },
+  {
+   "id": "a_21",
+   "expr": "step_195 * 0.017453292519943295"
+  },
+  {
+   "id": "step_196",
+   "expr": "sin(a_21)"
+  },
+  {
+   "id": "step_197",
+   "expr": "step_153 * step_196"
+  },
+  {
+   "id": "step_198",
+   "expr": "cos(a_21)"
+  },
+  {
+   "id": "step_199",
+   "expr": "step_178 * step_198"
+  },
+  {
+   "id": "a_22",
+   "expr": "foot_2 * 0.017453292519943295"
+  },
+  {
+   "id": "step_200",
+   "expr": "sin(a_22)"
+  },
+  {
+   "id": "step_201",
+   "expr": "step_153 * step_200"
+  },
+  {
+   "id": "step_202",
+   "expr": "cos(a_22)"
+  },
+  {
+   "id": "step_203",
+   "expr": "step_178 * step_202"
+  },
+  {
+   "id": "lean_2",
+   "expr": "path_angle_3 + (lift / 2 - lock + (toe_length - arm_width / 2) / arm * 57.29577951308232)"
+  },
+  {
+   "id": "step_204",
+   "expr": "lean_2 * 0.017453292519943295"
+  },
+  {
+   "id": "step_205",
+   "expr": "sin(step_204)"
+  },
+  {
+   "id": "step_206",
+   "expr": "(step_123 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop) / 2) * step_205"
+  },
+  {
+   "id": "step_207",
+   "expr": "cos(step_204)"
+  },
+  {
+   "id": "step_208",
+   "expr": "-(step_123 + (3.141592653589793 * (pin_circle / 2) / pins - pin_dia / 2 - drop) / 2) * step_207"
+  },
+  {
+   "id": "length_2",
+   "expr": "hypot(step_206, step_208)"
+  },
+  {
+   "id": "step_209",
+   "expr": "length_2 + arm_width"
+  },
+  {
+   "id": "step_210",
+   "expr": "atan2(step_208, step_206)"
+  },
+  {
+   "id": "step_211",
+   "expr": "step_210 * 57.29577951308232"
+  },
+  {
+   "id": "step_212",
+   "expr": "step_206 / 2"
+  },
+  {
+   "id": "step_213",
+   "expr": "step_208 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(2 * (pin_circle / 2) + rim_width) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "window_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(step)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * 0.8090169943749475"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * 0.5877852522924731"
+       }
+      ],
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(1.2566370614359172 - step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(1.2566370614359172 - step)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(1.2566370614359172 - step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(1.2566370614359172 - step_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "hub_dia / 2 * 0.8090169943749475"
+       },
+       {
+        "expr": "hub_dia / 2 * 0.5877852522924731"
+       }
+      ],
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(step_2)"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "cut_all_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut",
+     "es": "Corte: corte"
+    }
+   }
+  },
+  {
+   "id": "window_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(1.2566370614359172 + step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(1.2566370614359172 + step)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * (-0.30901699437494734)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * 0.9510565162951536"
+       }
+      ],
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(2.5132741228718345 - step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(2.5132741228718345 - step)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(2.5132741228718345 - step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(2.5132741228718345 - step_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "hub_dia / 2 * (-0.30901699437494734)"
+       },
+       {
+        "expr": "hub_dia / 2 * 0.9510565162951536"
+       }
+      ],
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(1.2566370614359172 + step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(1.2566370614359172 + step_2)"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window 2",
+     "es": "Contorno: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "window_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 2",
+     "es": "Sin colocar: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "window_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window 2",
+     "es": "Ventana 2"
+    }
+   }
+  },
+  {
+   "id": "cut_all_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_all_cut",
+    "b": "window_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut 2",
+     "es": "Corte: corte 2"
+    }
+   }
+  },
+  {
+   "id": "window_outline_3",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(2.5132741228718345 + step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(2.5132741228718345 + step)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "rim_width / 2 - pin_circle / 2"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * 0.00000000000000012246"
+       }
+      ],
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(3.7699111843077517 - step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(3.7699111843077517 - step)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(3.7699111843077517 - step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(3.7699111843077517 - step_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "-(hub_dia / 2)"
+       },
+       {
+        "expr": "hub_dia / 2 * 0.00000000000000012246"
+       }
+      ],
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(2.5132741228718345 + step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(2.5132741228718345 + step_2)"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window 3",
+     "es": "Contorno: ventana 3"
+    }
+   }
+  },
+  {
+   "id": "window_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 3",
+     "es": "Sin colocar: ventana 3"
+    }
+   }
+  },
+  {
+   "id": "window_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window 3",
+     "es": "Ventana 3"
+    }
+   }
+  },
+  {
+   "id": "cut_all_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_all_cut_2",
+    "b": "window_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut 3",
+     "es": "Corte: corte 3"
+    }
+   }
+  },
+  {
+   "id": "window_outline_4",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(3.7699111843077517 + step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(3.7699111843077517 + step)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * (-0.30901699437494756)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * (-0.9510565162951535)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(5.026548245743669 - step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(5.026548245743669 - step)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(5.026548245743669 - step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(5.026548245743669 - step_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "hub_dia / 2 * (-0.30901699437494756)"
+       },
+       {
+        "expr": "hub_dia / 2 * (-0.9510565162951535)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(3.7699111843077517 + step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(3.7699111843077517 + step_2)"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window 4",
+     "es": "Contorno: ventana 4"
+    }
+   }
+  },
+  {
+   "id": "window_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 4",
+     "es": "Sin colocar: ventana 4"
+    }
+   }
+  },
+  {
+   "id": "window_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window 4",
+     "es": "Ventana 4"
+    }
+   }
+  },
+  {
+   "id": "cut_all_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_all_cut_3",
+    "b": "window_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut 4",
+     "es": "Corte: corte 4"
+    }
+   }
+  },
+  {
+   "id": "window_outline_5",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(5.026548245743669 + step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(5.026548245743669 + step)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * 0.8090169943749473"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * (-0.5877852522924732)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * cos(6.283185307179586 - step)"
+       },
+       {
+        "expr": "(pin_circle / 2 - rim_width / 2) * sin(6.283185307179586 - step)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(6.283185307179586 - step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(6.283185307179586 - step_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "hub_dia / 2 * 0.8090169943749473"
+       },
+       {
+        "expr": "hub_dia / 2 * (-0.5877852522924732)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "hub_dia / 2 * cos(5.026548245743669 + step_2)"
+       },
+       {
+        "expr": "hub_dia / 2 * sin(5.026548245743669 + step_2)"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window 5",
+     "es": "Contorno: ventana 5"
+    }
+   }
+  },
+  {
+   "id": "window_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 5",
+     "es": "Sin colocar: ventana 5"
+    }
+   }
+  },
+  {
+   "id": "window_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank_5"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window 5",
+     "es": "Ventana 5"
+    }
+   }
+  },
+  {
+   "id": "cut_all",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_all_cut_4",
+    "b": "window_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_height + thickness / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pin_circle / 2"
+    },
+    "z": {
+     "expr": "thickness / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * pin_dia"
+    },
+    "d": {
+     "expr": "pin_dia"
+    },
+    "h": {
+     "expr": "3 * pin_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pin_circle / 2"
+    },
+    "y": {
+     "expr": "pin_dia / 2"
+    },
+    "z": {
+     "expr": "3 * pin_height / 2 + thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pin",
+     "es": "Parte de: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "pin_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "wheel_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "pin"
+   },
+   "params": {
+    "count": {
+     "expr": "pins"
+    },
+    "angle": {
+     "expr": "360 / pins"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pinwheel",
+     "es": "Parte de: Rueda de clavijas"
+    }
+   }
+  },
+  {
+   "id": "wheel_join",
+   "type": "union",
+   "inputs": {
+    "a": "cut_all",
+    "b": "wheel_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pinwheel",
+     "es": "Unión: Rueda de clavijas"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 3",
+     "es": "Contorno: disco 3"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_3"
+   },
+   "params": {
+    "height": 4000
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 2",
+     "es": "Sin colocar: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_2"
+   },
+   "params": {
+    "z": -2000
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "wheel",
+   "type": "cut",
+   "inputs": {
+    "a": "wheel_join",
+    "b": "disc_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Pinwheel",
+     "es": "Rueda de clavijas"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pallet_hub / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 4",
+     "es": "Contorno: disco 4"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 3",
+     "es": "Sin colocar: disco 3"
+    }
+   }
+  },
+  {
+   "id": "disc_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness + pin_height + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "flat_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_19"
+      },
+      {
+       "expr": "step_22"
+      }
+     ],
+     [
+      {
+       "expr": "step_25"
+      },
+      {
+       "expr": "step_27"
+      }
+     ],
+     [
+      {
+       "expr": "step_30"
+      },
+      {
+       "expr": "step_32"
+      }
+     ],
+     [
+      {
+       "expr": "step_35"
+      },
+      {
+       "expr": "step_37"
+      }
+     ],
+     [
+      {
+       "expr": "step_40"
+      },
+      {
+       "expr": "step_42"
+      }
+     ],
+     [
+      {
+       "expr": "step_45"
+      },
+      {
+       "expr": "step_47"
+      }
+     ],
+     [
+      {
+       "expr": "step_70"
+      },
+      {
+       "expr": "step_73"
+      }
+     ],
+     [
+      {
+       "expr": "step_78"
+      },
+      {
+       "expr": "step_80"
+      }
+     ],
+     [
+      {
+       "expr": "step_85"
+      },
+      {
+       "expr": "step_87"
+      }
+     ],
+     [
+      {
+       "expr": "step_91"
+      },
+      {
+       "expr": "step_93"
+      }
+     ],
+     [
+      {
+       "expr": "step_95"
+      },
+      {
+       "expr": "step_97"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flat block",
+     "es": "Contorno: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_height + thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pallets_join",
+   "type": "union",
+   "inputs": {
+    "a": "disc_4",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pallets",
+     "es": "Unión: Paletas"
+    }
+   }
+  },
+  {
+   "id": "capsule_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "step_103"
+    },
+    "width": {
+     "expr": "arm_width"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: capsule",
+     "es": "Contorno: cápsula"
+    }
+   }
+  },
+  {
+   "id": "capsule_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "capsule_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: capsule",
+     "es": "Sin colocar: cápsula"
+    }
+   }
+  },
+  {
+   "id": "capsule_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "capsule_blank"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "step_105"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: capsule 2",
+     "es": "Sin colocar: cápsula 2"
+    }
+   }
+  },
+  {
+   "id": "capsule",
+   "type": "translate",
+   "inputs": {
+    "shape": "capsule_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_106"
+    },
+    "y": {
+     "expr": "step_107"
+    },
+    "z": {
+     "expr": "thickness + pin_height + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Capsule",
+     "es": "Cápsula"
+    }
+   }
+  },
+  {
+   "id": "pallets_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pallets_join",
+    "b": "capsule"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pallets 2",
+     "es": "Unión: Paletas 2"
+    }
+   }
+  },
+  {
+   "id": "flat_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_124"
+      },
+      {
+       "expr": "step_127"
+      }
+     ],
+     [
+      {
+       "expr": "step_130"
+      },
+      {
+       "expr": "step_132"
+      }
+     ],
+     [
+      {
+       "expr": "step_135"
+      },
+      {
+       "expr": "step_137"
+      }
+     ],
+     [
+      {
+       "expr": "step_140"
+      },
+      {
+       "expr": "step_142"
+      }
+     ],
+     [
+      {
+       "expr": "step_145"
+      },
+      {
+       "expr": "step_147"
+      }
+     ],
+     [
+      {
+       "expr": "step_150"
+      },
+      {
+       "expr": "step_152"
+      }
+     ],
+     [
+      {
+       "expr": "step_176"
+      },
+      {
+       "expr": "step_179"
+      }
+     ],
+     [
+      {
+       "expr": "step_184"
+      },
+      {
+       "expr": "step_186"
+      }
+     ],
+     [
+      {
+       "expr": "step_191"
+      },
+      {
+       "expr": "step_193"
+      }
+     ],
+     [
+      {
+       "expr": "step_197"
+      },
+      {
+       "expr": "step_199"
+      }
+     ],
+     [
+      {
+       "expr": "step_201"
+      },
+      {
+       "expr": "step_203"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flat block 2",
+     "es": "Contorno: bloque plano 2"
+    }
+   }
+  },
+  {
+   "id": "flat_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flat_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_height + thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block 2",
+     "es": "Sin colocar: bloque plano 2"
+    }
+   }
+  },
+  {
+   "id": "flat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "pallets_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "pallets_join_2",
+    "b": "flat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pallets 3",
+     "es": "Unión: Paletas 3"
+    }
+   }
+  },
+  {
+   "id": "capsule_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "step_209"
+    },
+    "width": {
+     "expr": "arm_width"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: capsule 2",
+     "es": "Contorno: cápsula 2"
+    }
+   }
+  },
+  {
+   "id": "capsule_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "capsule_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: capsule 3",
+     "es": "Sin colocar: cápsula 3"
+    }
+   }
+  },
+  {
+   "id": "capsule_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "capsule_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "step_211"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: capsule 4",
+     "es": "Sin colocar: cápsula 4"
+    }
+   }
+  },
+  {
+   "id": "capsule_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "capsule_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_212"
+    },
+    "y": {
+     "expr": "step_213"
+    },
+    "z": {
+     "expr": "thickness + pin_height + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Capsule 2",
+     "es": "Cápsula 2"
+    }
+   }
+  },
+  {
+   "id": "pallets_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "pallets_join_3",
+    "b": "capsule_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pallets 4",
+     "es": "Unión: Paletas 4"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pallet_bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 5",
+     "es": "Contorno: disco 5"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_5"
+   },
+   "params": {
+    "height": 4000
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 4",
+     "es": "Sin colocar: disco 4"
+    }
+   }
+  },
+  {
+   "id": "disc_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_4"
+   },
+   "params": {
+    "z": -2000
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 5",
+     "es": "Disco 5"
+    }
+   }
+  },
+  {
+   "id": "pallets",
+   "type": "cut",
+   "inputs": {
+    "a": "pallets_join_4",
+    "b": "disc_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Pallets",
+     "es": "Paletas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "wheel": "wheel",
+  "pallets": "pallets"
+ }
+}

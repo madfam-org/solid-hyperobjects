@@ -1,0 +1,984 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Espresso Dosing Funnel & Ring"
+ },
+ "parameters": {
+  "basket": {
+   "default": "58mm",
+   "map": {
+    "58mm": 0,
+    "54mm": 1,
+    "51mm": 2
+   }
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "grip": {
+   "default": 0.6
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "ring_h": {
+   "default": 9.0
+  },
+  "funnel_h": {
+   "default": 18.0
+  },
+  "flare": {
+   "default": 10.0
+  },
+  "magnets": {
+   "default": false
+  },
+  "magnet_d": {
+   "default": 6.2
+  },
+  "magnet_h": {
+   "default": 3.2
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.8, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1))"
+  },
+  {
+   "id": "rim_od",
+   "expr": "basket == 0 ? 58 : (basket == 1 ? 54 : 51)"
+  },
+  {
+   "id": "ring_ir",
+   "expr": "rim_od / 2 + clearance_2"
+  },
+  {
+   "id": "ring_or",
+   "expr": "ring_ir + wall_2"
+  },
+  {
+   "id": "ring_h_2",
+   "expr": "max(4, min(ring_h, 25))"
+  },
+  {
+   "id": "flare_2",
+   "expr": "max(3, min(flare, 30))"
+  },
+  {
+   "id": "top_or",
+   "expr": "ring_or + flare_2"
+  },
+  {
+   "id": "funnel_h_2",
+   "expr": "max(6, min(funnel_h, 40))"
+  },
+  {
+   "id": "top_ir",
+   "expr": "ring_ir + flare_2"
+  },
+  {
+   "id": "magnet_d_2",
+   "expr": "max(3, min(magnet_d, 12))"
+  },
+  {
+   "id": "disc_h",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(1.5, min(magnet_h, disc_h, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "(ring_ir + ring_or) / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "ring_ir + wall_2 * 0.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "ring_h_2 * 0.45"
+  },
+  {
+   "id": "grip_2",
+   "expr": "max(0, min(grip, 1.2))"
+  },
+  {
+   "id": "crest_r",
+   "expr": "ring_ir - grip_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "grip_2 < 0.05"
+  },
+  {
+   "id": "step_4",
+   "expr": "min(wall_2 * 0.4, 0.8)"
+  },
+  {
+   "id": "step_5",
+   "expr": "ring_h_2 * 0.5"
+  },
+  {
+   "id": "base_or",
+   "expr": "ring_or + 4"
+  },
+  {
+   "id": "bore_r",
+   "expr": "ring_ir * 0.55"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_ir"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Blank ring",
+     "es": "Anillo en bruto"
+    }
+   }
+  },
+  {
+   "id": "outer_cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer cone",
+     "es": "Contorno: cono exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "top_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer cone 2",
+     "es": "Contorno: cono exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "outer_cone_outline",
+    "upper": "outer_cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "funnel_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer cone 3",
+     "es": "Contorno: cono exterior 3"
+    }
+   }
+  },
+  {
+   "id": "outer_cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "outer_cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer cone",
+     "es": "Sin colocar: cono exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_h_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer cone",
+     "es": "Cono exterior"
+    }
+   }
+  },
+  {
+   "id": "inner_cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_ir"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner cone",
+     "es": "Contorno: cono interior"
+    }
+   }
+  },
+  {
+   "id": "inner_cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "top_ir"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner cone 2",
+     "es": "Contorno: cono interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner_cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "inner_cone_outline",
+    "upper": "inner_cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "funnel_h_2 + 1 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner cone 3",
+     "es": "Contorno: cono interior 3"
+    }
+   }
+  },
+  {
+   "id": "inner_cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "inner_cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner cone",
+     "es": "Sin colocar: cono interior"
+    }
+   }
+  },
+  {
+   "id": "inner_cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_h_2 - 1 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inner cone",
+     "es": "Cono interior"
+    }
+   }
+  },
+  {
+   "id": "funnel",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_cone",
+    "b": "inner_cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Funnel",
+     "es": "Embudo"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_blank",
+    "b": "funnel"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dosing Funnel",
+     "es": "Unión: Embudo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "magnet_pockets_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "magnet_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet pocket",
+     "es": "Contorno: cavidad de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_pockets_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_pockets_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "magnet_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet pocket",
+     "es": "Sin colocar: cavidad de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_pockets_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_pockets_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet pocket",
+     "es": "Parte de: cavidad de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_pockets_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "magnet_pockets_part"
+   },
+   "params": {
+    "count": 3,
+    "angle": 120
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet pocket 2",
+     "es": "Sin colocar: cavidad de imán 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_pockets",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_pockets_blank_2"
+   },
+   "params": {
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet pocket",
+     "es": "Cavidad de imán"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dosing_funnel_join",
+    "b": "magnet_pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dosing Funnel",
+     "es": "Corte: Embudo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "dosing_funnel_cut",
+    "if_false": "dosing_funnel_join"
+   },
+   "params": {
+    "when": {
+     "expr": "magnets"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dosing Funnel",
+     "es": "Parte de: Embudo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "grip_bead_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "step_2 - 1.2"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "step_2 + 1.2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip bead",
+     "es": "Contorno: cuenta de agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_bead",
+   "type": "revolve",
+   "inputs": {
+    "profile": "grip_bead_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip bead",
+     "es": "Cuenta de agarre"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "dosing_funnel_join",
+    "b": "grip_bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dosing Funnel 2",
+     "es": "Unión: Embudo Dosificador 2"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dosing_funnel_join_2",
+    "b": "magnet_pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dosing Funnel 2",
+     "es": "Corte: Embudo Dosificador 2"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "dosing_funnel_cut_2",
+    "if_false": "dosing_funnel_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "magnets"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dosing Funnel 2",
+     "es": "Parte de: Embudo Dosificador 2"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "dosing_funnel_part",
+    "if_false": "dosing_funnel_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dosing Funnel 3",
+     "es": "Parte de: Embudo Dosificador 3"
+    }
+   }
+  },
+  {
+   "id": "dosing_funnel",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dosing_funnel_part_3"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "step_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dosing Funnel",
+     "es": "Embudo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "grip_bead_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "step_5 - 1.2"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "step_5"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "step_5 + 1.2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip bead 2",
+     "es": "Contorno: cuenta de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "grip_bead_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "grip_bead_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip bead 2",
+     "es": "Cuenta de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "dosing_ring_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_blank",
+    "b": "grip_bead_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dosing Ring",
+     "es": "Unión: Anillo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "dosing_ring_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "ring_blank",
+    "if_false": "dosing_ring_join"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dosing Ring",
+     "es": "Parte de: Anillo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "dosing_ring",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dosing_ring_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "step_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dosing Ring",
+     "es": "Anillo Dosificador"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "leveler_base_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_blank",
+    "b": "disc"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Leveler Base",
+     "es": "Unión: Base Niveladora"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h + ring_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "leveler_base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "leveler_base_join",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Leveler Base",
+     "es": "Corte: Base Niveladora"
+    }
+   }
+  },
+  {
+   "id": "leveler_base_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "leveler_base_cut",
+    "b": "grip_bead_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Leveler Base 2",
+     "es": "Unión: Base Niveladora 2"
+    }
+   }
+  },
+  {
+   "id": "leveler_base_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "leveler_base_cut",
+    "if_false": "leveler_base_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Leveler Base",
+     "es": "Parte de: Base Niveladora"
+    }
+   }
+  },
+  {
+   "id": "leveler_base",
+   "type": "fillet",
+   "inputs": {
+    "shape": "leveler_base_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "step_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Leveler Base",
+     "es": "Base Niveladora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dosing_funnel": "dosing_funnel",
+  "dosing_ring": "dosing_ring",
+  "leveler_base": "leveler_base"
+ }
+}

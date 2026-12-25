@@ -1,0 +1,1103 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Peristaltic Pump Rotor"
+ },
+ "parameters": {
+  "tube": {
+   "default": "1/4in",
+   "map": {
+    "3/16in": 0,
+    "1/4in": 1
+   }
+  },
+  "rotor_d": {
+   "default": 50.0
+  },
+  "n_rollers": {
+   "default": 3
+  },
+  "rotor_h": {
+   "default": 16.0
+  },
+  "shaft_d": {
+   "default": 6.0
+  },
+  "roller_d": {
+   "default": 12.0
+  },
+  "pin_d": {
+   "default": 4.0
+  },
+  "wall": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "rotor_d_2",
+   "expr": "max(30, min(rotor_d, 90))"
+  },
+  {
+   "id": "ro",
+   "expr": "rotor_d_2 / 2"
+  },
+  {
+   "id": "rotor_h_2",
+   "expr": "max(8, min(rotor_h, 30))"
+  },
+  {
+   "id": "roller_d_2",
+   "expr": "max(8, min(roller_d, 20))"
+  },
+  {
+   "id": "rr",
+   "expr": "roller_d_2 / 2"
+  },
+  {
+   "id": "pin_bc",
+   "expr": "ro - rr - 2"
+  },
+  {
+   "id": "n_rollers_2",
+   "expr": "max(2, min(n_rollers, 5))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "pin_d_2",
+   "expr": "max(2, min(pin_d, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "rotor_h_2 + 2"
+  },
+  {
+   "id": "shaft_d_2",
+   "expr": "max(3, min(shaft_d, 12))"
+  },
+  {
+   "id": "tube_od",
+   "expr": "tube == 0 ? 4.76 : 6.35"
+  },
+  {
+   "id": "squeeze_r",
+   "expr": "pin_bc + rr + tube_od * 0.15"
+  },
+  {
+   "id": "outer_r",
+   "expr": "squeeze_r + tube_od / 2 + wall_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * outer_r"
+  },
+  {
+   "id": "block_w",
+   "expr": "step_2 + 2 * wall_2"
+  },
+  {
+   "id": "block_h",
+   "expr": "tube_od + 2 * wall_2"
+  },
+  {
+   "id": "ch_r",
+   "expr": "tube_od / 2 + 0.3"
+  },
+  {
+   "id": "step_3",
+   "expr": "block_h - ch_r + 0.5"
+  },
+  {
+   "id": "step_4",
+   "expr": "block_w + 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "block_h + 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "-block_w"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "block_w / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 + 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "-step_9"
+  },
+  {
+   "id": "mh",
+   "expr": "outer_r * 0.72"
+  },
+  {
+   "id": "step_11",
+   "expr": "-mh"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rotor_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "rotor_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Rotor",
+     "es": "Contorno: Rotor"
+    }
+   }
+  },
+  {
+   "id": "rotor_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rotor_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rotor_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotor",
+     "es": "Sin colocar: Rotor"
+    }
+   }
+  },
+  {
+   "id": "rotor_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rotor_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pin_bc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor",
+     "es": "Parte de: Rotor"
+    }
+   }
+  },
+  {
+   "id": "rotor_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rotor_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_rollers_2"
+    },
+    "angle": {
+     "expr": "360 / n_rollers_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotor 2",
+     "es": "Sin colocar: Rotor 2"
+    }
+   }
+  },
+  {
+   "id": "rotor_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rotor_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor 2",
+     "es": "Parte de: Rotor 2"
+    }
+   }
+  },
+  {
+   "id": "rotor_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc",
+    "b": "rotor_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rotor",
+     "es": "Corte: Rotor"
+    }
+   }
+  },
+  {
+   "id": "rotor_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Rotor 2",
+     "es": "Contorno: Rotor 2"
+    }
+   }
+  },
+  {
+   "id": "rotor_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rotor_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotor 3",
+     "es": "Sin colocar: Rotor 3"
+    }
+   }
+  },
+  {
+   "id": "rotor_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rotor_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "pin_bc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor 3",
+     "es": "Parte de: Rotor 3"
+    }
+   }
+  },
+  {
+   "id": "rotor_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rotor_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n_rollers_2"
+    },
+    "angle": {
+     "expr": "360 / n_rollers_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotor 4",
+     "es": "Sin colocar: Rotor 4"
+    }
+   }
+  },
+  {
+   "id": "rotor_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rotor_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor 4",
+     "es": "Parte de: Rotor 4"
+    }
+   }
+  },
+  {
+   "id": "rotor_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rotor_cut",
+    "b": "rotor_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rotor 2",
+     "es": "Corte: Rotor 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shaft",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shaft_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "rotor_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "rotor_cut_2",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rotor 3",
+     "es": "Corte: Rotor 3"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "shaft_d_2"
+    },
+    "d": {
+     "expr": "shaft_d_2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "shaft_d_2 * 0.42"
+    },
+    "z": {
+     "expr": "-1 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rotor_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "rotor_cut_3",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rotor 4",
+     "es": "Corte: Rotor 4"
+    }
+   }
+  },
+  {
+   "id": "setscrew_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.4,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: setscrew",
+     "es": "Contorno: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "setscrew_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ro - shaft_d_2 / 2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: setscrew",
+     "es": "Sin colocar: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew",
+   "type": "translate",
+   "inputs": {
+    "shape": "setscrew_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - ro"
+    },
+    "z": {
+     "expr": "rotor_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Setscrew",
+     "es": "Prisionero"
+    }
+   }
+  },
+  {
+   "id": "rotor",
+   "type": "cut",
+   "inputs": {
+    "a": "rotor_cut_4",
+    "b": "setscrew"
+   },
+   "meta": {
+    "label": {
+     "en": "Rotor",
+     "es": "Rotor"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w"
+    },
+    "d": {
+     "expr": "block_w"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "groove_tool_blank",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "squeeze_r"
+    },
+    "minor": {
+     "expr": "ch_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_tool_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "tube_race_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "groove_tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tube Race",
+     "es": "Corte: Pista de Tubo"
+    }
+   }
+  },
+  {
+   "id": "half_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w"
+    },
+    "d": {
+     "expr": "step_4"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: half cut",
+     "es": "Sin colocar: corte de mitad"
+    }
+   }
+  },
+  {
+   "id": "half_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "-1 + step_5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Half cut",
+     "es": "Corte de mitad"
+    }
+   }
+  },
+  {
+   "id": "tube_race_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_race_cut",
+    "b": "half_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tube Race 2",
+     "es": "Corte: Pista de Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "port_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ch_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: port",
+     "es": "Contorno: puerto"
+    }
+   }
+  },
+  {
+   "id": "port_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "port_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: port",
+     "es": "Sin colocar: puerto"
+    }
+   }
+  },
+  {
+   "id": "port",
+   "type": "translate",
+   "inputs": {
+    "shape": "port_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "squeeze_r"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Port",
+     "es": "Puerto"
+    }
+   }
+  },
+  {
+   "id": "tube_race_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_race_cut_2",
+    "b": "port"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tube Race 3",
+     "es": "Corte: Pista de Tubo 3"
+    }
+   }
+  },
+  {
+   "id": "port_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ch_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: port 2",
+     "es": "Contorno: puerto 2"
+    }
+   }
+  },
+  {
+   "id": "port_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "port_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: port 2",
+     "es": "Sin colocar: puerto 2"
+    }
+   }
+  },
+  {
+   "id": "port_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "port_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "squeeze_r"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Port 2",
+     "es": "Puerto 2"
+    }
+   }
+  },
+  {
+   "id": "tube_race_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_race_cut_3",
+    "b": "port_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tube Race 4",
+     "es": "Corte: Pista de Tubo 4"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.7
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mh"
+    },
+    "y": {
+     "expr": "mh"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "tube_race_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_race_cut_4",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tube Race 5",
+     "es": "Corte: Pista de Tubo 5"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mh"
+    },
+    "y": {
+     "expr": "step_11"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "tube_race",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_race_cut_5",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube Race",
+     "es": "Pista de Tubo"
+    }
+   }
+  },
+  {
+   "id": "roller_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Roller",
+     "es": "Contorno: Rodillo"
+    }
+   }
+  },
+  {
+   "id": "roller_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "roller_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rotor_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Roller",
+     "es": "Parte de: Rodillo"
+    }
+   }
+  },
+  {
+   "id": "roller_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "roller_part"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "radius": {
+     "expr": "min(1.5, rr * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Roller 2",
+     "es": "Parte de: Rodillo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_d_2 / 2 + 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "roller",
+   "type": "cut",
+   "inputs": {
+    "a": "roller_part_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Roller",
+     "es": "Rodillo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rotor": "rotor",
+  "tube_race": "tube_race",
+  "roller": "roller"
+ }
+}

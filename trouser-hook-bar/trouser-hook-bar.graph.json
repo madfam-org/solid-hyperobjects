@@ -1,0 +1,1086 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Trouser Hook & Bar"
+ },
+ "parameters": {
+  "hook_width": {
+   "default": 10.0
+  },
+  "plate_len": {
+   "default": 14.0
+  },
+  "plate_t": {
+   "default": 1.6
+  },
+  "wire_d": {
+   "default": 1.6
+  },
+  "sew_holes": {
+   "default": 4
+  },
+  "gap": {
+   "default": 0.35
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_len_2",
+   "expr": "max(8, min(plate_len, 25))"
+  },
+  {
+   "id": "hook_width_2",
+   "expr": "max(6, min(hook_width, 20))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1.2, min(plate_t, 3))"
+  },
+  {
+   "id": "z_low",
+   "expr": "plate_t_2 / 2"
+  },
+  {
+   "id": "fillet_r",
+   "expr": "min(plate_len_2, hook_width_2) * 0.2"
+  },
+  {
+   "id": "wire_d_2",
+   "expr": "max(1, min(wire_d, 3))"
+  },
+  {
+   "id": "wire_d_3",
+   "expr": "min(wire_d_2, hook_width_2 * 0.35, plate_len_2 * 0.25)"
+  },
+  {
+   "id": "wire_d_4",
+   "expr": "max(0.8, wire_d_3)"
+  },
+  {
+   "id": "fillet_r_2",
+   "expr": "min(fillet_r, (hook_width_2 - wire_d_4 * 2 - 1.6) / 2, (plate_len_2 - wire_d_4 * 2 - 1.6) / 2)"
+  },
+  {
+   "id": "step",
+   "expr": "fillet_r_2 >= 0.4"
+  },
+  {
+   "id": "fillet_r_3",
+   "expr": "step ? fillet_r_2 : 0"
+  },
+  {
+   "id": "step_2",
+   "expr": "fillet_r_3 > 0"
+  },
+  {
+   "id": "hole_r",
+   "expr": "max(0.5, min(wire_d_4 * 0.5, hook_width_2 * 0.16))"
+  },
+  {
+   "id": "pad",
+   "expr": "hole_r + 1.2"
+  },
+  {
+   "id": "x0",
+   "expr": "-plate_len_2 / 2 + pad"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 ? -z_low + z_low : -z_low + z_low"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_2 ? z_low + z_low : z_low + z_low"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 - step_3"
+  },
+  {
+   "id": "step_6",
+   "expr": "hook_width_2 / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_2 ? step_7 : step_7"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_2 ? step_6 : step_6"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 - step_8"
+  },
+  {
+   "id": "x_end",
+   "expr": "plate_len_2 / 2"
+  },
+  {
+   "id": "step_11",
+   "expr": "-x_end"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_2 ? step_11 : step_11"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_2 ? x_end : x_end"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 - step_12"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_14 + step_10"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_15 + step_5"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_16 + 1"
+  },
+  {
+   "id": "step_18",
+   "expr": "step_17 * 2"
+  },
+  {
+   "id": "sew_holes_2",
+   "expr": "max(2, min(sew_holes, 8))"
+  },
+  {
+   "id": "row_len",
+   "expr": "max(2, plate_len_2 - 2 * pad)"
+  },
+  {
+   "id": "step_19",
+   "expr": "row_len / (sew_holes_2 - 1)"
+  },
+  {
+   "id": "step_20",
+   "expr": "step_19 < 2.2 * hole_r"
+  },
+  {
+   "id": "step_21",
+   "expr": "row_len / (2.2 * hole_r)"
+  },
+  {
+   "id": "step_22",
+   "expr": "floor(step_21)"
+  },
+  {
+   "id": "step_23",
+   "expr": "step_22 + 1"
+  },
+  {
+   "id": "sew_holes_3",
+   "expr": "max(2, step_23)"
+  },
+  {
+   "id": "n",
+   "expr": "step_20 ? sew_holes_3 : sew_holes_2"
+  },
+  {
+   "id": "step_24",
+   "expr": "n - 1"
+  },
+  {
+   "id": "step_25",
+   "expr": "row_len * 0.75"
+  },
+  {
+   "id": "x1",
+   "expr": "x0 + step_25"
+  },
+  {
+   "id": "step_26",
+   "expr": "x1 - x0"
+  },
+  {
+   "id": "span",
+   "expr": "max(0, step_26)"
+  },
+  {
+   "id": "step_27",
+   "expr": "span / step_24"
+  },
+  {
+   "id": "step_28",
+   "expr": "step_4 - step_17"
+  },
+  {
+   "id": "tongue_w",
+   "expr": "max(2, hook_width_2 * 0.55)"
+  },
+  {
+   "id": "step_29",
+   "expr": "2 * fillet_r_3"
+  },
+  {
+   "id": "step_30",
+   "expr": "hook_width_2 - step_29"
+  },
+  {
+   "id": "step_31",
+   "expr": "step_30 - 0.6"
+  },
+  {
+   "id": "step_32",
+   "expr": "max(1.6, step_31)"
+  },
+  {
+   "id": "tongue_w_2",
+   "expr": "min(tongue_w, step_32)"
+  },
+  {
+   "id": "stub_t",
+   "expr": "min(wire_d_4, max(0.6, plate_t_2 - 0.5))"
+  },
+  {
+   "id": "tube_r",
+   "expr": "wire_d_4 / 2"
+  },
+  {
+   "id": "step_33",
+   "expr": "x_end - fillet_r_3"
+  },
+  {
+   "id": "step_34",
+   "expr": "step_33 - tube_r"
+  },
+  {
+   "id": "safe_x",
+   "expr": "step_34 - 0.3"
+  },
+  {
+   "id": "step_35",
+   "expr": "x_end - safe_x"
+  },
+  {
+   "id": "stub",
+   "expr": "max(1.5, plate_len_2 * 0.28)"
+  },
+  {
+   "id": "step_36",
+   "expr": "stub + step_35"
+  },
+  {
+   "id": "step_37",
+   "expr": "step_36 + tube_r"
+  },
+  {
+   "id": "gap_2",
+   "expr": "max(0.2, min(gap, 0.8))"
+  },
+  {
+   "id": "MOUTH",
+   "expr": "wire_d_4 + gap_2"
+  },
+  {
+   "id": "step_38",
+   "expr": "z_low + MOUTH + tube_r"
+  },
+  {
+   "id": "bend_r",
+   "expr": "step_38 / 2"
+  },
+  {
+   "id": "bend_cx",
+   "expr": "x_end + stub"
+  },
+  {
+   "id": "bend_cz",
+   "expr": "z_low + bend_r"
+  },
+  {
+   "id": "step_39",
+   "expr": "bend_r + tube_r"
+  },
+  {
+   "id": "step_40",
+   "expr": "step_39 * 4"
+  },
+  {
+   "id": "big",
+   "expr": "step_40 + 4"
+  },
+  {
+   "id": "step_41",
+   "expr": "big / 2"
+  },
+  {
+   "id": "step_42",
+   "expr": "bend_cx - step_41"
+  },
+  {
+   "id": "step_43",
+   "expr": "bend_cz + step_41"
+  },
+  {
+   "id": "ret_len",
+   "expr": "stub + plate_len_2 * 0.18"
+  },
+  {
+   "id": "step_44",
+   "expr": "-(ret_len + tube_r * 2)"
+  },
+  {
+   "id": "step_45",
+   "expr": "bend_cx + bend_r"
+  },
+  {
+   "id": "step_46",
+   "expr": "step_45 + tube_r"
+  },
+  {
+   "id": "bar_z",
+   "expr": "plate_t_2 + MOUTH + tube_r"
+  },
+  {
+   "id": "step_47",
+   "expr": "bar_z + tube_r * 0.5"
+  },
+  {
+   "id": "step_48",
+   "expr": "max(pad, wire_d_4 * 1.4)"
+  },
+  {
+   "id": "step_49",
+   "expr": "x_end - step_48"
+  },
+  {
+   "id": "cx",
+   "expr": "min(step_49, safe_x)"
+  },
+  {
+   "id": "step_50",
+   "expr": "step_6 - fillet_r_3"
+  },
+  {
+   "id": "step_51",
+   "expr": "step_50 - tube_r"
+  },
+  {
+   "id": "safe_y",
+   "expr": "step_51 - 0.3"
+  },
+  {
+   "id": "step_52",
+   "expr": "2 * safe_y"
+  },
+  {
+   "id": "span_2",
+   "expr": "min(max(2.5, hook_width_2 * 0.62), step_52)"
+  },
+  {
+   "id": "span_3",
+   "expr": "max(span_2, 0)"
+  },
+  {
+   "id": "step_53",
+   "expr": "-span_3"
+  },
+  {
+   "id": "step_54",
+   "expr": "step_53 / 2"
+  },
+  {
+   "id": "step_55",
+   "expr": "span_3 / 2"
+  },
+  {
+   "id": "step_56",
+   "expr": "step_55 + tube_r * 0.5"
+  },
+  {
+   "id": "step_57",
+   "expr": "step_56 * 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_len_2"
+    },
+    "d": {
+     "expr": "hook_width_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "p",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_low"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "p_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fillet_r_3"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "select",
+   "inputs": {
+    "if_true": "p_2",
+    "if_false": "p"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    },
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "step_27"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_11 + x_end) / 2"
+    },
+    "y": {
+     "expr": "(step_7 + step_6) / 2"
+    },
+    "z": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "stub_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "tongue_w_2"
+    },
+    "d": {
+     "expr": "stub_t"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub",
+     "es": "Contorno: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_37"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub",
+     "es": "Sin colocar: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "safe_x"
+    },
+    "z": {
+     "expr": "z_low"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "bend_blank",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "bend_r"
+    },
+    "minor": {
+     "expr": "tube_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "bend_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bend_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bend_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bend_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bend",
+   "type": "translate",
+   "inputs": {
+    "shape": "bend_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "bend_cx"
+    },
+    "z": {
+     "expr": "bend_cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "keep_cut_a_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "big"
+    },
+    "d": {
+     "expr": "big"
+    },
+    "h": {
+     "expr": "big"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "keep_cut_a",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_cut_a_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_42"
+    },
+    "z": {
+     "expr": "bend_cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "bend_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bend",
+    "b": "keep_cut_a"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "keep_cut_b",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_cut_a_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bend_cx"
+    },
+    "z": {
+     "expr": "step_43"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 2",
+     "es": "Corte 2"
+    }
+   }
+  },
+  {
+   "id": "bend_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bend_cut",
+    "b": "keep_cut_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "tongue_join",
+   "type": "union",
+   "inputs": {
+    "a": "stub_2",
+    "b": "bend_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tongue",
+     "es": "Unión: lengüeta"
+    }
+   }
+  },
+  {
+   "id": "ret_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tube_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: return",
+     "es": "Contorno: retorno"
+    }
+   }
+  },
+  {
+   "id": "ret_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ret_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_44"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: return",
+     "es": "Sin colocar: retorno"
+    }
+   }
+  },
+  {
+   "id": "ret",
+   "type": "translate",
+   "inputs": {
+    "shape": "ret_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_46"
+    },
+    "z": {
+     "expr": "bend_cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Return",
+     "es": "Retorno"
+    }
+   }
+  },
+  {
+   "id": "tongue",
+   "type": "union",
+   "inputs": {
+    "a": "tongue_join",
+    "b": "ret"
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue",
+     "es": "Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "tongue"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook Plate",
+     "es": "Placa de gancho"
+    }
+   }
+  },
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tube_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: post",
+     "es": "Contorno: poste"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_47"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "step_54"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "post_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "step_55"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Post 2",
+     "es": "Poste 2"
+    }
+   }
+  },
+  {
+   "id": "posts",
+   "type": "union",
+   "inputs": {
+    "a": "post",
+    "b": "post_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Post 3",
+     "es": "Poste 3"
+    }
+   }
+  },
+  {
+   "id": "crossbar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tube_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: crossbar",
+     "es": "Contorno: travesaño"
+    }
+   }
+  },
+  {
+   "id": "crossbar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "crossbar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_57"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: crossbar",
+     "es": "Sin colocar: travesaño"
+    }
+   }
+  },
+  {
+   "id": "crossbar",
+   "type": "translate",
+   "inputs": {
+    "shape": "crossbar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "step_56"
+    },
+    "z": {
+     "expr": "bar_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Crossbar",
+     "es": "Travesaño"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "union",
+   "inputs": {
+    "a": "posts",
+    "b": "crossbar"
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "bridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar Plate",
+     "es": "Placa de barra"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "hook": "hook",
+  "bar": "bar"
+ }
+}

@@ -1,0 +1,1279 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "FPV Camera Cage"
+ },
+ "parameters": {
+  "cam_size": {
+   "default": "micro",
+   "map": {
+    "nano": 0,
+    "micro": 1,
+    "mini": 2
+   }
+  },
+  "tilt": {
+   "default": 30.0
+  },
+  "cam_len": {
+   "default": 20.0
+  },
+  "lens_hole": {
+   "default": true
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "cam_clear": {
+   "default": 0.4
+  },
+  "base_h": {
+   "default": 6.0
+  },
+  "mount_width": {
+   "default": 24.0
+  },
+  "tab_thick": {
+   "default": 3.0
+  },
+  "tab_hole_d": {
+   "default": 2.2
+  },
+  "ear_reach": {
+   "default": 12.0
+  }
+ },
+ "derived": [
+  {
+   "id": "w",
+   "expr": "cam_size == 0 ? 14 : (cam_size == 1 ? 19 : 21)"
+  },
+  {
+   "id": "pocket_w",
+   "expr": "w + 2 * cam_clear"
+  },
+  {
+   "id": "out_w",
+   "expr": "pocket_w + 2 * wall"
+  },
+  {
+   "id": "pocket_d",
+   "expr": "cam_len + 2 * cam_clear"
+  },
+  {
+   "id": "out_d",
+   "expr": "pocket_d + wall"
+  },
+  {
+   "id": "step",
+   "expr": "-out_d"
+  },
+  {
+   "id": "lens_r",
+   "expr": "max(2, w * 0.32)"
+  },
+  {
+   "id": "BAR",
+   "expr": "max(1.4, wall * 0.7)"
+  },
+  {
+   "id": "step_2",
+   "expr": "BAR / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-out_w / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "out_w * out_w + out_w * out_w"
+  },
+  {
+   "id": "step_5",
+   "expr": "sqrt(step_4)"
+  },
+  {
+   "id": "diag_len",
+   "expr": "step_5 - BAR"
+  },
+  {
+   "id": "diag_ang",
+   "expr": "atan2(out_w, out_w) * 57.29577951308232"
+  },
+  {
+   "id": "tilt_2",
+   "expr": "max(0, min(tilt, 55))"
+  },
+  {
+   "id": "step_6",
+   "expr": "-tilt_2"
+  },
+  {
+   "id": "base_w",
+   "expr": "max(out_w, mount_width + 2 * tab_thick)"
+  },
+  {
+   "id": "RISER",
+   "expr": "out_d * sin(tilt_2 * 0.017453292519943295) + 0.6"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_3 - base_h / 2 + RISER / 2"
+  },
+  {
+   "id": "tab_r",
+   "expr": "max(0.6, tab_hole_d / 2)"
+  },
+  {
+   "id": "pad",
+   "expr": "tab_r + 2.5"
+  },
+  {
+   "id": "step_8",
+   "expr": "out_w / 2 * sin(tilt_2 * 0.017453292519943295) + BAR * cos(tilt_2 * 0.017453292519943295) + 4"
+  },
+  {
+   "id": "ear_y",
+   "expr": "max(ear_reach, step_8)"
+  },
+  {
+   "id": "step_9",
+   "expr": "ear_y + pad"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 + out_d"
+  },
+  {
+   "id": "z_bot",
+   "expr": "step_3 - base_h"
+  },
+  {
+   "id": "step_11",
+   "expr": "mount_width / 2 + tab_thick / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step + step_9"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_12 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shell_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "out_w"
+    },
+    "d": {
+     "expr": "out_d"
+    },
+    "h": {
+     "expr": "out_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shell",
+     "es": "Sin colocar: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "translate",
+   "inputs": {
+    "shape": "shell_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": {
+     "expr": "pocket_d + 1"
+    },
+    "h": {
+     "expr": "pocket_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-pocket_d / 2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "shell_2",
+   "type": "cut",
+   "inputs": {
+    "a": "shell",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 2",
+     "es": "Cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "aperture_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lens_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: opening",
+     "es": "Contorno: abertura"
+    }
+   }
+  },
+  {
+   "id": "aperture_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "aperture_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening",
+     "es": "Sin colocar: abertura"
+    }
+   }
+  },
+  {
+   "id": "aperture",
+   "type": "translate",
+   "inputs": {
+    "shape": "aperture_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opening",
+     "es": "Abertura"
+    }
+   }
+  },
+  {
+   "id": "shell_3",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_2",
+    "b": "aperture"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 3",
+     "es": "Cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "cam_shell",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_3",
+    "if_false": "shell_2"
+   },
+   "params": {
+    "when": {
+     "expr": "lens_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cam shell",
+     "es": "Cáscara de leva"
+    }
+   }
+  },
+  {
+   "id": "top_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "out_w"
+    },
+    "d": {
+     "expr": "BAR"
+    },
+    "h": {
+     "expr": "BAR"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top",
+     "es": "Sin colocar: parte superior"
+    }
+   }
+  },
+  {
+   "id": "top",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "out_w / 2 - step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top",
+     "es": "Parte superior"
+    }
+   }
+  },
+  {
+   "id": "bot",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "step_3 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom",
+     "es": "Parte inferior"
+    }
+   }
+  },
+  {
+   "id": "rim_join",
+   "type": "union",
+   "inputs": {
+    "a": "top",
+    "b": "bot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: rim",
+     "es": "Unión: borde"
+    }
+   }
+  },
+  {
+   "id": "lft_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "BAR"
+    },
+    "d": {
+     "expr": "BAR"
+    },
+    "h": {
+     "expr": "out_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "lft",
+   "type": "translate",
+   "inputs": {
+    "shape": "lft_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 + step_2"
+    },
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rim_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "rim_join",
+    "b": "lft"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: rim 2",
+     "es": "Unión: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rgt",
+   "type": "translate",
+   "inputs": {
+    "shape": "lft_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "out_w / 2 - step_2"
+    },
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "union",
+   "inputs": {
+    "a": "rim_join_2",
+    "b": "rgt"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "diag_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "diag_len"
+    },
+    "d": {
+     "expr": "BAR"
+    },
+    "h": {
+     "expr": "BAR"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "diag_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "diag_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "diag_ang"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "diag",
+   "type": "translate",
+   "inputs": {
+    "shape": "diag_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "cage_bars",
+   "type": "union",
+   "inputs": {
+    "a": "rim",
+    "b": "diag"
+   },
+   "meta": {
+    "label": {
+     "en": "Cage bar",
+     "es": "Barra de jaula"
+    }
+   }
+  },
+  {
+   "id": "shell_4",
+   "type": "union",
+   "inputs": {
+    "a": "cam_shell",
+    "b": "cage_bars"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 4",
+     "es": "Cáscara 4"
+    }
+   }
+  },
+  {
+   "id": "tilted",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shell_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "out_d"
+    },
+    "h": {
+     "expr": "base_h + RISER"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step / 2"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(1.5, base_h / 2 - 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tab_thick"
+    },
+    "d": {
+     "expr": "step_10"
+    },
+    "h": {
+     "expr": "pad - z_bot"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_11"
+    },
+    "y": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "(z_bot + pad) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tab_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tab_thick * 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_11 - tab_thick * 2"
+    },
+    "y": {
+     "expr": "ear_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ear",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ear_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "y": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "(z_bot + pad) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 3",
+     "es": "Oreja 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11 - tab_thick * 2"
+    },
+    "y": {
+     "expr": "ear_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "ear_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 4",
+     "es": "Oreja 4"
+    }
+   }
+  },
+  {
+   "id": "ears",
+   "type": "union",
+   "inputs": {
+    "a": "ear_2",
+    "b": "ear_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 5",
+     "es": "Oreja 5"
+    }
+   }
+  },
+  {
+   "id": "mount_base_and_tabs",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "ears"
+   },
+   "meta": {
+    "label": {
+     "en": "Mount base tab",
+     "es": "Pestaña de base de soporte"
+    }
+   }
+  },
+  {
+   "id": "cage_join",
+   "type": "union",
+   "inputs": {
+    "a": "tilted",
+    "b": "mount_base_and_tabs"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Protective Cage",
+     "es": "Unión: Jaula Protectora"
+    }
+   }
+  },
+  {
+   "id": "cav_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": {
+     "expr": "pocket_d"
+    },
+    "h": {
+     "expr": "pocket_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cav",
+   "type": "translate",
+   "inputs": {
+    "shape": "cav_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-pocket_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_cavity",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cav"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket cavity",
+     "es": "Cavidad de cavidad"
+    }
+   }
+  },
+  {
+   "id": "cage",
+   "type": "cut",
+   "inputs": {
+    "a": "cage_join",
+    "b": "pocket_cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Protective Cage",
+     "es": "Jaula Protectora"
+    }
+   }
+  },
+  {
+   "id": "tilted_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cam_shell"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "tilt_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "tilted_2",
+    "b": "mount_base_and_tabs"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tilt Bracket",
+     "es": "Unión: Soporte Inclinable"
+    }
+   }
+  },
+  {
+   "id": "tilt_mount",
+   "type": "cut",
+   "inputs": {
+    "a": "tilt_mount_join",
+    "b": "pocket_cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Tilt Bracket",
+     "es": "Soporte Inclinable"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "out_w"
+    },
+    "d": {
+     "expr": "wall"
+    },
+    "h": {
+     "expr": "out_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-wall / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "aperture_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lens_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: opening 2",
+     "es": "Contorno: abertura 2"
+    }
+   }
+  },
+  {
+   "id": "aperture_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "aperture_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-wall - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening 2",
+     "es": "Sin colocar: abertura 2"
+    }
+   }
+  },
+  {
+   "id": "aperture_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "aperture_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-(wall + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opening 2",
+     "es": "Abertura 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "aperture_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_2",
+    "if_false": "plate"
+   },
+   "params": {
+    "when": {
+     "expr": "lens_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tab_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-wall - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-w * 0.36"
+    },
+    "y": {
+     "expr": "-(wall + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part",
+    "b": "h"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "w * 0.36"
+    },
+    "y": {
+     "expr": "-(wall + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "h_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "tilted_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plate_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "naked_mount",
+   "type": "union",
+   "inputs": {
+    "a": "tilted_3",
+    "b": "mount_base_and_tabs"
+   },
+   "meta": {
+    "label": {
+     "en": "Naked Mount",
+     "es": "Montura Minima"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cage": "cage",
+  "tilt_mount": "tilt_mount",
+  "naked_mount": "naked_mount"
+ }
+}

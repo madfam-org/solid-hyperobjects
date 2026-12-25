@@ -1,0 +1,601 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cutting-Board Non-Slip Feet"
+ },
+ "parameters": {
+  "board_t": {
+   "default": 18
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "grip_depth": {
+   "default": 14
+  },
+  "foot_h": {
+   "default": 10
+  },
+  "riser_h": {
+   "default": 22
+  },
+  "pad_grip": {
+   "default": true
+  },
+  "clip_len": {
+   "default": 30
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "board_t_2",
+   "expr": "max(4, min(board_t, 60))"
+  },
+  {
+   "id": "CHAN",
+   "expr": "board_t_2 + 2 * clearance_2"
+  },
+  {
+   "id": "CLIP_H",
+   "expr": "CHAN + 2 * wall_2"
+  },
+  {
+   "id": "grip_depth_2",
+   "expr": "max(6, min(grip_depth, 60))"
+  },
+  {
+   "id": "REACH",
+   "expr": "wall_2 + grip_depth_2"
+  },
+  {
+   "id": "ch_high",
+   "expr": "wall_2 + CHAN"
+  },
+  {
+   "id": "clip_len_2",
+   "expr": "max(12, min(clip_len, 120))"
+  },
+  {
+   "id": "pad_w",
+   "expr": "REACH + 2"
+  },
+  {
+   "id": "foot_h_2",
+   "expr": "max(4, min(foot_h, 40))"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, floor(pad_w / 3))"
+  },
+  {
+   "id": "riser_h_2",
+   "expr": "max(foot_h_2 + 4, min(riser_h, 80))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "clip_profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "CLIP_H"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "CLIP_H"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "ch_high"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "ch_high"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clip profile",
+     "es": "Contorno: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clip_profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clip profile",
+     "es": "Sin colocar: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_profile_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-clip_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clip profile",
+     "es": "Parte de: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "clip_profile_part"
+   },
+   "params": {
+    "edges": "(>X) and (|Y)",
+    "distance": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Clip profile",
+     "es": "Perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_w"
+    },
+    "d": {
+     "expr": "clip_len_2 + 2"
+    },
+    "h": {
+     "expr": "foot_h_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_w / 2 + (-1)"
+    },
+    "z": {
+     "expr": "(foot_h_2 + 0.8) / 2 - foot_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2, foot_h_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "texture_base_blank",
+   "type": "box",
+   "params": {
+    "w": 1,
+    "d": {
+     "expr": "clip_len_2 + 3"
+    },
+    "h": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "texture_base_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "texture_base_blank"
+   },
+   "params": {
+    "x": 0.5,
+    "z": {
+     "expr": "0.5 + (-foot_h_2 - 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base",
+     "es": "Parte de: base"
+    }
+   }
+  },
+  {
+   "id": "texture_base_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "texture_base_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 3,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base 2",
+     "es": "Parte de: base 2"
+    }
+   }
+  },
+  {
+   "id": "texture_base",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_2",
+    "b": "texture_base_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "foot_pad",
+   "type": "select",
+   "inputs": {
+    "if_true": "texture_base",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad",
+     "es": "Almohadilla de pie"
+    }
+   }
+  },
+  {
+   "id": "clip_foot",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Clip Foot",
+     "es": "Pata de Clip de Borde"
+    }
+   }
+  },
+  {
+   "id": "leg_a",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_foot"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_b",
+   "type": "rotate",
+   "inputs": {
+    "shape": "clip_foot"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b"
+   },
+   "params": {
+    "x": {
+     "expr": "clip_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "corner_foot",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a",
+    "b": "leg_b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Foot",
+     "es": "Pata de Esquina"
+    }
+   }
+  },
+  {
+   "id": "pad_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_w"
+    },
+    "d": {
+     "expr": "clip_len_2 + 2"
+    },
+    "h": {
+     "expr": "riser_h_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 2",
+     "es": "Sin colocar: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pad_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_w / 2 + (-1)"
+    },
+    "z": {
+     "expr": "(riser_h_2 + 0.8) / 2 - riser_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pad_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 4",
+     "es": "Almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "texture_base_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "texture_base_blank"
+   },
+   "params": {
+    "x": 0.5,
+    "z": {
+     "expr": "0.5 + (-riser_h_2 - 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base 3",
+     "es": "Parte de: base 3"
+    }
+   }
+  },
+  {
+   "id": "texture_base_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "texture_base_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 3,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base 4",
+     "es": "Parte de: base 4"
+    }
+   }
+  },
+  {
+   "id": "texture_base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_4",
+    "b": "texture_base_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "texture_base_2",
+    "if_false": "pad_4"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 2",
+     "es": "Almohadilla de pie 2"
+    }
+   }
+  },
+  {
+   "id": "riser_set",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Riser Foot",
+     "es": "Pata Elevadora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip_foot": "clip_foot",
+  "corner_foot": "corner_foot",
+  "riser_set": "riser_set"
+ }
+}

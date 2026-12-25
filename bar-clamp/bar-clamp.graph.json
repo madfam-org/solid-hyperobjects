@@ -1,0 +1,808 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pipe / Bar Clamp Jaws"
+ },
+ "parameters": {
+  "pipe": {
+   "default": "3/4in",
+   "map": {
+    "1/2in": 0,
+    "3/4in": 1
+   }
+  },
+  "fit": {
+   "default": 0.4
+  },
+  "jaw_w": {
+   "default": 45.0
+  },
+  "pad_h": {
+   "default": 55.0
+  },
+  "wall": {
+   "default": 8.0
+  },
+  "depth": {
+   "default": 40.0
+  },
+  "screw_bore": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pipe_od",
+   "expr": "pipe == 0 ? 21.3 : 26.7"
+  },
+  {
+   "id": "bore",
+   "expr": "pipe_od + 2 * max(0, fit)"
+  },
+  {
+   "id": "body_dia",
+   "expr": "bore + 2 * wall"
+  },
+  {
+   "id": "step",
+   "expr": "max(jaw_w, body_dia)"
+  },
+  {
+   "id": "step_2",
+   "expr": "body_dia / 2"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bore / 2"
+  },
+  {
+   "id": "collar_h",
+   "expr": "depth * 1.3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore cut",
+     "es": "Contorno: corte de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_cut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore cut",
+     "es": "Sin colocar: corte de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_cut_blank"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cut",
+     "es": "Corte de hueco"
+    }
+   }
+  },
+  {
+   "id": "collar_and_pad",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "bore_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar pad",
+     "es": "Almohadilla de collarín"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "pad_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_2"
+   },
+   "params": {
+    "z": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "fixed_jaw_join",
+   "type": "union",
+   "inputs": {
+    "a": "collar_and_pad",
+    "b": "pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fixed Jaw",
+     "es": "Unión: Mordaza Fija"
+    }
+   }
+  },
+  {
+   "id": "bore_y_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_bore / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_y_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_y_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_y_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-depth / 2 - 1"
+    },
+    "z": {
+     "expr": "body_dia + pad_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "fixed_jaw_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fixed_jaw_join",
+    "b": "bore_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Fixed Jaw",
+     "es": "Corte: Mordaza Fija"
+    }
+   }
+  },
+  {
+   "id": "fixed_jaw",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fixed_jaw_cut"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(wall * 0.4, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fixed Jaw",
+     "es": "Mordaza Fija"
+    }
+   }
+  },
+  {
+   "id": "block_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "collar_h"
+    },
+    "h": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore cut 2",
+     "es": "Contorno: corte de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_cut_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "collar_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore cut 2",
+     "es": "Sin colocar: corte de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_cut_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cut 2",
+     "es": "Corte de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "collar_and_pad_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block_3",
+    "b": "bore_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar pad 2",
+     "es": "Almohadilla de collarín 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "collar_h * 0.7"
+    },
+    "h": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "pad_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_4"
+   },
+   "params": {
+    "y": {
+     "expr": "collar_h / 2 - collar_h * 0.35"
+    },
+    "z": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "sliding_jaw_join",
+   "type": "union",
+   "inputs": {
+    "a": "collar_and_pad_2",
+    "b": "pad_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sliding Jaw",
+     "es": "Unión: Mordaza Deslizante"
+    }
+   }
+  },
+  {
+   "id": "bore_z_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_z_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_dia + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "body_dia * 0.32"
+    },
+    "y": {
+     "expr": "collar_h / 2 - collar_h * 0.35"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "sliding_jaw_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "sliding_jaw_join",
+    "b": "bore_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sliding Jaw",
+     "es": "Corte: Mordaza Deslizante"
+    }
+   }
+  },
+  {
+   "id": "sliding_jaw",
+   "type": "fillet",
+   "inputs": {
+    "shape": "sliding_jaw_cut"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(wall * 0.35, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Sliding Jaw",
+     "es": "Mordaza Deslizante"
+    }
+   }
+  },
+  {
+   "id": "block_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "depth * 0.5 + 5"
+    },
+    "h": {
+     "expr": "body_dia * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "body_dia * 0.6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_5"
+   },
+   "params": {
+    "y": {
+     "expr": "depth / 2 - depth * 0.25"
+    },
+    "z": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "spreader_join",
+   "type": "union",
+   "inputs": {
+    "a": "collar_and_pad",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Spreader Jaw",
+     "es": "Unión: Mordaza Separadora"
+    }
+   }
+  },
+  {
+   "id": "block_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": 10,
+    "h": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "block_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "pad_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "pad_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_6"
+   },
+   "params": {
+    "y": {
+     "expr": "depth / 2 + 5"
+    },
+    "z": {
+     "expr": "body_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "spreader_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "spreader_join",
+    "b": "pad_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Spreader Jaw 2",
+     "es": "Unión: Mordaza Separadora 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "body_dia * 0.32"
+    },
+    "y": {
+     "expr": "-depth * 0.25"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "spreader_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "spreader_join_2",
+    "b": "bore_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Spreader Jaw",
+     "es": "Corte: Mordaza Separadora"
+    }
+   }
+  },
+  {
+   "id": "spreader",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spreader_cut"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(wall * 0.35, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spreader Jaw",
+     "es": "Mordaza Separadora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "fixed_jaw": "fixed_jaw",
+  "sliding_jaw": "sliding_jaw",
+  "spreader": "spreader"
+ }
+}

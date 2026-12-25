@@ -1,0 +1,889 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Finger Guard & Blister Popper"
+ },
+ "parameters": {
+  "finger_dia": {
+   "default": 17.0
+  },
+  "finger_len": {
+   "default": 30.0
+  },
+  "blister": {
+   "default": 9.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "clearance": {
+   "default": 0.6
+  }
+ },
+ "derived": [
+  {
+   "id": "blister_2",
+   "expr": "max(4, min(blister, 20))"
+  },
+  {
+   "id": "nub_base_r",
+   "expr": "min(7.699999999999999, blister_2 / 2 - 0.4)"
+  },
+  {
+   "id": "nub_base_r_2",
+   "expr": "max(2, nub_base_r)"
+  },
+  {
+   "id": "nub_h",
+   "expr": "nub_base_r_2 * 1.4"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 2))"
+  },
+  {
+   "id": "finger_dia_2",
+   "expr": "max(10, min(finger_dia, 28))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "finger_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "finger_len_2",
+   "expr": "max(15, min(finger_len, 55))"
+  },
+  {
+   "id": "step",
+   "expr": "finger_len_2 - 1"
+  },
+  {
+   "id": "bore_top",
+   "expr": "max(1, step - wall_2)"
+  },
+  {
+   "id": "open_h",
+   "expr": "(bore_r + outer_r) * 0.72"
+  },
+  {
+   "id": "open_top",
+   "expr": "max(2, step - wall_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "-outer_r + open_h / 2"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "(finger_dia_2 + 4) / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "bore_r_2 + wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "finger_len_2 * 0.7 - 1"
+  },
+  {
+   "id": "bore_top_2",
+   "expr": "max(1, step_3 - wall_2)"
+  },
+  {
+   "id": "open_h_2",
+   "expr": "(bore_r_2 + outer_r_2) * 0.58"
+  },
+  {
+   "id": "open_top_2",
+   "expr": "max(2, step_3 - wall_2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "-outer_r_2 + open_h_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pill_popper_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 11
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Blister Popper",
+     "es": "Contorno: Extractor de Blíster"
+    }
+   }
+  },
+  {
+   "id": "pill_popper_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pill_popper_outline"
+   },
+   "params": {
+    "height": 42
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blister Popper",
+     "es": "Parte de: Extractor de Blíster"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.8,
+    "d": 2.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": 44
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": 11
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 14,
+    "angle": 25.714285714285715
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "pill_popper_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "pill_popper_part",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Blister Popper",
+     "es": "Corte: Extractor de Blíster"
+    }
+   }
+  },
+  {
+   "id": "nub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "nub_base_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nub",
+     "es": "Contorno: botón"
+    }
+   }
+  },
+  {
+   "id": "nub_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "nub_base_r_2 * 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nub 2",
+     "es": "Contorno: botón 2"
+    }
+   }
+  },
+  {
+   "id": "nub_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nub_outline",
+    "upper": "nub_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "1 + nub_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nub 3",
+     "es": "Contorno: botón 3"
+    }
+   }
+  },
+  {
+   "id": "nub_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "nub_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nub",
+     "es": "Sin colocar: botón"
+    }
+   }
+  },
+  {
+   "id": "nub_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "nub_blank"
+   },
+   "params": {
+    "z": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nub 2",
+     "es": "Sin colocar: botón 2"
+    }
+   }
+  },
+  {
+   "id": "nub_blank_3",
+   "type": "reflect",
+   "inputs": {
+    "shape": "nub_blank_2"
+   },
+   "params": {
+    "plane": "XY"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nub 3",
+     "es": "Sin colocar: botón 3"
+    }
+   }
+  },
+  {
+   "id": "nub",
+   "type": "translate",
+   "inputs": {
+    "shape": "nub_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "nub_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nub",
+     "es": "Botón"
+    }
+   }
+  },
+  {
+   "id": "pill_popper_join",
+   "type": "union",
+   "inputs": {
+    "a": "pill_popper_cut",
+    "b": "nub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blister Popper",
+     "es": "Unión: Extractor de Blíster"
+    }
+   }
+  },
+  {
+   "id": "pill_popper",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pill_popper_join"
+   },
+   "params": {
+    "edges": "",
+    "radius": 3,
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blister Popper",
+     "es": "Extractor de Blíster"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1, outer_r * 0.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 2",
+     "es": "Contorno: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline",
+    "upper": "cap_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step + (outer_r * 0.7 + 1) - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 3",
+     "es": "Contorno: tapa 3"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_join",
+   "type": "union",
+   "inputs": {
+    "a": "tube",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger Guard",
+     "es": "Unión: Protector de Dedo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_top + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_guard_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger Guard",
+     "es": "Corte: Protector de Dedo"
+    }
+   }
+  },
+  {
+   "id": "opener_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_r * 3"
+    },
+    "d": {
+     "expr": "open_h"
+    },
+    "h": {
+     "expr": "open_top + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opener",
+     "es": "Sin colocar: abridor"
+    }
+   }
+  },
+  {
+   "id": "opener",
+   "type": "translate",
+   "inputs": {
+    "shape": "opener_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "-1 + (open_top + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opener",
+     "es": "Abridor"
+    }
+   }
+  },
+  {
+   "id": "finger_guard",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_guard_cut",
+    "b": "opener"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger Guard",
+     "es": "Protector de Dedo"
+    }
+   }
+  },
+  {
+   "id": "tube_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube 2",
+     "es": "Contorno: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_len_2 * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 4",
+     "es": "Contorno: tapa 4"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1, outer_r_2 * 0.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 5",
+     "es": "Contorno: tapa 5"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline_4",
+    "upper": "cap_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + (outer_r_2 * 0.7 + 1) - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 6",
+     "es": "Contorno: tapa 6"
+    }
+   }
+  },
+  {
+   "id": "cap_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap 2",
+     "es": "Sin colocar: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "thumb_guard_join",
+   "type": "union",
+   "inputs": {
+    "a": "tube_2",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Thumb Guard",
+     "es": "Unión: Protector de Pulgar"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_top_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "thumb_guard_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "thumb_guard_join",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Thumb Guard",
+     "es": "Corte: Protector de Pulgar"
+    }
+   }
+  },
+  {
+   "id": "opener_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_r_2 * 3"
+    },
+    "d": {
+     "expr": "open_h_2"
+    },
+    "h": {
+     "expr": "open_top_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opener 2",
+     "es": "Sin colocar: abridor 2"
+    }
+   }
+  },
+  {
+   "id": "opener_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "opener_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "-1 + (open_top_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opener 2",
+     "es": "Abridor 2"
+    }
+   }
+  },
+  {
+   "id": "thumb_guard",
+   "type": "cut",
+   "inputs": {
+    "a": "thumb_guard_cut",
+    "b": "opener_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Thumb Guard",
+     "es": "Protector de Pulgar"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pill_popper": "pill_popper",
+  "finger_guard": "finger_guard",
+  "thumb_guard": "thumb_guard"
+ }
+}

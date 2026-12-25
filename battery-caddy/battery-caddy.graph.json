@@ -1,0 +1,780 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "18650 Battery Caddy"
+ },
+ "parameters": {
+  "cell": {
+   "default": "18650",
+   "map": {
+    "18650": 0,
+    "21700": 1
+   }
+  },
+  "count": {
+   "default": 4
+  },
+  "wall": {
+   "default": 2.2
+  },
+  "cradle_frac": {
+   "default": 0.62
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "contact_w": {
+   "default": 9
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 5))"
+  },
+  {
+   "id": "CELL_L",
+   "expr": "cell == 1 ? 70 : 65"
+  },
+  {
+   "id": "body_l",
+   "expr": "CELL_L + 2 * wall_2"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(1, min(count, 8))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.2, min(clearance, 1.2))"
+  },
+  {
+   "id": "CELL_D",
+   "expr": "cell == 1 ? 21.2 : 18.4"
+  },
+  {
+   "id": "body_w",
+   "expr": "count_2 * (CELL_D + 2 * clearance_2) + (count_2 + 1) * wall_2"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "CELL_D / 2 + clearance_2"
+  },
+  {
+   "id": "cradle_frac_2",
+   "expr": "max(0.4, min(cradle_frac, 0.85))"
+  },
+  {
+   "id": "axis_z",
+   "expr": "wall_2 + BORE_R * cradle_frac_2"
+  },
+  {
+   "id": "body_h",
+   "expr": "axis_z + BORE_R"
+  },
+  {
+   "id": "step",
+   "expr": "body_h + BORE_R"
+  },
+  {
+   "id": "step_2",
+   "expr": "step / 2"
+  },
+  {
+   "id": "pitch_y",
+   "expr": "CELL_D + 2 * clearance_2 + wall_2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - count_2) * pitch_y / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_l / 2"
+  },
+  {
+   "id": "top_z",
+   "expr": "axis_z + BORE_R * 0.15"
+  },
+  {
+   "id": "step_4",
+   "expr": "BORE_R * 4 / 2 + top_z"
+  },
+  {
+   "id": "contact_w_2",
+   "expr": "max(4, min(contact_w, 14))"
+  },
+  {
+   "id": "win",
+   "expr": "min(contact_w_2, CELL_D * 0.75)"
+  },
+  {
+   "id": "step_5",
+   "expr": "-step_3 + (step_3 + (body_l - wall_2))"
+  },
+  {
+   "id": "step_6",
+   "expr": "-step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 / 2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "BORE_R + wall_2"
+  },
+  {
+   "id": "flat_depth",
+   "expr": "min(outer_r * 0.15, wall_2 * 0.5)"
+  },
+  {
+   "id": "reach",
+   "expr": "flat_depth * 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "outer_r - flat_depth"
+  },
+  {
+   "id": "yc",
+   "expr": "step_8 + reach"
+  },
+  {
+   "id": "yc_2",
+   "expr": "-yc"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_l"
+    },
+    "d": {
+     "expr": "body_w"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(3, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "troughs_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "x": {
+     "expr": "y0"
+    },
+    "y": {
+     "expr": "axis_z"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trough",
+     "es": "Contorno: canaleta"
+    }
+   }
+  },
+  {
+   "id": "troughs_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "troughs_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_l + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: trough",
+     "es": "Parte de: canaleta"
+    }
+   }
+  },
+  {
+   "id": "troughs_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "troughs_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch_y"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough",
+     "es": "Sin colocar: canaleta"
+    }
+   }
+  },
+  {
+   "id": "troughs",
+   "type": "translate",
+   "inputs": {
+    "shape": "troughs_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough",
+     "es": "Canaleta"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "troughs"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_l + 4"
+    },
+    "d": {
+     "expr": "body_w + 4"
+    },
+    "h": {
+     "expr": "BORE_R * 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "cutters_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "win"
+    },
+    "d": {
+     "expr": "win"
+    },
+    "x": {
+     "expr": "y0"
+    },
+    "y": {
+     "expr": "axis_z"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutters_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_y"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "cut",
+   "inputs": {
+    "a": "block_3",
+    "b": "cutters"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "cutters_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "win"
+    },
+    "d": {
+     "expr": "win"
+    },
+    "x": {
+     "expr": "y0"
+    },
+    "y": {
+     "expr": "axis_z"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutters_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(wall_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_y"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "caddy",
+   "type": "cut",
+   "inputs": {
+    "a": "block_4",
+    "b": "cutters_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Single-Row Caddy",
+     "es": "Soporte de Una Fila"
+    }
+   }
+  },
+  {
+   "id": "row2",
+   "type": "translate",
+   "inputs": {
+    "shape": "caddy"
+   },
+   "params": {
+    "x": {
+     "expr": "body_l - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Row",
+     "es": "Fila"
+    }
+   }
+  },
+  {
+   "id": "dual",
+   "type": "union",
+   "inputs": {
+    "a": "caddy",
+    "b": "row2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "dual_row",
+   "type": "translate",
+   "inputs": {
+    "shape": "dual"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dual-Row Carrier",
+     "es": "Portador de Dos Filas"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube",
+     "es": "Parte de: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube 2",
+     "es": "Contorno: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "body_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube 2",
+     "es": "Parte de: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_part",
+    "b": "tube_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_r * 2"
+    },
+    "d": {
+     "expr": "reach * 2"
+    },
+    "h": {
+     "expr": "body_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "yc"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "flat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "yc_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_2",
+    "b": "flat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Single-Cell Sleeve",
+     "es": "Funda de Una Celda"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "caddy": "caddy",
+  "dual_row": "dual_row",
+  "sleeve": "sleeve"
+ }
+}

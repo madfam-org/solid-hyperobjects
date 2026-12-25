@@ -1,0 +1,2584 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Slow-Feed Pet Bowl"
+ },
+ "parameters": {
+  "bowl_dia": {
+   "default": 180.0
+  },
+  "bowl_depth": {
+   "default": 55.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "maze_rings": {
+   "default": 3
+  },
+  "maze_spokes": {
+   "default": 6
+  },
+  "ridge_h": {
+   "default": 22.0
+  },
+  "ridge_t": {
+   "default": 6.0
+  },
+  "stand_h": {
+   "default": 70.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "bowl_dia_2",
+   "expr": "max(80, min(bowl_dia, 300))"
+  },
+  {
+   "id": "TOP_R",
+   "expr": "bowl_dia_2 / 2"
+  },
+  {
+   "id": "BOT_R",
+   "expr": "TOP_R * 0.72"
+  },
+  {
+   "id": "bot_out",
+   "expr": "BOT_R + wall_2"
+  },
+  {
+   "id": "top_out",
+   "expr": "TOP_R + wall_2"
+  },
+  {
+   "id": "bowl_depth_2",
+   "expr": "max(25, min(bowl_depth, 120))"
+  },
+  {
+   "id": "total_h",
+   "expr": "bowl_depth_2 + wall_2"
+  },
+  {
+   "id": "ridge_t_2",
+   "expr": "max(3, min(ridge_t, 14))"
+  },
+  {
+   "id": "step",
+   "expr": "ridge_t_2 / 2"
+  },
+  {
+   "id": "maze_rings_2",
+   "expr": "max(1, min(maze_rings, 6))"
+  },
+  {
+   "id": "step_2",
+   "expr": "maze_rings_2 + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "TOP_R * 0.92"
+  },
+  {
+   "id": "rr",
+   "expr": "step_3 / step_2"
+  },
+  {
+   "id": "ridge_h_2",
+   "expr": "max(8, min(ridge_h, bowl_depth_2 - 4, 60))"
+  },
+  {
+   "id": "h",
+   "expr": "ridge_h_2 + 1"
+  },
+  {
+   "id": "base_z",
+   "expr": "wall_2 - 1"
+  },
+  {
+   "id": "rr_2",
+   "expr": "step_3 * 2 / step_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_2 - 1"
+  },
+  {
+   "id": "rr_3",
+   "expr": "step_3 * 3 / step_2"
+  },
+  {
+   "id": "rr_4",
+   "expr": "step_3 * 4 / step_2"
+  },
+  {
+   "id": "rr_5",
+   "expr": "step_3 * 5 / step_2"
+  },
+  {
+   "id": "rr_6",
+   "expr": "step_3 * 6 / step_2"
+  },
+  {
+   "id": "maze_spokes_2",
+   "expr": "max(0, min(maze_spokes, 16))"
+  },
+  {
+   "id": "ring_or",
+   "expr": "top_out + 6"
+  },
+  {
+   "id": "stand_h_2",
+   "expr": "max(25, min(stand_h, 160))"
+  },
+  {
+   "id": "recess_r",
+   "expr": "bot_out + 1"
+  },
+  {
+   "id": "base_r",
+   "expr": "TOP_R - 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "base_r * 0.9"
+  },
+  {
+   "id": "rr_7",
+   "expr": "step_5 / step_2"
+  },
+  {
+   "id": "rr_8",
+   "expr": "step_5 * 2 / step_2"
+  },
+  {
+   "id": "rr_9",
+   "expr": "step_5 * 3 / step_2"
+  },
+  {
+   "id": "rr_10",
+   "expr": "step_5 * 4 / step_2"
+  },
+  {
+   "id": "rr_11",
+   "expr": "step_5 * 5 / step_2"
+  },
+  {
+   "id": "rr_12",
+   "expr": "step_5 * 6 / step_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bot_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "top_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "outer_outline",
+    "upper": "outer_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 3",
+     "es": "Contorno: bloque exterior 3"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "loft",
+   "inputs": {
+    "profile": "outer_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend",
+     "es": "Transición"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOT_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "TOP_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 2",
+     "es": "Contorno: bloque interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "inner_outline",
+    "upper": "inner_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + (bowl_depth_2 + 1) - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 3",
+     "es": "Contorno: bloque interior 3"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "inner_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend",
+     "es": "Sin colocar: transición"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "slow_bowl_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slow-Feed Bowl",
+     "es": "Corte: Plato Antivoracidad"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_2 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_2 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 4",
+     "es": "Contorno: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 4",
+     "es": "Parte de: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 2",
+     "es": "Sin colocar: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge",
+     "es": "Unión: cresta"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join",
+    "if_false": "ring"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge",
+     "es": "Parte de: cresta"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_3 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 5",
+     "es": "Contorno: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 5",
+     "es": "Parte de: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_3 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 6",
+     "es": "Contorno: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 6",
+     "es": "Parte de: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_5",
+    "b": "ring_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 3",
+     "es": "Sin colocar: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part",
+    "b": "ring_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 2",
+     "es": "Unión: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_2",
+    "if_false": "maze_ridges_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 2",
+     "es": "Parte de: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_4 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 7",
+     "es": "Contorno: anillo 7"
+    }
+   }
+  },
+  {
+   "id": "ring_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 7",
+     "es": "Parte de: anillo 7"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_4 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 8",
+     "es": "Contorno: anillo 8"
+    }
+   }
+  },
+  {
+   "id": "ring_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 8",
+     "es": "Parte de: anillo 8"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_7",
+    "b": "ring_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 4",
+     "es": "Sin colocar: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 4",
+     "es": "Anillo 4"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_2",
+    "b": "ring_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 3",
+     "es": "Unión: cresta 3"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_3",
+    "if_false": "maze_ridges_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 3",
+     "es": "Parte de: cresta 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_5 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 9",
+     "es": "Contorno: anillo 9"
+    }
+   }
+  },
+  {
+   "id": "ring_part_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_9"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 9",
+     "es": "Parte de: anillo 9"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_5 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 10",
+     "es": "Contorno: anillo 10"
+    }
+   }
+  },
+  {
+   "id": "ring_part_10",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 10",
+     "es": "Parte de: anillo 10"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_5",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_9",
+    "b": "ring_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 5",
+     "es": "Sin colocar: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 5",
+     "es": "Anillo 5"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_3",
+    "b": "ring_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 4",
+     "es": "Unión: cresta 4"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_4",
+    "if_false": "maze_ridges_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 4",
+     "es": "Parte de: cresta 4"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_11",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_6 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 11",
+     "es": "Contorno: anillo 11"
+    }
+   }
+  },
+  {
+   "id": "ring_part_11",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_11"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 11",
+     "es": "Parte de: anillo 11"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_12",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_6 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 12",
+     "es": "Contorno: anillo 12"
+    }
+   }
+  },
+  {
+   "id": "ring_part_12",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_12"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 12",
+     "es": "Parte de: anillo 12"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_6",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_11",
+    "b": "ring_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 6",
+     "es": "Sin colocar: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 6",
+     "es": "Anillo 6"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_4",
+    "b": "ring_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 5",
+     "es": "Unión: cresta 5"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_5",
+    "if_false": "maze_ridges_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 5",
+     "es": "Parte de: cresta 5"
+    }
+   }
+  },
+  {
+   "id": "pillar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ridge_t_2 * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pillar",
+     "es": "Contorno: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pillar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pillar",
+     "es": "Sin colocar: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillar",
+   "type": "translate",
+   "inputs": {
+    "shape": "pillar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pillar",
+     "es": "Pilar"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_5",
+    "b": "pillar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 6",
+     "es": "Unión: cresta 6"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3"
+    },
+    "d": {
+     "expr": "ridge_t_2"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "maze_ridges_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 / 2"
+    },
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 6",
+     "es": "Parte de: cresta 6"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "maze_ridges_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "maze_spokes_2"
+    },
+    "angle": {
+     "expr": "360 / max(1, maze_spokes_2) * 0.017453292519943295 * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge 2",
+     "es": "Sin colocar: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "maze_ridges_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 7",
+     "es": "Parte de: cresta 7"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_join_6",
+    "b": "maze_ridges_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 7",
+     "es": "Unión: cresta 7"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_7",
+    "if_false": "maze_ridges_join_6"
+   },
+   "params": {
+    "when": {
+     "expr": "maze_spokes_2 >= 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "keep_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "TOP_R - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "keep_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "keep_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ridge_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "keep",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "ridges",
+   "type": "intersect",
+   "inputs": {
+    "a": "maze_ridges",
+    "b": "keep"
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "slow_bowl",
+   "type": "union",
+   "inputs": {
+    "a": "slow_bowl_cut",
+    "b": "ridges"
+   },
+   "meta": {
+    "label": {
+     "en": "Slow-Feed Bowl",
+     "es": "Plato Antivoracidad"
+    }
+   }
+  },
+  {
+   "id": "bowl_stand_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Bowl Stand",
+     "es": "Contorno: Pedestal"
+    }
+   }
+  },
+  {
+   "id": "bowl_stand_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bowl_stand_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stand_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bowl Stand",
+     "es": "Parte de: Pedestal"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or - wall_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 4",
+     "es": "Contorno: bloque interior 4"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "stand_h_2 - 6 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "bowl_stand_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bowl_stand_part",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bowl Stand",
+     "es": "Corte: Pedestal"
+    }
+   }
+  },
+  {
+   "id": "recess_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "recess_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: recess",
+     "es": "Contorno: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "recess_outline"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "stand_h_2 - 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "bowl_stand_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bowl_stand_cut",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bowl Stand 2",
+     "es": "Corte: Pedestal 2"
+    }
+   }
+  },
+  {
+   "id": "flare_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "flare_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "flare_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "flare_outline",
+    "upper": "flare_outline_2"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "flare",
+   "type": "loft",
+   "inputs": {
+    "profile": "flare_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend 2",
+     "es": "Transición 2"
+    }
+   }
+  },
+  {
+   "id": "bowl_stand",
+   "type": "union",
+   "inputs": {
+    "a": "bowl_stand_cut_2",
+    "b": "flare"
+   },
+   "meta": {
+    "label": {
+     "en": "Bowl Stand",
+     "es": "Pedestal"
+    }
+   }
+  },
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_13",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_7 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 13",
+     "es": "Contorno: anillo 13"
+    }
+   }
+  },
+  {
+   "id": "ring_part_13",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_13"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 13",
+     "es": "Parte de: anillo 13"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_14",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_7 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 14",
+     "es": "Contorno: anillo 14"
+    }
+   }
+  },
+  {
+   "id": "ring_part_14",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_14"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 14",
+     "es": "Parte de: anillo 14"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_7",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_13",
+    "b": "ring_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 7",
+     "es": "Sin colocar: anillo 7"
+    }
+   }
+  },
+  {
+   "id": "ring_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_7"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 7",
+     "es": "Anillo 7"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_15",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_8 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 15",
+     "es": "Contorno: anillo 15"
+    }
+   }
+  },
+  {
+   "id": "ring_part_15",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_15"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 15",
+     "es": "Parte de: anillo 15"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_16",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_8 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 16",
+     "es": "Contorno: anillo 16"
+    }
+   }
+  },
+  {
+   "id": "ring_part_16",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_16"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 16",
+     "es": "Parte de: anillo 16"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_8",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_15",
+    "b": "ring_part_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 8",
+     "es": "Sin colocar: anillo 8"
+    }
+   }
+  },
+  {
+   "id": "ring_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_8"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 8",
+     "es": "Anillo 8"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "ring_7",
+    "b": "ring_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 8",
+     "es": "Unión: cresta 8"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_8",
+    "if_false": "ring_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 8",
+     "es": "Parte de: cresta 8"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_17",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_9 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 17",
+     "es": "Contorno: anillo 17"
+    }
+   }
+  },
+  {
+   "id": "ring_part_17",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_17"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 17",
+     "es": "Parte de: anillo 17"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_18",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_9 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 18",
+     "es": "Contorno: anillo 18"
+    }
+   }
+  },
+  {
+   "id": "ring_part_18",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_18"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 18",
+     "es": "Parte de: anillo 18"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_9",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_17",
+    "b": "ring_part_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 9",
+     "es": "Sin colocar: anillo 9"
+    }
+   }
+  },
+  {
+   "id": "ring_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_9"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 9",
+     "es": "Anillo 9"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_8",
+    "b": "ring_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 9",
+     "es": "Unión: cresta 9"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_9",
+    "if_false": "maze_ridges_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 9",
+     "es": "Parte de: cresta 9"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_19",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_10 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 19",
+     "es": "Contorno: anillo 19"
+    }
+   }
+  },
+  {
+   "id": "ring_part_19",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_19"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 19",
+     "es": "Parte de: anillo 19"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_20",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_10 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 20",
+     "es": "Contorno: anillo 20"
+    }
+   }
+  },
+  {
+   "id": "ring_part_20",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_20"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 20",
+     "es": "Parte de: anillo 20"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_10",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_19",
+    "b": "ring_part_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 10",
+     "es": "Sin colocar: anillo 10"
+    }
+   }
+  },
+  {
+   "id": "ring_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_10"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 10",
+     "es": "Anillo 10"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_9",
+    "b": "ring_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 10",
+     "es": "Unión: cresta 10"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_10",
+    "if_false": "maze_ridges_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 10",
+     "es": "Parte de: cresta 10"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_21",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_11 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 21",
+     "es": "Contorno: anillo 21"
+    }
+   }
+  },
+  {
+   "id": "ring_part_21",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_21"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 21",
+     "es": "Parte de: anillo 21"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_22",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_11 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 22",
+     "es": "Contorno: anillo 22"
+    }
+   }
+  },
+  {
+   "id": "ring_part_22",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_22"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 22",
+     "es": "Parte de: anillo 22"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_11",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_21",
+    "b": "ring_part_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 11",
+     "es": "Sin colocar: anillo 11"
+    }
+   }
+  },
+  {
+   "id": "ring_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_11"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 11",
+     "es": "Anillo 11"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_11",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_10",
+    "b": "ring_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 11",
+     "es": "Unión: cresta 11"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_11",
+    "if_false": "maze_ridges_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 11",
+     "es": "Parte de: cresta 11"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_23",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rr_12 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 23",
+     "es": "Contorno: anillo 23"
+    }
+   }
+  },
+  {
+   "id": "ring_part_23",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_23"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 23",
+     "es": "Parte de: anillo 23"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_24",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.4, rr_12 - step)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 24",
+     "es": "Contorno: anillo 24"
+    }
+   }
+  },
+  {
+   "id": "ring_part_24",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_24"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 24",
+     "es": "Parte de: anillo 24"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_12",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_23",
+    "b": "ring_part_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 12",
+     "es": "Sin colocar: anillo 12"
+    }
+   }
+  },
+  {
+   "id": "ring_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_12"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 12",
+     "es": "Anillo 12"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_12",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_11",
+    "b": "ring_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 12",
+     "es": "Unión: cresta 12"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_12",
+    "if_false": "maze_ridges_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 12",
+     "es": "Parte de: cresta 12"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_13",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_part_12",
+    "b": "pillar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 13",
+     "es": "Unión: cresta 13"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "ridge_t_2"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge 3",
+     "es": "Sin colocar: cresta 3"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "maze_ridges_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 / 2"
+    },
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 13",
+     "es": "Parte de: cresta 13"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "maze_ridges_part_13"
+   },
+   "params": {
+    "count": {
+     "expr": "maze_spokes_2"
+    },
+    "angle": {
+     "expr": "360 / max(1, maze_spokes_2) * 0.017453292519943295 * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge 4",
+     "es": "Sin colocar: cresta 4"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_part_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "maze_ridges_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 14",
+     "es": "Parte de: cresta 14"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_join_14",
+   "type": "union",
+   "inputs": {
+    "a": "maze_ridges_join_13",
+    "b": "maze_ridges_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ridge 14",
+     "es": "Unión: cresta 14"
+    }
+   }
+  },
+  {
+   "id": "maze_ridges_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "maze_ridges_join_14",
+    "if_false": "maze_ridges_join_13"
+   },
+   "params": {
+    "when": {
+     "expr": "maze_spokes_2 >= 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 3",
+     "es": "Cresta 3"
+    }
+   }
+  },
+  {
+   "id": "keep_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "keep_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "keep_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ridge_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "keep_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "ridges_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "maze_ridges_2",
+    "b": "keep_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 4",
+     "es": "Cresta 4"
+    }
+   }
+  },
+  {
+   "id": "maze_insert",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "ridges_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Maze Insert",
+     "es": "Inserto Laberinto"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "slow_bowl": "slow_bowl",
+  "bowl_stand": "bowl_stand",
+  "maze_insert": "maze_insert"
+ }
+}

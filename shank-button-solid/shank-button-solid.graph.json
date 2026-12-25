@@ -1,0 +1,973 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Button"
+ },
+ "parameters": {
+  "diameter_mm": {
+   "default": 15.24
+  },
+  "thickness": {
+   "default": 3.2
+  },
+  "holes": {
+   "default": "4",
+   "map": {
+    "2": 0,
+    "4": 1
+   }
+  },
+  "hole_dia": {
+   "default": 1.6
+  },
+  "rim": {
+   "default": 0.8
+  }
+ },
+ "derived": [
+  {
+   "id": "diameter_mm_2",
+   "expr": "max(6, min(diameter_mm, 60))"
+  },
+  {
+   "id": "R",
+   "expr": "diameter_mm_2 / 2"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(1.5, min(thickness, 12))"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(0.8, min(hole_dia, 4))"
+  },
+  {
+   "id": "ring_r",
+   "expr": "max(hole_dia_2, R * 0.28)"
+  },
+  {
+   "id": "ped_h",
+   "expr": "max(1.2, thickness_2 * 0.5)"
+  },
+  {
+   "id": "tube_r",
+   "expr": "max(0.6, hole_dia_2 * 0.5)"
+  },
+  {
+   "id": "rim_2",
+   "expr": "max(0, min(rim, 2))"
+  },
+  {
+   "id": "bowl_r",
+   "expr": "R * 0.55"
+  },
+  {
+   "id": "hbc",
+   "expr": "R * 0.32"
+  },
+  {
+   "id": "step",
+   "expr": "-hbc"
+  },
+  {
+   "id": "holes_2",
+   "expr": "holes == 0 ? 2 : 4"
+  },
+  {
+   "id": "holes_3",
+   "expr": "holes_2 <= 2 ? 2 : 4"
+  },
+  {
+   "id": "step_2",
+   "expr": "holes_3 != 2"
+  },
+  {
+   "id": "r",
+   "expr": "max(3, thickness_2 * 0.9)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Shank Button",
+     "es": "Contorno: Botón de pie"
+    }
+   }
+  },
+  {
+   "id": "shank_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Shank Button",
+     "es": "Parte de: Botón de pie"
+    }
+   }
+  },
+  {
+   "id": "shank_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "shank_part"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "min(thickness_2 * 0.9, R * 0.6)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Shank Button 2",
+     "es": "Parte de: Botón de pie 2"
+    }
+   }
+  },
+  {
+   "id": "pedestal_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_r * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pedestal",
+     "es": "Contorno: pedestal"
+    }
+   }
+  },
+  {
+   "id": "pedestal_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pedestal_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-ped_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pedestal",
+     "es": "Sin colocar: pedestal"
+    }
+   }
+  },
+  {
+   "id": "pedestal",
+   "type": "translate",
+   "inputs": {
+    "shape": "pedestal_blank"
+   },
+   "params": {
+    "z": 0.2
+   },
+   "meta": {
+    "label": {
+     "en": "Pedestal",
+     "es": "Pedestal"
+    }
+   }
+  },
+  {
+   "id": "shank_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank_part_2",
+    "b": "pedestal"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shank Button",
+     "es": "Unión: Botón de pie"
+    }
+   }
+  },
+  {
+   "id": "shank_blank",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "ring_r"
+    },
+    "minor": {
+     "expr": "tube_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Shank Button",
+     "es": "Sin colocar: Botón de pie"
+    }
+   }
+  },
+  {
+   "id": "shank_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Shank Button 2",
+     "es": "Sin colocar: Botón de pie 2"
+    }
+   }
+  },
+  {
+   "id": "shank_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-ped_h - ring_r * 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Shank Button 3",
+     "es": "Parte de: Botón de pie 3"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "union",
+   "inputs": {
+    "a": "shank_join",
+    "b": "shank_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Shank Button",
+     "es": "Botón de pie"
+    }
+   }
+  },
+  {
+   "id": "rim_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim ring",
+     "es": "Contorno: anillo de borde"
+    }
+   }
+  },
+  {
+   "id": "rim_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rim_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim ring",
+     "es": "Parte de: anillo de borde"
+    }
+   }
+  },
+  {
+   "id": "rim_ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R - max(0.8, R * 0.12)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim ring 2",
+     "es": "Contorno: anillo de borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "rim_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim ring 2",
+     "es": "Parte de: anillo de borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "rim_ring_part",
+    "b": "rim_ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rim ring",
+     "es": "Sin colocar: anillo de borde"
+    }
+   }
+  },
+  {
+   "id": "rim_ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim ring",
+     "es": "Anillo de borde"
+    }
+   }
+  },
+  {
+   "id": "sew_through_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank_part",
+    "b": "rim_ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sew-through Button",
+     "es": "Unión: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_join",
+    "if_false": "shank_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_2 > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button",
+     "es": "Parte de: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "bowl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bowl_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bowl",
+     "es": "Contorno: tazón"
+    }
+   }
+  },
+  {
+   "id": "bowl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bowl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-max(0.4, thickness_2 * 0.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bowl",
+     "es": "Sin colocar: tazón"
+    }
+   }
+  },
+  {
+   "id": "bowl",
+   "type": "translate",
+   "inputs": {
+    "shape": "bowl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 + rim_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bowl",
+     "es": "Tazón"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part",
+    "b": "bowl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button",
+     "es": "Corte: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2 + rim_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_cut",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 2",
+     "es": "Corte: Botón de agujeros 2"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_2",
+    "if_false": "sew_through_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_3 == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button 2",
+     "es": "Parte de: Botón de agujeros 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hbc"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 3",
+     "es": "Corte: Botón de agujeros 3"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_3",
+    "if_false": "sew_through_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_3 == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button 3",
+     "es": "Parte de: Botón de agujeros 3"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part_3",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 4",
+     "es": "Corte: Botón de agujeros 4"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_4",
+    "if_false": "sew_through_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button 4",
+     "es": "Parte de: Botón de agujeros 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hbc"
+    },
+    "y": {
+     "expr": "step"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part_4",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 5",
+     "es": "Corte: Botón de agujeros 5"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_5",
+    "if_false": "sew_through_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button 5",
+     "es": "Parte de: Botón de agujeros 5"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "hbc"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part_5",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 6",
+     "es": "Corte: Botón de agujeros 6"
+    }
+   }
+  },
+  {
+   "id": "sew_through_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_6",
+    "if_false": "sew_through_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-through Button 6",
+     "es": "Parte de: Botón de agujeros 6"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hbc"
+    },
+    "y": {
+     "expr": "hbc"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "sew_through_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "sew_through_part_6",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-through Button 7",
+     "es": "Corte: Botón de agujeros 7"
+    }
+   }
+  },
+  {
+   "id": "sew_through",
+   "type": "select",
+   "inputs": {
+    "if_true": "sew_through_cut_7",
+    "if_false": "sew_through_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Sew-through Button",
+     "es": "Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "barrel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel",
+     "es": "Contorno: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "diameter_mm_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barrel",
+     "es": "Sin colocar: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "translate",
+   "inputs": {
+    "shape": "barrel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-diameter_mm_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "barrel"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "r * 0.4"
+    },
+    "faces": "<X or >X",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 2",
+     "es": "Barril 2"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * r + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(r + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "toggle",
+   "type": "cut",
+   "inputs": {
+    "a": "barrel_2",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel Toggle",
+     "es": "Botón de barra"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "shank": "shank",
+  "sew_through": "sew_through",
+  "toggle": "toggle"
+ }
+}

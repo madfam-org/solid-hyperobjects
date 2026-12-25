@@ -1,0 +1,1544 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sprinkler & Nozzle Adapter"
+ },
+ "parameters": {
+  "turns": {
+   "default": 2.0
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "bore_dia": {
+   "default": 14.0
+  },
+  "grip_knurl": {
+   "default": true
+  },
+  "spout_dia": {
+   "default": 13.0
+  },
+  "barb_count": {
+   "default": 3
+  },
+  "split_ang": {
+   "default": 35.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 0.8))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "26.4 + 2 * clearance_2"
+  },
+  {
+   "id": "b_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "b_r + wall_2"
+  },
+  {
+   "id": "turns_2",
+   "expr": "max(1, min(turns, 2.5))"
+  },
+  {
+   "id": "thread_h",
+   "expr": "2.2086956521739127 * turns_2"
+  },
+  {
+   "id": "h",
+   "expr": "thread_h + 2.5"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "b_r + 0.6"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.6, b_r - 1.1043478260869564)"
+  },
+  {
+   "id": "mean_r",
+   "expr": "(outer_r_2 + crest_r) / 2"
+  },
+  {
+   "id": "arm_r",
+   "expr": "13.2 + wall_2"
+  },
+  {
+   "id": "hub_r",
+   "expr": "arm_r + 1"
+  },
+  {
+   "id": "step",
+   "expr": "h + 8"
+  },
+  {
+   "id": "bore_dia_2",
+   "expr": "max(4, min(bore_dia, 22))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bore_dia_2 / 2"
+  },
+  {
+   "id": "shoulder_t",
+   "expr": "max(2.2, wall_2)"
+  },
+  {
+   "id": "spout_dia_2",
+   "expr": "max(6, min(spout_dia, 24))"
+  },
+  {
+   "id": "ridge_r",
+   "expr": "spout_dia_2 / 2"
+  },
+  {
+   "id": "tip_r",
+   "expr": "max(bore_r + 1, ridge_r - 1)"
+  },
+  {
+   "id": "z",
+   "expr": "h + shoulder_t"
+  },
+  {
+   "id": "barb_count_2",
+   "expr": "max(1, min(barb_count, 6))"
+  },
+  {
+   "id": "split_ang_2",
+   "expr": "max(15, min(split_ang, 55))"
+  },
+  {
+   "id": "branch_z",
+   "expr": "h + 7"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bottom_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bottom",
+     "es": "Contorno: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bottom_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bottom_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bottom",
+     "es": "Parte de: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "b_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "bottom_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bottom_part",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bottom",
+     "es": "Corte: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "outer_r_2"
+      },
+      -0.6184347826086957
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.05
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.05
+     ],
+     [
+      {
+       "expr": "outer_r_2"
+      },
+      0.6184347826086957
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": 2.2086956521739127,
+    "height": {
+     "expr": "thread_h + 2.2086956521739127"
+    },
+    "radius": {
+     "expr": "mean_r"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": -1.1043478260869564
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "thr",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "z": 0.6
+   },
+   "meta": {
+    "label": {
+     "en": "Thread",
+     "es": "Rosca"
+    }
+   }
+  },
+  {
+   "id": "bottom_blank",
+   "type": "union",
+   "inputs": {
+    "a": "bottom_cut",
+    "b": "thr"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bottom",
+     "es": "Sin colocar: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bottom",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bottom_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom",
+     "es": "Parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bottom_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bottom"
+   },
+   "params": {
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom 2",
+     "es": "Parte inferior 2"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hub_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step - h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 1,
+    "d": 2.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step - h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hub_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 18,
+    "angle": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "cut",
+   "inputs": {
+    "a": "hub",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "add_hub",
+   "type": "select",
+   "inputs": {
+    "if_true": "hub_2",
+    "if_false": "hub"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_knurl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 3",
+     "es": "Cubo 3"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler_join",
+   "type": "union",
+   "inputs": {
+    "a": "bottom_2",
+    "b": "add_hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: GHT Coupler",
+     "es": "Unión: Acoplador GHT"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bottom_part"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: GHT Coupler",
+     "es": "Parte de: Acoplador GHT"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ght_coupler_part",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: GHT Coupler",
+     "es": "Corte: Acoplador GHT"
+    }
+   }
+  },
+  {
+   "id": "thr_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "z": {
+     "expr": "step + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thread 2",
+     "es": "Rosca 2"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "ght_coupler_cut",
+    "b": "thr_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: GHT Coupler 2",
+     "es": "Unión: Acoplador GHT 2"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "ght_coupler_join",
+    "b": "ght_coupler_join_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: GHT Coupler 3",
+     "es": "Unión: Acoplador GHT 3"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step + h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "ght_coupler",
+   "type": "cut",
+   "inputs": {
+    "a": "ght_coupler_join_3",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "GHT Coupler",
+     "es": "Acoplador GHT"
+    }
+   }
+  },
+  {
+   "id": "shoulder_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shoulder",
+     "es": "Contorno: hombro"
+    }
+   }
+  },
+  {
+   "id": "shoulder_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shoulder_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shoulder_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shoulder",
+     "es": "Sin colocar: hombro"
+    }
+   }
+  },
+  {
+   "id": "shoulder",
+   "type": "translate",
+   "inputs": {
+    "shape": "shoulder_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shoulder",
+     "es": "Hombro"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_join",
+   "type": "union",
+   "inputs": {
+    "a": "bottom_2",
+    "b": "shoulder"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nozzle Adapter",
+     "es": "Unión: Adaptador de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nozzle Adapter",
+     "es": "Contorno: Adaptador de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ridge_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nozzle Adapter 2",
+     "es": "Contorno: Adaptador de Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nozzle_adapter_outline",
+    "upper": "nozzle_adapter_outline_2"
+   },
+   "params": {
+    "height": 2.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nozzle Adapter 3",
+     "es": "Contorno: Adaptador de Boquilla 3"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nozzle Adapter 4",
+     "es": "Contorno: Adaptador de Boquilla 4"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_outline_5",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nozzle_adapter_outline_3",
+    "upper": "nozzle_adapter_outline_4"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nozzle Adapter 5",
+     "es": "Contorno: Adaptador de Boquilla 5"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "nozzle_adapter_outline_5"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Nozzle Adapter",
+     "es": "Sin colocar: Adaptador de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "nozzle_adapter_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nozzle Adapter",
+     "es": "Parte de: Adaptador de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "nozzle_adapter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "barb_count_2"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": 5.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nozzle Adapter 2",
+     "es": "Parte de: Adaptador de Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "core_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: core",
+     "es": "Contorno: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "core_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "z + max(barb_count_2, 0) * 5.4 - z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core",
+     "es": "Sin colocar: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "nozzle_adapter_part_2",
+    "b": "core"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nozzle Adapter 2",
+     "es": "Unión: Adaptador de Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "nozzle_adapter_join",
+    "b": "nozzle_adapter_join_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nozzle Adapter 3",
+     "es": "Unión: Adaptador de Boquilla 3"
+    }
+   }
+  },
+  {
+   "id": "chan_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel 2",
+     "es": "Contorno: canal 2"
+    }
+   }
+  },
+  {
+   "id": "chan_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "z + max(barb_count_2, 0) * 5.4 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel 2",
+     "es": "Sin colocar: canal 2"
+    }
+   }
+  },
+  {
+   "id": "chan_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank_2"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_adapter",
+   "type": "cut",
+   "inputs": {
+    "a": "nozzle_adapter_join_3",
+    "b": "chan_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Nozzle Adapter",
+     "es": "Adaptador de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "manifold_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: manifold",
+     "es": "Contorno: colector"
+    }
+   }
+  },
+  {
+   "id": "manifold_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "manifold_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: manifold",
+     "es": "Sin colocar: colector"
+    }
+   }
+  },
+  {
+   "id": "manifold",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Manifold",
+     "es": "Colector"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_join",
+   "type": "union",
+   "inputs": {
+    "a": "bottom_blank",
+    "b": "manifold"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter",
+     "es": "Unión: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "arm_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "arm_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: arm",
+     "es": "Contorno: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "extrude",
+   "inputs": {
+    "profile": "arm_outline"
+   },
+   "params": {
+    "height": 26
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "limb_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bottom_part"
+   },
+   "params": {
+    "z": 26
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": 25.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "limb_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "limb_part",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "thr_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "z": 26.6
+   },
+   "meta": {
+    "label": {
+     "en": "Thread 3",
+     "es": "Rosca 3"
+    }
+   }
+  },
+  {
+   "id": "limb_join",
+   "type": "union",
+   "inputs": {
+    "a": "limb_cut",
+    "b": "thr_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "limb",
+   "type": "union",
+   "inputs": {
+    "a": "arm",
+    "b": "limb_join"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "limb_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "limb"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "-split_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "limb_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "limb_2"
+   },
+   "params": {
+    "z": {
+     "expr": "branch_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "y_splitter_join",
+    "b": "limb_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter 2",
+     "es": "Unión: Divisor en Y 2"
+    }
+   }
+  },
+  {
+   "id": "limb_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "limb"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "split_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "limb_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "limb_4"
+   },
+   "params": {
+    "z": {
+     "expr": "branch_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "y_splitter_join_2",
+    "b": "limb_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter 3",
+     "es": "Unión: Divisor en Y 3"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Y-Splitter",
+     "es": "Contorno: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "y_splitter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 14 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Y-Splitter",
+     "es": "Sin colocar: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "y_splitter_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Y-Splitter",
+     "es": "Parte de: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "y_splitter_join_3",
+    "b": "y_splitter_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Y-Splitter",
+     "es": "Corte: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "chan_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel 3",
+     "es": "Contorno: canal 3"
+    }
+   }
+  },
+  {
+   "id": "chan_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "26 + h + 26 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 3",
+     "es": "Canal 3"
+    }
+   }
+  },
+  {
+   "id": "chan_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "chan_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "-split_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 4",
+     "es": "Canal 4"
+    }
+   }
+  },
+  {
+   "id": "chan_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_4"
+   },
+   "params": {
+    "z": {
+     "expr": "branch_z - 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 5",
+     "es": "Canal 5"
+    }
+   }
+  },
+  {
+   "id": "y_splitter_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "y_splitter_cut",
+    "b": "chan_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Y-Splitter 2",
+     "es": "Corte: Divisor en Y 2"
+    }
+   }
+  },
+  {
+   "id": "chan_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "chan_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "split_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 6",
+     "es": "Canal 6"
+    }
+   }
+  },
+  {
+   "id": "chan_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_6"
+   },
+   "params": {
+    "z": {
+     "expr": "branch_z - 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 7",
+     "es": "Canal 7"
+    }
+   }
+  },
+  {
+   "id": "y_splitter",
+   "type": "cut",
+   "inputs": {
+    "a": "y_splitter_cut_2",
+    "b": "chan_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Y-Splitter",
+     "es": "Divisor en Y"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ght_coupler": "ght_coupler",
+  "nozzle_adapter": "nozzle_adapter",
+  "y_splitter": "y_splitter"
+ }
+}

@@ -1,0 +1,1387 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Filter Media / Bio-Ball Basket"
+ },
+ "parameters": {
+  "length": {
+   "default": 90.0
+  },
+  "width": {
+   "default": 70.0
+  },
+  "height": {
+   "default": 60.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "hole_dia": {
+   "default": 5.0
+  },
+  "hole_pitch": {
+   "default": 10.0
+  },
+  "media_dia": {
+   "default": 32.0
+  }
+ },
+ "derived": [
+  {
+   "id": "length_2",
+   "expr": "max(30, min(length, 200))"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(30, min(width, 200))"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(20, min(height, 150))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "length_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "max(8, wall_2 + 6)"
+  },
+  {
+   "id": "step_4",
+   "expr": "width_2 / 2"
+  },
+  {
+   "id": "fy",
+   "expr": "step_4 - step_3"
+  },
+  {
+   "id": "fx",
+   "expr": "step_2 - step_3"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(2, min(hole_dia, 12))"
+  },
+  {
+   "id": "step_5",
+   "expr": "hole_dia_2 / 2"
+  },
+  {
+   "id": "hole_pitch_2",
+   "expr": "max(hole_dia_2 + 2, min(hole_pitch, 30))"
+  },
+  {
+   "id": "na",
+   "expr": "max(1, floor((length_2 - 4 * wall_2) / hole_pitch_2))"
+  },
+  {
+   "id": "a0",
+   "expr": "(1 - na) * hole_pitch_2 / 2"
+  },
+  {
+   "id": "nb",
+   "expr": "max(1, floor((width_2 - 4 * wall_2) / hole_pitch_2))"
+  },
+  {
+   "id": "b0",
+   "expr": "(1 - nb) * hole_pitch_2 / 2"
+  },
+  {
+   "id": "na_2",
+   "expr": "max(1, floor((width_2 - 3 * wall_2) / hole_pitch_2))"
+  },
+  {
+   "id": "a0_2",
+   "expr": "(1 - na_2) * hole_pitch_2 / 2"
+  },
+  {
+   "id": "z_span",
+   "expr": "height_2 - step - 2"
+  },
+  {
+   "id": "nb_2",
+   "expr": "max(1, floor(z_span / hole_pitch_2))"
+  },
+  {
+   "id": "b0_2",
+   "expr": "(1 - nb_2) * hole_pitch_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "b0_2 + 8"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 + wall_2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + z_span / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 + 1"
+  },
+  {
+   "id": "na_3",
+   "expr": "max(1, floor((length_2 - 3 * wall_2) / hole_pitch_2))"
+  },
+  {
+   "id": "a0_3",
+   "expr": "(1 - na_3) * hole_pitch_2 / 2"
+  },
+  {
+   "id": "lid_th",
+   "expr": "max(wall_2, 3)"
+  },
+  {
+   "id": "media_dia_2",
+   "expr": "max(12, min(media_dia, 80))"
+  },
+  {
+   "id": "r",
+   "expr": "media_dia_2 / 2"
+  },
+  {
+   "id": "h",
+   "expr": "max(media_dia_2 * 0.55, 12)"
+  },
+  {
+   "id": "step_10",
+   "expr": "-(r + r + (r + r) + h + 1) / 2"
+  },
+  {
+   "id": "step_11",
+   "expr": "h + step_10"
+  },
+  {
+   "id": "ring_r",
+   "expr": "r * 0.62"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "8 + height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(6, length_2 * 0.08, width_2 * 0.08)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2 - step"
+    },
+    "d": {
+     "expr": "width_2 - step"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "8 + wall_2 + height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "perforate_face_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: face",
+     "es": "Corte: cara"
+    }
+   }
+  },
+  {
+   "id": "leg_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 10,
+    "d": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: leg",
+     "es": "Contorno: pata"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "leg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "8 + wall_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_2"
+    },
+    "y": {
+     "expr": "step_3 - step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_2"
+    },
+    "y": {
+     "expr": "fy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "feet",
+   "type": "union",
+   "inputs": {
+    "a": "leg",
+    "b": "leg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "leg_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "fx"
+    },
+    "y": {
+     "expr": "step_3 - step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "feet_2",
+   "type": "union",
+   "inputs": {
+    "a": "feet",
+    "b": "leg_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "leg_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "fx"
+    },
+    "y": {
+     "expr": "fy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "feet_3",
+   "type": "union",
+   "inputs": {
+    "a": "feet_2",
+    "b": "leg_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 3",
+     "es": "Pie 3"
+    }
+   }
+  },
+  {
+   "id": "perforate_face_join",
+   "type": "union",
+   "inputs": {
+    "a": "perforate_face_cut",
+    "b": "feet_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: face",
+     "es": "Unión: cara"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    },
+    "x": {
+     "expr": "a0"
+    },
+    "y": {
+     "expr": "b0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "nb"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "hole_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "na"
+    },
+    "dx": {
+     "expr": "hole_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "perforate_face",
+   "type": "cut",
+   "inputs": {
+    "a": "perforate_face_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    },
+    "x": {
+     "expr": "a0_2"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "nb_2"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "hole_pitch_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 4",
+     "es": "Parte de: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "na_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "hole_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_2 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "media_basket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "perforate_face",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Media Basket",
+     "es": "Corte: Canasta de Medios"
+    }
+   }
+  },
+  {
+   "id": "cutter2_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    },
+    "x": {
+     "expr": "a0_3"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter2_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter2_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 5",
+     "es": "Parte de: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter2_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter2_part"
+   },
+   "params": {
+    "count": {
+     "expr": "nb_2"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "hole_pitch_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 6",
+     "es": "Parte de: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutter2_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter2_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "na_3"
+    },
+    "dx": {
+     "expr": "hole_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter2_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "media_basket",
+   "type": "cut",
+   "inputs": {
+    "a": "media_basket_cut",
+    "b": "cutter2"
+   },
+   "meta": {
+    "label": {
+     "en": "Media Basket",
+     "es": "Canasta de Medios"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "lid_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "6 + lid_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(6, length_2 * 0.08, width_2 * 0.08)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2 - step - 0.6"
+    },
+    "d": {
+     "expr": "width_2 - step - 0.6"
+    },
+    "h": 6.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer skirt",
+     "es": "Sin colocar: faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_outer_blank"
+   },
+   "params": {
+    "z": 3.25
+   },
+   "meta": {
+    "label": {
+     "en": "Outer skirt",
+     "es": "Faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2 - 4 * wall_2 - 0.6"
+    },
+    "d": {
+     "expr": "width_2 - 4 * wall_2 - 0.6"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner skirt",
+     "es": "Sin colocar: faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_inner_blank"
+   },
+   "params": {
+    "z": 3.5
+   },
+   "meta": {
+    "label": {
+     "en": "Inner skirt",
+     "es": "Faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "cut",
+   "inputs": {
+    "a": "skirt_outer",
+    "b": "skirt_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "basket_lid_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "skirt"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Grate Lid",
+     "es": "Unión: Tapa de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    },
+    "x": {
+     "expr": "a0"
+    },
+    "y": {
+     "expr": "b0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 4",
+     "es": "Contorno: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "lid_th + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 7",
+     "es": "Parte de: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "nb"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "hole_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 8",
+     "es": "Parte de: cortador 8"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "na"
+    },
+    "dx": {
+     "expr": "hole_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 4",
+     "es": "Sin colocar: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "z": 5.5
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "basket_lid",
+   "type": "cut",
+   "inputs": {
+    "a": "basket_lid_join",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Grate Lid",
+     "es": "Tapa de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "puck_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "puck",
+   "type": "extrude",
+   "inputs": {
+    "profile": "puck_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "puck_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "puck"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "distance": {
+     "expr": "min(1.5, r * 0.15)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "puck_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "max(3, r * 0.4) / 2"
+    },
+    "h": {
+     "expr": "r + r + (r + r) + h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "puck_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "puck_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: disc",
+     "es": "Parte de: disco"
+    }
+   }
+  },
+  {
+   "id": "puck_3",
+   "type": "cut",
+   "inputs": {
+    "a": "puck_2",
+    "b": "puck_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "axial_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, step_5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: axial block",
+     "es": "Contorno: bloque axial"
+    }
+   }
+  },
+  {
+   "id": "axial_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "axial_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: axial block",
+     "es": "Sin colocar: bloque axial"
+    }
+   }
+  },
+  {
+   "id": "axial_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "axial_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "axial_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "axial_part"
+   },
+   "params": {
+    "count": 6,
+    "angle": 60
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "axial",
+   "type": "translate",
+   "inputs": {
+    "shape": "axial_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "bio_media_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "puck_3",
+    "b": "axial"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bio-Media Wheel",
+     "es": "Corte: Rueda de Bio-Medio"
+    }
+   }
+  },
+  {
+   "id": "radial_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, step_5)"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: radial block",
+     "es": "Contorno: bloque radial"
+    }
+   }
+  },
+  {
+   "id": "radial_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "radial_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "media_dia_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: radial block",
+     "es": "Sin colocar: bloque radial"
+    }
+   }
+  },
+  {
+   "id": "radial",
+   "type": "translate",
+   "inputs": {
+    "shape": "radial_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "r + 1"
+    },
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "bio_media_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bio_media_cut",
+    "b": "radial"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bio-Media Wheel 2",
+     "es": "Corte: Rueda de Bio-Medio 2"
+    }
+   }
+  },
+  {
+   "id": "radial_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "radial"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "bio_media",
+   "type": "cut",
+   "inputs": {
+    "a": "bio_media_cut_2",
+    "b": "radial_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bio-Media Wheel",
+     "es": "Rueda de Bio-Medio"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "media_basket": "media_basket",
+  "basket_lid": "basket_lid",
+  "bio_media": "bio_media"
+ }
+}

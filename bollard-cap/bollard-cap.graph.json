@@ -1,0 +1,649 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bollard Cap"
+ },
+ "parameters": {
+  "pipe": {
+   "default": "nps_4",
+   "map": {
+    "nps_3": 0,
+    "nps_4": 1,
+    "nps_5": 2,
+    "nps_6": 3,
+    "nps_8": 4
+   }
+  },
+  "clearance": {
+   "default": 0.8
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "skirt": {
+   "default": 30.0
+  },
+  "dome_rise": {
+   "default": 0.45
+  },
+  "band_depth": {
+   "default": 1.2
+  },
+  "band_width": {
+   "default": 50.0
+  },
+  "drain_count": {
+   "default": 4
+  },
+  "drain_w": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 10))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 3))"
+  },
+  {
+   "id": "pipe_od",
+   "expr": "pipe == 0 ? 88.9 : (pipe == 1 ? 114.3 : (pipe == 2 ? 141.3 : (pipe == 3 ? 168.28 : 219.08)))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "pipe_od / 2 + clearance_2"
+  },
+  {
+   "id": "out_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "skirt_2",
+   "expr": "max(8, min(skirt, 90))"
+  },
+  {
+   "id": "dome_rise_2",
+   "expr": "max(0.15, min(dome_rise, 0.9))"
+  },
+  {
+   "id": "rise",
+   "expr": "max(3, out_r * dome_rise_2)"
+  },
+  {
+   "id": "step",
+   "expr": "skirt_2 + rise * 0.72"
+  },
+  {
+   "id": "apex_r",
+   "expr": "max(0.6, out_r * 0.04)"
+  },
+  {
+   "id": "step_2",
+   "expr": "skirt_2 + rise"
+  },
+  {
+   "id": "reach",
+   "expr": "2 * out_r + 10"
+  },
+  {
+   "id": "drain_w_2",
+   "expr": "max(2, min(drain_w, 20))"
+  },
+  {
+   "id": "drain_count_2",
+   "expr": "max(0, min(drain_count, 8))"
+  },
+  {
+   "id": "max_w",
+   "expr": "6.2831853 * bore_r / (drain_count_2 * 2.2 == 0 ? 1 : drain_count_2 * 2.2)"
+  },
+  {
+   "id": "w",
+   "expr": "max(1.5, min(drain_w_2, max_w))"
+  },
+  {
+   "id": "h",
+   "expr": "max(2, skirt_2 * 0.5)"
+  },
+  {
+   "id": "step_3",
+   "expr": "drain_count_2 <= 0"
+  },
+  {
+   "id": "top_t",
+   "expr": "max(2, wall_2)"
+  },
+  {
+   "id": "total_h",
+   "expr": "skirt_2 + top_t"
+  },
+  {
+   "id": "height",
+   "expr": "max(2, min(band_width, skirt_2 - 4))"
+  },
+  {
+   "id": "band_depth_2",
+   "expr": "max(0.4, min(band_depth, 3))"
+  },
+  {
+   "id": "depth",
+   "expr": "min(band_depth_2, wall_2 * 0.5)"
+  },
+  {
+   "id": "step_4",
+   "expr": "out_r - depth"
+  },
+  {
+   "id": "band_z0",
+   "expr": "max(1, (skirt_2 - height) / 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cut_drains_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "out_r"
+       },
+       0
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "out_r"
+       },
+       {
+        "expr": "skirt_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "out_r * 0.72"
+       },
+       {
+        "expr": "step"
+       }
+      ],
+      "to": [
+       {
+        "expr": "apex_r"
+       },
+       {
+        "expr": "step_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "step_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       0
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut",
+     "es": "Contorno: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_part",
+   "type": "revolve",
+   "inputs": {
+    "profile": "cut_drains_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut",
+     "es": "Parte de: corte"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "skirt_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cut_drains",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach"
+    },
+    "d": {
+     "expr": "w"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_drains_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 2",
+     "es": "Parte de: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_part_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cut_drains_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "drain_count_2"
+    },
+    "angle": {
+     "expr": "360 / (drain_count_2 == 0 ? 1 : drain_count_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 3",
+     "es": "Parte de: corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains",
+    "b": "cut_drains_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 2",
+     "es": "Corte 2"
+    }
+   }
+  },
+  {
+   "id": "dome_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_drains",
+    "if_false": "cut_drains_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Domed Cap",
+     "es": "Tapa Abovedada"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 2",
+     "es": "Contorno: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cut_drains_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 4",
+     "es": "Parte de: corte 4"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_part_5",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "cut_drains_part_4"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(wall_2 * 0.6, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 5",
+     "es": "Parte de: corte 5"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_part_5",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 3",
+     "es": "Corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_3",
+    "b": "cut_drains_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 4",
+     "es": "Corte 4"
+    }
+   }
+  },
+  {
+   "id": "flat_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_drains_3",
+    "if_false": "cut_drains_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flat Cap",
+     "es": "Tapa Plana"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "band_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_part_5",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut",
+     "es": "Corte: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_5",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_cut",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 5",
+     "es": "Corte 5"
+    }
+   }
+  },
+  {
+   "id": "cut_drains_6",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_drains_5",
+    "b": "cut_drains_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 6",
+     "es": "Corte 6"
+    }
+   }
+  },
+  {
+   "id": "reflect_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_drains_5",
+    "if_false": "cut_drains_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Reflective Cap",
+     "es": "Tapa Reflejante"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dome_cap": "dome_cap",
+  "flat_cap": "flat_cap",
+  "reflect_cap": "reflect_cap"
+ }
+}

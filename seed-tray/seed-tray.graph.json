@@ -1,0 +1,1162 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Seed Tray / Cell Insert"
+ },
+ "parameters": {
+  "cols": {
+   "default": 6
+  },
+  "rows": {
+   "default": 4
+  },
+  "cell_top": {
+   "default": 30.0
+  },
+  "cell_taper": {
+   "default": 6.0
+  },
+  "depth": {
+   "default": 45.0
+  },
+  "drainage": {
+   "default": true
+  },
+  "fit_1020": {
+   "default": false
+  },
+  "wall": {
+   "default": 2.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 6))"
+  },
+  {
+   "id": "cell_top_2",
+   "expr": "max(12, min(cell_top, 80))"
+  },
+  {
+   "id": "pitch",
+   "expr": "cell_top_2 + wall_2"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 12))"
+  },
+  {
+   "id": "tray_w",
+   "expr": "cols_2 * pitch + wall_2"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 12))"
+  },
+  {
+   "id": "tray_d",
+   "expr": "rows_2 * pitch + wall_2"
+  },
+  {
+   "id": "floor_th",
+   "expr": "max(2, wall_2)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(15, min(depth, 120))"
+  },
+  {
+   "id": "tray_h",
+   "expr": "depth_2 + floor_th"
+  },
+  {
+   "id": "cell_taper_2",
+   "expr": "max(0, min(cell_taper, cell_top_2 * 0.5))"
+  },
+  {
+   "id": "cell_bot",
+   "expr": "max(6, cell_top_2 - cell_taper_2)"
+  },
+  {
+   "id": "step",
+   "expr": "(1 - cols_2) * pitch / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "(1 - rows_2) * pitch / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "floor_th + 2"
+  },
+  {
+   "id": "strip_d",
+   "expr": "pitch + wall_2"
+  },
+  {
+   "id": "d_wall",
+   "expr": "max(1.2, wall_2 * 0.8)"
+  },
+  {
+   "id": "step_4",
+   "expr": "2 * d_wall"
+  },
+  {
+   "id": "dome_w",
+   "expr": "tray_w + step_4 + 3"
+  },
+  {
+   "id": "dome_d",
+   "expr": "tray_d + step_4 + 3"
+  },
+  {
+   "id": "dome_h",
+   "expr": "max(40, depth_2 * 0.7)"
+  },
+  {
+   "id": "step_5",
+   "expr": "dome_w - step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "dome_d - step_4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tray_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "tray_d"
+    },
+    "h": {
+     "expr": "tray_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cell Tray",
+     "es": "Sin colocar: Charola de Celdas"
+    }
+   }
+  },
+  {
+   "id": "tray_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cell Tray",
+     "es": "Parte de: Charola de Celdas"
+    }
+   }
+  },
+  {
+   "id": "tray_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.5, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cell Tray 2",
+     "es": "Parte de: Charola de Celdas 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cell_bot"
+    },
+    "d": {
+     "expr": "cell_bot"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cell_top_2"
+    },
+    "d": {
+     "expr": "cell_top_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "all_cutters_outline",
+    "upper": "all_cutters_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_th + depth_2 - floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "all_cutters_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_outline_4",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cell_top_2"
+    },
+    "d": {
+     "expr": "cell_top_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 4",
+     "es": "Contorno: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "all_cutters_outline_4"
+   },
+   "params": {
+    "height": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "tray_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_join",
+   "type": "union",
+   "inputs": {
+    "a": "all_cutters_part",
+    "b": "all_cutters_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cutter",
+     "es": "Unión: cortador"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_join"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 4",
+     "es": "Parte de: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, cell_bot * 0.12)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 5",
+     "es": "Contorno: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "all_cutters_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 5",
+     "es": "Parte de: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_blank_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 6",
+     "es": "Parte de: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 7",
+     "es": "Parte de: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "all_cutters_part_4",
+    "b": "all_cutters_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cutter 2",
+     "es": "Unión: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters",
+   "type": "select",
+   "inputs": {
+    "if_true": "all_cutters_join_2",
+    "if_false": "all_cutters_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "drainage"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_part_2",
+    "b": "all_cutters"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Cell Tray",
+     "es": "Corte: Charola de Celdas"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w + 2 * wall_2 + 4"
+    },
+    "d": {
+     "expr": "tray_d + 2 * wall_2 + 4"
+    },
+    "h": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_th / 2 + (tray_h - floor_th)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "void_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "tray_d"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: void",
+     "es": "Sin colocar: vacío"
+    }
+   }
+  },
+  {
+   "id": "void",
+   "type": "translate",
+   "inputs": {
+    "shape": "void_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2 + (tray_h - floor_th - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Void",
+     "es": "Vacío"
+    }
+   }
+  },
+  {
+   "id": "lip_2",
+   "type": "cut",
+   "inputs": {
+    "a": "lip",
+    "b": "void"
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "tray_cut",
+    "b": "lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cell Tray",
+     "es": "Unión: Charola de Celdas"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_join",
+    "if_false": "tray_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "fit_1020"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cell Tray",
+     "es": "Charola de Celdas"
+    }
+   }
+  },
+  {
+   "id": "cell_strip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "strip_d"
+    },
+    "h": {
+     "expr": "tray_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cell Strip",
+     "es": "Sin colocar: Tira de Celdas"
+    }
+   }
+  },
+  {
+   "id": "cell_strip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cell_strip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cell Strip",
+     "es": "Parte de: Tira de Celdas"
+    }
+   }
+  },
+  {
+   "id": "cell_strip_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cell_strip_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.5, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cell Strip 2",
+     "es": "Parte de: Tira de Celdas 2"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 8",
+     "es": "Parte de: cortador 8"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "tray_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 9",
+     "es": "Parte de: cortador 9"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "all_cutters_part_8",
+    "b": "all_cutters_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cutter 3",
+     "es": "Unión: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_10",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_join_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 10",
+     "es": "Parte de: cortador 10"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "all_cutters_part_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 11",
+     "es": "Parte de: cortador 11"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_part_12",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "all_cutters_part_11"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 12",
+     "es": "Parte de: cortador 12"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "all_cutters_part_10",
+    "b": "all_cutters_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cutter 4",
+     "es": "Unión: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "all_cutters_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "all_cutters_join_4",
+    "if_false": "all_cutters_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "drainage"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cell_strip",
+   "type": "cut",
+   "inputs": {
+    "a": "cell_strip_part_2",
+    "b": "all_cutters_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cell Strip",
+     "es": "Tira de Celdas"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "dome_w"
+    },
+    "d": {
+     "expr": "dome_d"
+    },
+    "h": {
+     "expr": "dome_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "dome_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(d_wall * 2, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "dome_h - d_wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(dome_h - d_wall) / 2 + (-0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "humidity_dome_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Humidity Dome",
+     "es": "Corte: Cúpula de Humedad"
+    }
+   }
+  },
+  {
+   "id": "vent_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "dome_d * 0.4"
+    },
+    "d": {
+     "expr": "dome_h * 0.12"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: vent",
+     "es": "Contorno: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vent_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vent_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "d_wall + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vent",
+     "es": "Sin colocar: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vent",
+   "type": "translate",
+   "inputs": {
+    "shape": "vent_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(dome_w / 2)"
+    },
+    "z": {
+     "expr": "dome_h * 0.75"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent",
+     "es": "Respiradero"
+    }
+   }
+  },
+  {
+   "id": "humidity_dome_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "humidity_dome_cut",
+    "b": "vent"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Humidity Dome 2",
+     "es": "Corte: Cúpula de Humedad 2"
+    }
+   }
+  },
+  {
+   "id": "vent_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "dome_d * 0.4"
+    },
+    "d": {
+     "expr": "dome_h * 0.12"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: vent 2",
+     "es": "Contorno: respiradero 2"
+    }
+   }
+  },
+  {
+   "id": "vent_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vent_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(d_wall + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vent 2",
+     "es": "Sin colocar: respiradero 2"
+    }
+   }
+  },
+  {
+   "id": "vent_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "vent_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "dome_w / 2"
+    },
+    "z": {
+     "expr": "dome_h * 0.75"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent 2",
+     "es": "Respiradero 2"
+    }
+   }
+  },
+  {
+   "id": "humidity_dome",
+   "type": "cut",
+   "inputs": {
+    "a": "humidity_dome_cut_2",
+    "b": "vent_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Humidity Dome",
+     "es": "Cúpula de Humedad"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tray": "tray",
+  "cell_strip": "cell_strip",
+  "humidity_dome": "humidity_dome"
+ }
+}

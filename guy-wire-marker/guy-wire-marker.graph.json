@@ -1,0 +1,1296 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Guy Wire Marker"
+ },
+ "parameters": {
+  "strand": {
+   "default": "ehs_1_4",
+   "map": {
+    "ehs_3_16": 0,
+    "ehs_1_4": 1,
+    "ehs_5_16": 2,
+    "ehs_3_8": 3,
+    "ehs_1_2": 4
+   }
+  },
+  "clearance": {
+   "default": 0.6
+  },
+  "mouth": {
+   "default": 0.62
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "outer_dia": {
+   "default": 50.0
+  },
+  "length": {
+   "default": 120.0
+  },
+  "disc_dia": {
+   "default": 150.0
+  },
+  "disc_t": {
+   "default": 4.0
+  },
+  "pin_dia": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_dia_2",
+   "expr": "max(16, min(outer_dia, 120))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 12))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 2.5))"
+  },
+  {
+   "id": "strand_d",
+   "expr": "strand == 0 ? 4.76 : (strand == 1 ? 6.35 : (strand == 2 ? 7.94 : (strand == 3 ? 9.53 : 12.7)))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "strand_d / 2 + clearance_2"
+  },
+  {
+   "id": "out_r",
+   "expr": "max(outer_dia_2 / 2, bore_r + wall_2)"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(25, min(length, 300))"
+  },
+  {
+   "id": "step",
+   "expr": "length_2 + 2"
+  },
+  {
+   "id": "big",
+   "expr": "4 * out_r + 20"
+  },
+  {
+   "id": "step_2",
+   "expr": "big / 2"
+  },
+  {
+   "id": "pin_dia_2",
+   "expr": "max(2, min(pin_dia, 8))"
+  },
+  {
+   "id": "pin_r",
+   "expr": "min(pin_dia_2 / 2, max(0.8, wall_2 * 0.35))"
+  },
+  {
+   "id": "ov",
+   "expr": "min(1, wall_2 * 0.4)"
+  },
+  {
+   "id": "pin_len",
+   "expr": "max(1.5, min(3, wall_2 * 0.8))"
+  },
+  {
+   "id": "step_3",
+   "expr": "-ov"
+  },
+  {
+   "id": "step_4",
+   "expr": "bore_r + out_r"
+  },
+  {
+   "id": "seat_r",
+   "expr": "step_4 / 2"
+  },
+  {
+   "id": "cy",
+   "expr": "-seat_r"
+  },
+  {
+   "id": "step_5",
+   "expr": "length_2 * 0.22"
+  },
+  {
+   "id": "step_6",
+   "expr": "length_2 >= 50"
+  },
+  {
+   "id": "step_7",
+   "expr": "length_2 * 0.78"
+  },
+  {
+   "id": "step_8",
+   "expr": "length_2 * 0.5"
+  },
+  {
+   "id": "mouth_2",
+   "expr": "max(0.4, min(mouth, 0.85))"
+  },
+  {
+   "id": "mw",
+   "expr": "max(1, 2 * bore_r * mouth_2)"
+  },
+  {
+   "id": "reach",
+   "expr": "2 * out_r + 10"
+  },
+  {
+   "id": "step_9",
+   "expr": "reach / 2"
+  },
+  {
+   "id": "disc_t_2",
+   "expr": "max(2, min(disc_t, 12))"
+  },
+  {
+   "id": "hub_h",
+   "expr": "max(disc_t_2 + 6, 3 * bore_r)"
+  },
+  {
+   "id": "disc_dia_2",
+   "expr": "max(50, min(disc_dia, 300))"
+  },
+  {
+   "id": "d_r",
+   "expr": "max(disc_dia_2 / 2, out_r + 6)"
+  },
+  {
+   "id": "z_disc",
+   "expr": "(hub_h - disc_t_2) / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "hub_h + 2"
+  },
+  {
+   "id": "step_11",
+   "expr": "2 * d_r"
+  },
+  {
+   "id": "reach_2",
+   "expr": "step_11 + 10"
+  },
+  {
+   "id": "step_12",
+   "expr": "reach_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shell_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shell",
+     "es": "Contorno: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shell_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "shell"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 2",
+     "es": "Cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "shell_3",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 3",
+     "es": "Cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "killer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "big"
+    },
+    "d": {
+     "expr": "big"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "killer",
+   "type": "translate",
+   "inputs": {
+    "shape": "killer_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "-1 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_3",
+    "b": "killer"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Pin Half",
+     "es": "Corte: Media Concha Perno"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_len + ov"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_cut",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half",
+     "es": "Unión: Media Concha Perno"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_join",
+    "b": "boss_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half 2",
+     "es": "Unión: Media Concha Perno 2"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_pin_join_2",
+    "if_false": "shell_pin_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clamshell Pin Half",
+     "es": "Parte de: Media Concha Perno"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_part",
+    "b": "boss_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half 3",
+     "es": "Unión: Media Concha Perno 3"
+    }
+   }
+  },
+  {
+   "id": "boss_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 4",
+     "es": "Resalte 4"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_join_3",
+    "b": "boss_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half 4",
+     "es": "Unión: Media Concha Perno 4"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_pin_join_4",
+    "if_false": "shell_pin_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clamshell Pin Half 2",
+     "es": "Parte de: Media Concha Perno 2"
+    }
+   }
+  },
+  {
+   "id": "boss_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 5",
+     "es": "Resalte 5"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_part_2",
+    "b": "boss_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half 5",
+     "es": "Unión: Media Concha Perno 5"
+    }
+   }
+  },
+  {
+   "id": "boss_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 6",
+     "es": "Resalte 6"
+    }
+   }
+  },
+  {
+   "id": "shell_pin_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "shell_pin_join_5",
+    "b": "boss_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Clamshell Pin Half 6",
+     "es": "Unión: Media Concha Perno 6"
+    }
+   }
+  },
+  {
+   "id": "shell_pin",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_pin_join_6",
+    "if_false": "shell_pin_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "length_2 < 50"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamshell Pin Half",
+     "es": "Media Concha Perno"
+    }
+   }
+  },
+  {
+   "id": "sock_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_r + 0.25"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sock_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_len + ov + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_pin_cut",
+    "b": "sock"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half",
+     "es": "Corte: Media Concha Alojamiento"
+    }
+   }
+  },
+  {
+   "id": "sock_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 2",
+     "es": "Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_socket_cut",
+    "b": "sock_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half 2",
+     "es": "Corte: Media Concha Alojamiento 2"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_socket_cut_2",
+    "if_false": "shell_pin_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clamshell Socket Half",
+     "es": "Parte de: Media Concha Alojamiento"
+    }
+   }
+  },
+  {
+   "id": "sock_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 3",
+     "es": "Casquillo 3"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_socket_part",
+    "b": "sock_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half 3",
+     "es": "Corte: Media Concha Alojamiento 3"
+    }
+   }
+  },
+  {
+   "id": "sock_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 4",
+     "es": "Casquillo 4"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_socket_cut_3",
+    "b": "sock_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half 4",
+     "es": "Corte: Media Concha Alojamiento 4"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_socket_cut_4",
+    "if_false": "shell_socket_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clamshell Socket Half 2",
+     "es": "Parte de: Media Concha Alojamiento 2"
+    }
+   }
+  },
+  {
+   "id": "sock_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 5",
+     "es": "Casquillo 5"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_socket_part_2",
+    "b": "sock_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half 5",
+     "es": "Corte: Media Concha Alojamiento 5"
+    }
+   }
+  },
+  {
+   "id": "sock_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "seat_r"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 6",
+     "es": "Casquillo 6"
+    }
+   }
+  },
+  {
+   "id": "shell_socket_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_socket_cut_5",
+    "b": "sock_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamshell Socket Half 6",
+     "es": "Corte: Media Concha Alojamiento 6"
+    }
+   }
+  },
+  {
+   "id": "shell_socket",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_socket_cut_6",
+    "if_false": "shell_socket_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "length_2 < 50"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamshell Socket Half",
+     "es": "Media Concha Alojamiento"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mw"
+    },
+    "d": {
+     "expr": "reach"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "-1 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "snap_shell",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap C-Section",
+     "es": "Sección C"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "d_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_disc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "min(1.2, disc_t_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "flag_disc_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "disc_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Disc Marker",
+     "es": "Unión: Marcador de Disco"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "flag_disc_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "flag_disc_join",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Disc Marker",
+     "es": "Corte: Marcador de Disco"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mw"
+    },
+    "d": {
+     "expr": "reach_2"
+    },
+    "h": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_12"
+    },
+    "z": {
+     "expr": "-1 + step_10 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "flag_disc",
+   "type": "cut",
+   "inputs": {
+    "a": "flag_disc_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc Marker",
+     "es": "Marcador de Disco"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "shell_pin": "shell_pin",
+  "shell_socket": "shell_socket",
+  "snap_shell": "snap_shell",
+  "flag_disc": "flag_disc"
+ }
+}

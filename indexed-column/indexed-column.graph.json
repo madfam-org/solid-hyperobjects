@@ -1,0 +1,247 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Indexed Column"
+ },
+ "parameters": {
+  "column_w": {
+   "default": 50.0
+  },
+  "column_d": {
+   "default": 50.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "length": {
+   "default": 700.0
+  },
+  "hole_d": {
+   "default": 10.5
+  },
+  "hole_pitch": {
+   "default": 50.0
+  },
+  "first_hole": {
+   "default": 50.0
+  },
+  "hole_count": {
+   "default": 12
+  },
+  "through": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "BORE_W",
+   "expr": "column_w - 2 * wall"
+  },
+  {
+   "id": "BORE_D",
+   "expr": "column_d - 2 * wall"
+  },
+  {
+   "id": "as_bool",
+   "expr": "through == 1"
+  },
+  {
+   "id": "depth",
+   "expr": "as_bool ? column_d + 2 : 1 + wall + BORE_D / 2"
+  },
+  {
+   "id": "HOLE_COUNT",
+   "expr": "max(1, round(hole_count))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "column_w"
+    },
+    "d": {
+     "expr": "column_d"
+    },
+    "h": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "BORE_W"
+    },
+    "d": {
+     "expr": "BORE_D"
+    },
+    "h": {
+     "expr": "length + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "row_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row",
+     "es": "Contorno: fila"
+    }
+   }
+  },
+  {
+   "id": "row_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row",
+     "es": "Parte de: fila"
+    }
+   }
+  },
+  {
+   "id": "row_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "row_part"
+   },
+   "params": {
+    "count": {
+     "expr": "HOLE_COUNT"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "hole_pitch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: row",
+     "es": "Sin colocar: fila"
+    }
+   }
+  },
+  {
+   "id": "row",
+   "type": "translate",
+   "inputs": {
+    "shape": "row_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "column_d / 2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Row",
+     "es": "Fila"
+    }
+   }
+  },
+  {
+   "id": "column",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "row"
+   },
+   "meta": {
+    "label": {
+     "en": "Indexed Column",
+     "es": "Columna Indexada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "column": "column"
+ }
+}

@@ -1,0 +1,1413 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Power Adapter"
+ },
+ "parameters": {
+  "body_width": {
+   "default": 70
+  },
+  "body_height": {
+   "default": 35
+  },
+  "body_depth": {
+   "default": 45
+  },
+  "corner_radius": {
+   "default": 3
+  },
+  "form": {
+   "default": "brick",
+   "map": {
+    "brick": 0,
+    "wall_wart": 1
+   }
+  },
+  "prong_layout": {
+   "default": "flat_pair",
+   "map": {
+    "flat_pair": 0,
+    "round_pair": 1,
+    "angled_pair": 2,
+    "three_flat": 3
+   }
+  },
+  "prong_width": {
+   "default": 5
+  },
+  "prong_thickness": {
+   "default": 1.5
+  },
+  "prong_spacing": {
+   "default": 14
+  },
+  "prong_length": {
+   "default": 15
+  },
+  "prong_z": {
+   "default": 16
+  },
+  "inlet_kind": {
+   "default": "none",
+   "map": {
+    "none": 0,
+    "c8": 1,
+    "c14": 2
+   }
+  },
+  "inlet_depth": {
+   "default": 6
+  },
+  "cord_length": {
+   "default": 120
+  },
+  "jacket_diameter": {
+   "default": 4
+  },
+  "boot_length": {
+   "default": 12
+  },
+  "output_connector": {
+   "default": "usb_c",
+   "map": {
+    "usb_c": 0,
+    "dc5521": 1,
+    "generic": 2
+   }
+  },
+  "led_window": {
+   "default": true
+  },
+  "led_diameter": {
+   "default": 2
+  },
+  "label_recess": {
+   "default": 0.4
+  },
+  "prong_extension": {
+   "default": 1
+  },
+  "c8_width": {
+   "default": 16.5
+  },
+  "c8_height": {
+   "default": 8.2
+  },
+  "c14_width": {
+   "default": 24
+  },
+  "c14_height": {
+   "default": 16
+  },
+  "usb_c_width": {
+   "default": 8.25
+  },
+  "usb_c_height": {
+   "default": 2.4
+  },
+  "usb_c_length": {
+   "default": 6.65
+  },
+  "usb_c_body_width": {
+   "default": 12.25
+  },
+  "usb_c_body_height": {
+   "default": 8
+  },
+  "usb_c_body_length": {
+   "default": 20
+  },
+  "usb_c_pin_diameter": {
+   "default": 0
+  },
+  "usb_c_pin_length": {
+   "default": 0
+  },
+  "usb_c_bore": {
+   "default": 0
+  },
+  "dc5521_width": {
+   "default": 5.5
+  },
+  "dc5521_height": {
+   "default": 5.5
+  },
+  "dc5521_length": {
+   "default": 9.5
+  },
+  "dc5521_body_width": {
+   "default": 10
+  },
+  "dc5521_body_height": {
+   "default": 9.5
+  },
+  "dc5521_body_length": {
+   "default": 20
+  },
+  "dc5521_pin_diameter": {
+   "default": 0
+  },
+  "dc5521_pin_length": {
+   "default": 0
+  },
+  "dc5521_bore": {
+   "default": 2.1
+  }
+ },
+ "derived": [
+  {
+   "id": "z",
+   "expr": "body_height * 0.35"
+  },
+  {
+   "id": "bl",
+   "expr": "output_connector == 0 ? usb_c_body_length : dc5521_body_length"
+  },
+  {
+   "id": "step",
+   "expr": "output_connector == 0 ? usb_c_width : dc5521_width"
+  },
+  {
+   "id": "step_2",
+   "expr": "output_connector == 0 ? usb_c_height : dc5521_height"
+  },
+  {
+   "id": "step_3",
+   "expr": "output_connector == 0 ? usb_c_length : dc5521_length"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + 0.2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shape_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_width"
+    },
+    "d": {
+     "expr": "body_depth"
+    },
+    "h": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "shape",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shape_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "shape"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "envelope",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_2",
+    "if_false": "shape"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_radius > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body envelope",
+     "es": "Envolvente del cuerpo"
+    }
+   }
+  },
+  {
+   "id": "label_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "body_width * 0.55"
+    },
+    "d": {
+     "expr": "body_height * 0.45"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: label",
+     "es": "Contorno: etiqueta"
+    }
+   }
+  },
+  {
+   "id": "label_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "label_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "label_recess + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: label",
+     "es": "Sin colocar: etiqueta"
+    }
+   }
+  },
+  {
+   "id": "label",
+   "type": "translate",
+   "inputs": {
+    "shape": "label_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-body_depth / 2 + label_recess"
+    },
+    "z": {
+     "expr": "body_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Label",
+     "es": "Etiqueta"
+    }
+   }
+  },
+  {
+   "id": "body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "envelope",
+    "b": "label"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adapter body",
+     "es": "Corte: Cuerpo del adaptador"
+    }
+   }
+  },
+  {
+   "id": "led_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "led_diameter / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "led_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "led_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "led",
+   "type": "translate",
+   "inputs": {
+    "shape": "led_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_width * 0.3"
+    },
+    "z": {
+     "expr": "body_height - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "body_cut",
+    "b": "led"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adapter body 2",
+     "es": "Corte: Cuerpo del adaptador 2"
+    }
+   }
+  },
+  {
+   "id": "body_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "body_cut_2",
+    "if_false": "body_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "led_window"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Adapter body",
+     "es": "Parte de: Cuerpo del adaptador"
+    }
+   }
+  },
+  {
+   "id": "adapter_inlet_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "inlet_kind == 1 ? c8_width : c14_width"
+    },
+    "d": {
+     "expr": "inlet_kind == 1 ? c8_height : c14_height"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: adapter inlet",
+     "es": "Contorno: entrada de adaptador"
+    }
+   }
+  },
+  {
+   "id": "adapter_inlet_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "adapter_inlet_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "inlet_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: adapter inlet",
+     "es": "Sin colocar: entrada de adaptador"
+    }
+   }
+  },
+  {
+   "id": "adapter_inlet",
+   "type": "translate",
+   "inputs": {
+    "shape": "adapter_inlet_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_width / 2 - 1"
+    },
+    "z": {
+     "expr": "body_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Adapter inlet",
+     "es": "Entrada de adaptador"
+    }
+   }
+  },
+  {
+   "id": "body_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "body_part",
+    "b": "adapter_inlet"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adapter body 3",
+     "es": "Corte: Cuerpo del adaptador 3"
+    }
+   }
+  },
+  {
+   "id": "body_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "body_cut_3",
+    "if_false": "body_part"
+   },
+   "params": {
+    "when": {
+     "expr": "inlet_kind != 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Adapter body 2",
+     "es": "Parte de: Cuerpo del adaptador 2"
+    }
+   }
+  },
+  {
+   "id": "prong_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "prong_width / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prong",
+     "es": "Contorno: púa"
+    }
+   }
+  },
+  {
+   "id": "prong_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prong_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(prong_length * prong_extension + 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: prong",
+     "es": "Parte de: púa"
+    }
+   }
+  },
+  {
+   "id": "prong_part_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "prong_width"
+    },
+    "d": {
+     "expr": "prong_length * prong_extension + 0.3"
+    },
+    "h": {
+     "expr": "prong_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: prong 2",
+     "es": "Parte de: púa 2"
+    }
+   }
+  },
+  {
+   "id": "prong_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "prong_part",
+    "if_false": "prong_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "prong_layout == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prong",
+     "es": "Sin colocar: púa"
+    }
+   }
+  },
+  {
+   "id": "prong",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-prong_spacing / 2"
+    },
+    "y": {
+     "expr": "prong_layout == 1 ? body_depth / 2 - 0.3 : body_depth / 2 + (prong_length * prong_extension - 0.3) / 2"
+    },
+    "z": {
+     "expr": "prong_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong",
+     "es": "Púa"
+    }
+   }
+  },
+  {
+   "id": "prong_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "prong_spacing / 2"
+    },
+    "y": {
+     "expr": "prong_layout == 1 ? body_depth / 2 - 0.3 : body_depth / 2 + (prong_length * prong_extension - 0.3) / 2"
+    },
+    "z": {
+     "expr": "prong_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 2",
+     "es": "Púa 2"
+    }
+   }
+  },
+  {
+   "id": "adapter_prongs",
+   "type": "union",
+   "inputs": {
+    "a": "prong",
+    "b": "prong_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Adapter prong",
+     "es": "Púa de adaptador"
+    }
+   }
+  },
+  {
+   "id": "body_join",
+   "type": "union",
+   "inputs": {
+    "a": "body_part_2",
+    "b": "adapter_prongs"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Adapter body",
+     "es": "Unión: Cuerpo del adaptador"
+    }
+   }
+  },
+  {
+   "id": "body",
+   "type": "select",
+   "inputs": {
+    "if_true": "body_join",
+    "if_false": "body_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "form == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Adapter body",
+     "es": "Cuerpo del adaptador"
+    }
+   }
+  },
+  {
+   "id": "cord_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "jacket_diameter / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Output cord",
+     "es": "Contorno: Cable de salida"
+    }
+   }
+  },
+  {
+   "id": "cord_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cord_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cord_length + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Output cord",
+     "es": "Sin colocar: Cable de salida"
+    }
+   }
+  },
+  {
+   "id": "cord",
+   "type": "translate",
+   "inputs": {
+    "shape": "cord_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "body_width / 2 - 0.2"
+    },
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cord",
+     "es": "Cordón"
+    }
+   }
+  },
+  {
+   "id": "strain_relief_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "jacket_diameter * 2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: relief",
+     "es": "Contorno: alivio"
+    }
+   }
+  },
+  {
+   "id": "strain_relief_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(jacket_diameter + 0.2) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: relief 2",
+     "es": "Contorno: alivio 2"
+    }
+   }
+  },
+  {
+   "id": "strain_relief_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "strain_relief_outline",
+    "upper": "strain_relief_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "boot_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: relief 3",
+     "es": "Contorno: alivio 3"
+    }
+   }
+  },
+  {
+   "id": "strain_relief_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "strain_relief_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "strain_relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "strain_relief_blank"
+   },
+   "params": {
+    "x": -0.2
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "cord_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "strain_relief"
+   },
+   "params": {
+    "x": {
+     "expr": "body_width / 2"
+    },
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Output cord",
+     "es": "Parte de: Cable de salida"
+    }
+   }
+  },
+  {
+   "id": "cord_2",
+   "type": "union",
+   "inputs": {
+    "a": "cord",
+    "b": "cord_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cord 2",
+     "es": "Cordón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_blank",
+   "type": "box",
+   "params": {
+    "w": 12,
+    "d": 8,
+    "h": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug",
+     "es": "Sin colocar: tapón"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank"
+   },
+   "params": {
+    "z": -10
+   },
+   "meta": {
+    "label": {
+     "en": "Plug",
+     "es": "Tapón"
+    }
+   }
+  },
+  {
+   "id": "shape_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "output_connector == 0 ? usb_c_body_width : dc5521_body_width"
+    },
+    "d": {
+     "expr": "output_connector == 0 ? usb_c_body_height : dc5521_body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "shape_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shape_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-bl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "shell_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "step"
+    },
+    "width": {
+     "expr": "step_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shell",
+     "es": "Contorno: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shell_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell",
+     "es": "Parte de: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shell 2",
+     "es": "Contorno: cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "shell_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shell_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 2",
+     "es": "Parte de: cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "shell_join",
+   "type": "union",
+   "inputs": {
+    "a": "shell_part",
+    "b": "shell_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: shell",
+     "es": "Unión: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_join",
+    "if_false": "shell_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step <= step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 3",
+     "es": "Parte de: cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "shell_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_part_3",
+    "if_false": "shell_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step > step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shell",
+     "es": "Sin colocar: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "translate",
+   "inputs": {
+    "shape": "shell_blank"
+   },
+   "params": {
+    "z": -0.2
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "shape_3",
+   "type": "union",
+   "inputs": {
+    "a": "shape_part",
+    "b": "shell"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "pin_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(output_connector == 0 ? usb_c_pin_diameter : dc5521_pin_diameter) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin",
+     "es": "Contorno: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(output_connector == 0 ? usb_c_pin_length : dc5521_pin_length) + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "shape_4",
+   "type": "union",
+   "inputs": {
+    "a": "shape_3",
+    "b": "pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "shape_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_4",
+    "if_false": "shape_3"
+   },
+   "params": {
+    "when": {
+     "expr": "(output_connector == 0 ? usb_c_pin_length : dc5521_pin_length) > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(output_connector == 0 ? usb_c_bore : dc5521_bore) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + 1.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -0.2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "shape_5",
+   "type": "cut",
+   "inputs": {
+    "a": "shape_part_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "connector_plug",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_5",
+    "if_false": "shape_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "(output_connector == 0 ? usb_c_bore : dc5521_bore) > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Connector plug",
+     "es": "Tapón de conector"
+    }
+   }
+  },
+  {
+   "id": "shell_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shell 3",
+     "es": "Contorno: cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "shell_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shell_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shell 2",
+     "es": "Sin colocar: cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "shell_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shell_blank_2"
+   },
+   "params": {
+    "z": -0.2
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 2",
+     "es": "Cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "shape_6",
+   "type": "union",
+   "inputs": {
+    "a": "shape_part",
+    "b": "shell_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "shape_7",
+   "type": "cut",
+   "inputs": {
+    "a": "shape_6",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "plug_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "connector_plug",
+    "if_false": "shape_7"
+   },
+   "params": {
+    "when": {
+     "expr": "output_connector == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plug",
+     "es": "Parte de: tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_blank_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug",
+    "if_false": "plug_part"
+   },
+   "params": {
+    "when": {
+     "expr": "output_connector == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug 2",
+     "es": "Sin colocar: tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plug_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug 3",
+     "es": "Sin colocar: tapón 3"
+    }
+   }
+  },
+  {
+   "id": "plug_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "body_width / 2 + cord_length + bl - 0.2"
+    },
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 2",
+     "es": "Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "cord_3",
+   "type": "union",
+   "inputs": {
+    "a": "cord_2",
+    "b": "plug_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Output cord",
+     "es": "Cable de salida"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "body": "body",
+  "cord": "cord_3",
+  "envelope": "envelope"
+ }
+}

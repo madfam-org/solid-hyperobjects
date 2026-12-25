@@ -1,0 +1,1957 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Parametric Storage Box"
+ },
+ "parameters": {
+  "inner_w": {
+   "default": 80
+  },
+  "inner_d": {
+   "default": 60
+  },
+  "inner_h": {
+   "default": 40
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "floor": {
+   "default": 2.0
+  },
+  "corner_r": {
+   "default": 4.0
+  },
+  "fillet_top": {
+   "default": true
+  },
+  "div_x": {
+   "default": 0
+  },
+  "div_y": {
+   "default": 0
+  },
+  "div_thick": {
+   "default": 1.6
+  },
+  "lid_enabled": {
+   "default": true
+  },
+  "lid_height": {
+   "default": 8.0
+  },
+  "lid_clear": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_w",
+   "expr": "inner_w + 2 * wall"
+  },
+  {
+   "id": "outer_d",
+   "expr": "inner_d + 2 * wall"
+  },
+  {
+   "id": "outer_h",
+   "expr": "inner_h + floor"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(0, min(corner_r, min(outer_w, outer_d) / 2 - 0.01))"
+  },
+  {
+   "id": "inner_r",
+   "expr": "max(0, corner_r_2 - wall)"
+  },
+  {
+   "id": "step",
+   "expr": "inner_w / (div_x + 1)"
+  },
+  {
+   "id": "x",
+   "expr": "-inner_w / 2 + step"
+  },
+  {
+   "id": "x_2",
+   "expr": "-inner_w / 2 + 2 * step"
+  },
+  {
+   "id": "x_3",
+   "expr": "-inner_w / 2 + 3 * step"
+  },
+  {
+   "id": "x_4",
+   "expr": "-inner_w / 2 + 4 * step"
+  },
+  {
+   "id": "x_5",
+   "expr": "-inner_w / 2 + 5 * step"
+  },
+  {
+   "id": "x_6",
+   "expr": "-inner_w / 2 + 6 * step"
+  },
+  {
+   "id": "x_7",
+   "expr": "-inner_w / 2 + 7 * step"
+  },
+  {
+   "id": "x_8",
+   "expr": "-inner_w / 2 + 8 * step"
+  },
+  {
+   "id": "step_2",
+   "expr": "inner_d / (div_y + 1)"
+  },
+  {
+   "id": "y",
+   "expr": "-inner_d / 2 + step_2"
+  },
+  {
+   "id": "y_2",
+   "expr": "-inner_d / 2 + 2 * step_2"
+  },
+  {
+   "id": "y_3",
+   "expr": "-inner_d / 2 + 3 * step_2"
+  },
+  {
+   "id": "y_4",
+   "expr": "-inner_d / 2 + 4 * step_2"
+  },
+  {
+   "id": "y_5",
+   "expr": "-inner_d / 2 + 5 * step_2"
+  },
+  {
+   "id": "y_6",
+   "expr": "-inner_d / 2 + 6 * step_2"
+  },
+  {
+   "id": "y_7",
+   "expr": "-inner_d / 2 + 7 * step_2"
+  },
+  {
+   "id": "y_8",
+   "expr": "-inner_d / 2 + 8 * step_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "div_x > 0 || div_y > 0"
+  },
+  {
+   "id": "rim",
+   "expr": "min(wall * 0.4, 0.8)"
+  },
+  {
+   "id": "skirt_w",
+   "expr": "inner_w - 2 * lid_clear"
+  },
+  {
+   "id": "skirt_d",
+   "expr": "inner_d - 2 * lid_clear"
+  },
+  {
+   "id": "skirt_r",
+   "expr": "max(0, corner_r_2 - wall - lid_clear)"
+  },
+  {
+   "id": "skirt_wall",
+   "expr": "max(1.2, wall - 0.4)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "rounded_block",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_2",
+    "if_false": "wp"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r_2 > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded block",
+     "es": "Bloque redondeado"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor + (inner_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "inner_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "build_box_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_2",
+    "if_false": "cavity"
+   },
+   "params": {
+    "when": {
+     "expr": "inner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box",
+     "es": "Parte de: caja"
+    }
+   }
+  },
+  {
+   "id": "build_box_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_block",
+    "b": "build_box_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: box",
+     "es": "Corte: caja"
+    }
+   }
+  },
+  {
+   "id": "dividers_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "div_thick"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "dividers_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dividers_join",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part",
+    "b": "dividers_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join",
+    "if_false": "dividers_part"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 3",
+     "es": "Parte de: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 4",
+     "es": "Parte de: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_3",
+    "b": "dividers_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 2",
+     "es": "Unión: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_2",
+    "if_false": "dividers_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 5",
+     "es": "Parte de: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 6",
+     "es": "Parte de: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_5",
+    "b": "dividers_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 3",
+     "es": "Unión: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_3",
+    "if_false": "dividers_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 7",
+     "es": "Parte de: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 8",
+     "es": "Parte de: cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_7",
+    "b": "dividers_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 4",
+     "es": "Unión: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_4",
+    "if_false": "dividers_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 9",
+     "es": "Parte de: cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 10",
+     "es": "Parte de: cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_9",
+    "b": "dividers_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 5",
+     "es": "Unión: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_5",
+    "if_false": "dividers_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 11",
+     "es": "Parte de: cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_7"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 12",
+     "es": "Parte de: cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_11",
+    "b": "dividers_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 6",
+     "es": "Unión: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_6",
+    "if_false": "dividers_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 13",
+     "es": "Parte de: cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_8"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 14",
+     "es": "Parte de: cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_13",
+    "b": "dividers_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 7",
+     "es": "Unión: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "dividers",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_7",
+    "if_false": "dividers_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x + 1 - 1 > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dividers_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "div_thick"
+    },
+    "h": {
+     "expr": "inner_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 15",
+     "es": "Parte de: cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "dividers",
+    "b": "dividers_part_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 8",
+     "es": "Unión: cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_2"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 16",
+     "es": "Parte de: cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_join_8",
+    "b": "dividers_part_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 9",
+     "es": "Unión: cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_9",
+    "if_false": "dividers_join_8"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 17",
+     "es": "Parte de: cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_3"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 18",
+     "es": "Parte de: cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_17",
+    "b": "dividers_part_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 10",
+     "es": "Unión: cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_10",
+    "if_false": "dividers_part_17"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 19",
+     "es": "Parte de: cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_4"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 20",
+     "es": "Parte de: cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_11",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_19",
+    "b": "dividers_part_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 11",
+     "es": "Unión: cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_21",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_11",
+    "if_false": "dividers_part_19"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 21",
+     "es": "Parte de: cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_5"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 22",
+     "es": "Parte de: cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_12",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_21",
+    "b": "dividers_part_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 12",
+     "es": "Unión: cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_23",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_12",
+    "if_false": "dividers_part_21"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 23",
+     "es": "Parte de: cuerpo 23"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_6"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 24",
+     "es": "Parte de: cuerpo 24"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_13",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_23",
+    "b": "dividers_part_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 13",
+     "es": "Unión: cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_25",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_13",
+    "if_false": "dividers_part_23"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 25",
+     "es": "Parte de: cuerpo 25"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_26",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_7"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 26",
+     "es": "Parte de: cuerpo 26"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_14",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_25",
+    "b": "dividers_part_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 14",
+     "es": "Unión: cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_27",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_14",
+    "if_false": "dividers_part_25"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 27",
+     "es": "Parte de: cuerpo 27"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_28",
+   "type": "translate",
+   "inputs": {
+    "shape": "dividers_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_8"
+    },
+    "z": {
+     "expr": "floor + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 28",
+     "es": "Parte de: cuerpo 28"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_15",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_27",
+    "b": "dividers_part_28"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 15",
+     "es": "Unión: cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "dividers_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_15",
+    "if_false": "dividers_part_27"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "build_box_join",
+   "type": "union",
+   "inputs": {
+    "a": "build_box_cut",
+    "b": "dividers_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: box",
+     "es": "Unión: caja"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_join",
+    "if_false": "build_box_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 2",
+     "es": "Parte de: caja 2"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_box_part_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "rim"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 3",
+     "es": "Parte de: caja 3"
+    }
+   }
+  },
+  {
+   "id": "build_box",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_part_3",
+    "if_false": "build_box_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "fillet_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "build_box_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "build_box_cut",
+    "b": "dividers"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: box 2",
+     "es": "Unión: caja 2"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_join_2",
+    "if_false": "build_box_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 4",
+     "es": "Parte de: caja 4"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_box_part_4"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "rim"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 5",
+     "es": "Parte de: caja 5"
+    }
+   }
+  },
+  {
+   "id": "build_box_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_part_5",
+    "if_false": "build_box_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "fillet_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box",
+    "if_false": "build_box_2"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Box",
+     "es": "Parte de: Caja"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_16",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_15",
+    "b": "dividers_part_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 16",
+     "es": "Unión: cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_29",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_16",
+    "if_false": "dividers_part_15"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 29",
+     "es": "Parte de: cuerpo 29"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_17",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_29",
+    "b": "dividers_part_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 17",
+     "es": "Unión: cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_30",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_17",
+    "if_false": "dividers_part_29"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 30",
+     "es": "Parte de: cuerpo 30"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_18",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_30",
+    "b": "dividers_part_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 18",
+     "es": "Unión: cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_31",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_18",
+    "if_false": "dividers_part_30"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 31",
+     "es": "Parte de: cuerpo 31"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_19",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_31",
+    "b": "dividers_part_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 19",
+     "es": "Unión: cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_32",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_19",
+    "if_false": "dividers_part_31"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 32",
+     "es": "Parte de: cuerpo 32"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_20",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_32",
+    "b": "dividers_part_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 20",
+     "es": "Unión: cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_33",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_20",
+    "if_false": "dividers_part_32"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 33",
+     "es": "Parte de: cuerpo 33"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_21",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_33",
+    "b": "dividers_part_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 21",
+     "es": "Unión: cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "dividers_part_34",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_21",
+    "if_false": "dividers_part_33"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 34",
+     "es": "Parte de: cuerpo 34"
+    }
+   }
+  },
+  {
+   "id": "dividers_join_22",
+   "type": "union",
+   "inputs": {
+    "a": "dividers_part_34",
+    "b": "dividers_part_28"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 22",
+     "es": "Unión: cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "dividers_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "dividers_join_22",
+    "if_false": "dividers_part_34"
+   },
+   "params": {
+    "when": {
+     "expr": "div_y + 1 - 1 > 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "build_box_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "build_box_cut",
+    "b": "dividers_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: box 3",
+     "es": "Unión: caja 3"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_join_3",
+    "if_false": "build_box_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 6",
+     "es": "Parte de: caja 6"
+    }
+   }
+  },
+  {
+   "id": "build_box_part_7",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_box_part_6"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "rim"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 7",
+     "es": "Parte de: caja 7"
+    }
+   }
+  },
+  {
+   "id": "build_box_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_box_part_7",
+    "if_false": "build_box_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "fillet_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "select",
+   "inputs": {
+    "if_true": "box_part",
+    "if_false": "build_box_3"
+   },
+   "params": {
+    "when": {
+     "expr": "div_x > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_block_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_4",
+    "if_false": "wp_3"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r_2 > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded block 2",
+     "es": "Bloque redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "skirt_w"
+    },
+    "d": {
+     "expr": "skirt_d"
+    },
+    "h": {
+     "expr": "lid_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer skirt",
+     "es": "Sin colocar: faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer skirt",
+     "es": "Faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "skirt_outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "skirt_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer skirt 2",
+     "es": "Faldón exterior 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "skirt_outer_2",
+    "if_false": "skirt_outer"
+   },
+   "params": {
+    "when": {
+     "expr": "skirt_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: skirt",
+     "es": "Parte de: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "skirt_w - 2 * skirt_wall"
+    },
+    "d": {
+     "expr": "skirt_d - 2 * skirt_wall"
+    },
+    "h": {
+     "expr": "lid_height + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner skirt",
+     "es": "Sin colocar: faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(lid_height + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inner skirt",
+     "es": "Faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "cut",
+   "inputs": {
+    "a": "skirt_part",
+    "b": "skirt_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt"
+   },
+   "params": {
+    "z": {
+     "expr": "-lid_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt 2",
+     "es": "Faldón 2"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "union",
+   "inputs": {
+    "a": "rounded_block_2",
+    "b": "skirt_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "build_box_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_box_cut"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "rim"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "lid_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "lid",
+    "if_false": "build_box_4"
+   },
+   "params": {
+    "when": {
+     "expr": "lid_enabled"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lid 2",
+     "es": "Tapa 2"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "box": "box",
+  "lid": "lid_2"
+ }
+}

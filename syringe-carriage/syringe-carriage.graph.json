@@ -1,0 +1,999 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Syringe Pump Carriage"
+ },
+ "parameters": {
+  "syringe": {
+   "default": "10mL",
+   "map": {
+    "1mL": 0,
+    "3mL": 1,
+    "5mL": 2,
+    "10mL": 3,
+    "20mL": 4
+   }
+  },
+  "leadscrew": {
+   "default": "T8",
+   "map": {
+    "T8": 0,
+    "M8": 1
+   }
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "block_w": {
+   "default": 40.0
+  },
+  "mount_bolt": {
+   "default": 4.4
+  }
+ },
+ "derived": [
+  {
+   "id": "barrel_d",
+   "expr": "syringe == 0 ? 6.6 : (syringe == 1 ? 9.7 : (syringe == 2 ? 12.5 : (syringe == 3 ? 15.9 : 20.1)))"
+  },
+  {
+   "id": "bd",
+   "expr": "barrel_d + 2 * clearance"
+  },
+  {
+   "id": "w",
+   "expr": "max(block_w, bd + 16)"
+  },
+  {
+   "id": "depth",
+   "expr": "bd + 12"
+  },
+  {
+   "id": "h",
+   "expr": "bd * 0.65 + 8"
+  },
+  {
+   "id": "step",
+   "expr": "w - bd"
+  },
+  {
+   "id": "step_2",
+   "expr": "6 - step"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step - 6"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 / 2"
+  },
+  {
+   "id": "w_2",
+   "expr": "max(block_w, barrel_d + 20)"
+  },
+  {
+   "id": "pitch",
+   "expr": "leadscrew == 0 ? 2 : 1.25"
+  },
+  {
+   "id": "thread_h",
+   "expr": "pitch * 3.5"
+  },
+  {
+   "id": "depth_2",
+   "expr": "thread_h + 10"
+  },
+  {
+   "id": "h_2",
+   "expr": "max(barrel_d + 14, 24)"
+  },
+  {
+   "id": "step_6",
+   "expr": "h_2 / 2"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(8 + 2 * clearance) / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.45"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "0.55 * pitch"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - thr_depth)"
+  },
+  {
+   "id": "slot_w",
+   "expr": "3 + 2 * clearance"
+  },
+  {
+   "id": "step_7",
+   "expr": "h_2 - h_2 * 0.45"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + step_6"
+  },
+  {
+   "id": "h_3",
+   "expr": "bd + 14"
+  },
+  {
+   "id": "step_9",
+   "expr": "h_3 / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 + step_9"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bd / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - -depth / 2"
+    },
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt / 2"
+    },
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt / 2"
+    },
+    "x": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part",
+    "b": "holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "barrel_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel Clamp",
+     "es": "Abrazadera de Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_2"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fillet",
+     "es": "Sin colocar: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "fillet_safe_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet",
+     "es": "Parte de: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "nut_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nut bore",
+     "es": "Contorno: hueco de tuerca"
+    }
+   }
+  },
+  {
+   "id": "nut_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "nut_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nut bore",
+     "es": "Sin colocar: hueco de tuerca"
+    }
+   }
+  },
+  {
+   "id": "nut_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "nut_bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - -depth_2 / 2"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nut bore",
+     "es": "Hueco de tuerca"
+    }
+   }
+  },
+  {
+   "id": "plunger_pusher_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "nut_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Plunger Pusher",
+     "es": "Corte: Empujador de Émbolo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "-pitch * 0.32"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "-pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "pitch * 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "pitch * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "thr",
+   "type": "rotate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Thread",
+     "es": "Rosca"
+    }
+   }
+  },
+  {
+   "id": "thr_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "thr"
+   },
+   "params": {
+    "y": {
+     "expr": "-depth_2 / 2 + (depth_2 - thread_h) / 2"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thread 2",
+     "es": "Rosca 2"
+    }
+   }
+  },
+  {
+   "id": "plunger_pusher_join",
+   "type": "union",
+   "inputs": {
+    "a": "plunger_pusher_cut",
+    "b": "thr_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Plunger Pusher",
+     "es": "Unión: Empujador de Émbolo"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "barrel_d + 6"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "depth_2 / 2"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "plunger_pusher",
+   "type": "cut",
+   "inputs": {
+    "a": "plunger_pusher_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger Pusher",
+     "es": "Empujador de Émbolo"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": 14,
+    "h": {
+     "expr": "h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bd / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 8,
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "flange_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bd + 8"
+    },
+    "d": 7,
+    "h": {
+     "expr": "h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange slot",
+     "es": "Sin colocar: ranura de brida"
+    }
+   }
+  },
+  {
+   "id": "flange_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange slot",
+     "es": "Ranura de brida"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "cut",
+   "inputs": {
+    "a": "block_4",
+    "b": "flange_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt / 2"
+    },
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "h_3 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt / 2"
+    },
+    "x": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "h_3 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 4",
+     "es": "Parte de: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part_3",
+    "b": "holes_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "barrel_block",
+   "type": "cut",
+   "inputs": {
+    "a": "block_5",
+    "b": "holes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel Retainer Block",
+     "es": "Bloque Retenedor"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "barrel_clamp": "barrel_clamp",
+  "plunger_pusher": "plunger_pusher",
+  "barrel_block": "barrel_block"
+ }
+}

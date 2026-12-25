@@ -1,0 +1,1360 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "MOLLE Utility Pouch & Clip"
+ },
+ "parameters": {
+  "row_h": {
+   "default": 25.4
+  },
+  "row_pitch": {
+   "default": 25.4
+  },
+  "strap_t": {
+   "default": 2.6
+  },
+  "weave_rows": {
+   "default": 2
+  },
+  "pouch_w": {
+   "default": 80.0
+  },
+  "pouch_d": {
+   "default": 35.0
+  },
+  "pouch_h": {
+   "default": 60.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "belt_w": {
+   "default": 38.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pouch_w_2",
+   "expr": "max(30, min(pouch_w, 160))"
+  },
+  {
+   "id": "pouch_d_2",
+   "expr": "max(18, min(pouch_d, 90))"
+  },
+  {
+   "id": "pouch_h_2",
+   "expr": "max(25, min(pouch_h, 140))"
+  },
+  {
+   "id": "step",
+   "expr": "pouch_h_2 / 2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "step_2",
+   "expr": "pouch_w_2 - 6"
+  },
+  {
+   "id": "row_pitch_2",
+   "expr": "max(18, min(row_pitch, 40))"
+  },
+  {
+   "id": "weave_rows_2",
+   "expr": "round(weave_rows)"
+  },
+  {
+   "id": "weave_rows_3",
+   "expr": "max(1, min(weave_rows_2, 5))"
+  },
+  {
+   "id": "field_h",
+   "expr": "min(pouch_h_2 - 8, (weave_rows_3 + 0.6) * row_pitch_2)"
+  },
+  {
+   "id": "row_h_2",
+   "expr": "max(18, min(row_h, 32))"
+  },
+  {
+   "id": "bar_h",
+   "expr": "row_h_2 * 0.62"
+  },
+  {
+   "id": "strap_t_2",
+   "expr": "max(1.6, min(strap_t, 4))"
+  },
+  {
+   "id": "n",
+   "expr": "max(1, weave_rows_3)"
+  },
+  {
+   "id": "total",
+   "expr": "(n - 1) * row_pitch_2"
+  },
+  {
+   "id": "y0",
+   "expr": "-total / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "strap_t_2 / 2"
+  },
+  {
+   "id": "gap_behind",
+   "expr": "strap_t_2 + 1"
+  },
+  {
+   "id": "spine_w",
+   "expr": "row_h_2 * 0.7"
+  },
+  {
+   "id": "spine_len",
+   "expr": "2 * row_pitch_2 + row_h_2 + 14"
+  },
+  {
+   "id": "overall",
+   "expr": "max(4.001, spine_w * 0.6)"
+  },
+  {
+   "id": "overall_2",
+   "expr": "max(3.001, spine_w * 0.5)"
+  },
+  {
+   "id": "belt_w_2",
+   "expr": "max(20, min(belt_w, 55))"
+  },
+  {
+   "id": "panel_w",
+   "expr": "max(belt_w_2 + 16, row_h_2 + 10)"
+  },
+  {
+   "id": "panel_h",
+   "expr": "max((weave_rows_3 + 0.8) * row_pitch_2, belt_w_2 + 20)"
+  },
+  {
+   "id": "base_t",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "panel_h / 2"
+  },
+  {
+   "id": "gap",
+   "expr": "strap_t_2 + 3"
+  },
+  {
+   "id": "bridge_z0",
+   "expr": "step_4 - belt_w_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pouch_w_2"
+    },
+    "d": {
+     "expr": "pouch_d_2"
+    },
+    "h": {
+     "expr": "pouch_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "pouch_d_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "fillet_z",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(6, pouch_w_2 * 0.05)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pouch_w_2 - 2 * wall_2"
+    },
+    "d": {
+     "expr": "pouch_d_2 - 2 * wall_2"
+    },
+    "h": {
+     "expr": "pouch_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "pouch_d_2 / 2"
+    },
+    "z": {
+     "expr": "wall_2 + step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "pouch_body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_z",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Utility Pouch Body",
+     "es": "Corte: Cuerpo de Bolsa Utilitaria"
+    }
+   }
+  },
+  {
+   "id": "back_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "field_h"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back",
+     "es": "Sin colocar: respaldo"
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back",
+     "es": "Respaldo"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "back"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, step_2 * 0.05)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2 - 8"
+    },
+    "d": {
+     "expr": "bar_h"
+    },
+    "h": {
+     "expr": "strap_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back",
+     "es": "Parte de: respaldo"
+    }
+   }
+  },
+  {
+   "id": "pals_back_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "pals_back_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "x": 0,
+    "y": {
+     "expr": "max(1 - (field_h / 2 - bar_h / 2), min(y0 + i * row_pitch_2, field_h / 2 - bar_h / 2 - 1))"
+    },
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back 2",
+     "es": "Sin colocar: respaldo 2"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + gap_behind + step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 2",
+     "es": "Parte de: respaldo 2"
+    }
+   }
+  },
+  {
+   "id": "pals_back_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_z_2",
+    "b": "pals_back_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: back",
+     "es": "Unión: respaldo"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_3",
+   "type": "box",
+   "params": {
+    "w": 7,
+    "d": {
+     "expr": "bar_h"
+    },
+    "h": {
+     "expr": "gap_behind + 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 3",
+     "es": "Parte de: respaldo 3"
+    }
+   }
+  },
+  {
+   "id": "pals_back_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "pals_back_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "x": 0,
+    "y": {
+     "expr": "max(1 - (field_h / 2 - bar_h / 2), min(y0 + i * row_pitch_2, field_h / 2 - bar_h / 2 - 1))"
+    },
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back 3",
+     "es": "Sin colocar: respaldo 3"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(8 - step_2) / 2 + 5"
+    },
+    "z": {
+     "expr": "wall_2 - 0.01 + (gap_behind + 0.02) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 4",
+     "es": "Parte de: respaldo 4"
+    }
+   }
+  },
+  {
+   "id": "pals_back_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pals_back_join",
+    "b": "pals_back_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: back 2",
+     "es": "Unión: respaldo 2"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_2 - 8) / 2 - 5"
+    },
+    "z": {
+     "expr": "wall_2 - 0.01 + (gap_behind + 0.02) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 5",
+     "es": "Parte de: respaldo 5"
+    }
+   }
+  },
+  {
+   "id": "pals_back",
+   "type": "union",
+   "inputs": {
+    "a": "pals_back_join_2",
+    "b": "pals_back_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Back 2",
+     "es": "Respaldo 2"
+    }
+   }
+  },
+  {
+   "id": "field",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pals_back"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "field_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "field"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "pouch_body",
+   "type": "union",
+   "inputs": {
+    "a": "pouch_body_cut",
+    "b": "field_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Utility Pouch Body",
+     "es": "Cuerpo de Bolsa Utilitaria"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_w"
+    },
+    "d": {
+     "expr": "spine_len"
+    },
+    "h": {
+     "expr": "gap_behind"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "gap_behind / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spine"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, spine_w * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_w"
+    },
+    "d": 10,
+    "h": {
+     "expr": "gap_behind + row_pitch_2 * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-spine_len / 2 + 5"
+    },
+    "z": {
+     "expr": "(gap_behind + row_pitch_2 * 0.55) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "pouch_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_z_3",
+    "b": "foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: PALS Attachment Clip",
+     "es": "Unión: Clip de Sujeción PALS"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_w"
+    },
+    "d": 11,
+    "h": {
+     "expr": "gap_behind"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-spine_len / 2 + 11"
+    },
+    "z": {
+     "expr": "row_pitch_2 * 0.55 + gap_behind / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "pouch_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pouch_clip_join",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: PALS Attachment Clip 2",
+     "es": "Unión: Clip de Sujeción PALS 2"
+    }
+   }
+  },
+  {
+   "id": "obround_z_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall"
+    },
+    "width": 4,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "obround_z_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "obround_z_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gap_behind + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "obround_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_z_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "spine_len / 2 - 12"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "pouch_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "pouch_clip_join_2",
+    "b": "obround_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: PALS Attachment Clip",
+     "es": "Corte: Clip de Sujeción PALS"
+    }
+   }
+  },
+  {
+   "id": "obround_z_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall_2"
+    },
+    "width": 3,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "obround_z_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "obround_z_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "gap_behind + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "obround_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_z_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "pouch_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "pouch_clip_cut",
+    "b": "obround_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "PALS Attachment Clip",
+     "es": "Clip de Sujeción PALS"
+    }
+   }
+  },
+  {
+   "id": "back_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "panel_w"
+    },
+    "d": {
+     "expr": "panel_h"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back 4",
+     "es": "Sin colocar: respaldo 4"
+    }
+   }
+  },
+  {
+   "id": "back_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back 3",
+     "es": "Respaldo 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "back_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, panel_w * 0.05)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "pals_back_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "panel_w - 8"
+    },
+    "d": {
+     "expr": "bar_h"
+    },
+    "h": {
+     "expr": "strap_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back 5",
+     "es": "Sin colocar: respaldo 5"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "base_t + gap_behind + step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 6",
+     "es": "Parte de: respaldo 6"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pals_back_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "row_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 7",
+     "es": "Parte de: respaldo 7"
+    }
+   }
+  },
+  {
+   "id": "pals_back_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_z_4",
+    "b": "pals_back_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: back 3",
+     "es": "Unión: respaldo 3"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_part_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(8 - panel_w) / 2 + 5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "base_t - 0.01 + (gap_behind + 0.02) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 8",
+     "es": "Parte de: respaldo 8"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_9",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pals_back_part_8"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "row_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 9",
+     "es": "Parte de: respaldo 9"
+    }
+   }
+  },
+  {
+   "id": "pals_back_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "pals_back_join_3",
+    "b": "pals_back_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: back 4",
+     "es": "Unión: respaldo 4"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "pals_back_part_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(panel_w - 8) / 2 - 5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "base_t - 0.01 + (gap_behind + 0.02) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 10",
+     "es": "Parte de: respaldo 10"
+    }
+   }
+  },
+  {
+   "id": "pals_back_part_11",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pals_back_part_10"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "row_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: back 11",
+     "es": "Parte de: respaldo 11"
+    }
+   }
+  },
+  {
+   "id": "pals_back_2",
+   "type": "union",
+   "inputs": {
+    "a": "pals_back_join_4",
+    "b": "pals_back_part_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Back 4",
+     "es": "Respaldo 4"
+    }
+   }
+  },
+  {
+   "id": "field_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pals_back_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "field_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "field_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "panel_w"
+    },
+    "d": {
+     "expr": "strap_t_2"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-gap - step_3"
+    },
+    "z": {
+     "expr": "bridge_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "belt_loop_join",
+   "type": "union",
+   "inputs": {
+    "a": "field_4",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Loop with PALS Field",
+     "es": "Unión: Presilla con Campo PALS"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-gap - step_3"
+    },
+    "z": {
+     "expr": "step_4 + belt_w_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "belt_loop_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "belt_loop_join",
+    "b": "bar_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Loop with PALS Field 2",
+     "es": "Unión: Presilla con Campo PALS 2"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strap_t_2"
+    },
+    "d": {
+     "expr": "gap + strap_t_2"
+    },
+    "h": {
+     "expr": "belt_w_2 + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-panel_w / 2 + step_3"
+    },
+    "y": {
+     "expr": "-gap / 2 - step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "belt_loop_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "belt_loop_join_2",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Loop with PALS Field 3",
+     "es": "Unión: Presilla con Campo PALS 3"
+    }
+   }
+  },
+  {
+   "id": "web_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "panel_w / 2 - step_3"
+    },
+    "y": {
+     "expr": "-gap / 2 - step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web 2",
+     "es": "Alma 2"
+    }
+   }
+  },
+  {
+   "id": "belt_loop",
+   "type": "union",
+   "inputs": {
+    "a": "belt_loop_join_3",
+    "b": "web_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Belt Loop with PALS Field",
+     "es": "Presilla con Campo PALS"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pouch_body": "pouch_body",
+  "pouch_clip": "pouch_clip",
+  "belt_loop": "belt_loop"
+ }
+}

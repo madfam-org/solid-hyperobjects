@@ -1,0 +1,1216 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Guy-Line Adapter Set"
+ },
+ "parameters": {
+  "cord_dia": {
+   "default": 3.0
+  },
+  "thick": {
+   "default": 5.0
+  },
+  "holes": {
+   "default": 3
+  },
+  "tarp_gap": {
+   "default": 2.0
+  },
+  "pole_dia": {
+   "default": 16
+  }
+ },
+ "derived": [
+  {
+   "id": "cord_dia_2",
+   "expr": "max(1.5, min(cord_dia, 8))"
+  },
+  {
+   "id": "rim",
+   "expr": "max(3, cord_dia_2 * 1.6)"
+  },
+  {
+   "id": "hole_r",
+   "expr": "cord_dia_2 / 2 + 0.3"
+  },
+  {
+   "id": "pitch",
+   "expr": "2 * rim + 2 * hole_r"
+  },
+  {
+   "id": "length",
+   "expr": "pitch + 2 * rim"
+  },
+  {
+   "id": "holes_2",
+   "expr": "max(2, min(holes, 4))"
+  },
+  {
+   "id": "step",
+   "expr": "holes_2 <= 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step ? pitch : length"
+  },
+  {
+   "id": "thick_2",
+   "expr": "max(3, min(thick, 10))"
+  },
+  {
+   "id": "step_3",
+   "expr": "-pitch"
+  },
+  {
+   "id": "step_4",
+   "expr": "pitch / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "holes_2 > 2"
+  },
+  {
+   "id": "jaw_len",
+   "expr": "max(16, cord_dia_2 * 5)"
+  },
+  {
+   "id": "tarp_gap_2",
+   "expr": "max(0.5, min(tarp_gap, 8))"
+  },
+  {
+   "id": "total_h",
+   "expr": "tarp_gap_2 + 2 * thick_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "jaw_len - thick_2"
+  },
+  {
+   "id": "lead",
+   "expr": "min(2, thick_2 * 0.5)"
+  },
+  {
+   "id": "step_7",
+   "expr": "-lead"
+  },
+  {
+   "id": "wide",
+   "expr": "pitch + 4"
+  },
+  {
+   "id": "wall",
+   "expr": "max(2.5, thick_2 * 0.6)"
+  },
+  {
+   "id": "pole_dia_2",
+   "expr": "max(8, min(pole_dia, 40))"
+  },
+  {
+   "id": "sock_r",
+   "expr": "pole_dia_2 / 2 + 0.4"
+  },
+  {
+   "id": "outer_r",
+   "expr": "sock_r + wall"
+  },
+  {
+   "id": "sock_depth",
+   "expr": "pole_dia_2 * 1.2"
+  },
+  {
+   "id": "cone_h",
+   "expr": "pole_dia_2 * 0.9"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rim * 0.9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_3",
+    "if_false": "plate_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_4",
+    "if_false": "plate_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 / 2"
+    },
+    "y": {
+     "expr": "step_3 / 3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part_2",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_5",
+    "if_false": "plate_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 3",
+     "es": "Parte de: placa 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "step_3 / 3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part_3",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "plate_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_6",
+    "if_false": "plate_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 4",
+     "es": "Parte de: placa 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "plate_7",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part_4",
+    "b": "cutter_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 7",
+     "es": "Placa 7"
+    }
+   }
+  },
+  {
+   "id": "plate_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_7",
+    "if_false": "plate_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 5",
+     "es": "Parte de: placa 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3 / 12"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 6",
+     "es": "Cortador 6"
+    }
+   }
+  },
+  {
+   "id": "plate_8",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part_5",
+    "b": "cutter_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 8",
+     "es": "Placa 8"
+    }
+   }
+  },
+  {
+   "id": "line_tensioner_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_8",
+    "if_false": "plate_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5 && holes_2 >= 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Line Tensioner",
+     "es": "Parte de: Tensor de Línea"
+    }
+   }
+  },
+  {
+   "id": "line_tensioner",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "line_tensioner_part"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "distance": {
+     "expr": "min(0.8, thick_2 * 0.2)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Line Tensioner",
+     "es": "Tensor de Línea"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "jaw_len"
+    },
+    "d": {
+     "expr": "pitch"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "jaw_len / 2"
+    },
+    "z": {
+     "expr": "total_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_6"
+    },
+    "d": {
+     "expr": "pitch + 2"
+    },
+    "h": {
+     "expr": "tarp_gap_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6 / 2 + thick_2"
+    },
+    "z": {
+     "expr": "tarp_gap_2 / 2 + thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "tarp_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tarp Clip",
+     "es": "Corte: Clip de Lona"
+    }
+   }
+  },
+  {
+   "id": "nub_blank",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "pitch"
+    },
+    "h": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nub",
+     "es": "Sin colocar: botón"
+    }
+   }
+  },
+  {
+   "id": "nub",
+   "type": "translate",
+   "inputs": {
+    "shape": "nub_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "1 + (step_6 - 3)"
+    },
+    "z": {
+     "expr": "0.6 + (thick_2 + tarp_gap_2 - 1.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nub",
+     "es": "Botón"
+    }
+   }
+  },
+  {
+   "id": "tarp_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "tarp_clip_cut",
+    "b": "nub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tarp Clip",
+     "es": "Unión: Clip de Lona"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "thick_2 * 0.5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 7",
+     "es": "Cortador 7"
+    }
+   }
+  },
+  {
+   "id": "tarp_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tarp_clip_join",
+    "b": "cutter_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tarp Clip 2",
+     "es": "Corte: Clip de Lona 2"
+    }
+   }
+  },
+  {
+   "id": "tri_low_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step_7"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "lead"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: low triangle",
+     "es": "Contorno: triángulo bajo"
+    }
+   }
+  },
+  {
+   "id": "tri_low_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tri_low_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wide"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: low triangle",
+     "es": "Sin colocar: triángulo bajo"
+    }
+   }
+  },
+  {
+   "id": "tri_low",
+   "type": "translate",
+   "inputs": {
+    "shape": "tri_low_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "jaw_len"
+    },
+    "y": {
+     "expr": "wide / 2"
+    },
+    "z": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Low triangle",
+     "es": "Triángulo bajo"
+    }
+   }
+  },
+  {
+   "id": "tarp_clip_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tarp_clip_cut_2",
+    "b": "tri_low"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tarp Clip 3",
+     "es": "Corte: Clip de Lona 3"
+    }
+   }
+  },
+  {
+   "id": "tri_high_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step_7"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step_7"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: high triangle",
+     "es": "Contorno: triángulo alto"
+    }
+   }
+  },
+  {
+   "id": "tri_high_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tri_high_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wide"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: high triangle",
+     "es": "Sin colocar: triángulo alto"
+    }
+   }
+  },
+  {
+   "id": "tri_high",
+   "type": "translate",
+   "inputs": {
+    "shape": "tri_high_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "jaw_len"
+    },
+    "y": {
+     "expr": "wide / 2"
+    },
+    "z": {
+     "expr": "thick_2 + tarp_gap_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "High triangle",
+     "es": "Triángulo alto"
+    }
+   }
+  },
+  {
+   "id": "tarp_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "tarp_clip_cut_3",
+    "b": "tri_high"
+   },
+   "meta": {
+    "label": {
+     "en": "Tarp Clip",
+     "es": "Clip de Lona"
+    }
+   }
+  },
+  {
+   "id": "cup_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cup",
+     "es": "Contorno: copa"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cup_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "sock_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cup",
+     "es": "Copa"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "sock_depth - wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cup_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cup",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 2",
+     "es": "Copa 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, outer_r * 0.25)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cone_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "sock_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "pole_tip_join",
+   "type": "union",
+   "inputs": {
+    "a": "cup_2",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pole Tip",
+     "es": "Unión: Punta de Poste"
+    }
+   }
+  },
+  {
+   "id": "notch_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: notch",
+     "es": "Contorno: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "notch_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_r * 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch 2",
+     "es": "Sin colocar: muesca 2"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "outer_r * 1.5"
+    },
+    "z": {
+     "expr": "sock_depth + cone_h * 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "pole_tip",
+   "type": "cut",
+   "inputs": {
+    "a": "pole_tip_join",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Pole Tip",
+     "es": "Punta de Poste"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "line_tensioner": "line_tensioner",
+  "tarp_clip": "tarp_clip",
+  "pole_tip": "pole_tip"
+ }
+}

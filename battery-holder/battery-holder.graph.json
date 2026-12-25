@@ -1,0 +1,977 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Battery Cell Holder"
+ },
+ "parameters": {
+  "cell": {
+   "default": "18650",
+   "map": {
+    "18650": 0,
+    "21700": 1,
+    "AA": 2,
+    "AAA": 3
+   }
+  },
+  "count": {
+   "default": 4
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "bore_depth": {
+   "default": 0.55
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "floor": {
+   "default": 1.6
+  },
+  "contact_w": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1.5))"
+  },
+  {
+   "id": "cell_d",
+   "expr": "cell == 0 ? 18.4 : (cell == 1 ? 21.2 : (cell == 2 ? 14.5 : 10.5))"
+  },
+  {
+   "id": "bore_d",
+   "expr": "cell_d + 2 * clearance_2"
+  },
+  {
+   "id": "pitch",
+   "expr": "bore_d + wall_2"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(1, min(count, 12))"
+  },
+  {
+   "id": "w",
+   "expr": "count_2 * pitch + wall_2"
+  },
+  {
+   "id": "cell_len",
+   "expr": "cell == 0 ? 65 : (cell == 1 ? 70 : (cell == 2 ? 50.5 : 44.5))"
+  },
+  {
+   "id": "d",
+   "expr": "cell_len + 2 * wall_2"
+  },
+  {
+   "id": "bore_depth_2",
+   "expr": "max(0.3, min(bore_depth, 0.95))"
+  },
+  {
+   "id": "cradle_h",
+   "expr": "cell_len * bore_depth_2"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1, min(floor, 6))"
+  },
+  {
+   "id": "block_h",
+   "expr": "floor_2 + cradle_h"
+  },
+  {
+   "id": "step",
+   "expr": "bore_d / 2"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - count_2) * pitch / 2"
+  },
+  {
+   "id": "z_axis",
+   "expr": "floor_2 + step"
+  },
+  {
+   "id": "step_2",
+   "expr": "cell_len / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + 1"
+  },
+  {
+   "id": "contact_w_2",
+   "expr": "max(3, min(contact_w, cell_d))"
+  },
+  {
+   "id": "d_2",
+   "expr": "cell_d + 2 * wall_2"
+  },
+  {
+   "id": "ring_h",
+   "expr": "max(4, cell_d * 0.35)"
+  },
+  {
+   "id": "d_3",
+   "expr": "2 * d"
+  },
+  {
+   "id": "row_dy",
+   "expr": "d / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "-row_dy"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + step_3"
+  },
+  {
+   "id": "step_6",
+   "expr": "-step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_4 - step_2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_4 + step_2"
+  },
+  {
+   "id": "step_9",
+   "expr": "row_dy + step_3"
+  },
+  {
+   "id": "step_10",
+   "expr": "-step_9"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cut_cell_troughs_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut cell trough",
+     "es": "Sin colocar: canaleta de celda de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_cell_troughs_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut cell trough",
+     "es": "Parte de: canaleta de celda de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cut_cell_troughs_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut cell trough 2",
+     "es": "Parte de: canaleta de celda de corte 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "z_axis"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutters_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cell_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutters",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_cell_troughs_part_2",
+    "b": "cutters"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut cell trough",
+     "es": "Canaleta de celda de corte"
+    }
+   }
+  },
+  {
+   "id": "cutters_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "contact_w_2"
+    },
+    "d": {
+     "expr": "wall_2 + 4"
+    },
+    "h": {
+     "expr": "contact_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "-(step_2 + wall_2 / 2)"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_cell_troughs",
+    "b": "cutters_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Cell Holder",
+     "es": "Corte: Portaceldas"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_2 + wall_2 / 2"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutters_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "holder",
+   "type": "cut",
+   "inputs": {
+    "a": "holder_cut",
+    "b": "cutters_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cell Holder",
+     "es": "Portaceldas"
+    }
+   }
+  },
+  {
+   "id": "spacer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d_2"
+    },
+    "h": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Spacer Grid",
+     "es": "Sin colocar: Rejilla"
+    }
+   }
+  },
+  {
+   "id": "spacer_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "spacer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Spacer Grid",
+     "es": "Parte de: Rejilla"
+    }
+   }
+  },
+  {
+   "id": "spacer_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spacer_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Spacer Grid 2",
+     "es": "Parte de: Rejilla 2"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "spacer",
+   "type": "cut",
+   "inputs": {
+    "a": "spacer_part_2",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Spacer Grid",
+     "es": "Rejilla"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_row_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d_3"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cell trough row",
+     "es": "Sin colocar: fila de canaleta de celda"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_row_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_cell_troughs_row_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cell trough row",
+     "es": "Parte de: fila de canaleta de celda"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_row_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cut_cell_troughs_row_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cell trough row 2",
+     "es": "Parte de: fila de canaleta de celda 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_row",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_cell_troughs_row_part_2",
+    "b": "cutters_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cell trough row",
+     "es": "Fila de canaleta de celda"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 4",
+     "es": "Parte de: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutters_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cut_contacts_row_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_cell_troughs_row",
+    "b": "cutters_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut row",
+     "es": "Corte: fila de corte"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 5",
+     "es": "Parte de: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutters_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 6",
+     "es": "Cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cut_contacts_row",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_contacts_row_cut",
+    "b": "cutters_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut row",
+     "es": "Fila de corte"
+    }
+   }
+  },
+  {
+   "id": "cutters_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 7",
+     "es": "Cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cut_cell_troughs_row_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_contacts_row",
+    "b": "cutters_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cell trough row 2",
+     "es": "Fila de canaleta de celda 2"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "row_dy - step_2"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 6",
+     "es": "Parte de: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutters_8",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 8",
+     "es": "Cortador 8"
+    }
+   }
+  },
+  {
+   "id": "series_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_cell_troughs_row_2",
+    "b": "cutters_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Series Holder",
+     "es": "Corte: Soporte Serie"
+    }
+   }
+  },
+  {
+   "id": "cutters_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutters_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "row_dy + step_2"
+    },
+    "z": {
+     "expr": "z_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 7",
+     "es": "Parte de: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cutters_9",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutters_part_7"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 9",
+     "es": "Cortador 9"
+    }
+   }
+  },
+  {
+   "id": "series_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "series_holder_cut",
+    "b": "cutters_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Series Holder",
+     "es": "Soporte Serie"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "holder": "holder",
+  "spacer": "spacer",
+  "series_holder": "series_holder"
+ }
+}

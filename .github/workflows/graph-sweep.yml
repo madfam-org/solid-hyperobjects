@@ -1,0 +1,87 @@
+name: Graph sweep
+
+# Proves that a node graph is the same object as its script: every changed graph is built
+# beside its script at the defaults, the presets, both ends of every slider, every option
+# and random mixes, and the two solids are compared (`graph-sweep`, hyperobjects-spec).
+#
+# A pull request sweeps the cartridges it touches. A branch named sweep/… sweeps what it
+# changes against main without a pull request, which is how a batch of drafted graphs is
+# tried before anyone reviews it.
+on:
+  pull_request:
+    paths: ["*/*.graph.json", "*/project.json", "*/*.py", ".github/workflows/graph-sweep.yml"]
+  push:
+    branches: ["sweep/**"]
+
+concurrency:
+  group: graph-sweep-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The keystone whose engine builds the graphs and whose sweep compares them.
+  GRAPH_SPEC_PIN: 0b6d76d2cb102f575e7d6052a3edf510232a515a
+
+jobs:
+  scope:
+    name: graphs to prove
+    runs-on: ${{ vars.ARC_BOOTSTRAP_COMPLETE == 'true' && 'madfam-runners-blue' || 'ubuntu-24.04' }}
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.cut.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: cut
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+        run: echo "groups=$(python3 .github/scripts/graph_sweep_scope.py "$BASE" --groups 24)" >> "$GITHUB_OUTPUT"
+
+  sweep:
+    name: sweep
+    needs: scope
+    if: needs.scope.outputs.groups != '[]'
+    runs-on: ${{ vars.ARC_BOOTSTRAP_COMPLETE == 'true' && 'madfam-runners-blue' || 'ubuntu-24.04' }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      # The cap on concurrent jobs is shared by the whole organisation.
+      max-parallel: 12
+      matrix:
+        group: ${{ fromJson(needs.scope.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the keystone with its CAD kernel
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet --upgrade pip
+          .venv/bin/pip install --quiet \
+            "hyperobjects-spec[geometry] @ git+https://github.com/madfam-org/hyperobjects-spec@${GRAPH_SPEC_PIN}"
+      # OpenSCAD for the graphs whose script is written in it, and the libraries the CAD
+      # kernel links against.
+      - name: Install the render environment
+        uses: ./.github/actions/render-env
+        with:
+          y4d-spec: .venv/bin/y4d-spec
+      - name: Compare each graph with its script
+        env:
+          GROUP: ${{ matrix.group }}
+          OMP_NUM_THREADS: "1"
+          PYTHONWARNINGS: ignore
+          OPENSCADPATH: ${{ github.workspace }}/libs:${{ github.workspace }}
+        # shellcheck disable=SC2086 -- the group is a list of slugs
+        run: .venv/bin/graph-sweep $GROUP --jobs 4 --log sweep.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sweep-${{ strategy.job-index }}
+          path: sweep.jsonl
+          retention-days: 14

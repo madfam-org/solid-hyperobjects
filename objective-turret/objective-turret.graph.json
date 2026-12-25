@@ -1,0 +1,1127 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Microscope Objective Turret"
+ },
+ "parameters": {
+  "thread_standard": {
+   "default": "RMS",
+   "map": {
+    "RMS": 0,
+    "M25": 1
+   }
+  },
+  "port_count": {
+   "default": 4
+  },
+  "clearance": {
+   "default": 0.25
+  },
+  "pivot_bore": {
+   "default": 6.0
+  },
+  "turret_thick": {
+   "default": 12.0
+  }
+ },
+ "derived": [
+  {
+   "id": "thr_major",
+   "expr": "(thread_standard == 0 ? 20.32 : 25) + 2 * clearance"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "seg",
+   "expr": "thr_major + 4"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, port_count)"
+  },
+  {
+   "id": "port_ring_radius",
+   "expr": "max(seg, seg / (2 * sin(3.141592653589793 / n)))"
+  },
+  {
+   "id": "step",
+   "expr": "port_ring_radius + bore_r"
+  },
+  {
+   "id": "disc_r",
+   "expr": "step + 6"
+  },
+  {
+   "id": "step_2",
+   "expr": "disc_r * 2"
+  },
+  {
+   "id": "r",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.45"
+  },
+  {
+   "id": "pitch",
+   "expr": "thread_standard == 0 ? 0.7056 : 0.75"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "0.55 * pitch"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - thr_depth)"
+  },
+  {
+   "id": "thread_h",
+   "expr": "pitch * 3.5"
+  },
+  {
+   "id": "pv",
+   "expr": "max(2, pivot_bore)"
+  },
+  {
+   "id": "base_d",
+   "expr": "thr_major + 12"
+  },
+  {
+   "id": "r_2",
+   "expr": "base_d / 2"
+  },
+  {
+   "id": "shaft_r",
+   "expr": "bore_r - thr_depth - 0.05"
+  },
+  {
+   "id": "stub_h",
+   "expr": "thread_h + 2"
+  },
+  {
+   "id": "root_r_2",
+   "expr": "max(0.5, shaft_r - 0.45)"
+  },
+  {
+   "id": "crest_r_2",
+   "expr": "shaft_r + thr_depth"
+  },
+  {
+   "id": "head_d",
+   "expr": "thr_major + 6"
+  },
+  {
+   "id": "r_3",
+   "expr": "head_d / 2"
+  },
+  {
+   "id": "plug_h",
+   "expr": "thread_h + 1.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "turret_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.6,
+    "d": 1.7999999999999998
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "turret_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 32,
+    "angle": 11.25
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "h": {
+     "expr": "turret_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotating Nosepiece",
+     "es": "Sin colocar: Revólver Rotatorio"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "nosepiece_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "port_ring_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotating Nosepiece",
+     "es": "Parte de: Revólver Rotatorio"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "nosepiece_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotating Nosepiece 2",
+     "es": "Sin colocar: Revólver Rotatorio 2"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "nosepiece_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "turret_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotating Nosepiece 2",
+     "es": "Parte de: Revólver Rotatorio 2"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid",
+    "b": "nosepiece_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rotating Nosepiece",
+     "es": "Corte: Revólver Rotatorio"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "-pitch * 0.32"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "-pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "pitch * 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "pitch * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_blank_3",
+   "type": "repeat",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "x": {
+     "expr": "port_ring_radius * cos(6.283185307179586 * i / n)"
+    },
+    "y": {
+     "expr": "port_ring_radius * sin(6.283185307179586 * i / n)"
+    },
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotating Nosepiece 3",
+     "es": "Sin colocar: Revólver Rotatorio 3"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "nosepiece_blank_3"
+   },
+   "params": {
+    "z": 0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotating Nosepiece 3",
+     "es": "Parte de: Revólver Rotatorio 3"
+    }
+   }
+  },
+  {
+   "id": "nosepiece_join",
+   "type": "union",
+   "inputs": {
+    "a": "nosepiece_cut",
+    "b": "nosepiece_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rotating Nosepiece",
+     "es": "Unión: Revólver Rotatorio"
+    }
+   }
+  },
+  {
+   "id": "pivot_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "pv / 2"
+    },
+    "h": {
+     "expr": "turret_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "pivot",
+   "type": "translate",
+   "inputs": {
+    "shape": "pivot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "turret_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "nosepiece",
+   "type": "cut",
+   "inputs": {
+    "a": "nosepiece_join",
+    "b": "pivot"
+   },
+   "meta": {
+    "label": {
+     "en": "Rotating Nosepiece",
+     "es": "Revólver Rotatorio"
+    }
+   }
+  },
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.6,
+    "d": 1.7999999999999998
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part_2"
+   },
+   "params": {
+    "count": 32,
+    "angle": 11.25
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 4",
+     "es": "Sin colocar: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "shaft_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shaft",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shaft_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stub_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "union",
+   "inputs": {
+    "a": "solid_2",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "rib_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r_2"
+      },
+      {
+       "expr": "-pitch * 0.32"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r_2"
+      },
+      {
+       "expr": "-pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r_2"
+      },
+      {
+       "expr": "pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "root_r_2"
+      },
+      {
+       "expr": "pitch * 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 2",
+     "es": "Contorno: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline_2"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "male_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_2"
+   },
+   "params": {
+    "z": {
+     "expr": "pitch * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Male thread",
+     "es": "Rosca macho"
+    }
+   }
+  },
+  {
+   "id": "thr",
+   "type": "translate",
+   "inputs": {
+    "shape": "male_thread"
+   },
+   "params": {
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Thread",
+     "es": "Rosca"
+    }
+   }
+  },
+  {
+   "id": "male_stub",
+   "type": "union",
+   "inputs": {
+    "a": "stub",
+    "b": "thr"
+   },
+   "meta": {
+    "label": {
+     "en": "Male Objective Stub",
+     "es": "Vástago Macho de Objetivo"
+    }
+   }
+  },
+  {
+   "id": "head_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head",
+     "es": "Contorno: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "head"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 1,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.6,
+    "d": 1.7999999999999998
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 5",
+     "es": "Sin colocar: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_6",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part_3"
+   },
+   "params": {
+    "count": 32,
+    "angle": 11.25
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 6",
+     "es": "Sin colocar: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_6"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "shaft_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shaft 2",
+     "es": "Contorno: eje 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shaft_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plug_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft 2",
+     "es": "Sin colocar: eje 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank_2"
+   },
+   "params": {
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 2",
+     "es": "Eje 2"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "type": "union",
+   "inputs": {
+    "a": "solid_3",
+    "b": "shaft_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug",
+     "es": "Tapón"
+    }
+   }
+  },
+  {
+   "id": "thr_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "male_thread"
+   },
+   "params": {
+    "z": 4.75
+   },
+   "meta": {
+    "label": {
+     "en": "Thread 2",
+     "es": "Rosca 2"
+    }
+   }
+  },
+  {
+   "id": "dust_plug",
+   "type": "union",
+   "inputs": {
+    "a": "plug",
+    "b": "thr_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Port Dust Plug",
+     "es": "Tapa Antipolvo de Puerto"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "nosepiece": "nosepiece",
+  "male_stub": "male_stub",
+  "dust_plug": "dust_plug"
+ }
+}

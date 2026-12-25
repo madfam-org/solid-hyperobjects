@@ -1,0 +1,1167 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sharps Container Lid Adapter"
+ },
+ "parameters": {
+  "jar_thread_std": {
+   "default": "70-400",
+   "map": {
+    "63-400": 0,
+    "70-400": 1,
+    "89-400": 2
+   }
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "slot_width_mm": {
+   "default": 11.0
+  },
+  "needle_gauge_max": {
+   "default": "18G",
+   "map": {
+    "14G": 0,
+    "16G": 1,
+    "18G": 2,
+    "21G": 3,
+    "23G": 4,
+    "25G": 5,
+    "30G": 6
+   }
+  },
+  "one_way_baffle": {
+   "default": true
+  },
+  "lock_style": {
+   "default": "snap",
+   "map": {
+    "snap": 0,
+    "tab": 1,
+    "screw": 2
+   }
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(jar_thread_std == 0 ? 63 : (jar_thread_std == 1 ? 70 : 89)) / 2 + clearance_2"
+  },
+  {
+   "id": "out_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "top_t",
+   "expr": "max(2.5, wall_2)"
+  },
+  {
+   "id": "skirt_h",
+   "expr": "6.345000000000001 + top_t + 2"
+  },
+  {
+   "id": "z_roof",
+   "expr": "skirt_h - top_t"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.8"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "min(1.3536000000000001, wall_2 * 0.6)"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - thr_depth)"
+  },
+  {
+   "id": "step",
+   "expr": "needle_gauge_max == 1 ? 1.65 : (needle_gauge_max == 2 ? 1.27 : (needle_gauge_max == 3 ? 0.82 : (needle_gauge_max == 4 ? 0.64 : (needle_gauge_max == 5 ? 0.51 : 0.31))))"
+  },
+  {
+   "id": "gauge_od",
+   "expr": "needle_gauge_max == 0 ? 2.11 : step"
+  },
+  {
+   "id": "slot_width_mm_2",
+   "expr": "max(6, min(slot_width_mm, 22))"
+  },
+  {
+   "id": "effective_slot_w",
+   "expr": "max(9 + gauge_od * 0.5, min(slot_width_mm_2, 22))"
+  },
+  {
+   "id": "max_half",
+   "expr": "max(1, bore_r - wall_2 * 1.5)"
+  },
+  {
+   "id": "half_len",
+   "expr": "min(effective_slot_w * 1.6, max_half)"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * half_len"
+  },
+  {
+   "id": "half_w",
+   "expr": "effective_slot_w / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "2 * half_w"
+  },
+  {
+   "id": "seat_r",
+   "expr": "bore_r - wall_2 * 0.6"
+  },
+  {
+   "id": "seat_d",
+   "expr": "max(1.2, top_t * 0.45)"
+  },
+  {
+   "id": "bead_r",
+   "expr": "out_r + max(0.8, wall_2 * 0.3)"
+  },
+  {
+   "id": "bead_h",
+   "expr": "max(1.2, wall_2 * 0.4)"
+  },
+  {
+   "id": "disk_r",
+   "expr": "max(6, bore_r - wall_2 * 0.7 - clearance_2)"
+  },
+  {
+   "id": "t",
+   "expr": "max(1.4, wall_2 * 0.55)"
+  },
+  {
+   "id": "max_half_2",
+   "expr": "max(1, disk_r - wall_2)"
+  },
+  {
+   "id": "tongue_len",
+   "expr": "min(effective_slot_w * 1.7, max_half_2 * 1.5)"
+  },
+  {
+   "id": "kerf",
+   "expr": "max(0.6, t * 0.5)"
+  },
+  {
+   "id": "step_4",
+   "expr": "t + 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "tongue_len * 0.1"
+  },
+  {
+   "id": "tongue_w",
+   "expr": "min(effective_slot_w * 1.25, max_half_2 * 1.2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "tongue_w / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 + kerf / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "-step_7"
+  },
+  {
+   "id": "step_9",
+   "expr": "-1 + step_4 / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "tongue_w + 2 * kerf"
+  },
+  {
+   "id": "step_11",
+   "expr": "tongue_len / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_5 + step_11"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_12 + kerf / 2"
+  },
+  {
+   "id": "hinge_lig",
+   "expr": "max(0.4, t * 0.45)"
+  },
+  {
+   "id": "hinge_d",
+   "expr": "min(t - hinge_lig, 0.8)"
+  },
+  {
+   "id": "hx",
+   "expr": "step_5 - step_11"
+  },
+  {
+   "id": "step_14",
+   "expr": "t - hinge_d + (hinge_d + 1) / 2"
+  },
+  {
+   "id": "cap_bore_r",
+   "expr": "bead_r + clearance_2"
+  },
+  {
+   "id": "cap_out_r",
+   "expr": "cap_bore_r + wall_2"
+  },
+  {
+   "id": "height",
+   "expr": "max(6, wall_2 * 3) + top_t"
+  },
+  {
+   "id": "catch_h",
+   "expr": "max(1, wall_2 * 0.35)"
+  },
+  {
+   "id": "step_15",
+   "expr": "cap_bore_r - max(0.7, wall_2 * 0.3)"
+  },
+  {
+   "id": "catch_r",
+   "expr": "max(1, step_15)"
+  },
+  {
+   "id": "flute_d",
+   "expr": "min(wall_2 * 0.35, 1)"
+  },
+  {
+   "id": "step_16",
+   "expr": "cap_out_r + flute_d * 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lid_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Threaded Lid",
+     "es": "Contorno: Tapa"
+    }
+   }
+  },
+  {
+   "id": "lid_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "skirt_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Threaded Lid",
+     "es": "Parte de: Tapa"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "z_roof"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "lid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "lid_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Threaded Lid",
+     "es": "Corte: Tapa"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      -1.3536000000000001
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.5922000000000002
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.5922000000000002
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      1.3536000000000001
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": 4.23,
+    "height": 6.345000000000001,
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": 2.115
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "lid_join",
+   "type": "union",
+   "inputs": {
+    "a": "lid_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Threaded Lid",
+     "es": "Unión: Tapa"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "step_3"
+    },
+    "h": {
+     "expr": "top_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_roof - 1 + (top_t + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "lid_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "lid_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Threaded Lid 2",
+     "es": "Corte: Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "seat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "seat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat",
+     "es": "Contorno: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_d + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: seat",
+     "es": "Sin colocar: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "type": "translate",
+   "inputs": {
+    "shape": "seat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_roof - seat_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Seat",
+     "es": "Asiento"
+    }
+   }
+  },
+  {
+   "id": "lid_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "lid_cut_2",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Threaded Lid 3",
+     "es": "Corte: Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "lid_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "lid_cut_3",
+    "if_false": "lid_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "one_way_baffle"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Threaded Lid 2",
+     "es": "Parte de: Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "bead_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bead_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bead",
+     "es": "Contorno: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bead_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bead_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bead",
+     "es": "Sin colocar: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "translate",
+   "inputs": {
+    "shape": "bead_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_roof - bead_h * 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "lid_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "lid_part_2",
+    "b": "bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Threaded Lid 2",
+     "es": "Unión: Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "select",
+   "inputs": {
+    "if_true": "lid_join_2",
+    "if_false": "lid_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "lock_style == 0 || lock_style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Threaded Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "baffle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disk_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Baffle",
+     "es": "Contorno: Deflector"
+    }
+   }
+  },
+  {
+   "id": "baffle_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "baffle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baffle",
+     "es": "Parte de: Deflector"
+    }
+   }
+  },
+  {
+   "id": "k_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tongue_len"
+    },
+    "d": {
+     "expr": "kerf"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "k",
+   "type": "translate",
+   "inputs": {
+    "shape": "k_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "baffle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "baffle_part",
+    "b": "k"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baffle",
+     "es": "Corte: Deflector"
+    }
+   }
+  },
+  {
+   "id": "k_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "k_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "baffle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "baffle_cut",
+    "b": "k_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baffle 2",
+     "es": "Corte: Deflector 2"
+    }
+   }
+  },
+  {
+   "id": "end_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "kerf"
+    },
+    "d": {
+     "expr": "step_10"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: end",
+     "es": "Sin colocar: extremo"
+    }
+   }
+  },
+  {
+   "id": "end",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "End",
+     "es": "Extremo"
+    }
+   }
+  },
+  {
+   "id": "baffle_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "baffle_cut_2",
+    "b": "end"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baffle 3",
+     "es": "Corte: Deflector 3"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(0.8, kerf)"
+    },
+    "d": {
+     "expr": "tongue_w"
+    },
+    "h": {
+     "expr": "hinge_d + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "z": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "baffle",
+   "type": "cut",
+   "inputs": {
+    "a": "baffle_cut_3",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Baffle",
+     "es": "Deflector"
+    }
+   }
+  },
+  {
+   "id": "closure_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Closure",
+     "es": "Contorno: Sello"
+    }
+   }
+  },
+  {
+   "id": "closure_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "closure_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Closure",
+     "es": "Parte de: Sello"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "height - top_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "closure_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "closure_part",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Closure",
+     "es": "Corte: Sello"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "catch_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "catch_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "catch_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "max(0, height - top_t - catch_h * 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "closure_join",
+   "type": "union",
+   "inputs": {
+    "a": "closure_cut",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Closure",
+     "es": "Unión: Sello"
+    }
+   }
+  },
+  {
+   "id": "tool_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flute_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tool_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "tool_part"
+   },
+   "params": {
+    "count": 8,
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "closure",
+   "type": "cut",
+   "inputs": {
+    "a": "closure_join",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Closure",
+     "es": "Sello"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "lid": "lid",
+  "baffle": "baffle",
+  "closure": "closure"
+ }
+}

@@ -1,0 +1,821 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Threaded Insert Jig"
+ },
+ "parameters": {
+  "insert_size": {
+   "default": "M4",
+   "map": {
+    "M3": 0,
+    "M4": 1,
+    "M5": 2,
+    "M6": 3,
+    "M8": 4
+   }
+  },
+  "melt_fit": {
+   "default": 0.15
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "seat_depth": {
+   "default": 0.3
+  },
+  "block_h": {
+   "default": 14.0
+  },
+  "gauge_boss_h": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 10))"
+  },
+  {
+   "id": "side",
+   "expr": "(insert_size == 0 ? 4 : (insert_size == 1 ? 5.6 : (insert_size == 2 ? 6.4 : (insert_size == 3 ? 8 : 10)))) + 2 * wall_2"
+  },
+  {
+   "id": "block_h_2",
+   "expr": "max(8, min(block_h, 40))"
+  },
+  {
+   "id": "melt_fit_2",
+   "expr": "max(0, min(melt_fit, 0.5))"
+  },
+  {
+   "id": "insert_r",
+   "expr": "(insert_size == 0 ? 4 : (insert_size == 1 ? 5.6 : (insert_size == 2 ? 6.4 : (insert_size == 3 ? 8 : 10)))) / 2"
+  },
+  {
+   "id": "socket_r",
+   "expr": "insert_r - melt_fit_2"
+  },
+  {
+   "id": "socket_r_2",
+   "expr": "max(0.8, socket_r)"
+  },
+  {
+   "id": "insert_len",
+   "expr": "insert_size == 0 ? 5.7 : (insert_size == 1 ? 8.1 : (insert_size == 2 ? 9.5 : 12.7))"
+  },
+  {
+   "id": "seat_depth_2",
+   "expr": "max(0, min(seat_depth, 3))"
+  },
+  {
+   "id": "pocket_depth",
+   "expr": "min(insert_len + 1.5, block_h_2 - 2 - seat_depth_2)"
+  },
+  {
+   "id": "pocket_depth_2",
+   "expr": "max(2, pocket_depth)"
+  },
+  {
+   "id": "screw_r",
+   "expr": "((insert_size == 0 ? 3 : (insert_size == 1 ? 4 : (insert_size == 2 ? 5 : (insert_size == 3 ? 6 : 8)))) + 0.6) / 2"
+  },
+  {
+   "id": "base_side",
+   "expr": "side + 4"
+  },
+  {
+   "id": "boss_r",
+   "expr": "insert_r + wall_2 * 0.8"
+  },
+  {
+   "id": "gauge_boss_h_2",
+   "expr": "max(4, min(gauge_boss_h, 30))"
+  },
+  {
+   "id": "grip_depth",
+   "expr": "min(insert_len, gauge_boss_h_2 - 1)"
+  },
+  {
+   "id": "grip_depth_2",
+   "expr": "max(2, grip_depth)"
+  },
+  {
+   "id": "top_z",
+   "expr": "3 + gauge_boss_h_2"
+  },
+  {
+   "id": "lead",
+   "expr": "min(1.2, grip_depth_2 * 0.3)"
+  },
+  {
+   "id": "step",
+   "expr": "socket_r_2 + lead"
+  },
+  {
+   "id": "step_2",
+   "expr": "top_z - lead"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + (lead + 0.1)"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - step_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "insert_r + wall_2"
+  },
+  {
+   "id": "height",
+   "expr": "max(6, insert_len * 0.7 + 3)"
+  },
+  {
+   "id": "reg_r",
+   "expr": "insert_r + 0.5"
+  },
+  {
+   "id": "reg_depth",
+   "expr": "insert_len * 0.6"
+  },
+  {
+   "id": "reg_depth_2",
+   "expr": "max(2, reg_depth)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "guide_block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "side"
+    },
+    "d": {
+     "expr": "side"
+    },
+    "h": {
+     "expr": "block_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Iron Guide Block",
+     "es": "Sin colocar: Bloque Guía para Cautín"
+    }
+   }
+  },
+  {
+   "id": "guide_block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "guide_block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Iron Guide Block",
+     "es": "Parte de: Bloque Guía para Cautín"
+    }
+   }
+  },
+  {
+   "id": "guide_block_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "guide_block_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.6, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Iron Guide Block 2",
+     "es": "Parte de: Bloque Guía para Cautín 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "socket_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pocket_depth_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h_2 - pocket_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "guide_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "guide_block_part_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Iron Guide Block",
+     "es": "Corte: Bloque Guía para Cautín"
+    }
+   }
+  },
+  {
+   "id": "thru_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "thru_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru",
+   "type": "translate",
+   "inputs": {
+    "shape": "thru_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "guide_block_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "guide_block_cut",
+    "b": "thru"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Iron Guide Block 2",
+     "es": "Corte: Bloque Guía para Cautín 2"
+    }
+   }
+  },
+  {
+   "id": "guide_block",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "guide_block_cut_2"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "distance": {
+     "expr": "min(0.6, melt_fit_2 + 0.4)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Iron Guide Block",
+     "es": "Bloque Guía para Cautín"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_side"
+    },
+    "d": {
+     "expr": "base_side"
+    },
+    "h": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gauge_boss_h_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": 2.99
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_gauge_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boss Test Coupon",
+     "es": "Unión: Cupón de Prueba de Relieve"
+    }
+   }
+  },
+  {
+   "id": "grip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "socket_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip",
+     "es": "Contorno: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "grip_depth_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: grip",
+     "es": "Sin colocar: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "type": "translate",
+   "inputs": {
+    "shape": "grip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z - grip_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "boss_gauge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_gauge_join",
+    "b": "grip"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Boss Test Coupon",
+     "es": "Corte: Cupón de Prueba de Relieve"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "socket_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "boss_gauge",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_gauge_cut",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss Test Coupon",
+     "es": "Cupón de Prueba de Relieve"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "reg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "reg_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "reg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "reg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "reg_depth_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "reg",
+   "type": "translate",
+   "inputs": {
+    "shape": "reg_blank"
+   },
+   "params": {
+    "z": -0.1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "collar_2",
+   "type": "cut",
+   "inputs": {
+    "a": "collar",
+    "b": "reg"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 2",
+     "es": "Collarín 2"
+    }
+   }
+  },
+  {
+   "id": "thru_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "thru_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "thru_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "thru_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "thru_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "collar_3",
+   "type": "cut",
+   "inputs": {
+    "a": "collar_2",
+    "b": "thru_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 3",
+     "es": "Collarín 3"
+    }
+   }
+  },
+  {
+   "id": "press_collar",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "collar_3"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "distance": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Press Collar",
+     "es": "Collar de Presión"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "guide_block": "guide_block",
+  "boss_gauge": "boss_gauge",
+  "press_collar": "press_collar"
+ }
+}

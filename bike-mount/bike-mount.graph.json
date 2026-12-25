@@ -1,0 +1,1415 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bike Accessory Mount"
+ },
+ "parameters": {
+  "bar_dia": {
+   "default": "22.2",
+   "map": {
+    "22.2": 0,
+    "25.4": 1,
+    "31.8": 2
+   }
+  },
+  "interface": {
+   "default": "light",
+   "map": {
+    "light": 0,
+    "phone_tab": 1
+   }
+  },
+  "phone_w": {
+   "default": 70.0
+  },
+  "clamp_w": {
+   "default": 16.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "bolt_dia": {
+   "default": 4.3
+  },
+  "grip_pad": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 10))"
+  },
+  {
+   "id": "grip_pad_2",
+   "expr": "max(0, min(grip_pad, 1))"
+  },
+  {
+   "id": "bar_diameter",
+   "expr": "bar_dia == 0 ? 22.2 : (bar_dia == 1 ? 25.4 : 31.8)"
+  },
+  {
+   "id": "BAR_R",
+   "expr": "bar_diameter / 2"
+  },
+  {
+   "id": "SADDLE_R",
+   "expr": "max(3, BAR_R - grip_pad_2)"
+  },
+  {
+   "id": "BLOCK_R",
+   "expr": "SADDLE_R + wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "2 * BLOCK_R"
+  },
+  {
+   "id": "clamp_w_2",
+   "expr": "max(8, min(clamp_w, 40))"
+  },
+  {
+   "id": "top_z",
+   "expr": "SADDLE_R + 4"
+  },
+  {
+   "id": "step_2",
+   "expr": "clamp_w_2 / 2"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2, min(bolt_dia, 8))"
+  },
+  {
+   "id": "EAR_LEN",
+   "expr": "bolt_dia_2 * 1.6 + 4"
+  },
+  {
+   "id": "x_out",
+   "expr": "BLOCK_R + EAR_LEN"
+  },
+  {
+   "id": "step_3",
+   "expr": "SADDLE_R + 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "bolt_dia_2 / 2"
+  },
+  {
+   "id": "bx",
+   "expr": "BLOCK_R + EAR_LEN / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "top_z - 0.6"
+  },
+  {
+   "id": "pivot_z",
+   "expr": "top_z + 10 - 4.7"
+  },
+  {
+   "id": "step_6",
+   "expr": "BLOCK_R + 2"
+  },
+  {
+   "id": "phone_w_2",
+   "expr": "max(40, min(phone_w, 100))"
+  },
+  {
+   "id": "step_7",
+   "expr": "min(phone_w_2, step + 2 * EAR_LEN)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "clamp_w_2"
+    },
+    "h": {
+     "expr": "top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base",
+     "es": "Parte de: base"
+    }
+   }
+  },
+  {
+   "id": "base_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base_part"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": 3.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base 2",
+     "es": "Parte de: base 2"
+    }
+   }
+  },
+  {
+   "id": "saddle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "SADDLE_R"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: saddle",
+     "es": "Contorno: silleta"
+    }
+   }
+  },
+  {
+   "id": "saddle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "saddle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(step_2 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: saddle",
+     "es": "Sin colocar: silleta"
+    }
+   }
+  },
+  {
+   "id": "saddle",
+   "type": "translate",
+   "inputs": {
+    "shape": "saddle_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Saddle",
+     "es": "Silleta"
+    }
+   }
+  },
+  {
+   "id": "base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "base_part_2",
+    "b": "saddle"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: base",
+     "es": "Corte: base"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * x_out"
+    },
+    "d": {
+     "expr": "clamp_w_2"
+    },
+    "h": {
+     "expr": "SADDLE_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "SADDLE_R / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "keep_body_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "BLOCK_R"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "keep_body",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_body_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ear",
+    "b": "keep_body"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "-bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part",
+    "b": "holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "ear_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_2",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 3",
+     "es": "Oreja 3"
+    }
+   }
+  },
+  {
+   "id": "base_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_cut",
+    "b": "ear_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: base",
+     "es": "Unión: base"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "box",
+   "params": {
+    "w": 3,
+    "d": 9.4,
+    "h": 10.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "x": -3.1,
+    "z": {
+     "expr": "5.3 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "knuckle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4.7,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: knuckle",
+     "es": "Contorno: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knuckle_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: knuckle",
+     "es": "Sin colocar: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle",
+   "type": "translate",
+   "inputs": {
+    "shape": "knuckle_blank"
+   },
+   "params": {
+    "x": -3.1,
+    "y": 1.5,
+    "z": {
+     "expr": "pivot_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle",
+     "es": "Nudillo"
+    }
+   }
+  },
+  {
+   "id": "f",
+   "type": "union",
+   "inputs": {
+    "a": "shaft",
+    "b": "knuckle"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "x": 3.1,
+    "z": {
+     "expr": "5.3 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 2",
+     "es": "Eje 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "knuckle_blank"
+   },
+   "params": {
+    "x": 3.1,
+    "y": 1.5,
+    "z": {
+     "expr": "pivot_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle 2",
+     "es": "Nudillo 2"
+    }
+   }
+  },
+  {
+   "id": "f_2",
+   "type": "union",
+   "inputs": {
+    "a": "shaft_2",
+    "b": "knuckle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "fingers",
+   "type": "union",
+   "inputs": {
+    "a": "f",
+    "b": "f_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": 24.8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": -12.4,
+    "z": {
+     "expr": "pivot_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "fingers_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fingers",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "union",
+   "inputs": {
+    "a": "base_join",
+    "b": "fingers_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "clamp_w_2"
+    },
+    "h": {
+     "expr": "BLOCK_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clamp cap",
+     "es": "Sin colocar: tapa de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clamp_cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "BLOCK_R / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp cap",
+     "es": "Parte de: tapa de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_clamp_cap_part"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": {
+     "expr": "BLOCK_R * 0.6"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp cap 2",
+     "es": "Parte de: tapa de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "saddle_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "SADDLE_R"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: saddle 2",
+     "es": "Contorno: silleta 2"
+    }
+   }
+  },
+  {
+   "id": "saddle_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "saddle_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: saddle 2",
+     "es": "Sin colocar: silleta 2"
+    }
+   }
+  },
+  {
+   "id": "saddle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "saddle_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Saddle 2",
+     "es": "Silleta 2"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "build_clamp_cap_part_2",
+    "b": "saddle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp cap",
+     "es": "Corte: tapa de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "ear_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * x_out"
+    },
+    "d": {
+     "expr": "clamp_w_2"
+    },
+    "h": {
+     "expr": "BLOCK_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear 2",
+     "es": "Sin colocar: oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ear_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "BLOCK_R / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 4",
+     "es": "Oreja 4"
+    }
+   }
+  },
+  {
+   "id": "keep_body_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "BLOCK_R"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "keep_body_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_body_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "ear_5",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_4",
+    "b": "keep_body_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 5",
+     "es": "Oreja 5"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "-bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "bx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 5",
+     "es": "Contorno: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "holes_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 4",
+     "es": "Parte de: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part_3",
+    "b": "holes_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "ear_6",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_5",
+    "b": "holes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 6",
+     "es": "Oreja 6"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "build_clamp_cap_cut",
+    "b": "ear_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clamp cap 2",
+     "es": "Sin colocar: tapa de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "build_clamp_cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clamp_cap_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "clamp_w_2 + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp cap",
+     "es": "Tapa de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "gopro_mount",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "build_clamp_cap"
+   },
+   "meta": {
+    "label": {
+     "en": "GoPro Mount",
+     "es": "Montura GoPro"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 8,
+    "h": 8.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "4.3 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.75
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "boss_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": 0.6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_join",
+    "b": "boss_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "quarter20_mount",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "build_clamp_cap"
+   },
+   "meta": {
+    "label": {
+     "en": "1/4-20 Camera Mount",
+     "es": "Montura Cámara 1/4-20"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_7"
+    },
+    "d": 3,
+    "h": 22.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "11.3 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tab"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": 1.4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "loop_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": 4,
+    "h": 14.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: loop",
+     "es": "Sin colocar: lazo"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "type": "translate",
+   "inputs": {
+    "shape": "loop_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "7.3 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Loop",
+     "es": "Lazo"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step - 8"
+    },
+    "d": 6,
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "2 + (top_z + 14 - 5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "loop_2",
+   "type": "cut",
+   "inputs": {
+    "a": "loop",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Loop 2",
+     "es": "Lazo 2"
+    }
+   }
+  },
+  {
+   "id": "accessory",
+   "type": "select",
+   "inputs": {
+    "if_true": "tab_2",
+    "if_false": "loop_2"
+   },
+   "params": {
+    "when": {
+     "expr": "interface == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "union",
+   "inputs": {
+    "a": "base_join",
+    "b": "accessory"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "strap_mount",
+   "type": "union",
+   "inputs": {
+    "a": "base_3",
+    "b": "build_clamp_cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Strap / Tab Mount",
+     "es": "Montura de Correa"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "gopro_mount": "gopro_mount",
+  "quarter20_mount": "quarter20_mount",
+  "strap_mount": "strap_mount"
+ }
+}

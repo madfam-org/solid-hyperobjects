@@ -1,0 +1,1240 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Gravity Pet Dispenser"
+ },
+ "parameters": {
+  "neck_standard": {
+   "default": "PCO-1881",
+   "map": {
+    "PCO-1881": 0,
+    "PCO-1810": 1,
+    "28-410": 2,
+    "38-400": 3
+   }
+  },
+  "trough_dia": {
+   "default": 95.0
+  },
+  "trough_h": {
+   "default": 32.0
+  },
+  "gap": {
+   "default": 9.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "extra_turns": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "trough_dia_2",
+   "expr": "max(45, min(trough_dia, 220))"
+  },
+  {
+   "id": "outer_r",
+   "expr": "trough_dia_2 / 2 + wall_2"
+  },
+  {
+   "id": "trough_h_2",
+   "expr": "max(12, min(trough_h, 90))"
+  },
+  {
+   "id": "gap_2",
+   "expr": "max(4, min(gap, 30))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "(neck_standard == 2 ? 28 : (neck_standard == 3 ? 38 : 27.4)) + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "thr_major + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "outer_d / 2"
+  },
+  {
+   "id": "extra_turns_2",
+   "expr": "max(0, min(extra_turns, 2))"
+  },
+  {
+   "id": "turns",
+   "expr": "min(2.5, (neck_standard == 0 ? 1 : (neck_standard == 3 ? 1.25 : 1.5)) + extra_turns_2)"
+  },
+  {
+   "id": "pitch",
+   "expr": "neck_standard == 2 ? 3.18 : (neck_standard == 3 ? 4.2 : 2.7)"
+  },
+  {
+   "id": "thread_h",
+   "expr": "pitch * turns"
+  },
+  {
+   "id": "body_h",
+   "expr": "thread_h + wall_2 + 1.5"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.6"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "0.55 * pitch"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - thr_depth)"
+  },
+  {
+   "id": "socket_z",
+   "expr": "wall_2 + gap_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "socket_z + body_h"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "max(60, trough_dia_2 * 0.8) / 2 + wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 + 0.5"
+  },
+  {
+   "id": "step_4",
+   "expr": "gap_2 + body_h * 0.5"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_3 + step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - step_3"
+  },
+  {
+   "id": "outer_r_3",
+   "expr": "max(45, trough_dia_2 * 0.55) / 2 + wall_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "max(18, trough_h_2 * 0.7)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "water_base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Water Base",
+     "es": "Contorno: Base de Agua"
+    }
+   }
+  },
+  {
+   "id": "water_base_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "water_base_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Water Base",
+     "es": "Parte de: Base de Agua"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "trough_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "trough_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "trough_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "water_base_join",
+   "type": "union",
+   "inputs": {
+    "a": "water_base_part",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Water Base",
+     "es": "Unión: Base de Agua"
+    }
+   }
+  },
+  {
+   "id": "water_base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 2"
+    },
+    "d": {
+     "expr": "wall_2 * 2.2"
+    },
+    "h": {
+     "expr": "gap_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Water Base",
+     "es": "Sin colocar: Base de Agua"
+    }
+   }
+  },
+  {
+   "id": "water_base_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "water_base_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - wall_2"
+    },
+    "z": {
+     "expr": "(gap_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Water Base 2",
+     "es": "Parte de: Base de Agua 2"
+    }
+   }
+  },
+  {
+   "id": "water_base_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "water_base_part_2"
+   },
+   "params": {
+    "count": 3,
+    "angle": 120
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Water Base 2",
+     "es": "Sin colocar: Base de Agua 2"
+    }
+   }
+  },
+  {
+   "id": "water_base_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "water_base_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Water Base 3",
+     "es": "Parte de: Base de Agua 3"
+    }
+   }
+  },
+  {
+   "id": "water_base_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "water_base_join",
+    "b": "water_base_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Water Base 2",
+     "es": "Unión: Base de Agua 2"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: socket",
+     "es": "Parte de: casquillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thread_h + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "socket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "socket_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: socket",
+     "es": "Corte: casquillo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "-pitch * 0.32"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "-pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "pitch * 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "pitch * 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "pitch * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "union",
+   "inputs": {
+    "a": "socket_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "rotate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 2",
+     "es": "Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "water_base",
+   "type": "union",
+   "inputs": {
+    "a": "water_base_join_2",
+    "b": "socket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Water Base",
+     "es": "Base de Agua"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Feed Hopper",
+     "es": "Contorno: Tolva de Alimento"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "feed_hopper_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Feed Hopper",
+     "es": "Parte de: Tolva de Alimento"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "max(trough_h_2, 40)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(60, trough_dia_2 * 0.8) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 4",
+     "es": "Contorno: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "max(trough_h_2, 40)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 4",
+     "es": "Parte de: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 2",
+     "es": "Sin colocar: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper_join",
+   "type": "union",
+   "inputs": {
+    "a": "feed_hopper_part",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feed Hopper",
+     "es": "Unión: Tolva de Alimento"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "feed_hopper_join",
+    "b": "water_base_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feed Hopper 2",
+     "es": "Unión: Tolva de Alimento 2"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "feed_hopper_join_2",
+    "b": "socket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feed Hopper 3",
+     "es": "Unión: Tolva de Alimento 3"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "cone_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone bore",
+     "es": "Contorno: hueco de cono"
+    }
+   }
+  },
+  {
+   "id": "cone_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cone_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gap_2 + body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone bore",
+     "es": "Sin colocar: hueco de cono"
+    }
+   }
+  },
+  {
+   "id": "cone_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone bore",
+     "es": "Hueco de cono"
+    }
+   }
+  },
+  {
+   "id": "cone_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cone",
+    "b": "cone_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 2",
+     "es": "Cono 2"
+    }
+   }
+  },
+  {
+   "id": "feed_hopper",
+   "type": "union",
+   "inputs": {
+    "a": "feed_hopper_join_3",
+    "b": "cone_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Feed Hopper",
+     "es": "Tolva de Alimento"
+    }
+   }
+  },
+  {
+   "id": "build_station_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "build_station_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_station_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 5",
+     "es": "Contorno: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 5",
+     "es": "Parte de: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(45, trough_dia_2 * 0.55) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 6",
+     "es": "Contorno: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 6",
+     "es": "Parte de: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_5",
+    "b": "ring_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 3",
+     "es": "Sin colocar: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "build_station_join",
+   "type": "union",
+   "inputs": {
+    "a": "build_station_part",
+    "b": "ring_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "build_station_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "build_station_join",
+    "b": "water_base_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 2",
+     "es": "Unión: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "build_station",
+   "type": "union",
+   "inputs": {
+    "a": "build_station_join_2",
+    "b": "socket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "perch_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_3 + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "perch_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "perch_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "perch_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r_3 - 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "perch_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "perch_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 3",
+     "es": "Parte de: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "perch_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "perch_part",
+    "b": "perch_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "perch",
+   "type": "translate",
+   "inputs": {
+    "shape": "perch_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + step_7 - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bird_dispenser",
+   "type": "union",
+   "inputs": {
+    "a": "build_station",
+    "b": "perch"
+   },
+   "meta": {
+    "label": {
+     "en": "Bird Dispenser",
+     "es": "Dispensador para Aves"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "water_base": "water_base",
+  "feed_hopper": "feed_hopper",
+  "bird_dispenser": "bird_dispenser"
+ }
+}

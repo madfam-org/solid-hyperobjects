@@ -1,0 +1,999 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "GoPro-Style Mount Fingers"
+ },
+ "parameters": {
+  "finger_thick": {
+   "default": 3.0
+  },
+  "finger_gap": {
+   "default": 3.2
+  },
+  "knuckle_d": {
+   "default": 15.0
+  },
+  "bolt_hole_d": {
+   "default": 5.0
+  },
+  "reach": {
+   "default": 18.0
+  },
+  "base_thick": {
+   "default": 4.0
+  },
+  "base_len": {
+   "default": 30.0
+  },
+  "base_margin": {
+   "default": 4.0
+  },
+  "plate_len": {
+   "default": 40.0
+  },
+  "plate_width": {
+   "default": 40.0
+  },
+  "screw_holes": {
+   "default": true
+  },
+  "screw_hole_d": {
+   "default": 4.2
+  },
+  "adapter_prongs": {
+   "default": "triple",
+   "map": {
+    "triple": 0,
+    "dual": 1
+   }
+  },
+  "quarter20_d": {
+   "default": 5.5
+  },
+  "quarter20_depth": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pitch",
+   "expr": "finger_thick + finger_gap"
+  },
+  {
+   "id": "span",
+   "expr": "2 * pitch"
+  },
+  {
+   "id": "finger_x_extent",
+   "expr": "span / 2 + finger_thick / 2"
+  },
+  {
+   "id": "bx",
+   "expr": "2 * (finger_x_extent + base_margin)"
+  },
+  {
+   "id": "knuckle_r",
+   "expr": "max(1, knuckle_d / 2)"
+  },
+  {
+   "id": "shaft_w",
+   "expr": "knuckle_d * 0.92"
+  },
+  {
+   "id": "shaft_h",
+   "expr": "reach + base_thick"
+  },
+  {
+   "id": "bolt_r",
+   "expr": "max(0.5, bolt_hole_d / 2)"
+  },
+  {
+   "id": "x0",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "hr",
+   "expr": "max(0.5, screw_hole_d / 2)"
+  },
+  {
+   "id": "step",
+   "expr": "-base_thick / 2 - base_thick * 2"
+  },
+  {
+   "id": "hy",
+   "expr": "plate_len / 2 - 5"
+  },
+  {
+   "id": "hx",
+   "expr": "plate_width / 2 - 5"
+  },
+  {
+   "id": "puck_y",
+   "expr": "max(base_len, quarter20_d + 2 * base_margin + 6)"
+  },
+  {
+   "id": "puck_h",
+   "expr": "max(base_thick, quarter20_depth + 3)"
+  },
+  {
+   "id": "q_r",
+   "expr": "max(0.5, quarter20_d / 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bx"
+    },
+    "d": {
+     "expr": "base_len"
+    },
+    "h": {
+     "expr": "base_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-base_len / 2 + base_margin"
+    },
+    "z": {
+     "expr": "-base_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, base_margin - 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knuckle_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: knuckle",
+     "es": "Contorno: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knuckle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: knuckle",
+     "es": "Sin colocar: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle",
+   "type": "translate",
+   "inputs": {
+    "shape": "knuckle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(finger_thick / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle",
+     "es": "Nudillo"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_thick"
+    },
+    "d": {
+     "expr": "shaft_w"
+    },
+    "h": {
+     "expr": "shaft_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-shaft_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-finger_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "finger_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "finger_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 3",
+     "es": "Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "finger_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + span"
+    },
+    "z": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 4",
+     "es": "Dedo 4"
+    }
+   }
+  },
+  {
+   "id": "bank",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank",
+     "es": "Banco"
+    }
+   }
+  },
+  {
+   "id": "dual",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "bank"
+   },
+   "meta": {
+    "label": {
+     "en": "2-Prong",
+     "es": "2 Dedos"
+    }
+   }
+  },
+  {
+   "id": "finger_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + pitch"
+    },
+    "z": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 5",
+     "es": "Dedo 5"
+    }
+   }
+  },
+  {
+   "id": "bank_2",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 2",
+     "es": "Banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_3",
+   "type": "union",
+   "inputs": {
+    "a": "bank_2",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 3",
+     "es": "Banco 3"
+    }
+   }
+  },
+  {
+   "id": "triple",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "bank_3"
+   },
+   "meta": {
+    "label": {
+     "en": "3-Prong",
+     "es": "3 Dedos"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_width"
+    },
+    "d": {
+     "expr": "plate_len"
+    },
+    "h": {
+     "expr": "base_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-base_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick * 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "5 - plate_width / 2"
+    },
+    "y": {
+     "expr": "5 - plate_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "5 - plate_width / 2"
+    },
+    "y": {
+     "expr": "hy"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "5 - plate_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_4",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "hy"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_5",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "base_plate_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_6",
+    "if_false": "plate_2"
+   },
+   "params": {
+    "when": {
+     "expr": "screw_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base Plate",
+     "es": "Parte de: Placa Base"
+    }
+   }
+  },
+  {
+   "id": "base_plate",
+   "type": "union",
+   "inputs": {
+    "a": "base_plate_part",
+    "b": "bank_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Base Plate",
+     "es": "Placa Base"
+    }
+   }
+  },
+  {
+   "id": "puck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bx"
+    },
+    "d": {
+     "expr": "puck_y"
+    },
+    "h": {
+     "expr": "puck_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "puck",
+   "type": "translate",
+   "inputs": {
+    "shape": "puck_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-puck_y / 2 + base_margin"
+    },
+    "z": {
+     "expr": "-puck_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "puck_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "puck"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(3, base_margin - 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "q_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "quarter20_depth / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-puck_h + quarter20_depth / 2 - quarter20_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "puck_3",
+   "type": "cut",
+   "inputs": {
+    "a": "puck_2",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "bank_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "bank",
+    "if_false": "finger_3"
+   },
+   "params": {
+    "when": {
+     "expr": "adapter_prongs == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bank",
+     "es": "Parte de: banco"
+    }
+   }
+  },
+  {
+   "id": "bank_4",
+   "type": "union",
+   "inputs": {
+    "a": "bank_part",
+    "b": "finger_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 4",
+     "es": "Banco 4"
+    }
+   }
+  },
+  {
+   "id": "bank_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "bank_4",
+    "if_false": "bank_part"
+   },
+   "params": {
+    "when": {
+     "expr": "adapter_prongs != 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bank 2",
+     "es": "Parte de: banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_5",
+   "type": "union",
+   "inputs": {
+    "a": "bank_part_2",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 5",
+     "es": "Banco 5"
+    }
+   }
+  },
+  {
+   "id": "finger_bank",
+   "type": "select",
+   "inputs": {
+    "if_true": "bank_5",
+    "if_false": "bank_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "adapter_prongs != 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger bank",
+     "es": "Banco de dedo"
+    }
+   }
+  },
+  {
+   "id": "quarter20_adapter",
+   "type": "union",
+   "inputs": {
+    "a": "puck_3",
+    "b": "finger_bank"
+   },
+   "meta": {
+    "label": {
+     "en": "1/4-20 Adapter",
+     "es": "Adaptador 1/4-20"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dual": "dual",
+  "triple": "triple",
+  "base_plate": "base_plate",
+  "quarter20_adapter": "quarter20_adapter"
+ }
+}

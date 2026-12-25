@@ -1,0 +1,844 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Spool / Bobbin Holder"
+ },
+ "parameters": {
+  "bobbin_type": {
+   "default": "class15",
+   "map": {
+    "class15": 0,
+    "lstyle": 1,
+    "spool": 2
+   }
+  },
+  "count": {
+   "default": 6
+  },
+  "rows": {
+   "default": 1
+  },
+  "peg_h": {
+   "default": 16.0
+  },
+  "peg_clear": {
+   "default": 0.4
+  },
+  "base_th": {
+   "default": 4.0
+  },
+  "pin_h": {
+   "default": 60.0
+  },
+  "pin_tilt": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "count_2",
+   "expr": "max(1, min(count, 12))"
+  },
+  {
+   "id": "od",
+   "expr": "bobbin_type == 2 ? 21 : 20.3"
+  },
+  {
+   "id": "pitch",
+   "expr": "od + 6"
+  },
+  {
+   "id": "length",
+   "expr": "pitch * count_2 + 8"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 4))"
+  },
+  {
+   "id": "width",
+   "expr": "pitch * rows_2 + 8"
+  },
+  {
+   "id": "base_th_2",
+   "expr": "max(2.5, min(base_th, 10))"
+  },
+  {
+   "id": "peg_clear_2",
+   "expr": "max(0, min(peg_clear, 1))"
+  },
+  {
+   "id": "peg_r",
+   "expr": "max(1, (bobbin_type == 2 ? 6.5 : 6.1) / 2 - peg_clear_2)"
+  },
+  {
+   "id": "x0",
+   "expr": "-(pitch * (count_2 - 1)) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "-(pitch * (rows_2 - 1)) / 2"
+  },
+  {
+   "id": "peg_h_2",
+   "expr": "max(6, min(peg_h, 40))"
+  },
+  {
+   "id": "foot_r",
+   "expr": "max(18, od * 1.1)"
+  },
+  {
+   "id": "foot_h",
+   "expr": "max(base_th_2, 5)"
+  },
+  {
+   "id": "pin_h_2",
+   "expr": "max(25, min(pin_h, 120))"
+  },
+  {
+   "id": "step",
+   "expr": "pin_h_2 - 1"
+  },
+  {
+   "id": "pin_tilt_2",
+   "expr": "max(0, min(pin_tilt, 20))"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "od + 5"
+  },
+  {
+   "id": "length_2",
+   "expr": "pitch_2 * count_2 + 8"
+  },
+  {
+   "id": "width_2",
+   "expr": "pitch_2 * rows_2 + 8"
+  },
+  {
+   "id": "well_depth",
+   "expr": "min((bobbin_type == 0 ? 11.7 : (bobbin_type == 1 ? 8.9 : 20)) * 0.7, base_th_2 + 3)"
+  },
+  {
+   "id": "tray_th",
+   "expr": "well_depth + 2.5"
+  },
+  {
+   "id": "well_r",
+   "expr": "od / 2 + 0.6"
+  },
+  {
+   "id": "x0_2",
+   "expr": "-(pitch_2 * (count_2 - 1)) / 2"
+  },
+  {
+   "id": "y0_2",
+   "expr": "-(pitch_2 * (rows_2 - 1)) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "shoulders_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_r + 2"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "shoulders_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shoulders_outline"
+   },
+   "params": {
+    "height": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "shoulders_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "shoulders_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shoulders_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "shoulders_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shoulders",
+   "type": "translate",
+   "inputs": {
+    "shape": "shoulders_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bobbin_rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "shoulders"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bobbin Rack",
+     "es": "Unión: Soporte de Bobinas"
+    }
+   }
+  },
+  {
+   "id": "pegs_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_r"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pegs_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_th_2 + peg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: peg",
+     "es": "Parte de: clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pegs_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: peg 2",
+     "es": "Parte de: clavija 2"
+    }
+   }
+  },
+  {
+   "id": "pegs",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pegs_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "pegs"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(peg_r * 0.4, 1.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Peg 2",
+     "es": "Clavija 2"
+    }
+   }
+  },
+  {
+   "id": "bobbin_rack",
+   "type": "union",
+   "inputs": {
+    "a": "bobbin_rack_join",
+    "b": "pegs_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bobbin Rack",
+     "es": "Soporte de Bobinas"
+    }
+   }
+  },
+  {
+   "id": "foot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "foot_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: foot",
+     "es": "Contorno: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "extrude",
+   "inputs": {
+    "profile": "foot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "foot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "foot"
+   },
+   "params": {
+    "edges": "|Z or >Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "pin_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin",
+     "es": "Contorno: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_r + 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_r * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 2",
+     "es": "Contorno: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline",
+    "upper": "cap_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step + 3 - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 3",
+     "es": "Contorno: tapa 3"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "pin_2",
+   "type": "union",
+   "inputs": {
+    "a": "pin",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 2",
+     "es": "Pasador 2"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pin_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "pin_tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "foot_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 3",
+     "es": "Pasador 3"
+    }
+   }
+  },
+  {
+   "id": "spool_pin",
+   "type": "union",
+   "inputs": {
+    "a": "foot_2",
+    "b": "pin_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Spool Pin",
+     "es": "Pin de Carrete"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "tray_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "wells_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "well_r"
+    },
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "y0_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wells_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wells_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "well_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wells_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "wells_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "wells_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "wells_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "wells",
+   "type": "translate",
+   "inputs": {
+    "shape": "wells_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_th - well_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bobbin_tray",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_4",
+    "b": "wells"
+   },
+   "meta": {
+    "label": {
+     "en": "Well Tray",
+     "es": "Bandeja de Pozos"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bobbin_rack": "bobbin_rack",
+  "spool_pin": "spool_pin",
+  "bobbin_tray": "bobbin_tray"
+ }
+}

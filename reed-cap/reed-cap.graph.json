@@ -1,0 +1,880 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Reed / Mouthpiece Cap"
+ },
+ "parameters": {
+  "mp_type": {
+   "default": "clarinet",
+   "map": {
+    "clarinet": 0,
+    "alto": 1,
+    "tenor": 2
+   }
+  },
+  "cap_clear": {
+   "default": 1.2
+  },
+  "cap_len": {
+   "default": 55.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "reed_ct": {
+   "default": 4
+  },
+  "reed_len": {
+   "default": 70.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "cap_clear_2",
+   "expr": "max(0.4, min(cap_clear, 3))"
+  },
+  {
+   "id": "cap_ir",
+   "expr": "(mp_type == 0 ? 30 : (mp_type == 1 ? 33 : 36)) / 2 + cap_clear_2"
+  },
+  {
+   "id": "cap_or",
+   "expr": "cap_ir + wall_2"
+  },
+  {
+   "id": "cap_len_2",
+   "expr": "max(30, min(cap_len, 90))"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "cap_len_2 - wall_2"
+  },
+  {
+   "id": "reed_len_2",
+   "expr": "max(45, min(reed_len, 85))"
+  },
+  {
+   "id": "case_l",
+   "expr": "reed_len_2 + 20"
+  },
+  {
+   "id": "reed_ct_2",
+   "expr": "max(1, min(reed_ct, 8))"
+  },
+  {
+   "id": "reed_w",
+   "expr": "mp_type == 0 ? 13 : (mp_type == 1 ? 14 : 14.5)"
+  },
+  {
+   "id": "slot_pitch",
+   "expr": "reed_w + 4"
+  },
+  {
+   "id": "case_w",
+   "expr": "slot_pitch * reed_ct_2 + 8"
+  },
+  {
+   "id": "y0",
+   "expr": "-(slot_pitch * (reed_ct_2 - 1)) / 2"
+  },
+  {
+   "id": "boss_off",
+   "expr": "max(2, wall_2 * 0.8) / 2 + 3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Mouthpiece Cap",
+     "es": "Contorno: Tapa de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "cap_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mouthpiece Cap",
+     "es": "Parte de: Tapa de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_ir"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cap_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mouthpiece Cap",
+     "es": "Corte: Tapa de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "cap_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap_cut"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.8, 1.6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mouthpiece Cap 2",
+     "es": "Parte de: Tapa de Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * wall_2 + 2"
+    },
+    "d": {
+     "expr": "min(cap_ir * 0.9, 14)"
+    },
+    "h": {
+     "expr": "cap_len_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_or"
+    },
+    "z": {
+     "expr": "-1 + cap_len_2 * 0.5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "cap_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_part_2",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mouthpiece Cap 2",
+     "es": "Corte: Tapa de Boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "vent_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: vent",
+     "es": "Contorno: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vent_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vent_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vent",
+     "es": "Sin colocar: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vent",
+   "type": "translate",
+   "inputs": {
+    "shape": "vent_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bore_depth - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent",
+     "es": "Respiradero"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_cut_2",
+    "b": "vent"
+   },
+   "meta": {
+    "label": {
+     "en": "Mouthpiece Cap",
+     "es": "Tapa de Boquilla"
+    }
+   }
+  },
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "case_l"
+    },
+    "d": {
+     "expr": "case_w"
+    },
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "blk_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "slots_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "reed_len_2"
+    },
+    "width": {
+     "expr": "reed_w + 0.6"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slots_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slots_outline"
+   },
+   "params": {
+    "height": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slot",
+     "es": "Parte de: ranura"
+    }
+   }
+  },
+  {
+   "id": "slots_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "slots_part"
+   },
+   "params": {
+    "count": {
+     "expr": "reed_ct_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "slot_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slots",
+   "type": "translate",
+   "inputs": {
+    "shape": "slots_blank"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "reed_case_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blk_2",
+    "b": "slots"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Reed Case",
+     "es": "Corte: Estuche de Cañas"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5,
+    "x": {
+     "expr": "reed_len_2 / 2 + 5.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5,
+    "x": {
+     "expr": "-reed_len_2 / 2 - 5.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part",
+    "b": "holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "reed_case",
+   "type": "cut",
+   "inputs": {
+    "a": "reed_case_cut",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Reed Case",
+     "es": "Estuche de Cañas"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_ir"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "gap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cap_or * 1.2"
+    },
+    "d": {
+     "expr": "max(2, wall_2 * 0.8)"
+    },
+    "h": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: gap",
+     "es": "Sin colocar: separación"
+    }
+   }
+  },
+  {
+   "id": "gap",
+   "type": "translate",
+   "inputs": {
+    "shape": "gap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_or"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Gap",
+     "es": "Separación"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_2",
+    "b": "gap"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "box",
+   "params": {
+    "w": 6,
+    "d": 6,
+    "h": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_or - 1"
+    },
+    "y": {
+     "expr": "-boss_off"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "lig_band_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_3",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ligature Band",
+     "es": "Unión: Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_or - 1"
+    },
+    "y": {
+     "expr": "boss_off"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "lig_band_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "lig_band_join",
+    "b": "boss_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ligature Band 2",
+     "es": "Unión: Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.6,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(boss_off + 6) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_or + 1"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "lig_band",
+   "type": "cut",
+   "inputs": {
+    "a": "lig_band_join_2",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Ligature Band",
+     "es": "Abrazadera"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cap": "cap",
+  "reed_case": "reed_case",
+  "lig_band": "lig_band"
+ }
+}

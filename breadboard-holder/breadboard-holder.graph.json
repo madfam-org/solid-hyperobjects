@@ -1,0 +1,1745 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Breadboard Holder"
+ },
+ "parameters": {
+  "bb_size": {
+   "default": "830pt",
+   "map": {
+    "830pt": 0,
+    "400pt": 1,
+    "mini": 2
+   }
+  },
+  "board_th": {
+   "default": 9.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "floor": {
+   "default": 2.4
+  },
+  "lip_h": {
+   "default": 2.0
+  },
+  "screw_ears": {
+   "default": true
+  },
+  "ear_bore": {
+   "default": 4.3
+  },
+  "tilt_deg": {
+   "default": 15.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1.5))"
+  },
+  {
+   "id": "board_w",
+   "expr": "bb_size == 0 ? 165 : (bb_size == 1 ? 83 : 46)"
+  },
+  {
+   "id": "pocket_w",
+   "expr": "board_w + 2 * clearance_2"
+  },
+  {
+   "id": "outer_w",
+   "expr": "pocket_w + 2 * wall_2"
+  },
+  {
+   "id": "board_d",
+   "expr": "bb_size == 0 ? 55 : (bb_size == 1 ? 55 : 35)"
+  },
+  {
+   "id": "pocket_d",
+   "expr": "board_d + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "pocket_d + 2 * wall_2"
+  },
+  {
+   "id": "board_th_2",
+   "expr": "max(4, min(board_th, 16))"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1.6, min(floor, 8))"
+  },
+  {
+   "id": "wall_h",
+   "expr": "floor_2 + board_th_2"
+  },
+  {
+   "id": "r",
+   "expr": "min(3, wall_2)"
+  },
+  {
+   "id": "step",
+   "expr": "board_th_2 + 1"
+  },
+  {
+   "id": "step_2",
+   "expr": "floor_2 + step / 2"
+  },
+  {
+   "id": "lip_h_2",
+   "expr": "max(0, min(lip_h, board_th - 0.5))"
+  },
+  {
+   "id": "step_3",
+   "expr": "lip_h_2 > 0.05"
+  },
+  {
+   "id": "ear",
+   "expr": "max(9, ear_bore * 2.4)"
+  },
+  {
+   "id": "step_4",
+   "expr": "ear / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "1 - (outer_w / 2 + step_4)"
+  },
+  {
+   "id": "step_6",
+   "expr": "outer_d / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_4 - step_6"
+  },
+  {
+   "id": "hx",
+   "expr": "outer_w / 2 + step_4 - 1"
+  },
+  {
+   "id": "hy",
+   "expr": "step_6 - step_4"
+  },
+  {
+   "id": "step_8",
+   "expr": "floor_2 + 1"
+  },
+  {
+   "id": "ow",
+   "expr": "outer_w + 15"
+  },
+  {
+   "id": "ch_y",
+   "expr": "pocket_d / 2 + wall_2 + 1 + 3.25"
+  },
+  {
+   "id": "step_9",
+   "expr": "1 - (ow / 2 + step_4)"
+  },
+  {
+   "id": "hx_2",
+   "expr": "ow / 2 + step_4 - 1"
+  },
+  {
+   "id": "front_y",
+   "expr": "-outer_d / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "front_y + outer_d"
+  },
+  {
+   "id": "tilt_deg_2",
+   "expr": "max(5, min(tilt_deg, 35))"
+  },
+  {
+   "id": "a",
+   "expr": "tilt_deg_2 * 0.017453292519943295"
+  },
+  {
+   "id": "back_rise",
+   "expr": "outer_d * sin(a) + floor_2 + 1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": {
+     "expr": "pocket_d"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: pocket body",
+     "es": "Corte: cuerpo de cavidad"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w - 12"
+    },
+    "d": {
+     "expr": "outer_d + 2"
+    },
+    "h": {
+     "expr": "lip_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_h - lip_h_2 + (lip_h_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "pocket_body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_body_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: pocket body 2",
+     "es": "Corte: cuerpo de cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_body",
+   "type": "select",
+   "inputs": {
+    "if_true": "pocket_body_cut_2",
+    "if_false": "pocket_body_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket body",
+     "es": "Cuerpo de cavidad"
+    }
+   }
+  },
+  {
+   "id": "tab_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab",
+     "es": "Contorno: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab",
+     "es": "Parte de: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 2",
+     "es": "Contorno: pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "tab_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 2",
+     "es": "Parte de: pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "tab_join",
+   "type": "union",
+   "inputs": {
+    "a": "tab_part",
+    "b": "tab_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tab",
+     "es": "Unión: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 3",
+     "es": "Contorno: pestaña 3"
+    }
+   }
+  },
+  {
+   "id": "tab_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 3",
+     "es": "Parte de: pestaña 3"
+    }
+   }
+  },
+  {
+   "id": "tab_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tab_join",
+    "b": "tab_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tab 2",
+     "es": "Unión: pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 4",
+     "es": "Contorno: pestaña 4"
+    }
+   }
+  },
+  {
+   "id": "tab_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 4",
+     "es": "Parte de: pestaña 4"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "union",
+   "inputs": {
+    "a": "tab_join_2",
+    "b": "tab_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_join",
+   "type": "union",
+   "inputs": {
+    "a": "pocket_body",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw ear",
+     "es": "Unión: oreja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore",
+     "es": "Parte de: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 2",
+     "es": "Parte de: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_join",
+   "type": "union",
+   "inputs": {
+    "a": "bore_part",
+    "b": "bore_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore",
+     "es": "Unión: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "hx"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 3",
+     "es": "Parte de: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bore_join",
+    "b": "bore_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 2",
+     "es": "Unión: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 4",
+     "es": "Contorno: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 4",
+     "es": "Parte de: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "union",
+   "inputs": {
+    "a": "bore_join_2",
+    "b": "bore_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_2",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_ears_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw ear",
+     "es": "Oreja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "base_tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "pocket_body",
+    "if_false": "screw_ears_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!screw_ears"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base Tray",
+     "es": "Bandeja Base"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_body_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_4",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: pocket body 3",
+     "es": "Corte: cuerpo de cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_body_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_body_cut_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: pocket body 4",
+     "es": "Corte: cuerpo de cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "pocket_body_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "pocket_body_cut_4",
+    "if_false": "pocket_body_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket body 2",
+     "es": "Cuerpo de cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "trough_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": 6.5,
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough",
+     "es": "Sin colocar: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-ch_y"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough",
+     "es": "Canaleta"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_body_2",
+    "b": "trough"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw ear",
+     "es": "Corte: oreja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "trough_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "ch_y"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough 2",
+     "es": "Canaleta 2"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_3",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_ears_cut",
+    "b": "trough_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw ear 2",
+     "es": "Oreja de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 5",
+     "es": "Contorno: pestaña 5"
+    }
+   }
+  },
+  {
+   "id": "tab_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 5",
+     "es": "Parte de: pestaña 5"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "hx_2"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 6",
+     "es": "Contorno: pestaña 6"
+    }
+   }
+  },
+  {
+   "id": "tab_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 6",
+     "es": "Parte de: pestaña 6"
+    }
+   }
+  },
+  {
+   "id": "tab_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "tab_part_5",
+    "b": "tab_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tab 3",
+     "es": "Unión: pestaña 3"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "hx_2"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 7",
+     "es": "Contorno: pestaña 7"
+    }
+   }
+  },
+  {
+   "id": "tab_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 7",
+     "es": "Parte de: pestaña 7"
+    }
+   }
+  },
+  {
+   "id": "tab_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "tab_join_3",
+    "b": "tab_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tab 4",
+     "es": "Unión: pestaña 4"
+    }
+   }
+  },
+  {
+   "id": "tab_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab 8",
+     "es": "Contorno: pestaña 8"
+    }
+   }
+  },
+  {
+   "id": "tab_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab 8",
+     "es": "Parte de: pestaña 8"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "union",
+   "inputs": {
+    "a": "tab_join_4",
+    "b": "tab_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "screw_ears_3",
+    "b": "tab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw ear 2",
+     "es": "Unión: oreja de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 5",
+     "es": "Contorno: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 5",
+     "es": "Parte de: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "hx_2"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 6",
+     "es": "Contorno: hueco 6"
+    }
+   }
+  },
+  {
+   "id": "bore_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 6",
+     "es": "Parte de: hueco 6"
+    }
+   }
+  },
+  {
+   "id": "bore_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "bore_part_5",
+    "b": "bore_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 3",
+     "es": "Unión: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "hx_2"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 7",
+     "es": "Contorno: hueco 7"
+    }
+   }
+  },
+  {
+   "id": "bore_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 7",
+     "es": "Parte de: hueco 7"
+    }
+   }
+  },
+  {
+   "id": "bore_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "bore_join_3",
+    "b": "bore_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 4",
+     "es": "Unión: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ear_bore / 2"
+    },
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "hy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 8",
+     "es": "Contorno: hueco 8"
+    }
+   }
+  },
+  {
+   "id": "bore_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 8",
+     "es": "Parte de: hueco 8"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "bore_join_4",
+    "b": "bore_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "screw_ears_4",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_ears_join_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw ear 3",
+     "es": "Oreja de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "rail_base",
+   "type": "select",
+   "inputs": {
+    "if_true": "screw_ears_3",
+    "if_false": "screw_ears_4"
+   },
+   "params": {
+    "when": {
+     "expr": "!screw_ears"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Base",
+     "es": "Base con Rieles"
+    }
+   }
+  },
+  {
+   "id": "angled_holder_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "front_y"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_10"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_10"
+      },
+      {
+       "expr": "back_rise"
+      }
+     ],
+     [
+      {
+       "expr": "front_y"
+      },
+      {
+       "expr": "step_8"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Angled Easel",
+     "es": "Contorno: Caballete"
+    }
+   }
+  },
+  {
+   "id": "angled_holder_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "angled_holder_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Angled Easel",
+     "es": "Sin colocar: Caballete"
+    }
+   }
+  },
+  {
+   "id": "angled_holder_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "angled_holder_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-outer_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Angled Easel",
+     "es": "Parte de: Caballete"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": {
+     "expr": "pocket_d"
+    },
+    "h": {
+     "expr": "board_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 3",
+     "es": "Sin colocar: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pocket_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_deg_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 4",
+     "es": "Sin colocar: cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "pocket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "front_y"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "angled_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "angled_holder_part",
+    "b": "pocket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Angled Easel",
+     "es": "Corte: Caballete"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "board_th_2 / 2 - lip_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_deg_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 3",
+     "es": "Sin colocar: ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "front_y"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "angled_holder_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "angled_holder_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Angled Easel 2",
+     "es": "Corte: Caballete 2"
+    }
+   }
+  },
+  {
+   "id": "angled_holder",
+   "type": "select",
+   "inputs": {
+    "if_true": "angled_holder_cut_2",
+    "if_false": "angled_holder_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Angled Easel",
+     "es": "Caballete"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "base_tray": "base_tray",
+  "rail_base": "rail_base",
+  "angled_holder": "angled_holder"
+ }
+}

@@ -1,0 +1,943 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Volumetric Measuring Scoop"
+ },
+ "parameters": {
+  "target_ml": {
+   "default": 15
+  },
+  "shape": {
+   "default": "hemispherical",
+   "map": {
+    "hemispherical": 0,
+    "cylindrical": 1,
+    "conical": 2
+   }
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "handle_length": {
+   "default": 60
+  },
+  "handle_width": {
+   "default": 14
+  },
+  "handle_thick": {
+   "default": 5.0
+  },
+  "hang_hole": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1, min(wall, 4))"
+  },
+  {
+   "id": "target_ml_2",
+   "expr": "max(1, min(target_ml, 1000))"
+  },
+  {
+   "id": "V",
+   "expr": "target_ml_2 * 1000"
+  },
+  {
+   "id": "r",
+   "expr": "pow(V / 3.141592653589793, 0.3333333333333333)"
+  },
+  {
+   "id": "r_2",
+   "expr": "pow(2 * V / 3.141592653589793, 0.3333333333333333)"
+  },
+  {
+   "id": "r_3",
+   "expr": "pow(3 * V / 6.283185307179586, 0.3333333333333333)"
+  },
+  {
+   "id": "step",
+   "expr": "shape == 1 ? r : (shape == 2 ? r_2 : r_3)"
+  },
+  {
+   "id": "r_out",
+   "expr": "step + wall_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "shape == 1 ? r : (shape == 2 ? 1.5 * r_2 : r_3)"
+  },
+  {
+   "id": "depth",
+   "expr": "step_2 + wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-depth"
+  },
+  {
+   "id": "tip_flat",
+   "expr": "max(0.6, wall_2 * 0.5)"
+  },
+  {
+   "id": "step_4",
+   "expr": "r_out * 0.7071067811865476"
+  },
+  {
+   "id": "step_5",
+   "expr": "-r_out"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 * 0.7071067811865475"
+  },
+  {
+   "id": "step_7",
+   "expr": "r_out * r_out"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 - 0.16000000000000003"
+  },
+  {
+   "id": "step_9",
+   "expr": "max(0, step_8)"
+  },
+  {
+   "id": "hp",
+   "expr": "sqrt(step_9)"
+  },
+  {
+   "id": "step_10",
+   "expr": "-hp"
+  },
+  {
+   "id": "step_11",
+   "expr": "-step_2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step * 0.03"
+  },
+  {
+   "id": "c_eps",
+   "expr": "min(0.25, step_12)"
+  },
+  {
+   "id": "step_13",
+   "expr": "step * 0.7071067811865476"
+  },
+  {
+   "id": "step_14",
+   "expr": "-step"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_14 * 0.7071067811865475"
+  },
+  {
+   "id": "step_16",
+   "expr": "step * step"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_16 - 0.16000000000000003"
+  },
+  {
+   "id": "step_18",
+   "expr": "max(0, step_17)"
+  },
+  {
+   "id": "hp_2",
+   "expr": "sqrt(step_18)"
+  },
+  {
+   "id": "step_19",
+   "expr": "-hp_2"
+  },
+  {
+   "id": "handle_length_2",
+   "expr": "max(0, handle_length)"
+  },
+  {
+   "id": "length",
+   "expr": "handle_length_2 + wall_2"
+  },
+  {
+   "id": "handle_width_2",
+   "expr": "max(6, handle_width)"
+  },
+  {
+   "id": "handle_thick_2",
+   "expr": "max(2, handle_thick)"
+  },
+  {
+   "id": "x0",
+   "expr": "r_out - wall_2 * 0.5"
+  },
+  {
+   "id": "step_20",
+   "expr": "x0 + length / 2"
+  },
+  {
+   "id": "step_21",
+   "expr": "x0 + length"
+  },
+  {
+   "id": "hx",
+   "expr": "step_21 - max(handle_width_2 * 0.5, 7)"
+  },
+  {
+   "id": "step_22",
+   "expr": "r_out * 0.55"
+  },
+  {
+   "id": "pad_r",
+   "expr": "max(step_22, 8)"
+  },
+  {
+   "id": "pad_h",
+   "expr": "max(1.5, wall_2)"
+  },
+  {
+   "id": "step_23",
+   "expr": "step_3 + (-pad_h + 0.4)"
+  },
+  {
+   "id": "step_24",
+   "expr": "pad_r * 0.2"
+  },
+  {
+   "id": "step_25",
+   "expr": "min(step_24, 3)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "r_out"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "tip_flat"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_3"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "outer_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body",
+     "es": "Cuerpo redondo"
+    }
+   }
+  },
+  {
+   "id": "half_dome_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "r_out"
+       },
+       0
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_4"
+       },
+       {
+        "expr": "step_6"
+       }
+      ],
+      "to": [
+       0.4,
+       {
+        "expr": "step_10"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "step_10"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       0
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: half dome",
+     "es": "Contorno: domo de mitad"
+    }
+   }
+  },
+  {
+   "id": "half_dome",
+   "type": "revolve",
+   "inputs": {
+    "profile": "half_dome_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Half dome",
+     "es": "Domo de mitad"
+    }
+   }
+  },
+  {
+   "id": "bowl_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "outer_2",
+    "if_false": "half_dome"
+   },
+   "params": {
+    "when": {
+     "expr": "shape == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bowl",
+     "es": "Parte de: tazón"
+    }
+   }
+  },
+  {
+   "id": "bowl_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "outer",
+    "if_false": "bowl_part"
+   },
+   "params": {
+    "when": {
+     "expr": "shape == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bowl 2",
+     "es": "Parte de: tazón 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cavity",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cavity_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "c_eps"
+      },
+      {
+       "expr": "step_11"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_11"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cavity 2",
+     "es": "Contorno: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "cavity_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "half_dome_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step"
+       },
+       0
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_13"
+       },
+       {
+        "expr": "step_15"
+       }
+      ],
+      "to": [
+       0.4,
+       {
+        "expr": "step_19"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "step_19"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       0
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: half dome 2",
+     "es": "Contorno: domo de mitad 2"
+    }
+   }
+  },
+  {
+   "id": "half_dome_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "half_dome_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Half dome 2",
+     "es": "Domo de mitad 2"
+    }
+   }
+  },
+  {
+   "id": "open_top_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_2",
+    "if_false": "half_dome_2"
+   },
+   "params": {
+    "when": {
+     "expr": "shape == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: open top",
+     "es": "Parte de: parte superior abierta"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "open_top",
+   "type": "union",
+   "inputs": {
+    "a": "open_top_part",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Open top",
+     "es": "Parte superior abierta"
+    }
+   }
+  },
+  {
+   "id": "bowl_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity",
+    "if_false": "open_top"
+   },
+   "params": {
+    "when": {
+     "expr": "shape == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bowl 3",
+     "es": "Parte de: tazón 3"
+    }
+   }
+  },
+  {
+   "id": "bowl",
+   "type": "cut",
+   "inputs": {
+    "a": "bowl_part_2",
+    "b": "bowl_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bowl",
+     "es": "Tazón"
+    }
+   }
+  },
+  {
+   "id": "handle_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "handle_width_2"
+    },
+    "h": {
+     "expr": "handle_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: handle",
+     "es": "Sin colocar: mango"
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "type": "translate",
+   "inputs": {
+    "shape": "handle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_20"
+    },
+    "z": {
+     "expr": "-handle_thick_2 + handle_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle",
+     "es": "Mango"
+    }
+   }
+  },
+  {
+   "id": "handle_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "handle"
+   },
+   "params": {
+    "edges": "|Z and >X",
+    "radius": {
+     "expr": "min(handle_width_2 * 0.4, 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Handle 2",
+     "es": "Mango 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "min(handle_width_2 * 0.28, 4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "handle_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "z": {
+     "expr": "-handle_thick_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "handle_3",
+   "type": "cut",
+   "inputs": {
+    "a": "handle_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Handle 3",
+     "es": "Mango 3"
+    }
+   }
+  },
+  {
+   "id": "build_handle",
+   "type": "select",
+   "inputs": {
+    "if_true": "handle_3",
+    "if_false": "handle_2"
+   },
+   "params": {
+    "when": {
+     "expr": "hang_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle 4",
+     "es": "Mango 4"
+    }
+   }
+  },
+  {
+   "id": "scoop_join",
+   "type": "union",
+   "inputs": {
+    "a": "bowl",
+    "b": "build_handle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Scoop",
+     "es": "Unión: Cuchara"
+    }
+   }
+  },
+  {
+   "id": "scoop",
+   "type": "select",
+   "inputs": {
+    "if_true": "scoop_join",
+    "if_false": "bowl"
+   },
+   "params": {
+    "when": {
+     "expr": "handle_length_2 >= 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Scoop",
+     "es": "Cuchara"
+    }
+   }
+  },
+  {
+   "id": "pad_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pad_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad",
+     "es": "Contorno: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pad_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_23"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step_25"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "scoop_flat_bottom",
+   "type": "union",
+   "inputs": {
+    "a": "scoop",
+    "b": "pad_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Flat-Bottom Scoop",
+     "es": "Cuchara de Base Plana"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "scoop": "scoop",
+  "scoop_flat_bottom": "scoop_flat_bottom"
+ }
+}

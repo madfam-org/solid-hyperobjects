@@ -1,0 +1,1049 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Corner Bracket / Angle Gusset"
+ },
+ "parameters": {
+  "angle": {
+   "default": 90
+  },
+  "leg_a": {
+   "default": 40
+  },
+  "leg_b": {
+   "default": 40
+  },
+  "width": {
+   "default": 30
+  },
+  "thickness": {
+   "default": 4.0
+  },
+  "holes_per_leg": {
+   "default": 2
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "countersink": {
+   "default": false
+  },
+  "gusset": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "leg_a_2",
+   "expr": "max(10, leg_a)"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(8, width)"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(2, thickness)"
+  },
+  {
+   "id": "x",
+   "expr": "leg_a_2 / 2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(1.5, min(screw_dia, width_2 - 4))"
+  },
+  {
+   "id": "holes_per_leg_2",
+   "expr": "max(0, min(holes_per_leg, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "holes_per_leg_2 - 1"
+  },
+  {
+   "id": "x0",
+   "expr": "max(thickness_2 + screw_dia_2, leg_a_2 * 0.18)"
+  },
+  {
+   "id": "x1",
+   "expr": "leg_a_2 - max(screw_dia_2, leg_a_2 * 0.12)"
+  },
+  {
+   "id": "step_2",
+   "expr": "x1 <= x0 ? x : x0"
+  },
+  {
+   "id": "step_3",
+   "expr": "x1 <= x0 ? x : x1"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - step_2"
+  },
+  {
+   "id": "CB_DIA",
+   "expr": "screw_dia_2 * 2"
+  },
+  {
+   "id": "CB_DEPTH",
+   "expr": "min(thickness_2 * 0.5, screw_dia_2 * 0.5)"
+  },
+  {
+   "id": "step_5",
+   "expr": "thickness_2 - CB_DEPTH / 2 + 0.01"
+  },
+  {
+   "id": "leg_b_2",
+   "expr": "max(10, leg_b)"
+  },
+  {
+   "id": "x_2",
+   "expr": "leg_b_2 / 2"
+  },
+  {
+   "id": "x0_2",
+   "expr": "max(thickness_2 + screw_dia_2, leg_b_2 * 0.18)"
+  },
+  {
+   "id": "x1_2",
+   "expr": "leg_b_2 - max(screw_dia_2, leg_b_2 * 0.12)"
+  },
+  {
+   "id": "step_6",
+   "expr": "x1_2 <= x0_2 ? x_2 : x0_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "x1_2 <= x0_2 ? x_2 : x1_2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 - step_6"
+  },
+  {
+   "id": "angle_2",
+   "expr": "max(30, min(angle, 160))"
+  },
+  {
+   "id": "ov",
+   "expr": "thickness_2 * 0.8"
+  },
+  {
+   "id": "step_9",
+   "expr": "-ov"
+  },
+  {
+   "id": "reach",
+   "expr": "min(leg_a_2, leg_b_2) * 0.7"
+  },
+  {
+   "id": "reach_2",
+   "expr": "max(reach, thickness_2 * 2)"
+  },
+  {
+   "id": "a_rad",
+   "expr": "angle_2 * 0.017453292519943295"
+  },
+  {
+   "id": "xend",
+   "expr": "x - max(screw_dia_2, leg_a_2 * 0.1)"
+  },
+  {
+   "id": "z0",
+   "expr": "thickness_2 + max(screw_dia_2, leg_b_2 * 0.18)"
+  },
+  {
+   "id": "z1",
+   "expr": "thickness_2 + leg_b_2 - max(screw_dia_2, leg_b_2 * 0.12)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "leg_slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_a_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg slab",
+     "es": "Sin colocar: losa de pata"
+    }
+   }
+  },
+  {
+   "id": "leg_slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_slab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg slab",
+     "es": "Losa de pata"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "h": {
+     "expr": "thickness_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row",
+     "es": "Parte de: fila de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_row_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 == 1 ? x : step_2 + step_4 * i / (step == 0 ? 1 : step)"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill row",
+     "es": "Sin colocar: fila de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_row_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 - thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row 2",
+     "es": "Parte de: fila de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "drill_row_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "leg_slab",
+    "b": "drill_row_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill row",
+     "es": "Corte: fila de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "CB_DIA / 2"
+    },
+    "h": {
+     "expr": "CB_DEPTH"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row 3",
+     "es": "Parte de: fila de perforación 3"
+    }
+   }
+  },
+  {
+   "id": "drill_row_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 == 1 ? x : step_2 + step_4 * i / (step == 0 ? 1 : step)"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill row 2",
+     "es": "Sin colocar: fila de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_row_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row 4",
+     "es": "Parte de: fila de perforación 4"
+    }
+   }
+  },
+  {
+   "id": "drill_row_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_row_cut",
+    "b": "drill_row_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill row 2",
+     "es": "Corte: fila de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "drill_row",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_row_cut_2",
+    "if_false": "drill_row_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Drill row",
+     "es": "Fila de perforación"
+    }
+   }
+  },
+  {
+   "id": "a",
+   "type": "select",
+   "inputs": {
+    "if_true": "leg_slab",
+    "if_false": "drill_row"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_leg_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "leg_slab_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_b_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg slab 2",
+     "es": "Sin colocar: losa de pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_slab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_slab_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg slab 2",
+     "es": "Losa de pata 2"
+    }
+   }
+  },
+  {
+   "id": "drill_row_blank_3",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 == 1 ? x_2 : step_6 + step_8 * i / (step == 0 ? 1 : step)"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill row 3",
+     "es": "Sin colocar: fila de perforación 3"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_row_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 - thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row 5",
+     "es": "Parte de: fila de perforación 5"
+    }
+   }
+  },
+  {
+   "id": "drill_row_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "leg_slab_2",
+    "b": "drill_row_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill row 3",
+     "es": "Corte: fila de perforación 3"
+    }
+   }
+  },
+  {
+   "id": "drill_row_blank_4",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 == 1 ? x_2 : step_6 + step_8 * i / (step == 0 ? 1 : step)"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill row 4",
+     "es": "Sin colocar: fila de perforación 4"
+    }
+   }
+  },
+  {
+   "id": "drill_row_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_row_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill row 6",
+     "es": "Parte de: fila de perforación 6"
+    }
+   }
+  },
+  {
+   "id": "drill_row_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_row_cut_3",
+    "b": "drill_row_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill row 4",
+     "es": "Corte: fila de perforación 4"
+    }
+   }
+  },
+  {
+   "id": "drill_row_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_row_cut_4",
+    "if_false": "drill_row_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Drill row 2",
+     "es": "Fila de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "select",
+   "inputs": {
+    "if_true": "leg_slab_2",
+    "if_false": "drill_row_2"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_leg_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "b"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "angle_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "build_bend_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "a",
+    "b": "b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket",
+     "es": "Escuadra"
+    }
+   }
+  },
+  {
+   "id": "tri_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_9"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "reach_2"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "reach_2 * cos(a_rad) - ov * cos(a_rad)"
+      },
+      {
+       "expr": "reach_2 * sin(a_rad) - ov * sin(a_rad)"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: triangle",
+     "es": "Contorno: triángulo"
+    }
+   }
+  },
+  {
+   "id": "tri",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tri_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Triangle",
+     "es": "Triángulo"
+    }
+   }
+  },
+  {
+   "id": "gusset_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tri"
+   },
+   "params": {
+    "y": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gusset",
+     "es": "Cartela"
+    }
+   }
+  },
+  {
+   "id": "gusset_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "build_bend_bracket",
+    "b": "gusset_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Gusset Bracket",
+     "es": "Ángulo con Refuerzo"
+    }
+   }
+  },
+  {
+   "id": "L_bracket",
+   "type": "select",
+   "inputs": {
+    "if_true": "gusset_bracket",
+    "if_false": "build_bend_bracket"
+   },
+   "params": {
+    "when": {
+     "expr": "gusset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "L-Bracket",
+     "es": "Ángulo en L"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 > 1 ? max(screw_dia_2, leg_a_2 * 0.1) - x + 2 * xend * (i / (step == 0 ? 1 : step)) : 0"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: T-Bracket",
+     "es": "Sin colocar: Ángulo en T"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "T_bracket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket",
+     "es": "Parte de: Ángulo en T"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "T_bracket_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: T-Bracket",
+     "es": "Corte: Ángulo en T"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "drill_row_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": {
+     "expr": "holes_per_leg_2 > 1 ? max(screw_dia_2, leg_a_2 * 0.1) - x + 2 * xend * (i / (step == 0 ? 1 : step)) : 0"
+    },
+    "y": 0,
+    "z": 0,
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: T-Bracket 2",
+     "es": "Sin colocar: Ángulo en T 2"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "T_bracket_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 2",
+     "es": "Parte de: Ángulo en T 2"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "T_bracket_cut",
+    "b": "T_bracket_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: T-Bracket 2",
+     "es": "Corte: Ángulo en T 2"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "T_bracket_cut_2",
+    "if_false": "T_bracket_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 3",
+     "es": "Parte de: Ángulo en T 3"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "T_bracket_part_3",
+    "if_false": "plate"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_leg_2 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 4",
+     "es": "Parte de: Ángulo en T 4"
+    }
+   }
+  },
+  {
+   "id": "upright_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "thickness_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "leg_b_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upright block",
+     "es": "Sin colocar: bloque vertical"
+    }
+   }
+  },
+  {
+   "id": "upright",
+   "type": "translate",
+   "inputs": {
+    "shape": "upright_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 + x_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "drill_row_part"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: T-Bracket 3",
+     "es": "Sin colocar: Ángulo en T 3"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "T_bracket_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 5",
+     "es": "Parte de: Ángulo en T 5"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_6",
+   "type": "repeat",
+   "inputs": {
+    "shape": "T_bracket_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "holes_per_leg_2"
+    },
+    "x": 0,
+    "y": 0,
+    "z": {
+     "expr": "holes_per_leg_2 > 1 ? z0 + (z1 - z0) * (i / (step == 0 ? 1 : step)) : thickness_2 + x_2"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 6",
+     "es": "Parte de: Ángulo en T 6"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "upright",
+    "b": "T_bracket_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: T-Bracket 3",
+     "es": "Corte: Ángulo en T 3"
+    }
+   }
+  },
+  {
+   "id": "T_bracket_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "T_bracket_cut_3",
+    "if_false": "upright"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_leg_2 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Bracket 7",
+     "es": "Parte de: Ángulo en T 7"
+    }
+   }
+  },
+  {
+   "id": "T_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "T_bracket_part_4",
+    "b": "T_bracket_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "T-Bracket",
+     "es": "Ángulo en T"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "L_bracket": "L_bracket",
+  "T_bracket": "T_bracket",
+  "gusset_bracket": "gusset_bracket"
+ }
+}

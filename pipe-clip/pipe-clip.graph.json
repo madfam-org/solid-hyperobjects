@@ -1,0 +1,1028 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pipe Insulation Clip / Standoff"
+ },
+ "parameters": {
+  "pipe": {
+   "default": "cu_1/2",
+   "map": {
+    "cu_1/2": 0,
+    "cu_3/4": 1,
+    "cu_1": 2,
+    "pex_1/2": 3,
+    "pex_3/4": 4
+   }
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "mouth": {
+   "default": 0.72
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "depth": {
+   "default": 16
+  },
+  "standoff": {
+   "default": 18
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 0.7))"
+  },
+  {
+   "id": "pipe_od",
+   "expr": "pipe == 2 ? 28.575 : (pipe == 0 || pipe == 3 ? 15.875 : 22.225)"
+  },
+  {
+   "id": "bore_r",
+   "expr": "pipe_od / 2 + clearance_2"
+  },
+  {
+   "id": "out_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "post_w",
+   "expr": "2 * out_r"
+  },
+  {
+   "id": "base_w",
+   "expr": "post_w + 8"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(8, min(depth, 40))"
+  },
+  {
+   "id": "base_t",
+   "expr": "wall_2 + 1"
+  },
+  {
+   "id": "ring_z",
+   "expr": "out_r + base_t - 1.5"
+  },
+  {
+   "id": "step",
+   "expr": "1 - -depth_2 / 2"
+  },
+  {
+   "id": "mouth_2",
+   "expr": "max(0.5, min(mouth, 0.9))"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "2 * bore_r * mouth_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "ring_z + out_r"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + 2"
+  },
+  {
+   "id": "slot_h",
+   "expr": "step_3 - ring_z"
+  },
+  {
+   "id": "standoff_2",
+   "expr": "max(6, min(standoff, 50))"
+  },
+  {
+   "id": "cradle_z",
+   "expr": "standoff_2 + out_r"
+  },
+  {
+   "id": "step_4",
+   "expr": "cradle_z + (out_r + 4) / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "out_r + 7"
+  },
+  {
+   "id": "ex",
+   "expr": "0.5 - step_5"
+  },
+  {
+   "id": "step_6",
+   "expr": "out_r - wall_2 / 2"
+  },
+  {
+   "id": "ex_2",
+   "expr": "step_5 - 0.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(out_r + 2.5)"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "out_r + 2.5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "cut",
+   "inputs": {
+    "a": "base_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(-depth_2 / 2)"
+    },
+    "z": {
+     "expr": "ring_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_3",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: C-Snap Clip",
+     "es": "Unión: Clip de Presion en C"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "ring_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_clip_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: C-Snap Clip",
+     "es": "Corte: Clip de Presion en C"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "snap_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_clip_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "C-Snap Clip",
+     "es": "Clip de Presion en C"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "post_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cradle_z / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "post_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "post"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Post 2",
+     "es": "Poste 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.4,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "post_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-post_w / 2 - 1"
+    },
+    "y": {
+     "expr": "5 - depth_2 / 2"
+    },
+    "z": {
+     "expr": "standoff_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "post_3",
+   "type": "cut",
+   "inputs": {
+    "a": "post_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Post 3",
+     "es": "Poste 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-post_w / 2 - 1"
+    },
+    "y": {
+     "expr": "depth_2 / 2 - 5"
+    },
+    "z": {
+     "expr": "standoff_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "post_4",
+   "type": "cut",
+   "inputs": {
+    "a": "post_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Post 4",
+     "es": "Poste 4"
+    }
+   }
+  },
+  {
+   "id": "cradle_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "post_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cradle",
+     "es": "Sin colocar: cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "translate",
+   "inputs": {
+    "shape": "cradle_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "standoff_2 + out_r / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "saddle_standoff_join",
+   "type": "union",
+   "inputs": {
+    "a": "post_4",
+    "b": "cradle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Saddle Standoff",
+     "es": "Unión: Separador de Silla"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "saddle_standoff_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "saddle_standoff_join",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Saddle Standoff",
+     "es": "Corte: Separador de Silla"
+    }
+   }
+  },
+  {
+   "id": "top_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "post_w + 4"
+    },
+    "d": {
+     "expr": "depth_2 + 4"
+    },
+    "h": {
+     "expr": "out_r + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top cut",
+     "es": "Sin colocar: corte de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top cut",
+     "es": "Corte de parte superior"
+    }
+   }
+  },
+  {
+   "id": "saddle_standoff",
+   "type": "cut",
+   "inputs": {
+    "a": "saddle_standoff_cut",
+    "b": "top_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Saddle Standoff",
+     "es": "Separador de Silla"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(-depth_2 / 2)"
+    },
+    "z": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_2",
+    "b": "ring_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "box",
+   "params": {
+    "w": 14,
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ex"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_5"
+    },
+    "z": {
+     "expr": "step_6 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ear",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ear_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ex_2"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 3",
+     "es": "Oreja 3"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_6 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "ear_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_3",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 4",
+     "es": "Oreja 4"
+    }
+   }
+  },
+  {
+   "id": "ears",
+   "type": "union",
+   "inputs": {
+    "a": "ear_2",
+    "b": "ear_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 5",
+     "es": "Oreja 5"
+    }
+   }
+  },
+  {
+   "id": "band_clamp",
+   "type": "union",
+   "inputs": {
+    "a": "ring_3",
+    "b": "ears"
+   },
+   "meta": {
+    "label": {
+     "en": "Band Clamp",
+     "es": "Abrazadera de Banda"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "snap_clip": "snap_clip",
+  "saddle_standoff": "saddle_standoff",
+  "band_clamp": "band_clamp"
+ }
+}

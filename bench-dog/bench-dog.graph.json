@@ -1,0 +1,903 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bench Dog / Hold-Down"
+ },
+ "parameters": {
+  "hole": {
+   "default": "19mm",
+   "map": {
+    "19mm": 0,
+    "20mm": 1,
+    "3/4in": 2
+   }
+  },
+  "fit": {
+   "default": 0.3
+  },
+  "shank_len": {
+   "default": 40.0
+  },
+  "head_h": {
+   "default": 16.0
+  },
+  "head_w": {
+   "default": 30.0
+  },
+  "reach": {
+   "default": 55.0
+  },
+  "face_h": {
+   "default": 24.0
+  }
+ },
+ "derived": [
+  {
+   "id": "bore",
+   "expr": "hole == 0 ? 19 : (hole == 1 ? 20 : 19.05)"
+  },
+  {
+   "id": "shank_dia",
+   "expr": "max(3, bore - 2 * max(0, fit))"
+  },
+  {
+   "id": "shank_r",
+   "expr": "shank_dia / 2"
+  },
+  {
+   "id": "arm_h",
+   "expr": "max(10, shank_dia * 0.9)"
+  },
+  {
+   "id": "pad_h",
+   "expr": "arm_h * 0.9"
+  },
+  {
+   "id": "y_back",
+   "expr": "-head_w / 2 + 8"
+  },
+  {
+   "id": "max_depth",
+   "expr": "head_w / 2 - y_back"
+  },
+  {
+   "id": "d",
+   "expr": "1 + max_depth"
+  },
+  {
+   "id": "h",
+   "expr": "6 + face_h"
+  },
+  {
+   "id": "step",
+   "expr": "y_back - 1"
+  },
+  {
+   "id": "d_2",
+   "expr": "1 + max_depth * 0.75"
+  },
+  {
+   "id": "h_2",
+   "expr": "6 + face_h * 0.75"
+  },
+  {
+   "id": "d_3",
+   "expr": "1 + max_depth * 0.5"
+  },
+  {
+   "id": "h_3",
+   "expr": "6 + face_h * 0.5"
+  },
+  {
+   "id": "d_4",
+   "expr": "1 + max_depth * 0.25"
+  },
+  {
+   "id": "h_4",
+   "expr": "6 + face_h * 0.25"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shank_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shank",
+     "es": "Contorno: caña"
+    }
+   }
+  },
+  {
+   "id": "shank_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-shank_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shank",
+     "es": "Parte de: caña"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "shank_part"
+   },
+   "params": {
+    "edges": "<Z",
+    "distance": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Shank",
+     "es": "Caña"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore / 2 + 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "round_dog_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Round Stop Dog",
+     "es": "Unión: Perro de Tope Redondo"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w"
+    },
+    "d": {
+     "expr": "head_w"
+    },
+    "h": {
+     "expr": "head_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "head_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "translate",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "round_dog_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "round_dog_join",
+    "b": "head"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Round Stop Dog 2",
+     "es": "Unión: Perro de Tope Redondo 2"
+    }
+   }
+  },
+  {
+   "id": "round_dog",
+   "type": "fillet",
+   "inputs": {
+    "shape": "round_dog_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(head_w * 0.12, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Round Stop Dog",
+     "es": "Perro de Tope Redondo"
+    }
+   }
+  },
+  {
+   "id": "neck_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shank_r + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: neck",
+     "es": "Contorno: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "extrude",
+   "inputs": {
+    "profile": "neck_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "holdfast_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank",
+    "b": "neck"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cam Hold-Down",
+     "es": "Unión: Sujeción de Leva"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach"
+    },
+    "d": {
+     "expr": "arm_h"
+    },
+    "h": {
+     "expr": "arm_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "reach / 2"
+    },
+    "z": {
+     "expr": "arm_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_2"
+   },
+   "params": {
+    "x": {
+     "expr": "shank_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "holdfast_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "holdfast_join",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cam Hold-Down 2",
+     "es": "Unión: Sujeción de Leva 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w"
+    },
+    "d": {
+     "expr": "arm_h + 6"
+    },
+    "h": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "pad_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_3"
+   },
+   "params": {
+    "x": {
+     "expr": "reach + shank_r - head_w / 2 - 2"
+    },
+    "z": {
+     "expr": "2 - pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "holdfast",
+   "type": "union",
+   "inputs": {
+    "a": "holdfast_join_2",
+    "b": "pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Cam Hold-Down",
+     "es": "Sujeción de Leva"
+    }
+   }
+  },
+  {
+   "id": "block_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 1.4"
+    },
+    "d": {
+     "expr": "head_w"
+    },
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_4"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "planing_stop_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank",
+    "b": "block_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Planing Stop",
+     "es": "Unión: Tope para Cepillar"
+    }
+   }
+  },
+  {
+   "id": "block_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 1.4"
+    },
+    "d": 8,
+    "h": {
+     "expr": "face_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "face_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_5"
+   },
+   "params": {
+    "y": {
+     "expr": "-head_w / 2 + 4"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "planing_stop_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "planing_stop_join",
+    "b": "face"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Planing Stop 2",
+     "es": "Unión: Tope para Cepillar 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 0.6"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "block_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "d / 2"
+    },
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "brace",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "planing_stop_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "planing_stop_join_2",
+    "b": "brace"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Planing Stop 3",
+     "es": "Unión: Tope para Cepillar 3"
+    }
+   }
+  },
+  {
+   "id": "block_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 0.6"
+    },
+    "d": {
+     "expr": "d_2"
+    },
+    "h": {
+     "expr": "h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 7",
+     "es": "Sin colocar: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "block_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_7"
+   },
+   "params": {
+    "y": {
+     "expr": "d_2 / 2"
+    },
+    "z": {
+     "expr": "h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 7",
+     "es": "Bloque 7"
+    }
+   }
+  },
+  {
+   "id": "brace_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_7"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "planing_stop_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "planing_stop_join_3",
+    "b": "brace_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Planing Stop 4",
+     "es": "Unión: Tope para Cepillar 4"
+    }
+   }
+  },
+  {
+   "id": "block_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 0.6"
+    },
+    "d": {
+     "expr": "d_3"
+    },
+    "h": {
+     "expr": "h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 8",
+     "es": "Sin colocar: bloque 8"
+    }
+   }
+  },
+  {
+   "id": "block_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_8"
+   },
+   "params": {
+    "y": {
+     "expr": "d_3 / 2"
+    },
+    "z": {
+     "expr": "h_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 8",
+     "es": "Bloque 8"
+    }
+   }
+  },
+  {
+   "id": "brace_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_8"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "planing_stop_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "planing_stop_join_4",
+    "b": "brace_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Planing Stop 5",
+     "es": "Unión: Tope para Cepillar 5"
+    }
+   }
+  },
+  {
+   "id": "block_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w * 0.6"
+    },
+    "d": {
+     "expr": "d_4"
+    },
+    "h": {
+     "expr": "h_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 9",
+     "es": "Sin colocar: bloque 9"
+    }
+   }
+  },
+  {
+   "id": "block_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_9"
+   },
+   "params": {
+    "y": {
+     "expr": "d_4 / 2"
+    },
+    "z": {
+     "expr": "h_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 9",
+     "es": "Bloque 9"
+    }
+   }
+  },
+  {
+   "id": "brace_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_9"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "planing_stop",
+   "type": "union",
+   "inputs": {
+    "a": "planing_stop_join_5",
+    "b": "brace_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Planing Stop",
+     "es": "Tope para Cepillar"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "round_dog": "round_dog",
+  "holdfast": "holdfast",
+  "planing_stop": "planing_stop"
+ }
+}

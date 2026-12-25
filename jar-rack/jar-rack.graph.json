@@ -1,0 +1,761 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Spice / Jar Rack"
+ },
+ "parameters": {
+  "jar_dia": {
+   "default": 45
+  },
+  "clearance": {
+   "default": 1.0
+  },
+  "cols": {
+   "default": 5
+  },
+  "rows": {
+   "default": 1
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "shelf_thick": {
+   "default": 6.0
+  },
+  "magnet": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 12))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 4))"
+  },
+  {
+   "id": "jar_dia_2",
+   "expr": "max(15, min(jar_dia, 120))"
+  },
+  {
+   "id": "hole_dia",
+   "expr": "jar_dia_2 + 2 * clearance_2"
+  },
+  {
+   "id": "pitch",
+   "expr": "hole_dia + wall_2"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 12))"
+  },
+  {
+   "id": "rack_w",
+   "expr": "cols_2 * pitch + wall_2"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 6))"
+  },
+  {
+   "id": "rack_d",
+   "expr": "rows_2 * pitch + wall_2"
+  },
+  {
+   "id": "shelf_thick_2",
+   "expr": "max(4, min(shelf_thick, 20))"
+  },
+  {
+   "id": "step",
+   "expr": "cols_2 - 1"
+  },
+  {
+   "id": "x0",
+   "expr": "-(step * pitch) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "-((rows_2 - 1) * pitch) / 2"
+  },
+  {
+   "id": "back_t",
+   "expr": "max(wall_2 + 2 + 2, 8)"
+  },
+  {
+   "id": "rear_y",
+   "expr": "rack_d / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "rear_y - back_t / 2"
+  },
+  {
+   "id": "pocket_y",
+   "expr": "rear_y - back_t"
+  },
+  {
+   "id": "step_3",
+   "expr": "x0 + pitch"
+  },
+  {
+   "id": "plate_pitch",
+   "expr": "max(jar_dia_2 + wall_2, 30)"
+  },
+  {
+   "id": "plate_w",
+   "expr": "cols_2 * plate_pitch + wall_2"
+  },
+  {
+   "id": "plate_d",
+   "expr": "max(rows_2, 1) * plate_pitch + wall_2"
+  },
+  {
+   "id": "x0_2",
+   "expr": "-(step * plate_pitch) / 2"
+  },
+  {
+   "id": "y0_2",
+   "expr": "-((rows_2 - 1) * plate_pitch) / 2"
+  },
+  {
+   "id": "sx",
+   "expr": "plate_w / 2 - wall_2 - 3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rack_w"
+    },
+    "d": {
+     "expr": "rack_d"
+    },
+    "h": {
+     "expr": "shelf_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shelf_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia / 2"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shelf_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "rack_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rack",
+     "es": "Corte: Organizador"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rack_w"
+    },
+    "d": {
+     "expr": "back_t"
+    },
+    "h": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wall",
+     "es": "Sin colocar: pared"
+    }
+   }
+  },
+  {
+   "id": "wall_solid",
+   "type": "translate",
+   "inputs": {
+    "shape": "wall_solid_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Wall",
+     "es": "Pared"
+    }
+   }
+  },
+  {
+   "id": "cut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 3,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut",
+     "es": "Contorno: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cut_outline"
+   },
+   "params": {
+    "height": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "pocket_y"
+    },
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "pocket_y"
+    },
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall",
+     "es": "Parte de: pared"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "wall_solid_part"
+   },
+   "params": {
+    "count": {
+     "expr": "step"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall 2",
+     "es": "Parte de: pared 2"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "cut",
+    "b": "wall_solid_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: wall",
+     "es": "Unión: pared"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "wall_solid_join",
+    "if_false": "cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step >= 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall 3",
+     "es": "Parte de: pared 3"
+    }
+   }
+  },
+  {
+   "id": "wall_solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_solid",
+    "b": "wall_solid_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall 2",
+     "es": "Pared 2"
+    }
+   }
+  },
+  {
+   "id": "rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "rack_cut",
+    "b": "wall_solid_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rack",
+     "es": "Unión: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rack_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "rack_join",
+    "if_false": "rack_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "magnet"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rack",
+     "es": "Parte de: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rack",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rack_part"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "min(1, wall_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rack",
+     "es": "Organizador"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_d"
+    },
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "pockets_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 3,
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "y0_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pockets_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pockets_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pocket",
+     "es": "Parte de: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pockets_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pockets_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "plate_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pocket 2",
+     "es": "Parte de: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pockets",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pockets_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "plate_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "magnetic_lid_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Magnetic Lid Holder",
+     "es": "Corte: Portatapas Magnético"
+    }
+   }
+  },
+  {
+   "id": "screws_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2,
+    "x": {
+     "expr": "3 - (plate_w / 2 - wall_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screws_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screws_outline"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw",
+     "es": "Parte de: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screws_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 2,
+    "x": {
+     "expr": "sx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw 2",
+     "es": "Contorno: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screws_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screws_outline_2"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw 2",
+     "es": "Parte de: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screws_blank",
+   "type": "union",
+   "inputs": {
+    "a": "screws_part",
+    "b": "screws_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screws",
+   "type": "translate",
+   "inputs": {
+    "shape": "screws_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "magnetic_lid_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "magnetic_lid_holder_cut",
+    "b": "screws"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnetic Lid Holder",
+     "es": "Portatapas Magnético"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rack": "rack",
+  "magnetic_lid_holder": "magnetic_lid_holder"
+ }
+}

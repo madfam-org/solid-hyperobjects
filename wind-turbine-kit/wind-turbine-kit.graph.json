@@ -1,0 +1,1745 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Wind Turbine Kit"
+ },
+ "parameters": {
+  "rotor_dia": {
+   "default": 200
+  },
+  "blades": {
+   "default": 3
+  },
+  "pitch": {
+   "default": 20
+  },
+  "chord_root": {
+   "default": 22
+  },
+  "chord_tip": {
+   "default": 14
+  },
+  "motor": {
+   "default": "130",
+   "map": {
+    "130": 0,
+    "rf300": 1
+   }
+  },
+  "shaft_d": {
+   "default": 2.0
+  },
+  "pipe_od": {
+   "default": 21.3
+  },
+  "mast_len": {
+   "default": 180
+  },
+  "tail_len": {
+   "default": 70
+  },
+  "peg_d": {
+   "default": 6.35
+  },
+  "fit": {
+   "default": 0.1
+  }
+ },
+ "derived": [
+  {
+   "id": "shaft_d_2",
+   "expr": "max(1.5, min(shaft_d, 3.2))"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0.05, min(fit, 0.4))"
+  },
+  {
+   "id": "peg_d_2",
+   "expr": "max(5, min(peg_d, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "peg_d_2 / 2"
+  },
+  {
+   "id": "blades_2",
+   "expr": "max(2, min(blades, 6))"
+  },
+  {
+   "id": "step_2",
+   "expr": "motor == 0 ? 25.2 : 12.4"
+  },
+  {
+   "id": "chord_root_2",
+   "expr": "max(12, min(chord_root, 28, 36 * tan(3.141592653589793 / blades_2)))"
+  },
+  {
+   "id": "pipe_od_2",
+   "expr": "max(16, min(pipe_od, 34))"
+  },
+  {
+   "id": "SOCK_OD",
+   "expr": "pipe_od_2 + 4.8"
+  },
+  {
+   "id": "X_FRONT",
+   "expr": "min(3 - step_2, -SOCK_OD / 2 - 5 + 3 + 7 - step - 0.7071067811865475 * chord_root_2 / 2)"
+  },
+  {
+   "id": "X_HUB_BACK",
+   "expr": "X_FRONT - 3"
+  },
+  {
+   "id": "X_HUB",
+   "expr": "X_HUB_BACK - 7"
+  },
+  {
+   "id": "POCKET_H",
+   "expr": "(motor == 0 ? 20.4 : 24.4) + 0.4"
+  },
+  {
+   "id": "mast_len_2",
+   "expr": "max(60, min(mast_len, 240))"
+  },
+  {
+   "id": "Z_HUB",
+   "expr": "mast_len_2 + 0.5 + 2 + 2.4 + POCKET_H / 2"
+  },
+  {
+   "id": "chord_tip_2",
+   "expr": "max(6, min(chord_tip, 24))"
+  },
+  {
+   "id": "chord_tip_3",
+   "expr": "min(chord_tip_2, chord_root_2)"
+  },
+  {
+   "id": "rotor_dia_2",
+   "expr": "max(120, min(rotor_dia, 240))"
+  },
+  {
+   "id": "BLADE_LEN",
+   "expr": "rotor_dia_2 / 2 - 8.5"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(0, min(pitch, 45))"
+  },
+  {
+   "id": "POCKET_W",
+   "expr": "(motor == 0 ? 15.1 : 24.4) + 0.4"
+  },
+  {
+   "id": "NAC_W",
+   "expr": "POCKET_W + 4.8"
+  },
+  {
+   "id": "NAC_H",
+   "expr": "POCKET_H + 4.8"
+  },
+  {
+   "id": "can_back",
+   "expr": "X_FRONT + step_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "can_back + 10"
+  },
+  {
+   "id": "X_REAR",
+   "expr": "max(step_3, SOCK_OD / 2 + 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "X_REAR - X_FRONT"
+  },
+  {
+   "id": "z_sock0",
+   "expr": "mast_len_2 - 30"
+  },
+  {
+   "id": "z_nac_bottom",
+   "expr": "Z_HUB - NAC_H / 2"
+  },
+  {
+   "id": "tail_len_2",
+   "expr": "max(40, min(tail_len, 120))"
+  },
+  {
+   "id": "step_5",
+   "expr": "X_REAR - 2"
+  },
+  {
+   "id": "vane_len",
+   "expr": "0.55 * tail_len_2"
+  },
+  {
+   "id": "x1",
+   "expr": "X_REAR + tail_len_2"
+  },
+  {
+   "id": "x0",
+   "expr": "x1 - vane_len"
+  },
+  {
+   "id": "vane_h",
+   "expr": "0.9 * vane_len"
+  },
+  {
+   "id": "step_6",
+   "expr": "x0 + 0.5 * vane_len"
+  },
+  {
+   "id": "step_7",
+   "expr": "3 - can_back"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + 0.5"
+  },
+  {
+   "id": "step_9",
+   "expr": "can_back - 0.5"
+  },
+  {
+   "id": "step_10",
+   "expr": "can_back < 3"
+  },
+  {
+   "id": "step_11",
+   "expr": "X_FRONT - 1"
+  },
+  {
+   "id": "step_12",
+   "expr": "X_FRONT - 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "pipe_od_2 / 2"
+  },
+  {
+   "id": "foot_r",
+   "expr": "max(45, 2 * pipe_od_2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 18,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Hub",
+     "es": "Contorno: Buje"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hub",
+     "es": "Sin colocar: Buje"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "x": -7
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "spinner_blank",
+   "type": "cone",
+   "params": {
+    "r1": 17,
+    "r2": 3,
+    "h": 14.4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "spinner_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "spinner_blank"
+   },
+   "params": {
+    "z": 7.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "spinner_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "spinner_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "spinner_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "spinner_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 3",
+     "es": "Sin colocar: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "spinner",
+   "type": "translate",
+   "inputs": {
+    "shape": "spinner_blank_4"
+   },
+   "params": {
+    "x": -6.7
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "spinner"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(shaft_d_2 - 0.1) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": -5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "hub_3",
+   "type": "cut",
+   "inputs": {
+    "a": "hub_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 3",
+     "es": "Cubo 3"
+    }
+   }
+  },
+  {
+   "id": "hub_local_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step + fit_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_local_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_local_outline"
+   },
+   "params": {
+    "height": 11
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_local_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_local_blank"
+   },
+   "params": {
+    "y": 19
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hub",
+     "es": "Parte de: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_local_part_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "hub_local_part"
+   },
+   "params": {
+    "count": {
+     "expr": "blades_2"
+    },
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "angle": {
+     "expr": "i * (360 / blades_2)"
+    },
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hub 2",
+     "es": "Parte de: cubo 2"
+    }
+   }
+  },
+  {
+   "id": "hub_local",
+   "type": "cut",
+   "inputs": {
+    "a": "hub_3",
+    "b": "hub_local_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 4",
+     "es": "Cubo 4"
+    }
+   }
+  },
+  {
+   "id": "rotor_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_local"
+   },
+   "params": {
+    "x": {
+     "expr": "X_HUB"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor",
+     "es": "Parte de: Rotor"
+    }
+   }
+  },
+  {
+   "id": "peg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "peg_outline"
+   },
+   "params": {
+    "height": -21.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-chord_root_2 / 2"
+      },
+      11.5
+     ],
+     [
+      {
+       "expr": "chord_root_2 / 2"
+      },
+      11.5
+     ],
+     [
+      {
+       "expr": "chord_tip_3 / 2"
+      },
+      {
+       "expr": "BLADE_LEN"
+      }
+     ],
+     [
+      {
+       "expr": "-chord_tip_3 / 2"
+      },
+      {
+       "expr": "BLADE_LEN"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "type": "union",
+   "inputs": {
+    "a": "peg",
+    "b": "plate"
+   },
+   "meta": {
+    "label": {
+     "en": "Blade",
+     "es": "Aspa"
+    }
+   }
+  },
+  {
+   "id": "blade_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "blade"
+   },
+   "params": {
+    "z": {
+     "expr": "-peg_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 2",
+     "es": "Hoja 2"
+    }
+   }
+  },
+  {
+   "id": "blade_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "blade_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "pitch_2 - 90"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 3",
+     "es": "Hoja 3"
+    }
+   }
+  },
+  {
+   "id": "blade_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "blade_3"
+   },
+   "params": {
+    "y": 8.5
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 4",
+     "es": "Hoja 4"
+    }
+   }
+  },
+  {
+   "id": "rotor_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "blade_4"
+   },
+   "params": {
+    "count": {
+     "expr": "blades_2"
+    },
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "angle": {
+     "expr": "i * (360 / blades_2)"
+    },
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rotor",
+     "es": "Sin colocar: Rotor"
+    }
+   }
+  },
+  {
+   "id": "rotor_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rotor_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "X_HUB"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rotor 2",
+     "es": "Parte de: Rotor 2"
+    }
+   }
+  },
+  {
+   "id": "rotor",
+   "type": "union",
+   "inputs": {
+    "a": "rotor_part",
+    "b": "rotor_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rotor",
+     "es": "Rotor"
+    }
+   }
+  },
+  {
+   "id": "nacelle_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "NAC_W"
+    },
+    "d": {
+     "expr": "NAC_H"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Nacelle",
+     "es": "Contorno: Góndola"
+    }
+   }
+  },
+  {
+   "id": "nacelle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "nacelle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Nacelle",
+     "es": "Sin colocar: Góndola"
+    }
+   }
+  },
+  {
+   "id": "nacelle_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "nacelle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "X_FRONT"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nacelle",
+     "es": "Parte de: Góndola"
+    }
+   }
+  },
+  {
+   "id": "nacelle_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "nacelle_part"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "NAC_W / 2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nacelle 2",
+     "es": "Parte de: Góndola 2"
+    }
+   }
+  },
+  {
+   "id": "sleeve_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "SOCK_OD / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: sleeve",
+     "es": "Contorno: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sleeve_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "z_nac_bottom + 1 - z_sock0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: sleeve",
+     "es": "Sin colocar: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "translate",
+   "inputs": {
+    "shape": "sleeve_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_sock0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Sleeve",
+     "es": "Manguito"
+    }
+   }
+  },
+  {
+   "id": "nacelle_join",
+   "type": "union",
+   "inputs": {
+    "a": "nacelle_part_2",
+    "b": "sleeve"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nacelle",
+     "es": "Unión: Góndola"
+    }
+   }
+  },
+  {
+   "id": "boom_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 5,
+    "d": 8,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "boom_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boom_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tail_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "boom",
+   "type": "translate",
+   "inputs": {
+    "shape": "boom_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "nacelle_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "nacelle_join",
+    "b": "boom"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nacelle 2",
+     "es": "Unión: Góndola 2"
+    }
+   }
+  },
+  {
+   "id": "vane_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "x0"
+      },
+      {
+       "expr": "Z_HUB - 0.3 * vane_h"
+      }
+     ],
+     [
+      {
+       "expr": "x1"
+      },
+      {
+       "expr": "Z_HUB - 0.3 * vane_h"
+      }
+     ],
+     [
+      {
+       "expr": "x1"
+      },
+      {
+       "expr": "Z_HUB + 0.7 * vane_h"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "Z_HUB + 0.7 * vane_h"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: vane",
+     "es": "Contorno: aleta"
+    }
+   }
+  },
+  {
+   "id": "vane_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vane_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane",
+     "es": "Sin colocar: aleta"
+    }
+   }
+  },
+  {
+   "id": "vane",
+   "type": "translate",
+   "inputs": {
+    "shape": "vane_blank"
+   },
+   "params": {
+    "y": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Vane",
+     "es": "Aleta"
+    }
+   }
+  },
+  {
+   "id": "nacelle_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "nacelle_join_2",
+    "b": "vane"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Nacelle 3",
+     "es": "Unión: Góndola 3"
+    }
+   }
+  },
+  {
+   "id": "lead_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lead",
+     "es": "Contorno: entrada"
+    }
+   }
+  },
+  {
+   "id": "lead_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lead_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lead",
+     "es": "Sin colocar: entrada"
+    }
+   }
+  },
+  {
+   "id": "lead",
+   "type": "translate",
+   "inputs": {
+    "shape": "lead_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lead",
+     "es": "Entrada"
+    }
+   }
+  },
+  {
+   "id": "nacelle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "nacelle_join_3",
+    "b": "lead"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Nacelle",
+     "es": "Corte: Góndola"
+    }
+   }
+  },
+  {
+   "id": "nacelle_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "nacelle_cut",
+    "if_false": "nacelle_join_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nacelle 3",
+     "es": "Parte de: Góndola 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "POCKET_H / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "POCKET_W"
+    },
+    "d": {
+     "expr": "POCKET_H + 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket 2",
+     "es": "Contorno: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_12"
+    },
+    "z": {
+     "expr": "Z_HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pocket",
+     "es": "Parte de: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "pocket",
+    "b": "pocket_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "nacelle_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "pocket_2",
+    "if_false": "pocket"
+   },
+   "params": {
+    "when": {
+     "expr": "(motor == 0 ? 15.1 : 24.4) < (motor == 0 ? 20.4 : 24.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Nacelle 4",
+     "es": "Parte de: Góndola 4"
+    }
+   }
+  },
+  {
+   "id": "nacelle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "nacelle_part_3",
+    "b": "nacelle_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Nacelle 2",
+     "es": "Corte: Góndola 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_13 + 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": 31.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z_sock0 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "nacelle_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "nacelle_cut_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Nacelle 3",
+     "es": "Corte: Góndola 3"
+    }
+   }
+  },
+  {
+   "id": "wires_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wires_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wires_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "Z_HUB - mast_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wires",
+   "type": "translate",
+   "inputs": {
+    "shape": "wires_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "mast_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "nacelle",
+   "type": "cut",
+   "inputs": {
+    "a": "nacelle_cut_3",
+    "b": "wires"
+   },
+   "meta": {
+    "label": {
+     "en": "Nacelle",
+     "es": "Góndola"
+    }
+   }
+  },
+  {
+   "id": "foot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "foot_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: foot",
+     "es": "Contorno: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "extrude",
+   "inputs": {
+    "profile": "foot_outline"
+   },
+   "params": {
+    "height": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "flare_blank",
+   "type": "cone",
+   "params": {
+    "r1": {
+     "expr": "pipe_od_2"
+    },
+    "r2": {
+     "expr": "step_13"
+    },
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone 2",
+     "es": "Sin colocar: cono 2"
+    }
+   }
+  },
+  {
+   "id": "flare",
+   "type": "translate",
+   "inputs": {
+    "shape": "flare_blank"
+   },
+   "params": {
+    "z": 12.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "mast_join",
+   "type": "union",
+   "inputs": {
+    "a": "foot",
+    "b": "flare"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mast",
+     "es": "Unión: Mástil"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "mast_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "mast_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "mast_join",
+    "b": "tube"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mast 2",
+     "es": "Unión: Mástil 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_13 - 2.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "mast_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "mast_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "mast_join_2",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mast",
+     "es": "Corte: Mástil"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "foot_r + 2"
+    },
+    "d": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": 3.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_r / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "mast",
+   "type": "cut",
+   "inputs": {
+    "a": "mast_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Mast",
+     "es": "Mástil"
+    }
+   }
+  },
+  {
+   "id": "hub_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hub_local"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hub 2",
+     "es": "Sin colocar: Buje 2"
+    }
+   }
+  },
+  {
+   "id": "hub_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank_2"
+   },
+   "params": {
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 5",
+     "es": "Buje 5"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rotor": "rotor",
+  "nacelle": "nacelle",
+  "mast": "mast",
+  "hub": "hub_4",
+  "blade": "blade"
+ }
+}

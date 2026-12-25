@@ -1,0 +1,1023 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Threaded Insert / Boss"
+ },
+ "parameters": {
+  "insert_size": {
+   "default": "M3",
+   "map": {
+    "M2": 0,
+    "M2.5": 1,
+    "M3": 2,
+    "M4": 3,
+    "M5": 4,
+    "M6": 5
+   }
+  },
+  "boss_od": {
+   "default": 0.0
+  },
+  "boss_height": {
+   "default": 10.0
+  },
+  "through": {
+   "default": false
+  },
+  "mount": {
+   "default": "standalone",
+   "map": {
+    "standalone": 0,
+    "in_wall": 1
+   }
+  },
+  "base_thick": {
+   "default": 3.0
+  },
+  "base_margin": {
+   "default": 5.0
+  },
+  "ribs": {
+   "default": false
+  },
+  "rib_count": {
+   "default": 4
+  },
+  "strip_count": {
+   "default": 3
+  },
+  "strip_pitch": {
+   "default": 25.0
+  }
+ },
+ "derived": [
+  {
+   "id": "base_margin_2",
+   "expr": "max(2, base_margin)"
+  },
+  {
+   "id": "insert_hole",
+   "expr": "insert_size == 0 ? 3.2 : (insert_size == 1 ? 3.5 : (insert_size == 2 ? 4 : (insert_size == 3 ? 5.6 : (insert_size == 4 ? 6.4 : 8))))"
+  },
+  {
+   "id": "boss_od_2",
+   "expr": "insert_hole * 2.4"
+  },
+  {
+   "id": "boss_od_3",
+   "expr": "max(insert_hole + 2.4, boss_od <= 0.1 ? boss_od_2 : boss_od)"
+  },
+  {
+   "id": "d",
+   "expr": "boss_od_3 + 2 * base_margin_2"
+  },
+  {
+   "id": "w",
+   "expr": "d + 8"
+  },
+  {
+   "id": "base_thick_2",
+   "expr": "max(1.5, base_thick)"
+  },
+  {
+   "id": "boss_r",
+   "expr": "boss_od_3 / 2"
+  },
+  {
+   "id": "flange_r",
+   "expr": "boss_r + base_margin_2"
+  },
+  {
+   "id": "fix_dia",
+   "expr": "min(4, insert_hole)"
+  },
+  {
+   "id": "step",
+   "expr": "max(fix_dia, 3) - flange_r"
+  },
+  {
+   "id": "hx",
+   "expr": "flange_r - max(fix_dia, 3)"
+  },
+  {
+   "id": "step_2",
+   "expr": "hx > fix_dia"
+  },
+  {
+   "id": "boss_height_2",
+   "expr": "max(4, boss_height)"
+  },
+  {
+   "id": "step_3",
+   "expr": "insert_hole / 2"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "through ? boss_height_2 : max(3, boss_height_2 - max(1.5, base_thick_2 * 0.5))"
+  },
+  {
+   "id": "step_4",
+   "expr": "boss_r - step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 * 0.5"
+  },
+  {
+   "id": "step_6",
+   "expr": "min(0.6, step_5)"
+  },
+  {
+   "id": "step_7",
+   "expr": "boss_r - 0.5"
+  },
+  {
+   "id": "step_8",
+   "expr": "boss_r * 0.4"
+  },
+  {
+   "id": "rib_out",
+   "expr": "base_margin_2 + step_8"
+  },
+  {
+   "id": "rib_h",
+   "expr": "min(boss_height_2 * 0.8, boss_height_2 - 1)"
+  },
+  {
+   "id": "step_9",
+   "expr": "boss_od_3 * 0.12"
+  },
+  {
+   "id": "rib_t",
+   "expr": "max(1.2, step_9)"
+  },
+  {
+   "id": "step_10",
+   "expr": "rib_t / 2"
+  },
+  {
+   "id": "rib_count_2",
+   "expr": "max(2, min(rib_count, 8))"
+  },
+  {
+   "id": "step_11",
+   "expr": "boss_od_3 + 2"
+  },
+  {
+   "id": "strip_pitch_2",
+   "expr": "max(step_11, strip_pitch)"
+  },
+  {
+   "id": "strip_count_2",
+   "expr": "max(2, min(strip_count, 10))"
+  },
+  {
+   "id": "span",
+   "expr": "(strip_count_2 - 1) * strip_pitch_2"
+  },
+  {
+   "id": "step_12",
+   "expr": "span + boss_od_3"
+  },
+  {
+   "id": "bar_w",
+   "expr": "step_12 + 2 * base_margin_2"
+  },
+  {
+   "id": "step_13",
+   "expr": "-span"
+  },
+  {
+   "id": "x0",
+   "expr": "step_13 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fix_dia / 2"
+    },
+    "x": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fix_dia / 2"
+    },
+    "x": {
+     "expr": "hx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part",
+    "b": "holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "cut",
+   "inputs": {
+    "a": "flange",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "base_flange",
+   "type": "select",
+   "inputs": {
+    "if_true": "flange_2",
+    "if_false": "flange"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base flange",
+     "es": "Brida de base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "select",
+   "inputs": {
+    "if_true": "slab",
+    "if_false": "base_flange"
+   },
+   "params": {
+    "when": {
+     "expr": "mount == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Boss",
+     "es": "Contorno: Poste"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-bore_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "boss_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "boss_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "step_6"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "tri_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_7"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "rib_out"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_7"
+      },
+      {
+       "expr": "rib_h"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: triangle",
+     "es": "Contorno: triángulo"
+    }
+   }
+  },
+  {
+   "id": "tri_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tri_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rib_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: triangle",
+     "es": "Sin colocar: triángulo"
+    }
+   }
+  },
+  {
+   "id": "tri",
+   "type": "translate",
+   "inputs": {
+    "shape": "tri_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Triangle",
+     "es": "Triángulo"
+    }
+   }
+  },
+  {
+   "id": "ribs_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "tri"
+   },
+   "params": {
+    "count": {
+     "expr": "rib_count_2"
+    },
+    "angle": {
+     "expr": "360 / rib_count_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "boss_4",
+   "type": "union",
+   "inputs": {
+    "a": "boss_3",
+    "b": "ribs_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 4",
+     "es": "Resalte 4"
+    }
+   }
+  },
+  {
+   "id": "one_boss",
+   "type": "select",
+   "inputs": {
+    "if_true": "boss_4",
+    "if_false": "boss_3"
+   },
+   "params": {
+    "when": {
+     "expr": "ribs"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 5",
+     "es": "Resalte 5"
+    }
+   }
+  },
+  {
+   "id": "boss_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "one_boss"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 6",
+     "es": "Resalte 6"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "boss_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "drill_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: drill",
+     "es": "Contorno: perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "drill_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick_2 + boss_height_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill",
+     "es": "Sin colocar: perforación"
+    }
+   }
+  },
+  {
+   "id": "drill",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Drill",
+     "es": "Perforación"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid",
+    "b": "drill"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "boss_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_2",
+    "if_false": "solid"
+   },
+   "params": {
+    "when": {
+     "expr": "through"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 7",
+     "es": "Poste 7"
+    }
+   }
+  },
+  {
+   "id": "boss_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_4"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 8",
+     "es": "Resalte 8"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "boss_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_3",
+    "b": "drill"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "boss_ribbed",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_4",
+    "if_false": "solid_3"
+   },
+   "params": {
+    "when": {
+     "expr": "through"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ribbed Boss",
+     "es": "Poste con Nervios"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "base_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "one_boss_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "one_boss"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "base_thick_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 9",
+     "es": "Resalte 9"
+    }
+   }
+  },
+  {
+   "id": "boss_strip_part",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "one_boss_2"
+   },
+   "params": {
+    "count": {
+     "expr": "strip_count_2"
+    },
+    "dx": {
+     "expr": "strip_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boss Strip",
+     "es": "Parte de: Tira de Postes"
+    }
+   }
+  },
+  {
+   "id": "boss_strip_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "boss_strip_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boss Strip",
+     "es": "Unión: Tira de Postes"
+    }
+   }
+  },
+  {
+   "id": "boss_strip_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boss Strip 2",
+     "es": "Parte de: Tira de Postes 2"
+    }
+   }
+  },
+  {
+   "id": "boss_strip_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "boss_strip_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "strip_count_2"
+    },
+    "dx": {
+     "expr": "strip_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boss Strip 3",
+     "es": "Parte de: Tira de Postes 3"
+    }
+   }
+  },
+  {
+   "id": "boss_strip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_strip_join",
+    "b": "boss_strip_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Boss Strip",
+     "es": "Corte: Tira de Postes"
+    }
+   }
+  },
+  {
+   "id": "boss_strip",
+   "type": "select",
+   "inputs": {
+    "if_true": "boss_strip_cut",
+    "if_false": "boss_strip_join"
+   },
+   "params": {
+    "when": {
+     "expr": "through"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss Strip",
+     "es": "Tira de Postes"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "boss": "boss_6",
+  "boss_ribbed": "boss_ribbed",
+  "boss_strip": "boss_strip"
+ }
+}

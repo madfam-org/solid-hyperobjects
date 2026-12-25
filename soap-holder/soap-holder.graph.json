@@ -1,0 +1,740 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Soap / Sponge Holder"
+ },
+ "parameters": {
+  "width": {
+   "default": 100
+  },
+  "depth": {
+   "default": 75
+  },
+  "height": {
+   "default": 22
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "drain_density": {
+   "default": 1.0
+  },
+  "spout": {
+   "default": true
+  },
+  "mount": {
+   "default": "freestanding",
+   "map": {
+    "freestanding": 0,
+    "wall_clip": 1
+   }
+  }
+ },
+ "derived": [
+  {
+   "id": "width_2",
+   "expr": "max(40, width)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(40, depth)"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(10, height)"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, wall)"
+  },
+  {
+   "id": "inner_w",
+   "expr": "width_2 - 2 * wall_2"
+  },
+  {
+   "id": "inner_d",
+   "expr": "depth_2 - 2 * wall_2"
+  },
+  {
+   "id": "inner_h",
+   "expr": "height_2 - wall_2"
+  },
+  {
+   "id": "drain_density_2",
+   "expr": "max(0.5, min(drain_density, 2))"
+  },
+  {
+   "id": "hole_d",
+   "expr": "min(5, max(2.5, 4 / sqrt(drain_density_2)))"
+  },
+  {
+   "id": "pitch",
+   "expr": "9 / drain_density_2"
+  },
+  {
+   "id": "margin",
+   "expr": "wall_2 + 3"
+  },
+  {
+   "id": "nx",
+   "expr": "floor((width_2 - 2 * margin) / pitch)"
+  },
+  {
+   "id": "nx_2",
+   "expr": "max(1, nx)"
+  },
+  {
+   "id": "ny",
+   "expr": "floor((depth_2 - 2 * margin) / pitch)"
+  },
+  {
+   "id": "ny_2",
+   "expr": "max(1, ny)"
+  },
+  {
+   "id": "notch_w",
+   "expr": "min(inner_w * 0.5, 30)"
+  },
+  {
+   "id": "slot_h",
+   "expr": "inner_h * 0.6"
+  },
+  {
+   "id": "hook_w",
+   "expr": "min(width_2 * 0.4, 40)"
+  },
+  {
+   "id": "hook_t",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "rear_y",
+   "expr": "depth_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "rear_y - hook_t / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + (inner_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "build_tray",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "x": {
+     "expr": "-(nx_2 * pitch) / 2"
+    },
+    "y": {
+     "expr": "-(ny_2 * pitch) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2 + 1"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "nx_2 + 1"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "drill_drains",
+   "type": "cut",
+   "inputs": {
+    "a": "build_tray",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill",
+     "es": "Perforación"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "notch_w"
+    },
+    "d": {
+     "expr": "wall_2 + 2"
+    },
+    "h": {
+     "expr": "slot_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-depth_2 / 2 + wall_2 / 2"
+    },
+    "z": {
+     "expr": "height_2 - slot_h + (slot_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "add_spout",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_drains",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Spout",
+     "es": "Pico"
+    }
+   }
+  },
+  {
+   "id": "add_wall_clip_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_drains",
+    "if_false": "add_spout"
+   },
+   "params": {
+    "when": {
+     "expr": "!spout"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall clip",
+     "es": "Parte de: clip de pared"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_w"
+    },
+    "d": {
+     "expr": "hook_t"
+    },
+    "h": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "height_2 + 9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "add_wall_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "add_wall_clip_part",
+    "b": "spine"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: wall clip",
+     "es": "Unión: clip de pared"
+    }
+   }
+  },
+  {
+   "id": "top_lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_w"
+    },
+    "d": {
+     "expr": "hook_t + 6"
+    },
+    "h": {
+     "expr": "hook_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top lip",
+     "es": "Sin colocar: labio de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step - 3"
+    },
+    "z": {
+     "expr": "height_2 + 18 - hook_t + hook_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top lip",
+     "es": "Labio de parte superior"
+    }
+   }
+  },
+  {
+   "id": "add_wall_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_wall_clip_join",
+    "b": "top_lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: wall clip 2",
+     "es": "Unión: clip de pared 2"
+    }
+   }
+  },
+  {
+   "id": "return_lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_w"
+    },
+    "d": {
+     "expr": "hook_t"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: return lip",
+     "es": "Sin colocar: labio de retorno"
+    }
+   }
+  },
+  {
+   "id": "return_lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "return_lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step - 6"
+    },
+    "z": {
+     "expr": "height_2 + 18 - hook_t - 6 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Return lip",
+     "es": "Labio de retorno"
+    }
+   }
+  },
+  {
+   "id": "add_wall_clip_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "add_wall_clip_join_2",
+    "b": "return_lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: wall clip 3",
+     "es": "Unión: clip de pared 3"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 8,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: boss",
+     "es": "Parte de: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 5.5,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss 2",
+     "es": "Contorno: resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline_2"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: boss 2",
+     "es": "Parte de: resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_part",
+    "b": "boss_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "rear_y"
+    },
+    "z": {
+     "expr": "height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "add_wall_clip",
+   "type": "union",
+   "inputs": {
+    "a": "add_wall_clip_join_3",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall clip",
+     "es": "Clip de pared"
+    }
+   }
+  },
+  {
+   "id": "dish_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_wall_clip",
+    "if_false": "add_wall_clip_part"
+   },
+   "params": {
+    "when": {
+     "expr": "mount == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dish",
+     "es": "Parte de: Platillo"
+    }
+   }
+  },
+  {
+   "id": "dish",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dish_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(0.8, wall_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dish",
+     "es": "Platillo"
+    }
+   }
+  },
+  {
+   "id": "wall_dish",
+   "type": "fillet",
+   "inputs": {
+    "shape": "add_wall_clip"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(0.8, wall_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Dish",
+     "es": "Platillo de Pared"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dish": "dish",
+  "wall_dish": "wall_dish"
+ }
+}

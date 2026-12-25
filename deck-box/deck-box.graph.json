@@ -1,0 +1,1078 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Deck Box"
+ },
+ "parameters": {
+  "card": {
+   "default": "standard",
+   "map": {
+    "standard": 0,
+    "mini": 1,
+    "tarot": 2
+   }
+  },
+  "deck_count": {
+   "default": 80
+  },
+  "per_card": {
+   "default": 0.55
+  },
+  "clearance": {
+   "default": 1.5
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "floor": {
+   "default": 2.0
+  },
+  "corner_r": {
+   "default": 3.0
+  },
+  "lid_h": {
+   "default": 18.0
+  },
+  "lid_clear": {
+   "default": 0.35
+  },
+  "tray_h": {
+   "default": 22.0
+  },
+  "tray_div": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 5))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.5, min(clearance, 5))"
+  },
+  {
+   "id": "inner_w",
+   "expr": "(card == 0 ? 63 : (card == 1 ? 41 : 70)) + 2 * clearance_2"
+  },
+  {
+   "id": "outer_w",
+   "expr": "inner_w + step"
+  },
+  {
+   "id": "inner_d",
+   "expr": "(card == 0 ? 88 : (card == 1 ? 63 : 120)) + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "inner_d + step"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1.2, min(floor, 6))"
+  },
+  {
+   "id": "per_card_2",
+   "expr": "max(0.3, min(per_card, 1.2))"
+  },
+  {
+   "id": "deck_count_2",
+   "expr": "max(10, min(deck_count, 400))"
+  },
+  {
+   "id": "inner_h",
+   "expr": "deck_count_2 * per_card_2 + clearance_2"
+  },
+  {
+   "id": "outer_h",
+   "expr": "inner_h + floor_2"
+  },
+  {
+   "id": "rad",
+   "expr": "max(0, corner_r)"
+  },
+  {
+   "id": "step_2",
+   "expr": "inner_h + 1"
+  },
+  {
+   "id": "inner_r",
+   "expr": "max(0, rad - wall_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "inner_r > 0.05"
+  },
+  {
+   "id": "lid_clear_2",
+   "expr": "max(0.15, min(lid_clear, 0.8))"
+  },
+  {
+   "id": "skirt_w",
+   "expr": "inner_w - 2 * lid_clear_2"
+  },
+  {
+   "id": "skirt_d",
+   "expr": "inner_d - 2 * lid_clear_2"
+  },
+  {
+   "id": "lid_h_2",
+   "expr": "max(6, min(lid_h, 40))"
+  },
+  {
+   "id": "skirt_wall",
+   "expr": "max(1.2, wall_2 - 0.4)"
+  },
+  {
+   "id": "step_4",
+   "expr": "outer_w / 2 + outer_d / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + 8"
+  },
+  {
+   "id": "tray_h_2",
+   "expr": "max(8, min(tray_h, 60))"
+  },
+  {
+   "id": "outer_h_2",
+   "expr": "tray_h_2 + floor_2"
+  },
+  {
+   "id": "tray_div_2",
+   "expr": "max(0, min(tray_div, 6))"
+  },
+  {
+   "id": "step_6",
+   "expr": "inner_d / (tray_div_2 + 1)"
+  },
+  {
+   "id": "step_7",
+   "expr": "-inner_d / 2 + step_6"
+  },
+  {
+   "id": "div_t",
+   "expr": "max(1.6, wall_2)"
+  },
+  {
+   "id": "inner_w_2",
+   "expr": "2 * inner_w + div_t"
+  },
+  {
+   "id": "outer_w_2",
+   "expr": "inner_w_2 + step"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "deck_box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Deck Box",
+     "es": "Sin colocar: Caja de Mazo"
+    }
+   }
+  },
+  {
+   "id": "deck_box_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "deck_box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Deck Box",
+     "es": "Parte de: Caja de Mazo"
+    }
+   }
+  },
+  {
+   "id": "deck_box_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "deck_box_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rad"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Deck Box 2",
+     "es": "Parte de: Caja de Mazo 2"
+    }
+   }
+  },
+  {
+   "id": "deck_box_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "deck_box_part_2",
+    "if_false": "deck_box_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rad > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Deck Box 3",
+     "es": "Parte de: Caja de Mazo 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "inner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "deck_box_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_2",
+    "if_false": "cavity"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Deck Box 4",
+     "es": "Parte de: Caja de Mazo 4"
+    }
+   }
+  },
+  {
+   "id": "deck_box_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "deck_box_part_3",
+    "b": "deck_box_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Deck Box",
+     "es": "Corte: Caja de Mazo"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rad"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "lid_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_2",
+    "if_false": "plate"
+   },
+   "params": {
+    "when": {
+     "expr": "rad > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: lid",
+     "es": "Parte de: tapa"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "skirt_w"
+    },
+    "d": {
+     "expr": "skirt_d"
+    },
+    "h": {
+     "expr": "lid_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer skirt",
+     "es": "Sin colocar: faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer skirt",
+     "es": "Faldón exterior"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "skirt_w - 2 * skirt_wall"
+    },
+    "d": {
+     "expr": "skirt_d - 2 * skirt_wall"
+    },
+    "h": {
+     "expr": "lid_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner skirt",
+     "es": "Sin colocar: faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt_inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(lid_h_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inner skirt",
+     "es": "Faldón interior"
+    }
+   }
+  },
+  {
+   "id": "skirt_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "skirt_outer",
+    "b": "skirt_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: skirt",
+     "es": "Sin colocar: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-lid_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "union",
+   "inputs": {
+    "a": "lid_part",
+    "b": "skirt"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "friction_lid",
+   "type": "translate",
+   "inputs": {
+    "shape": "lid"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "lid_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lid 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "deck_box",
+   "type": "union",
+   "inputs": {
+    "a": "deck_box_cut",
+    "b": "friction_lid"
+   },
+   "meta": {
+    "label": {
+     "en": "Deck Box",
+     "es": "Caja de Mazo"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box",
+     "es": "Parte de: caja"
+    }
+   }
+  },
+  {
+   "id": "box_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "box_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rad"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 2",
+     "es": "Parte de: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "box_part_2",
+    "if_false": "box_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rad > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 3",
+     "es": "Parte de: caja 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "tray_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + (tray_h_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 3",
+     "es": "Cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "inner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 4",
+     "es": "Cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "box_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_4",
+    "if_false": "cavity_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 4",
+     "es": "Parte de: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box_part_3",
+    "b": "box_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: box",
+     "es": "Corte: caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "skirt_wall"
+    },
+    "h": {
+     "expr": "tray_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "floor_2 + tray_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 5",
+     "es": "Parte de: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "box_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "tray_div_2 + 1 - 1"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_6"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: box 6",
+     "es": "Parte de: caja 6"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "union",
+   "inputs": {
+    "a": "box_cut",
+    "b": "box_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "token_tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "box",
+    "if_false": "box_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "tray_div_2 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Token Tray",
+     "es": "Bandeja de Fichas"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w_2"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Dual Deck",
+     "es": "Sin colocar: Mazo Doble"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "dual_deck_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual Deck",
+     "es": "Parte de: Mazo Doble"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dual_deck_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rad"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual Deck 2",
+     "es": "Parte de: Mazo Doble 2"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "dual_deck_part_2",
+    "if_false": "dual_deck_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rad > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual Deck 3",
+     "es": "Parte de: Mazo Doble 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w_2"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 3",
+     "es": "Sin colocar: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 5",
+     "es": "Cavidad 5"
+    }
+   }
+  },
+  {
+   "id": "cavity_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "inner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 6",
+     "es": "Cavidad 6"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_6",
+    "if_false": "cavity_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual Deck 4",
+     "es": "Parte de: Mazo Doble 4"
+    }
+   }
+  },
+  {
+   "id": "dual_deck_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_deck_part_3",
+    "b": "dual_deck_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Deck",
+     "es": "Corte: Mazo Doble"
+    }
+   }
+  },
+  {
+   "id": "divider_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "div_t"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: divider",
+     "es": "Sin colocar: divisor"
+    }
+   }
+  },
+  {
+   "id": "divider",
+   "type": "translate",
+   "inputs": {
+    "shape": "divider_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Divider",
+     "es": "Divisor"
+    }
+   }
+  },
+  {
+   "id": "dual_deck",
+   "type": "union",
+   "inputs": {
+    "a": "dual_deck_cut",
+    "b": "divider"
+   },
+   "meta": {
+    "label": {
+     "en": "Dual Deck",
+     "es": "Mazo Doble"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "deck_box": "deck_box",
+  "token_tray": "token_tray",
+  "dual_deck": "dual_deck"
+ }
+}

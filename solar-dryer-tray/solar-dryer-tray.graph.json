@@ -1,0 +1,1600 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Stacking Solar Dryer Tray"
+ },
+ "parameters": {
+  "tray_width_mm": {
+   "default": 200.0
+  },
+  "tray_depth_mm": {
+   "default": 200.0
+  },
+  "mesh_pitch_mm": {
+   "default": 8.0
+  },
+  "airflow_open_ratio": {
+   "default": 0.55
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "stack_height_mm": {
+   "default": 30.0
+  },
+  "rim_style": {
+   "default": "stacking",
+   "map": {
+    "stacking": 0,
+    "flanged": 1,
+    "plain": 2
+   }
+  }
+ },
+ "derived": [
+  {
+   "id": "tray_width_mm_2",
+   "expr": "max(80, min(tray_width_mm, 300))"
+  },
+  {
+   "id": "tray_depth_mm_2",
+   "expr": "max(80, min(tray_depth_mm, 300))"
+  },
+  {
+   "id": "stack_height_mm_2",
+   "expr": "max(12, min(stack_height_mm, 80))"
+  },
+  {
+   "id": "rim_h",
+   "expr": "max(6, min(stack_height_mm_2 * 0.45, 30))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "cavity_w",
+   "expr": "tray_width_mm_2 - step"
+  },
+  {
+   "id": "cavity_d",
+   "expr": "tray_depth_mm_2 - step"
+  },
+  {
+   "id": "floor_t",
+   "expr": "max(1.2, wall_2 * 0.8)"
+  },
+  {
+   "id": "airflow_open_ratio_2",
+   "expr": "max(0.2, min(airflow_open_ratio, 0.8))"
+  },
+  {
+   "id": "f",
+   "expr": "sqrt(airflow_open_ratio_2)"
+  },
+  {
+   "id": "mesh_pitch_mm_2",
+   "expr": "max(4, min(mesh_pitch_mm, 25))"
+  },
+  {
+   "id": "s",
+   "expr": "mesh_pitch_mm_2 * (1 - f)"
+  },
+  {
+   "id": "strut_for_ratio",
+   "expr": "max(1, s)"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * strut_for_ratio"
+  },
+  {
+   "id": "field_d",
+   "expr": "cavity_d - step_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "field_d - strut_for_ratio"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 / mesh_pitch_mm_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "floor(step_4)"
+  },
+  {
+   "id": "ny",
+   "expr": "max(1, step_5)"
+  },
+  {
+   "id": "field_w",
+   "expr": "cavity_w - step_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "field_w - strut_for_ratio"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 / mesh_pitch_mm_2"
+  },
+  {
+   "id": "step_8",
+   "expr": "floor(step_7)"
+  },
+  {
+   "id": "nx",
+   "expr": "max(1, step_8)"
+  },
+  {
+   "id": "step_9",
+   "expr": "nx * ny"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 > 900"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_9 / 900"
+  },
+  {
+   "id": "scale",
+   "expr": "sqrt(step_11)"
+  },
+  {
+   "id": "step_12",
+   "expr": "nx / scale"
+  },
+  {
+   "id": "step_13",
+   "expr": "floor(step_12)"
+  },
+  {
+   "id": "nx_2",
+   "expr": "max(1, step_13)"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_10 ? nx_2 : nx"
+  },
+  {
+   "id": "pitch_x",
+   "expr": "step_6 / step_14"
+  },
+  {
+   "id": "step_15",
+   "expr": "pitch_x * f"
+  },
+  {
+   "id": "step_16",
+   "expr": "pitch_x - 1"
+  },
+  {
+   "id": "step_17",
+   "expr": "min(step_15, step_16)"
+  },
+  {
+   "id": "ox",
+   "expr": "max(0.5, step_17)"
+  },
+  {
+   "id": "step_18",
+   "expr": "ny / scale"
+  },
+  {
+   "id": "step_19",
+   "expr": "floor(step_18)"
+  },
+  {
+   "id": "ny_2",
+   "expr": "max(1, step_19)"
+  },
+  {
+   "id": "step_20",
+   "expr": "step_10 ? ny_2 : ny"
+  },
+  {
+   "id": "pitch_y",
+   "expr": "step_3 / step_20"
+  },
+  {
+   "id": "step_21",
+   "expr": "pitch_y * f"
+  },
+  {
+   "id": "step_22",
+   "expr": "pitch_y - 1"
+  },
+  {
+   "id": "step_23",
+   "expr": "min(step_21, step_22)"
+  },
+  {
+   "id": "oy",
+   "expr": "max(0.5, step_23)"
+  },
+  {
+   "id": "step_24",
+   "expr": "ox / 2"
+  },
+  {
+   "id": "step_25",
+   "expr": "(step_2 - cavity_w) / 2 + strut_for_ratio"
+  },
+  {
+   "id": "step_26",
+   "expr": "step_25 + step_24"
+  },
+  {
+   "id": "step_27",
+   "expr": "oy / 2"
+  },
+  {
+   "id": "step_28",
+   "expr": "(step_2 - cavity_d) / 2 + strut_for_ratio"
+  },
+  {
+   "id": "step_29",
+   "expr": "step_28 + step_27"
+  },
+  {
+   "id": "spig_w",
+   "expr": "tray_width_mm_2 - 0.7"
+  },
+  {
+   "id": "spig_d",
+   "expr": "tray_depth_mm_2 - 0.7"
+  },
+  {
+   "id": "spig_h",
+   "expr": "max(2.5, wall_2 * 1.2)"
+  },
+  {
+   "id": "z0",
+   "expr": "max(0, rim_h - wall_2)"
+  },
+  {
+   "id": "step_30",
+   "expr": "rim_h - z0 + spig_h"
+  },
+  {
+   "id": "step_31",
+   "expr": "z0 + step_30 / 2"
+  },
+  {
+   "id": "inner_w",
+   "expr": "spig_w - step"
+  },
+  {
+   "id": "inner_d",
+   "expr": "spig_d - step"
+  },
+  {
+   "id": "step_32",
+   "expr": "z0 - 1 + (step_30 + 2) / 2"
+  },
+  {
+   "id": "fl",
+   "expr": "max(5, wall_2 * 2.5)"
+  },
+  {
+   "id": "fl_t",
+   "expr": "max(2, wall_2 * 0.9)"
+  },
+  {
+   "id": "bite",
+   "expr": "wall_2 * 0.25"
+  },
+  {
+   "id": "pad",
+   "expr": "max(18, min(tray_width_mm_2 * 0.18, 60))"
+  },
+  {
+   "id": "t",
+   "expr": "max(2, wall_2)"
+  },
+  {
+   "id": "leg_w",
+   "expr": "max(8, pad * 0.5)"
+  },
+  {
+   "id": "leg_z0",
+   "expr": "t * 0.5"
+  },
+  {
+   "id": "lift",
+   "expr": "max(10, min(stack_height_mm_2 * 0.6, 50))"
+  },
+  {
+   "id": "leg_z1",
+   "expr": "t + lift"
+  },
+  {
+   "id": "core",
+   "expr": "leg_w - 2 * t"
+  },
+  {
+   "id": "cap",
+   "expr": "max(1.5, t)"
+  },
+  {
+   "id": "hollow_z1",
+   "expr": "leg_z1 - cap"
+  },
+  {
+   "id": "step_33",
+   "expr": "hollow_z1 - (-1)"
+  },
+  {
+   "id": "step_34",
+   "expr": "core > 2 && step_33 > 1"
+  },
+  {
+   "id": "step_35",
+   "expr": "t + 2"
+  },
+  {
+   "id": "step_36",
+   "expr": "-1 + step_35 / 2"
+  },
+  {
+   "id": "lip_w",
+   "expr": "leg_w + 2 * t"
+  },
+  {
+   "id": "lip_z0",
+   "expr": "hollow_z1 - cap * 0.5"
+  },
+  {
+   "id": "step_37",
+   "expr": "leg_z1 - lip_z0"
+  },
+  {
+   "id": "step_38",
+   "expr": "step_37 / 2"
+  },
+  {
+   "id": "step_39",
+   "expr": "lip_z0 + step_38"
+  },
+  {
+   "id": "slot_len",
+   "expr": "max(2, core)"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(2, pad * 0.08)"
+  },
+  {
+   "id": "cy_off",
+   "expr": "leg_w / 2 + slot_w / 2 + leg_z0"
+  },
+  {
+   "id": "step_40",
+   "expr": "-cy_off"
+  },
+  {
+   "id": "margin",
+   "expr": "max(t, pad * 0.12)"
+  },
+  {
+   "id": "step_41",
+   "expr": "cy_off + slot_w / 2"
+  },
+  {
+   "id": "step_42",
+   "expr": "step_41 + margin"
+  },
+  {
+   "id": "step_43",
+   "expr": "step_42 <= pad / 2"
+  },
+  {
+   "id": "step_44",
+   "expr": "step_43 && slot_len > 2"
+  },
+  {
+   "id": "h",
+   "expr": "max(10, min(stack_height_mm_2 * 0.8, 60))"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(4, tray_width_mm_2 * 0.75)"
+  },
+  {
+   "id": "slot_h",
+   "expr": "max(2, h * 0.12)"
+  },
+  {
+   "id": "gap",
+   "expr": "max(2, h * 0.08)"
+  },
+  {
+   "id": "band",
+   "expr": "max(t, h * 0.12)"
+  },
+  {
+   "id": "usable",
+   "expr": "h - 2 * band"
+  },
+  {
+   "id": "step_45",
+   "expr": "usable + gap"
+  },
+  {
+   "id": "step_46",
+   "expr": "step_45 / (slot_h + gap)"
+  },
+  {
+   "id": "step_47",
+   "expr": "floor(step_46)"
+  },
+  {
+   "id": "n",
+   "expr": "max(1, step_47)"
+  },
+  {
+   "id": "step_48",
+   "expr": "n - 1"
+  },
+  {
+   "id": "step_49",
+   "expr": "step_48 * gap"
+  },
+  {
+   "id": "step_50",
+   "expr": "n * slot_h"
+  },
+  {
+   "id": "total",
+   "expr": "step_50 + step_49"
+  },
+  {
+   "id": "step_51",
+   "expr": "usable - total"
+  },
+  {
+   "id": "step_52",
+   "expr": "step_51 / 2"
+  },
+  {
+   "id": "z0_2",
+   "expr": "band + step_52"
+  },
+  {
+   "id": "step_53",
+   "expr": "z0_2 + slot_h / 2"
+  },
+  {
+   "id": "step_54",
+   "expr": "usable > slot_h"
+  },
+  {
+   "id": "tab_w",
+   "expr": "max(4, t * 2)"
+  },
+  {
+   "id": "tab_h",
+   "expr": "max(4, h * 0.2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tray_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_width_mm_2"
+    },
+    "d": {
+     "expr": "tray_depth_mm_2"
+    },
+    "h": {
+     "expr": "rim_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Mesh Tray",
+     "es": "Sin colocar: Bandeja"
+    }
+   }
+  },
+  {
+   "id": "tray_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mesh Tray",
+     "es": "Parte de: Bandeja"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cavity_w"
+    },
+    "d": {
+     "expr": "cavity_d"
+    },
+    "h": {
+     "expr": "rim_h - floor_t + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_t + (rim_h - floor_t + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_part",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mesh Tray",
+     "es": "Corte: Bandeja"
+    }
+   }
+  },
+  {
+   "id": "tool_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ox"
+    },
+    "d": {
+     "expr": "oy"
+    },
+    "h": {
+     "expr": "floor_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tool_part"
+   },
+   "params": {
+    "count": {
+     "expr": "step_20"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_y"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tool_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tool_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "step_14"
+    },
+    "dx": {
+     "expr": "pitch_x"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tray_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_cut",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mesh Tray 2",
+     "es": "Corte: Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "spig_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spig_w"
+    },
+    "d": {
+     "expr": "spig_d"
+    },
+    "h": {
+     "expr": "step_30"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "spig",
+   "type": "translate",
+   "inputs": {
+    "shape": "spig_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_31"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hollow_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "step_30 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hollow block",
+     "es": "Sin colocar: bloque hueco"
+    }
+   }
+  },
+  {
+   "id": "hollow",
+   "type": "translate",
+   "inputs": {
+    "shape": "hollow_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_32"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "spig_2",
+   "type": "cut",
+   "inputs": {
+    "a": "spig",
+    "b": "hollow"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "tray_cut_2",
+    "b": "spig_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mesh Tray",
+     "es": "Unión: Bandeja"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_width_mm_2 + 2 * fl"
+    },
+    "d": {
+     "expr": "tray_depth_mm_2 + 2 * fl"
+    },
+    "h": {
+     "expr": "fl_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "fl_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cavity_w - 2 * bite"
+    },
+    "d": {
+     "expr": "cavity_d - 2 * bite"
+    },
+    "h": {
+     "expr": "fl_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (fl_t + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "cut",
+   "inputs": {
+    "a": "flange",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "tray_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_2"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_h - fl_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mesh Tray 2",
+     "es": "Parte de: Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tray_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tray_cut_2",
+    "b": "tray_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mesh Tray 2",
+     "es": "Unión: Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tray_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_join_2",
+    "if_false": "tray_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mesh Tray 3",
+     "es": "Parte de: Bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_join",
+    "if_false": "tray_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_style == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mesh Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad"
+    },
+    "d": {
+     "expr": "pad"
+    },
+    "h": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stack Foot",
+     "es": "Sin colocar: Pata"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "stack_foot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Foot",
+     "es": "Parte de: Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_w"
+    },
+    "d": {
+     "expr": "leg_w"
+    },
+    "h": {
+     "expr": "leg_z1 - leg_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "leg_z0 + (leg_z1 - leg_z0) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "hollow_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "core"
+    },
+    "d": {
+     "expr": "core"
+    },
+    "h": {
+     "expr": "step_33"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hollow block 2",
+     "es": "Sin colocar: bloque hueco 2"
+    }
+   }
+  },
+  {
+   "id": "hollow_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hollow_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + step_33 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "cut",
+   "inputs": {
+    "a": "leg",
+    "b": "hollow_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "leg_2",
+    "if_false": "leg"
+   },
+   "params": {
+    "when": {
+     "expr": "step_34"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Foot 2",
+     "es": "Parte de: Pata 2"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_join",
+   "type": "union",
+   "inputs": {
+    "a": "stack_foot_part",
+    "b": "stack_foot_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Foot",
+     "es": "Unión: Pata"
+    }
+   }
+  },
+  {
+   "id": "vent_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "core"
+    },
+    "d": {
+     "expr": "core"
+    },
+    "h": {
+     "expr": "step_35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vent",
+     "es": "Sin colocar: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vent",
+   "type": "translate",
+   "inputs": {
+    "shape": "vent_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_36"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent",
+     "es": "Respiradero"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_foot_join",
+    "b": "vent"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stack Foot",
+     "es": "Corte: Pata"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "stack_foot_cut",
+    "if_false": "stack_foot_join"
+   },
+   "params": {
+    "when": {
+     "expr": "core > 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Foot 3",
+     "es": "Parte de: Pata 3"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_w"
+    },
+    "d": {
+     "expr": "lip_w"
+    },
+    "h": {
+     "expr": "step_37"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_39"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "stack_foot_part_3",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Foot 2",
+     "es": "Unión: Pata 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_len"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "step_35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_40"
+    },
+    "z": {
+     "expr": "step_36"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_foot_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stack Foot 2",
+     "es": "Corte: Pata 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "cy_off"
+    },
+    "z": {
+     "expr": "step_36"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "stack_foot_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_foot_cut_2",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stack Foot 3",
+     "es": "Corte: Pata 3"
+    }
+   }
+  },
+  {
+   "id": "stack_foot",
+   "type": "select",
+   "inputs": {
+    "if_true": "stack_foot_cut_3",
+    "if_false": "stack_foot_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_44"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stack Foot",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_width_mm_2"
+    },
+    "d": {
+     "expr": "t"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Baffle",
+     "es": "Sin colocar: Deflector"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "airflow_baffle_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baffle",
+     "es": "Parte de: Deflector"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w_2"
+    },
+    "d": {
+     "expr": "step_35"
+    },
+    "h": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Baffle 2",
+     "es": "Sin colocar: Deflector 2"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "airflow_baffle_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_53"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baffle 2",
+     "es": "Parte de: Deflector 2"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "airflow_baffle_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "slot_h + gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baffle 3",
+     "es": "Parte de: Deflector 3"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "airflow_baffle_part",
+    "b": "airflow_baffle_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baffle",
+     "es": "Corte: Deflector"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "airflow_baffle_cut",
+    "if_false": "airflow_baffle_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_54"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baffle 4",
+     "es": "Parte de: Deflector 4"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tab_w"
+    },
+    "d": {
+     "expr": "t * 2"
+    },
+    "h": {
+     "expr": "tab_h + t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "tab_w / 2 - tray_width_mm_2 / 2"
+    },
+    "z": {
+     "expr": "-tab_h + 0.01 + (tab_h + t) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle_join",
+   "type": "union",
+   "inputs": {
+    "a": "airflow_baffle_part_4",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Baffle",
+     "es": "Unión: Deflector"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "tray_width_mm_2 / 2 - tab_w / 2"
+    },
+    "z": {
+     "expr": "-tab_h + 0.01 + (tab_h + t) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "airflow_baffle",
+   "type": "union",
+   "inputs": {
+    "a": "airflow_baffle_join",
+    "b": "tab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Baffle",
+     "es": "Deflector"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tray": "tray",
+  "stack_foot": "stack_foot",
+  "airflow_baffle": "airflow_baffle"
+ }
+}

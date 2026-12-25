@@ -1,0 +1,1064 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Utility Hook / Coat Peg"
+ },
+ "parameters": {
+  "mount_type": {
+   "default": "screw",
+   "map": {
+    "screw": 0,
+    "adhesive": 1,
+    "over_door": 2
+   }
+  },
+  "hook_reach": {
+   "default": 40.0
+  },
+  "hook_curl_r": {
+   "default": 12.0
+  },
+  "hook_thick": {
+   "default": 8.0
+  },
+  "hook_width": {
+   "default": 12.0
+  },
+  "plate_thick": {
+   "default": 5.0
+  },
+  "plate_w": {
+   "default": 26.0
+  },
+  "plate_h": {
+   "default": 45.0
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "door_thick": {
+   "default": 40.0
+  },
+  "count": {
+   "default": 3
+  },
+  "spacing": {
+   "default": 60.0
+  }
+ },
+ "derived": [
+  {
+   "id": "hook_width_2",
+   "expr": "max(4, hook_width)"
+  },
+  {
+   "id": "width",
+   "expr": "max(plate_w, hook_width_2 + 8)"
+  },
+  {
+   "id": "plate_thick_2",
+   "expr": "max(3, plate_thick)"
+  },
+  {
+   "id": "hook_thick_2",
+   "expr": "max(3, hook_thick)"
+  },
+  {
+   "id": "height",
+   "expr": "max(plate_h, hook_curl_r + hook_thick_2 + 16)"
+  },
+  {
+   "id": "dt",
+   "expr": "max(6, door_thick)"
+  },
+  {
+   "id": "bridge_len",
+   "expr": "plate_thick_2 + 2 + dt + 2 + plate_thick_2"
+  },
+  {
+   "id": "bridge_back_y",
+   "expr": "-bridge_len"
+  },
+  {
+   "id": "lip_h",
+   "expr": "min(height * 0.6, 40)"
+  },
+  {
+   "id": "step",
+   "expr": "lip_h + 0.5"
+  },
+  {
+   "id": "rear_y",
+   "expr": "-(plate_thick_2 + 2 + dt + 2 + plate_thick_2 / 2)"
+  },
+  {
+   "id": "r",
+   "expr": "screw_dia / 2"
+  },
+  {
+   "id": "reach",
+   "expr": "max(hook_curl_r + hook_thick_2, hook_reach)"
+  },
+  {
+   "id": "r_2",
+   "expr": "max(hook_thick_2 * 0.6, min(hook_curl_r, reach - hook_thick_2 * 1.5))"
+  },
+  {
+   "id": "bar_len",
+   "expr": "reach - r_2 + 2"
+  },
+  {
+   "id": "curl_start_y",
+   "expr": "r_2 - reach"
+  },
+  {
+   "id": "seg_len",
+   "expr": "r_2 * 0.1121997376282069 * 1.35 + 0.2"
+  },
+  {
+   "id": "finger_h",
+   "expr": "max(hook_thick_2, r_2 * 0.8)"
+  },
+  {
+   "id": "tip_y",
+   "expr": "curl_start_y + r_2"
+  },
+  {
+   "id": "finger_z0",
+   "expr": "r_2 - 0.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "finger_z0 + (finger_h + 0.5) / 2"
+  },
+  {
+   "id": "hook_z",
+   "expr": "min(height * 0.32, height - hook_curl_r - hook_thick_2)"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(2, min(8, count))"
+  },
+  {
+   "id": "width_2",
+   "expr": "(count_2 - 1) * spacing + max(hook_width_2 + 8, 20)"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - count_2) * spacing / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick_2"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(width / 4, height / 6, 5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "bridge_len"
+    },
+    "h": {
+     "expr": "plate_thick_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge",
+     "es": "Sin colocar: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "bridge_back_y / 2"
+    },
+    "z": {
+     "expr": "height - 0.5 + (plate_thick_2 + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "yoke_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "bridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: yoke",
+     "es": "Unión: horquilla"
+    }
+   }
+  },
+  {
+   "id": "rear_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rear block",
+     "es": "Sin colocar: bloque trasero"
+    }
+   }
+  },
+  {
+   "id": "rear",
+   "type": "translate",
+   "inputs": {
+    "shape": "rear_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "rear_y"
+    },
+    "z": {
+     "expr": "height - lip_h + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "yoke",
+   "type": "union",
+   "inputs": {
+    "a": "yoke_join",
+    "b": "rear"
+   },
+   "meta": {
+    "label": {
+     "en": "Yoke",
+     "es": "Horquilla"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_thick_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "height - 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_2",
+    "if_false": "plate_4"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type != 0 || r <= 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "hook_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "yoke",
+    "if_false": "plate_5"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single Hook",
+     "es": "Parte de: Gancho Individual"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_width_2"
+    },
+    "d": {
+     "expr": "bar_len"
+    },
+    "h": {
+     "expr": "hook_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "curl_start_y / 2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "quarter_curl_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_width_2"
+    },
+    "d": {
+     "expr": "hook_thick_2"
+    },
+    "h": {
+     "expr": "seg_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: quarter curl",
+     "es": "Parte de: rizo de cuarto"
+    }
+   }
+  },
+  {
+   "id": "quarter_curl_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "quarter_curl_part"
+   },
+   "params": {
+    "count": 14,
+    "x": 0,
+    "y": {
+     "expr": "r_2 * sin((i + 0.5) * 0.1121997376282069)"
+    },
+    "z": {
+     "expr": "-(r_2 * cos((i + 0.5) * 0.1121997376282069))"
+    },
+    "angle": {
+     "expr": "(i + 0.5) * 0.1121997376282069 * 57.29577951308232"
+    },
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: quarter curl",
+     "es": "Sin colocar: rizo de cuarto"
+    }
+   }
+  },
+  {
+   "id": "quarter_curl",
+   "type": "translate",
+   "inputs": {
+    "shape": "quarter_curl_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "curl_start_y"
+    },
+    "z": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Quarter curl",
+     "es": "Rizo de cuarto"
+    }
+   }
+  },
+  {
+   "id": "arm_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "quarter_curl"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm",
+     "es": "Unión: brazo"
+    }
+   }
+  },
+  {
+   "id": "finger_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_width_2"
+    },
+    "d": {
+     "expr": "hook_thick_2"
+    },
+    "h": {
+     "expr": "finger_h + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: finger",
+     "es": "Sin colocar: dedo"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "tip_y"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join",
+    "b": "finger"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm"
+   },
+   "params": {
+    "z": {
+     "expr": "hook_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "hook_part",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Hook",
+     "es": "Gancho Individual"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick_2"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "plate_7",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_6"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(height / 6, 5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 7",
+     "es": "Placa 7"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "bridge_len"
+    },
+    "h": {
+     "expr": "plate_thick_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge 2",
+     "es": "Sin colocar: puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "bridge_back_y / 2"
+    },
+    "z": {
+     "expr": "height - 0.5 + (plate_thick_2 + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge 2",
+     "es": "Puente 2"
+    }
+   }
+  },
+  {
+   "id": "yoke_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_7",
+    "b": "bridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: yoke 2",
+     "es": "Unión: horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "rear_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rear block 2",
+     "es": "Sin colocar: bloque trasero 2"
+    }
+   }
+  },
+  {
+   "id": "rear_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rear_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "rear_y"
+    },
+    "z": {
+     "expr": "height - lip_h + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "yoke_2",
+   "type": "union",
+   "inputs": {
+    "a": "yoke_join_2",
+    "b": "rear_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Yoke 2",
+     "es": "Horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "drill_screws_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": 1,
+    "z": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill screw",
+     "es": "Parte de: tornillo de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_screws_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "drill_screws_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "spacing"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill screw 2",
+     "es": "Parte de: tornillo de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "drill_screws_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_7",
+    "b": "drill_screws_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill screw",
+     "es": "Corte: tornillo de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_screws_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": 1,
+    "z": {
+     "expr": "height - 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill screw 3",
+     "es": "Parte de: tornillo de perforación 3"
+    }
+   }
+  },
+  {
+   "id": "drill_screws_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "drill_screws_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "spacing"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill screw 4",
+     "es": "Parte de: tornillo de perforación 4"
+    }
+   }
+  },
+  {
+   "id": "drill_screws",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_screws_cut",
+    "b": "drill_screws_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill screw",
+     "es": "Tornillo de perforación"
+    }
+   }
+  },
+  {
+   "id": "plate_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_7",
+    "if_false": "drill_screws"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type != 0 || r <= 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 8",
+     "es": "Placa 8"
+    }
+   }
+  },
+  {
+   "id": "hook_rail_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "yoke_2",
+    "if_false": "plate_8"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook Rail",
+     "es": "Parte de: Riel de Ganchos"
+    }
+   }
+  },
+  {
+   "id": "arm_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "hook_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 3",
+     "es": "Brazo 3"
+    }
+   }
+  },
+  {
+   "id": "hook_rail_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "arm_3"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "spacing"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook Rail 2",
+     "es": "Parte de: Riel de Ganchos 2"
+    }
+   }
+  },
+  {
+   "id": "hook_rail",
+   "type": "union",
+   "inputs": {
+    "a": "hook_rail_part",
+    "b": "hook_rail_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook Rail",
+     "es": "Riel de Ganchos"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "hook": "hook",
+  "hook_rail": "hook_rail"
+ }
+}

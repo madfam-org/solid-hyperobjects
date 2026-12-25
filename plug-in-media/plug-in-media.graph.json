@@ -1,0 +1,3196 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Plug-in Media"
+ },
+ "parameters": {
+  "shell_width": {
+   "default": 100
+  },
+  "shell_height": {
+   "default": 110
+  },
+  "shell_thickness": {
+   "default": 15
+  },
+  "grip_thickness": {
+   "default": 19
+  },
+  "grip_height": {
+   "default": 22
+  },
+  "corner_radius": {
+   "default": 4
+  },
+  "shell_wall": {
+   "default": 1.65
+  },
+  "insertion_edge": {
+   "default": "bottom",
+   "map": {
+    "bottom": 0,
+    "top": 1,
+    "side": 2
+   }
+  },
+  "card_mode": {
+   "default": false
+  },
+  "insert_travel": {
+   "default": 0
+  },
+  "contact_window_width": {
+   "default": 80
+  },
+  "contact_window_depth": {
+   "default": 9.9
+  },
+  "pcb_thickness": {
+   "default": 1.6
+  },
+  "pcb_edge_recess": {
+   "default": 1
+  },
+  "pcb_clearance": {
+   "default": 0.3
+  },
+  "edge_contacts": {
+   "default": 60
+  },
+  "edge_pitch": {
+   "default": 2.5
+  },
+  "label_front_width": {
+   "default": 80
+  },
+  "label_front_height": {
+   "default": 72.1
+  },
+  "label_front_depth": {
+   "default": 0.6
+  },
+  "label_front_center": {
+   "default": 48.95
+  },
+  "label_back_width": {
+   "default": 60
+  },
+  "label_back_height": {
+   "default": 32.445
+  },
+  "label_back_depth": {
+   "default": 0.6
+  },
+  "label_back_center": {
+   "default": 29.1225
+  },
+  "grip_ridge_count": {
+   "default": 5
+  },
+  "grip_ridge_pitch": {
+   "default": 3
+  },
+  "grip_ridge_depth": {
+   "default": 0.6
+  },
+  "notch_count": {
+   "default": 0
+  },
+  "notch_width": {
+   "default": 8.8
+  },
+  "notch_depth": {
+   "default": 4
+  },
+  "notch_offset": {
+   "default": 16.5
+  },
+  "shutter": {
+   "default": false
+  },
+  "shutter_height": {
+   "default": 15.9
+  },
+  "shutter_gap": {
+   "default": 0.6
+  },
+  "shutter_groove_depth": {
+   "default": 0.6
+  },
+  "pass_through_slot": {
+   "default": false
+  },
+  "pass_slot_width": {
+   "default": 70
+  },
+  "pass_slot_thickness": {
+   "default": 8.25
+  },
+  "pass_slot_depth": {
+   "default": 16.5
+  }
+ },
+ "derived": [
+  {
+   "id": "SIDE",
+   "expr": "insertion_edge == 2"
+  },
+  {
+   "id": "step",
+   "expr": "SIDE ? shell_height : shell_width"
+  },
+  {
+   "id": "step_2",
+   "expr": "SIDE ? shell_width : shell_height"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "BAND",
+   "expr": "!card_mode && grip_thickness > shell_thickness && grip_height > 0"
+  },
+  {
+   "id": "step_4",
+   "expr": "BAND ? grip_thickness : 0"
+  },
+  {
+   "id": "step_5",
+   "expr": "step + 2"
+  },
+  {
+   "id": "r",
+   "expr": "corner_radius - shell_wall"
+  },
+  {
+   "id": "span_y",
+   "expr": "pcb_thickness + 1"
+  },
+  {
+   "id": "span_z",
+   "expr": "contact_window_depth + 1"
+  },
+  {
+   "id": "inner",
+   "expr": "-shell_thickness / 2 + label_front_depth"
+  },
+  {
+   "id": "T_MAX",
+   "expr": "BAND ? grip_thickness : shell_thickness"
+  },
+  {
+   "id": "outer",
+   "expr": "-T_MAX / 2 + (-1)"
+  },
+  {
+   "id": "inner_2",
+   "expr": "shell_thickness / 2 - label_back_depth"
+  },
+  {
+   "id": "reach",
+   "expr": "T_MAX / 2 + 1"
+  },
+  {
+   "id": "span",
+   "expr": "grip_ridge_depth + 1"
+  },
+  {
+   "id": "span_2",
+   "expr": "notch_depth + 1"
+  },
+  {
+   "id": "start",
+   "expr": "shell_thickness / 2 + 1"
+  },
+  {
+   "id": "cz",
+   "expr": "shutter_gap + 0.5 + shutter_height / 2"
+  },
+  {
+   "id": "span_3",
+   "expr": "pass_slot_depth + 1"
+  },
+  {
+   "id": "step_6",
+   "expr": "SIDE ? insert_travel : 0"
+  },
+  {
+   "id": "step_7",
+   "expr": "insertion_edge == 1 ? insert_travel : (SIDE ? shell_height / 2 - shell_width / 2 : -insert_travel)"
+  },
+  {
+   "id": "tongue",
+   "expr": "contact_window_width - 2 * pcb_clearance"
+  },
+  {
+   "id": "step_8",
+   "expr": "contact_window_depth - 2 * pcb_clearance - 1"
+  },
+  {
+   "id": "z0",
+   "expr": "pcb_clearance + 0.5 + step_8 / 2"
+  },
+  {
+   "id": "start_2",
+   "expr": "shell_thickness / 2 - pcb_thickness / 2 + (pcb_thickness - 0.1) / 2 + 0.04"
+  },
+  {
+   "id": "top",
+   "expr": "step_2 - shell_wall - pcb_clearance"
+  },
+  {
+   "id": "top_2",
+   "expr": "min(top, step_2 - pass_slot_depth - pcb_clearance)"
+  },
+  {
+   "id": "step_9",
+   "expr": "pass_through_slot ? top_2 : top"
+  },
+  {
+   "id": "z0_2",
+   "expr": "pcb_edge_recess + 0.3 + (contact_window_depth - pcb_edge_recess - 1) / 2"
+  },
+  {
+   "id": "per_front",
+   "expr": "floor(edge_contacts / 2)"
+  },
+  {
+   "id": "start_3",
+   "expr": "-(pcb_thickness / 2) + 0.2"
+  },
+  {
+   "id": "step_10",
+   "expr": "edge_contacts - per_front"
+  },
+  {
+   "id": "start_4",
+   "expr": "pcb_thickness / 2 + 0.04"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "shell_thickness"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab",
+   "type": "select",
+   "inputs": {
+    "if_true": "slab_2",
+    "if_false": "slab"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_radius > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab",
+     "es": "Losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step_4"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 3",
+     "es": "Losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab_3"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 4",
+     "es": "Losa 4"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "slab_4",
+    "if_false": "slab_3"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_radius > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab 2",
+     "es": "Losa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "band_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_4 + 2"
+    },
+    "h": {
+     "expr": "grip_height + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: band",
+     "es": "Sin colocar: banda"
+    }
+   }
+  },
+  {
+   "id": "band_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "band_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - grip_height / 2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: band",
+     "es": "Parte de: banda"
+    }
+   }
+  },
+  {
+   "id": "band",
+   "type": "intersect",
+   "inputs": {
+    "a": "rounded_slab_2",
+    "b": "band_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Band",
+     "es": "Banda"
+    }
+   }
+  },
+  {
+   "id": "hull",
+   "type": "union",
+   "inputs": {
+    "a": "rounded_slab",
+    "b": "band"
+   },
+   "meta": {
+    "label": {
+     "en": "Hull",
+     "es": "Casco"
+    }
+   }
+  },
+  {
+   "id": "media_shell_outer",
+   "type": "select",
+   "inputs": {
+    "if_true": "hull",
+    "if_false": "rounded_slab"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4 > shell_thickness && grip_height > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer shell",
+     "es": "Cáscara exterior"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step - 2 * shell_wall"
+    },
+    "d": {
+     "expr": "shell_thickness - 2 * shell_wall"
+    },
+    "h": {
+     "expr": "step_2 - 2 * shell_wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 3",
+     "es": "Sin colocar: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "(step_2 - 2 * shell_wall) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 5",
+     "es": "Losa 5"
+    }
+   }
+  },
+  {
+   "id": "slab_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab_5"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 6",
+     "es": "Losa 6"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "slab_6",
+    "if_false": "slab_5"
+   },
+   "params": {
+    "when": {
+     "expr": "r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab 3",
+     "es": "Losa redondeada 3"
+    }
+   }
+  },
+  {
+   "id": "media_shell_cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "rounded_slab_3"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell cavity",
+     "es": "Cavidad de cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "media_shell_outer",
+    "b": "media_shell_cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell",
+     "es": "Corte: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "media_shell_outer",
+    "if_false": "shell_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "card_mode"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell",
+     "es": "Parte de: cáscara"
+    }
+   }
+  },
+  {
+   "id": "contact_pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "contact_window_width"
+    },
+    "d": {
+     "expr": "card_mode ? span_y : shell_thickness - 2 * shell_wall"
+    },
+    "h": {
+     "expr": "span_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "contact_pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "contact_pocket_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "card_mode ? shell_thickness / 2 - pcb_thickness + span_y / 2 : 0"
+    },
+    "z": {
+     "expr": "span_z / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part",
+    "b": "contact_pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 2",
+     "es": "Corte: cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "label_recess_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "label_front_width"
+    },
+    "d": {
+     "expr": "abs(outer - inner)"
+    },
+    "h": {
+     "expr": "label_front_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: label recess",
+     "es": "Sin colocar: rebaje de etiqueta"
+    }
+   }
+  },
+  {
+   "id": "label_recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "label_recess_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(inner + outer) / 2"
+    },
+    "z": {
+     "expr": "label_front_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Label recess",
+     "es": "Rebaje de etiqueta"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_cut_2",
+    "b": "label_recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 3",
+     "es": "Corte: cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "shell_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_3",
+    "if_false": "shell_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "label_front_width > 0 && label_front_height > 0 && label_front_depth > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 2",
+     "es": "Parte de: cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "label_recess_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "label_back_width"
+    },
+    "d": {
+     "expr": "abs(reach - inner_2)"
+    },
+    "h": {
+     "expr": "label_back_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: label recess 2",
+     "es": "Sin colocar: rebaje de etiqueta 2"
+    }
+   }
+  },
+  {
+   "id": "label_recess_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "label_recess_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(inner_2 + reach) / 2"
+    },
+    "z": {
+     "expr": "label_back_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Label recess 2",
+     "es": "Rebaje de etiqueta 2"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_2",
+    "b": "label_recess_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 4",
+     "es": "Corte: cáscara 4"
+    }
+   }
+  },
+  {
+   "id": "shell_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_4",
+    "if_false": "shell_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "label_back_width > 0 && label_back_height > 0 && label_back_depth > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 3",
+     "es": "Parte de: cáscara 3"
+    }
+   }
+  },
+  {
+   "id": "grooves_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "grip_ridge_pitch / 2"
+    },
+    "y": {
+     "expr": "step_2 - grip_ridge_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "grooves_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grooves_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "span"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "grooves_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "grooves_part"
+   },
+   "params": {
+    "count": {
+     "expr": "grip_ridge_count"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "-grip_ridge_pitch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "grooves",
+   "type": "translate",
+   "inputs": {
+    "shape": "grooves_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "grooves_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "grooves_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(T_MAX / 2) + grip_ridge_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "grip_ridges",
+   "type": "union",
+   "inputs": {
+    "a": "grooves",
+    "b": "grooves_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip ridge",
+     "es": "Cresta de agarre"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_3",
+    "b": "grip_ridges"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 5",
+     "es": "Corte: cáscara 5"
+    }
+   }
+  },
+  {
+   "id": "shell_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_5",
+    "if_false": "shell_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_ridge_count > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 4",
+     "es": "Parte de: cáscara 4"
+    }
+   }
+  },
+  {
+   "id": "cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "span_2"
+    },
+    "d": {
+     "expr": "T_MAX + 2"
+    },
+    "h": {
+     "expr": "notch_width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step / 2 - notch_depth + span_2 / 2)"
+    },
+    "z": {
+     "expr": "notch_offset + notch_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_4",
+    "b": "cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 6",
+     "es": "Corte: cáscara 6"
+    }
+   }
+  },
+  {
+   "id": "shell_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_6",
+    "if_false": "shell_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "notch_count > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 5",
+     "es": "Parte de: cáscara 5"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "contact_window_width + 2 * shell_wall + 2 * shutter_gap"
+    },
+    "d": {
+     "expr": "shutter_height + 2 * shutter_gap"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shutter_outline_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shutter_groove_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "contact_window_width + 2 * shell_wall"
+    },
+    "d": {
+     "expr": "shutter_height"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shutter_outline_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "shutter_groove_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "shutter_outline_part",
+    "b": "shutter_outline_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shutter_outline",
+   "type": "translate",
+   "inputs": {
+    "shape": "shutter_outline_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "start"
+    },
+    "z": {
+     "expr": "cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_5",
+    "b": "shutter_outline"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 7",
+     "es": "Corte: cáscara 7"
+    }
+   }
+  },
+  {
+   "id": "shell_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_7",
+    "if_false": "shell_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "shutter"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 6",
+     "es": "Parte de: cáscara 6"
+    }
+   }
+  },
+  {
+   "id": "pass_through_mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pass_slot_width"
+    },
+    "d": {
+     "expr": "pass_slot_thickness"
+    },
+    "h": {
+     "expr": "span_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through mouth",
+     "es": "Sin colocar: boca pasante"
+    }
+   }
+  },
+  {
+   "id": "pass_through_mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "pass_through_mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - pass_slot_depth + span_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Through mouth",
+     "es": "Boca pasante"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_8",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_6",
+    "b": "pass_through_mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 8",
+     "es": "Corte: cáscara 8"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_8",
+    "if_false": "shell_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "pass_through_slot"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "keep_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "reach"
+    },
+    "h": {
+     "expr": "step_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "keep",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-reach / 2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "shape_blank",
+   "type": "intersect",
+   "inputs": {
+    "a": "shell",
+    "b": "keep"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 3",
+     "es": "Sin colocar: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 4",
+     "es": "Sin colocar: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "shape",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 5",
+     "es": "Sin colocar: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_4"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 6",
+     "es": "Sin colocar: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "shape_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "front_shell_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_2",
+    "if_false": "shape_blank"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Front shell",
+     "es": "Parte de: Carcasa frontal"
+    }
+   }
+  },
+  {
+   "id": "front_shell_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape",
+    "if_false": "front_shell_part"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Front shell 2",
+     "es": "Parte de: Carcasa frontal 2"
+    }
+   }
+  },
+  {
+   "id": "cut_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step / 2 - notch_depth + span_2 / 2"
+    },
+    "z": {
+     "expr": "notch_offset + notch_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 2",
+     "es": "Corte 2"
+    }
+   }
+  },
+  {
+   "id": "keying_notches",
+   "type": "union",
+   "inputs": {
+    "a": "cut",
+    "b": "cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_9",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_4",
+    "b": "keying_notches"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 9",
+     "es": "Corte: cáscara 9"
+    }
+   }
+  },
+  {
+   "id": "shell_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_9",
+    "if_false": "shell_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "notch_count > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 7",
+     "es": "Parte de: cáscara 7"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_10",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_7",
+    "b": "shutter_outline"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 10",
+     "es": "Corte: cáscara 10"
+    }
+   }
+  },
+  {
+   "id": "shell_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_10",
+    "if_false": "shell_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "shutter"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell 8",
+     "es": "Parte de: cáscara 8"
+    }
+   }
+  },
+  {
+   "id": "shell_cut_11",
+   "type": "cut",
+   "inputs": {
+    "a": "shell_part_8",
+    "b": "pass_through_mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: shell 11",
+     "es": "Corte: cáscara 11"
+    }
+   }
+  },
+  {
+   "id": "shell_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shell_cut_11",
+    "if_false": "shell_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "pass_through_slot"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shell 2",
+     "es": "Cáscara 2"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_6",
+   "type": "intersect",
+   "inputs": {
+    "a": "shell_2",
+    "b": "keep"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 7",
+     "es": "Sin colocar: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 8",
+     "es": "Sin colocar: cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_8",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_7"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 9",
+     "es": "Sin colocar: cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "shape_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_8"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 10",
+     "es": "Sin colocar: cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_10",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_9"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 11",
+     "es": "Sin colocar: cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "shape_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_10"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "front_shell_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_4",
+    "if_false": "shape_blank_6"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Front shell 3",
+     "es": "Parte de: Carcasa frontal 3"
+    }
+   }
+  },
+  {
+   "id": "front_shell_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_3",
+    "if_false": "front_shell_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Front shell 4",
+     "es": "Parte de: Carcasa frontal 4"
+    }
+   }
+  },
+  {
+   "id": "front_shell_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "front_shell_part_2",
+    "if_false": "front_shell_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "min(notch_count, 2) == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Front shell",
+     "es": "Sin colocar: Carcasa frontal"
+    }
+   }
+  },
+  {
+   "id": "front_shell",
+   "type": "translate",
+   "inputs": {
+    "shape": "front_shell_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Front shell",
+     "es": "Carcasa frontal"
+    }
+   }
+  },
+  {
+   "id": "keep_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach / 2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_11",
+   "type": "intersect",
+   "inputs": {
+    "a": "shell",
+    "b": "keep_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 12",
+     "es": "Sin colocar: cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_11"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 13",
+     "es": "Sin colocar: cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_13",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_12"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 14",
+     "es": "Sin colocar: cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "shape_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_13"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_11"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 15",
+     "es": "Sin colocar: cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_15",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_14"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 16",
+     "es": "Sin colocar: cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "shape_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_15"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "back_shell_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_6",
+    "if_false": "shape_blank_11"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Back shell",
+     "es": "Parte de: Carcasa trasera"
+    }
+   }
+  },
+  {
+   "id": "back_shell_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_5",
+    "if_false": "back_shell_part"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Back shell 2",
+     "es": "Parte de: Carcasa trasera 2"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_16",
+   "type": "intersect",
+   "inputs": {
+    "a": "shell_2",
+    "b": "keep_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 17",
+     "es": "Sin colocar: cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_16"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 18",
+     "es": "Sin colocar: cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_18",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_17"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 19",
+     "es": "Sin colocar: cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "shape_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_18"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 10",
+     "es": "Cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_16"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 20",
+     "es": "Sin colocar: cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_20",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_19"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 21",
+     "es": "Sin colocar: cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "shape_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_20"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 11",
+     "es": "Cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "back_shell_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_8",
+    "if_false": "shape_blank_16"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Back shell 3",
+     "es": "Parte de: Carcasa trasera 3"
+    }
+   }
+  },
+  {
+   "id": "back_shell_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_7",
+    "if_false": "back_shell_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Back shell 4",
+     "es": "Parte de: Carcasa trasera 4"
+    }
+   }
+  },
+  {
+   "id": "back_shell_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "back_shell_part_2",
+    "if_false": "back_shell_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "min(notch_count, 2) == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Back shell",
+     "es": "Sin colocar: Carcasa trasera"
+    }
+   }
+  },
+  {
+   "id": "back_shell",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_shell_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back shell",
+     "es": "Carcasa trasera"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tongue"
+    },
+    "d": {
+     "expr": "pcb_thickness - 0.1"
+    },
+    "h": {
+     "expr": "contact_window_depth - pcb_clearance - pcb_clearance"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "shell_thickness / 2 - pcb_thickness / 2"
+    },
+    "z": {
+     "expr": "(contact_window_depth - pcb_clearance + pcb_clearance) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "pads_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "0.6 * edge_pitch"
+    },
+    "d": {
+     "expr": "step_8"
+    },
+    "y": {
+     "expr": "z0"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad",
+     "es": "Contorno: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline"
+   },
+   "params": {
+    "height": 0.24000000000000002
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-((edge_contacts - 1) / 2) * edge_pitch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad",
+     "es": "Parte de: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pads_part"
+   },
+   "params": {
+    "count": {
+     "expr": "edge_contacts"
+    },
+    "dx": {
+     "expr": "edge_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 2",
+     "es": "Sin colocar: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "start_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "board",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "pads"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 12",
+     "es": "Cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "edge_connector_board",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate",
+    "if_false": "board"
+   },
+   "params": {
+    "when": {
+     "expr": "edge_contacts <= 0 || step_8 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Edge connector",
+     "es": "Conector de borde"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_21",
+   "type": "translate",
+   "inputs": {
+    "shape": "edge_connector_board"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 22",
+     "es": "Sin colocar: cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_22",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_21"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 23",
+     "es": "Sin colocar: cuerpo 23"
+    }
+   }
+  },
+  {
+   "id": "shape_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_22"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 13",
+     "es": "Cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_23",
+   "type": "translate",
+   "inputs": {
+    "shape": "edge_connector_board"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 24",
+     "es": "Sin colocar: cuerpo 24"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_24",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_23"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 25",
+     "es": "Sin colocar: cuerpo 25"
+    }
+   }
+  },
+  {
+   "id": "shape_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_24"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 14",
+     "es": "Cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_10",
+    "if_false": "edge_connector_board"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Board",
+     "es": "Parte de: Placa"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_9",
+    "if_false": "pcb_envelope_part"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Board 2",
+     "es": "Parte de: Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step - 2 * shell_wall - 2 * pcb_clearance"
+    },
+    "d": {
+     "expr": "pcb_thickness"
+    },
+    "h": {
+     "expr": "step_9 - (shell_wall + pcb_clearance)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(step_9 + (shell_wall + pcb_clearance)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tongue"
+    },
+    "d": {
+     "expr": "pcb_thickness"
+    },
+    "h": {
+     "expr": "shell_wall + pcb_clearance + 0.2 - pcb_edge_recess"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "(shell_wall + pcb_clearance + 0.2 + pcb_edge_recess) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "board_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "plate_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 15",
+     "es": "Cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "board_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "board_2",
+    "if_false": "plate_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9 > shell_wall + pcb_clearance"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "0.6 * edge_pitch"
+    },
+    "d": {
+     "expr": "contact_window_depth - pcb_edge_recess - 1"
+    },
+    "y": {
+     "expr": "z0_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 2",
+     "es": "Contorno: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_2"
+   },
+   "params": {
+    "height": 0.24000000000000002
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 3",
+     "es": "Sin colocar: almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pads_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-((per_front - 1) / 2) * edge_pitch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 2",
+     "es": "Parte de: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_blank_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pads_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "per_front"
+    },
+    "dx": {
+     "expr": "edge_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 4",
+     "es": "Sin colocar: almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "pads_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "start_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "board_3",
+   "type": "union",
+   "inputs": {
+    "a": "board_part",
+    "b": "pads_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 16",
+     "es": "Cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "board_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "board_part",
+    "if_false": "board_3"
+   },
+   "params": {
+    "when": {
+     "expr": "per_front <= 0 || contact_window_depth - pcb_edge_recess - 1 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "pads_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-((step_10 - 1) / 2) * edge_pitch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 3",
+     "es": "Parte de: almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pads_blank_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pads_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "step_10"
+    },
+    "dx": {
+     "expr": "edge_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 5",
+     "es": "Sin colocar: almohadilla 5"
+    }
+   }
+  },
+  {
+   "id": "pads_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "start_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "board_4",
+   "type": "union",
+   "inputs": {
+    "a": "board_part_2",
+    "b": "pads_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 17",
+     "es": "Cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "edge_connector_board_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "board_part_2",
+    "if_false": "board_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10 <= 0 || contact_window_depth - pcb_edge_recess - 1 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Edge connector 2",
+     "es": "Conector de borde 2"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_25",
+   "type": "translate",
+   "inputs": {
+    "shape": "edge_connector_board_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 26",
+     "es": "Sin colocar: cuerpo 26"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_26",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_25"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 27",
+     "es": "Sin colocar: cuerpo 27"
+    }
+   }
+  },
+  {
+   "id": "shape_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_26"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 18",
+     "es": "Cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_27",
+   "type": "translate",
+   "inputs": {
+    "shape": "edge_connector_board_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 28",
+     "es": "Sin colocar: cuerpo 28"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_28",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_27"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 29",
+     "es": "Sin colocar: cuerpo 29"
+    }
+   }
+  },
+  {
+   "id": "shape_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_28"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 19",
+     "es": "Cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_12",
+    "if_false": "edge_connector_board_2"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Board 3",
+     "es": "Parte de: Placa 3"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_11",
+    "if_false": "pcb_envelope_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Board 4",
+     "es": "Parte de: Placa 4"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "pcb_envelope_part_2",
+    "if_false": "pcb_envelope_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "card_mode"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Board",
+     "es": "Sin colocar: Placa"
+    }
+   }
+  },
+  {
+   "id": "pcb_envelope",
+   "type": "translate",
+   "inputs": {
+    "shape": "pcb_envelope_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Board",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_29",
+   "type": "translate",
+   "inputs": {
+    "shape": "media_shell_outer"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_height / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 30",
+     "es": "Sin colocar: cuerpo 30"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_30",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_29"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 31",
+     "es": "Sin colocar: cuerpo 31"
+    }
+   }
+  },
+  {
+   "id": "shape_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_30"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 20",
+     "es": "Cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_31",
+   "type": "translate",
+   "inputs": {
+    "shape": "media_shell_outer"
+   },
+   "params": {
+    "z": {
+     "expr": "-(shell_width / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 32",
+     "es": "Sin colocar: cuerpo 32"
+    }
+   }
+  },
+  {
+   "id": "shape_blank_32",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shape_blank_31"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 33",
+     "es": "Sin colocar: cuerpo 33"
+    }
+   }
+  },
+  {
+   "id": "shape_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "shape_blank_32"
+   },
+   "params": {
+    "z": {
+     "expr": "shell_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 21",
+     "es": "Cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "envelope_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_14",
+    "if_false": "media_shell_outer"
+   },
+   "params": {
+    "when": {
+     "expr": "SIDE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Envelope",
+     "es": "Parte de: Envolvente"
+    }
+   }
+  },
+  {
+   "id": "envelope_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "shape_13",
+    "if_false": "envelope_part"
+   },
+   "params": {
+    "when": {
+     "expr": "insertion_edge == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Envelope",
+     "es": "Sin colocar: Envolvente"
+    }
+   }
+  },
+  {
+   "id": "envelope",
+   "type": "translate",
+   "inputs": {
+    "shape": "envelope_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Envelope",
+     "es": "Envolvente"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "front_shell": "front_shell",
+  "back_shell": "back_shell",
+  "pcb_envelope": "pcb_envelope",
+  "envelope": "envelope"
+ }
+}

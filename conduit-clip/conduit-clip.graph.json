@@ -1,0 +1,1137 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Conduit Clip / Spacer"
+ },
+ "parameters": {
+  "conduit_size": {
+   "default": "EMT12",
+   "map": {
+    "EMT12": 0,
+    "EMT34": 1,
+    "EMT1": 2,
+    "M16": 3,
+    "M20": 4,
+    "M25": 5
+   }
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "width": {
+   "default": 10.0
+  },
+  "mouth_frac": {
+   "default": 0.62
+  },
+  "screw_dia": {
+   "default": 4.0
+  },
+  "standoff": {
+   "default": 8.0
+  },
+  "gang_count": {
+   "default": 3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "conduit_od",
+   "expr": "conduit_size == 0 ? 17.9 : (conduit_size == 1 ? 23.4 : (conduit_size == 2 ? 29.5 : (conduit_size == 3 ? 16 : (conduit_size == 4 ? 20 : 25))))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "conduit_od / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(5, min(width, 30))"
+  },
+  {
+   "id": "step",
+   "expr": "width_2 + 2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2, min(screw_dia, 8))"
+  },
+  {
+   "id": "ear",
+   "expr": "max(6, screw_dia_2 * 2.2)"
+  },
+  {
+   "id": "foot",
+   "expr": "2 * outer_r"
+  },
+  {
+   "id": "plate_len",
+   "expr": "foot + 2 * ear"
+  },
+  {
+   "id": "plate_thick",
+   "expr": "max(2, wall_2 * 0.8)"
+  },
+  {
+   "id": "mouth_frac_2",
+   "expr": "max(0.45, min(mouth_frac, 0.85))"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "mouth_frac_2 * conduit_od"
+  },
+  {
+   "id": "post_w",
+   "expr": "outer_r * 1.4"
+  },
+  {
+   "id": "step_2",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "outer_r + ear / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "-step_3"
+  },
+  {
+   "id": "base_thick",
+   "expr": "max(2.5, wall_2)"
+  },
+  {
+   "id": "standoff_2",
+   "expr": "max(2, min(standoff, 40))"
+  },
+  {
+   "id": "post_h",
+   "expr": "standoff_2 + 1.6"
+  },
+  {
+   "id": "lift",
+   "expr": "base_thick + standoff_2"
+  },
+  {
+   "id": "end_pad",
+   "expr": "outer_r + 4"
+  },
+  {
+   "id": "pitch",
+   "expr": "foot + max(4, wall_2 * 2)"
+  },
+  {
+   "id": "gang_count_2",
+   "expr": "max(2, min(gang_count, 8))"
+  },
+  {
+   "id": "step_5",
+   "expr": "(gang_count_2 - 1) * pitch"
+  },
+  {
+   "id": "plate_len_2",
+   "expr": "step_5 + 2 * end_pad"
+  },
+  {
+   "id": "plate_thick_2",
+   "expr": "max(2.5, wall_2 * 0.8)"
+  },
+  {
+   "id": "step_6",
+   "expr": "max(gang_count_2, 0)"
+  },
+  {
+   "id": "step_7",
+   "expr": "pitch * step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 * (step_6 - 1)"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "(1 - gang_count_2) * pitch"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_10 / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 * step_6"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_12 + step_9"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 / gang_count_2"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_11 - end_pad / 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_11 + step_5"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_16 + end_pad / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(width_2 / 2)"
+    },
+    "z": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(width_2 / 2 + 1)"
+    },
+    "z": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Snap Clip",
+     "es": "Corte: Grapa de Presión"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_len"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "plate_thick + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_thick / 2 - 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "snap_clip_cut",
+    "b": "plate"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Snap Clip",
+     "es": "Unión: Grapa de Presión"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "post_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_r * 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_clip_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Snap Clip 2",
+     "es": "Corte: Grapa de Presión 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "snap_clip_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_clip_cut_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Snap Clip 3",
+     "es": "Corte: Grapa de Presión 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "snap_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_clip_cut_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap Clip",
+     "es": "Grapa de Presión"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot"
+    },
+    "d": {
+     "expr": "foot"
+    },
+    "h": {
+     "expr": "base_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "post_w"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick - 0.8 + post_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "standoff_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Standoff Clip",
+     "es": "Unión: Grapa con Separador"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "snap_clip_cut"
+   },
+   "params": {
+    "z": {
+     "expr": "lift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "standoff_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "standoff_clip_join",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Standoff Clip 2",
+     "es": "Unión: Grapa con Separador 2"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot"
+   },
+   "params": {
+    "z": {
+     "expr": "lift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "standoff_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "standoff_clip_join_2",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Standoff Clip",
+     "es": "Corte: Grapa con Separador"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lift + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "standoff_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "standoff_clip_cut",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Standoff Clip 2",
+     "es": "Corte: Grapa con Separador 2"
+    }
+   }
+  },
+  {
+   "id": "cbore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: counterbore",
+     "es": "Contorno: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cbore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_thick + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: counterbore",
+     "es": "Sin colocar: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore",
+   "type": "translate",
+   "inputs": {
+    "shape": "cbore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Counterbore",
+     "es": "Caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "standoff_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "standoff_clip_cut_2",
+    "b": "cbore"
+   },
+   "meta": {
+    "label": {
+     "en": "Standoff Clip",
+     "es": "Grapa con Separador"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_len_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "plate_thick_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_14"
+    },
+    "z": {
+     "expr": "plate_thick_2 / 2 - 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "y": {
+     "expr": "-(width_2 / 2)"
+    },
+    "z": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gang Rail",
+     "es": "Parte de: Riel Múltiple"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "y": {
+     "expr": "-(width_2 / 2 + 1)"
+    },
+    "z": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gang Rail 2",
+     "es": "Parte de: Riel Múltiple 2"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "gang_clip_part",
+    "b": "gang_clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Gang Rail",
+     "es": "Corte: Riel Múltiple"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "gang_clip_cut"
+   },
+   "params": {
+    "count": {
+     "expr": "gang_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gang Rail 3",
+     "es": "Parte de: Riel Múltiple 3"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "gang_clip_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Gang Rail",
+     "es": "Unión: Riel Múltiple"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "z": {
+     "expr": "outer_r * 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gang Rail 4",
+     "es": "Parte de: Riel Múltiple 4"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "gang_clip_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "gang_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gang Rail 5",
+     "es": "Parte de: Riel Múltiple 5"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "gang_clip_join",
+    "b": "gang_clip_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Gang Rail 2",
+     "es": "Corte: Riel Múltiple 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "gang_clip_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "gang_clip_cut_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Gang Rail 3",
+     "es": "Corte: Riel Múltiple 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_17"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "gang_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "gang_clip_cut_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Gang Rail",
+     "es": "Riel Múltiple"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "snap_clip": "snap_clip",
+  "standoff_clip": "standoff_clip",
+  "gang_clip": "gang_clip"
+ }
+}

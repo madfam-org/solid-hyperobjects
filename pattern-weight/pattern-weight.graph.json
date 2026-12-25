@@ -1,0 +1,609 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pattern Weight"
+ },
+ "parameters": {
+  "weight_dia": {
+   "default": 62.0
+  },
+  "weight_h": {
+   "default": 16.0
+  },
+  "rim_chamfer": {
+   "default": 2.0
+  },
+  "recess_dia": {
+   "default": 26.0
+  },
+  "recess_d": {
+   "default": 5.0
+  },
+  "boss_h": {
+   "default": 2.4
+  },
+  "stack_clear": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "weight_dia_2",
+   "expr": "max(30, min(weight_dia, 120))"
+  },
+  {
+   "id": "step",
+   "expr": "weight_dia_2 / 2"
+  },
+  {
+   "id": "weight_h_2",
+   "expr": "max(8, min(weight_h, 40))"
+  },
+  {
+   "id": "rim_chamfer_2",
+   "expr": "max(0, rim_chamfer)"
+  },
+  {
+   "id": "boss_h_2",
+   "expr": "max(0, boss_h)"
+  },
+  {
+   "id": "recess_dia_2",
+   "expr": "max(10, recess_dia)"
+  },
+  {
+   "id": "BOSS_DIA",
+   "expr": "recess_dia_2 + 8 < weight_dia_2 - 6 ? recess_dia_2 + 8 : weight_dia_2 - 6"
+  },
+  {
+   "id": "step_2",
+   "expr": "rim_chamfer_2 > 0.01 ? weight_h_2 : weight_h_2"
+  },
+  {
+   "id": "recess_d_2",
+   "expr": "max(1, recess_d)"
+  },
+  {
+   "id": "stack_clear_2",
+   "expr": "max(0.1, min(stack_clear, 1))"
+  },
+  {
+   "id": "lift",
+   "expr": "weight_h_2 - (boss_h_2 + stack_clear_2) * 0.5"
+  },
+  {
+   "id": "p",
+   "expr": "weight_dia_2 + 6"
+  },
+  {
+   "id": "step_3",
+   "expr": "-p / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "p / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "weight_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Weight",
+     "es": "Contorno: Peso"
+    }
+   }
+  },
+  {
+   "id": "weight_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "weight_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "weight_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight",
+     "es": "Parte de: Peso"
+    }
+   }
+  },
+  {
+   "id": "weight_part_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "weight_part"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "distance": {
+     "expr": "rim_chamfer_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 2",
+     "es": "Parte de: Peso 2"
+    }
+   }
+  },
+  {
+   "id": "weight_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "weight_part_2",
+    "if_false": "weight_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_chamfer_2 > 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 3",
+     "es": "Parte de: Peso 3"
+    }
+   }
+  },
+  {
+   "id": "weight_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Weight 2",
+     "es": "Contorno: Peso 2"
+    }
+   }
+  },
+  {
+   "id": "weight_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "weight_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-boss_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 4",
+     "es": "Parte de: Peso 4"
+    }
+   }
+  },
+  {
+   "id": "weight_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOSS_DIA / 2 + boss_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Weight 3",
+     "es": "Contorno: Peso 3"
+    }
+   }
+  },
+  {
+   "id": "weight_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "weight_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "-boss_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 5",
+     "es": "Parte de: Peso 5"
+    }
+   }
+  },
+  {
+   "id": "weight_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "weight_part_4",
+    "b": "weight_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Weight",
+     "es": "Sin colocar: Peso"
+    }
+   }
+  },
+  {
+   "id": "weight_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 6",
+     "es": "Parte de: Peso 6"
+    }
+   }
+  },
+  {
+   "id": "weight_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "weight_part_3",
+    "b": "weight_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Weight",
+     "es": "Corte: Peso"
+    }
+   }
+  },
+  {
+   "id": "weight_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "weight_cut",
+    "if_false": "weight_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "boss_h_2 > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 7",
+     "es": "Parte de: Peso 7"
+    }
+   }
+  },
+  {
+   "id": "weight_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "recess_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Weight 4",
+     "es": "Contorno: Peso 4"
+    }
+   }
+  },
+  {
+   "id": "weight_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "weight_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "-recess_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Weight 2",
+     "es": "Sin colocar: Peso 2"
+    }
+   }
+  },
+  {
+   "id": "weight_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(-step + step) / 2"
+    },
+    "y": {
+     "expr": "(-step + step) / 2"
+    },
+    "z": {
+     "expr": "boss_h_2 > 0.05 ? step_2 : step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Weight 8",
+     "es": "Parte de: Peso 8"
+    }
+   }
+  },
+  {
+   "id": "weight_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "weight_part_7",
+    "b": "weight_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Weight 2",
+     "es": "Corte: Peso 2"
+    }
+   }
+  },
+  {
+   "id": "sock_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOSS_DIA / 2 + boss_h_2 + stack_clear_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sock_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h_2 + stack_clear_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "weight_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "weight_cut_2",
+    "b": "sock"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Weight 3",
+     "es": "Corte: Peso 3"
+    }
+   }
+  },
+  {
+   "id": "weight",
+   "type": "select",
+   "inputs": {
+    "if_true": "weight_cut_3",
+    "if_false": "weight_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "boss_h_2 > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Weight",
+     "es": "Peso"
+    }
+   }
+  },
+  {
+   "id": "stack_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight"
+   },
+   "params": {
+    "z": {
+     "expr": "lift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stacked Pair",
+     "es": "Parte de: Par apilado"
+    }
+   }
+  },
+  {
+   "id": "stack",
+   "type": "union",
+   "inputs": {
+    "a": "weight",
+    "b": "stack_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Stacked Pair",
+     "es": "Par apilado"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Set of Four",
+     "es": "Parte de: Juego de cuatro"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Set of Four 2",
+     "es": "Parte de: Juego de cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "set_join",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Set of Four",
+     "es": "Unión: Juego de cuatro"
+    }
+   }
+  },
+  {
+   "id": "set_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Set of Four 3",
+     "es": "Parte de: Juego de cuatro 3"
+    }
+   }
+  },
+  {
+   "id": "set_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "set_join",
+    "b": "set_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Set of Four 2",
+     "es": "Unión: Juego de cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "set_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "weight"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Set of Four 4",
+     "es": "Parte de: Juego de cuatro 4"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_join_2",
+    "b": "set_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Set of Four",
+     "es": "Juego de cuatro"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "weight": "weight",
+  "stack": "stack",
+  "set": "set"
+ }
+}

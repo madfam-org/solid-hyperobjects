@@ -1,0 +1,699 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Strap End Tip"
+ },
+ "parameters": {
+  "strap_w": {
+   "default": 25.0
+  },
+  "strap_t": {
+   "default": 3.0
+  },
+  "wall_t": {
+   "default": 1.6
+  },
+  "tip_len": {
+   "default": 26.0
+  },
+  "nose_len": {
+   "default": 14.0
+  },
+  "rivet_dia": {
+   "default": 3.0
+  },
+  "rivets": {
+   "default": 2
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_t_2",
+   "expr": "max(1, min(wall_t, 4))"
+  },
+  {
+   "id": "strap_w_2",
+   "expr": "max(10, min(strap_w, 75))"
+  },
+  {
+   "id": "chan_w",
+   "expr": "strap_w_2 + 0.6"
+  },
+  {
+   "id": "body_w",
+   "expr": "chan_w + 2 * wall_t_2"
+  },
+  {
+   "id": "hw",
+   "expr": "body_w / 2"
+  },
+  {
+   "id": "tip_len_2",
+   "expr": "max(strap_w_2 * 0.5, min(tip_len, strap_w_2 * 3))"
+  },
+  {
+   "id": "step",
+   "expr": "-hw"
+  },
+  {
+   "id": "strap_t_2",
+   "expr": "max(0.8, min(strap_t, 8))"
+  },
+  {
+   "id": "chan_t",
+   "expr": "strap_t_2 + 0.4"
+  },
+  {
+   "id": "body_t",
+   "expr": "chan_t + 2 * wall_t_2"
+  },
+  {
+   "id": "corner_r",
+   "expr": "min(wall_t_2 * 0.8, body_t * 0.25)"
+  },
+  {
+   "id": "nose_len_2",
+   "expr": "max(2, min(nose_len, tip_len_2 - rivet_dia - 4))"
+  },
+  {
+   "id": "shank_len",
+   "expr": "tip_len_2 - nose_len_2"
+  },
+  {
+   "id": "chan_depth",
+   "expr": "shank_len + min(nose_len_2 * 0.35, 4)"
+  },
+  {
+   "id": "step_2",
+   "expr": "chan_depth + 4"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - 4"
+  },
+  {
+   "id": "rivet_dia_2",
+   "expr": "max(1.5, rivet_dia)"
+  },
+  {
+   "id": "x",
+   "expr": "max(rivet_dia_2 * 0.8 + 1, shank_len * 0.5)"
+  },
+  {
+   "id": "span",
+   "expr": "min(chan_w - rivet_dia_2 - 2, chan_w * 0.7)"
+  },
+  {
+   "id": "rivets_2",
+   "expr": "max(1, min(rivets, 3))"
+  },
+  {
+   "id": "step_5",
+   "expr": "span / (rivets_2 - 1 == 0 ? 1 : rivets_2 - 1)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rounded_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "tip_len_2 - hw"
+       },
+       {
+        "expr": "step"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "tip_len_2"
+       },
+       0
+      ],
+      "to": [
+       {
+        "expr": "tip_len_2 - hw"
+       },
+       {
+        "expr": "hw"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "hw"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "step"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Rounded Nose",
+     "es": "Contorno: Punta redonda"
+    }
+   }
+  },
+  {
+   "id": "rounded_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rounded_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rounded Nose",
+     "es": "Parte de: Punta redonda"
+    }
+   }
+  },
+  {
+   "id": "rounded_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rounded_part"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rounded Nose 2",
+     "es": "Parte de: Punta redonda 2"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "chan_w"
+    },
+    "h": {
+     "expr": "chan_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "body_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "rounded_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_part_2",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rounded Nose",
+     "es": "Corte: Punta redonda"
+    }
+   }
+  },
+  {
+   "id": "bores_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rivet_dia_2 / 2"
+    },
+    "x": {
+     "expr": "x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore",
+     "es": "Parte de: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rivet_dia_2 / 2"
+    },
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "-span / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bores_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 2",
+     "es": "Parte de: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bores_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bores_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rivets_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_5"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 3",
+     "es": "Parte de: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bores_join",
+   "type": "union",
+   "inputs": {
+    "a": "bores_part",
+    "b": "bores_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore",
+     "es": "Unión: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "bores_join",
+    "if_false": "bores_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rivets_2 != 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 4",
+     "es": "Parte de: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bores_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "bores_part_4",
+    "if_false": "bores_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "rivets_2 == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores",
+   "type": "translate",
+   "inputs": {
+    "shape": "bores_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "rounded",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_cut",
+    "b": "bores"
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded Nose",
+     "es": "Punta redonda"
+    }
+   }
+  },
+  {
+   "id": "pointed_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "shank_len"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "tip_len_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "shank_len"
+      },
+      {
+       "expr": "hw"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "hw"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: English Point",
+     "es": "Contorno: Punta inglesa"
+    }
+   }
+  },
+  {
+   "id": "pointed_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pointed_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: English Point",
+     "es": "Parte de: Punta inglesa"
+    }
+   }
+  },
+  {
+   "id": "pointed_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pointed_part"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: English Point 2",
+     "es": "Parte de: Punta inglesa 2"
+    }
+   }
+  },
+  {
+   "id": "pointed_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "pointed_part_2",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: English Point",
+     "es": "Corte: Punta inglesa"
+    }
+   }
+  },
+  {
+   "id": "pointed",
+   "type": "cut",
+   "inputs": {
+    "a": "pointed_cut",
+    "b": "bores"
+   },
+   "meta": {
+    "label": {
+     "en": "English Point",
+     "es": "Punta inglesa"
+    }
+   }
+  },
+  {
+   "id": "square_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "tip_len_2"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "tip_len_2"
+      },
+      {
+       "expr": "hw"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "hw"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Square Nose",
+     "es": "Contorno: Punta cuadrada"
+    }
+   }
+  },
+  {
+   "id": "square_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Square Nose",
+     "es": "Parte de: Punta cuadrada"
+    }
+   }
+  },
+  {
+   "id": "square_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "square_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(body_w * 0.18, body_t * 0.9)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Square Nose 2",
+     "es": "Parte de: Punta cuadrada 2"
+    }
+   }
+  },
+  {
+   "id": "square_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "square_part_2"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Square Nose 3",
+     "es": "Parte de: Punta cuadrada 3"
+    }
+   }
+  },
+  {
+   "id": "square_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "square_part_3",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Square Nose",
+     "es": "Corte: Punta cuadrada"
+    }
+   }
+  },
+  {
+   "id": "square",
+   "type": "cut",
+   "inputs": {
+    "a": "square_cut",
+    "b": "bores"
+   },
+   "meta": {
+    "label": {
+     "en": "Square Nose",
+     "es": "Punta cuadrada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rounded": "rounded",
+  "pointed": "pointed",
+  "square": "square"
+ }
+}

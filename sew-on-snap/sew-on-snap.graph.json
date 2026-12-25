@@ -1,0 +1,736 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sew-On Snap"
+ },
+ "parameters": {
+  "snap_dia": {
+   "default": 12.0
+  },
+  "disc_t": {
+   "default": 2.0
+  },
+  "stud_dia": {
+   "default": 4.0
+  },
+  "engage_clear": {
+   "default": 0.3
+  },
+  "sew_holes": {
+   "default": 4
+  },
+  "hole_dia": {
+   "default": 1.5
+  }
+ },
+ "derived": [
+  {
+   "id": "snap_dia_2",
+   "expr": "max(7, min(snap_dia, 30))"
+  },
+  {
+   "id": "band_outer",
+   "expr": "snap_dia_2 / 2"
+  },
+  {
+   "id": "disc_t_2",
+   "expr": "max(1.2, min(disc_t, 4))"
+  },
+  {
+   "id": "stud_dia_2",
+   "expr": "max(2.5, min(stud_dia, 8))"
+  },
+  {
+   "id": "band_inner",
+   "expr": "stud_dia_2 / 2"
+  },
+  {
+   "id": "stud_h",
+   "expr": "max(0.8, min(disc_t_2 * 0.9, stud_dia_2 * 0.55))"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(1, min(hole_dia, 2.5))"
+  },
+  {
+   "id": "band",
+   "expr": "max(0.6, band_outer - band_inner)"
+  },
+  {
+   "id": "hole_dia_3",
+   "expr": "min(hole_dia_2, max(0.6, band - 1.2))"
+  },
+  {
+   "id": "step",
+   "expr": "band_outer + band_outer + (band_outer + band_outer) + (stud_h + disc_t_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 * 2"
+  },
+  {
+   "id": "sew_r",
+   "expr": "(band_inner + band_outer) / 2"
+  },
+  {
+   "id": "sew_holes_2",
+   "expr": "max(3, min(sew_holes, 8))"
+  },
+  {
+   "id": "step_4",
+   "expr": "stud_h + disc_t_2 - step_2"
+  },
+  {
+   "id": "gap",
+   "expr": "max(2, snap_dia_2 * 0.3)"
+  },
+  {
+   "id": "offset",
+   "expr": "band_outer + gap / 2"
+  },
+  {
+   "id": "engage_clear_2",
+   "expr": "max(0.1, min(engage_clear, 0.6))"
+  },
+  {
+   "id": "socket_dia",
+   "expr": "stud_dia_2 + engage_clear_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "socket_dia / 2"
+  },
+  {
+   "id": "socket_depth",
+   "expr": "max(0.6, min(stud_h + 0.2, disc_t_2 - 0.6))"
+  },
+  {
+   "id": "lip",
+   "expr": "max(0.4, min(socket_dia * 0.22, 1.2))"
+  },
+  {
+   "id": "step_6",
+   "expr": "disc_t_2 - 0.4"
+  },
+  {
+   "id": "cone_h",
+   "expr": "lip + 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "band_outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(disc_t_2 * 0.3, 0.6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "band_inner"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stud_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "boss"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(stud_h, band_inner) * 0.75"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "stud_join",
+   "type": "union",
+   "inputs": {
+    "a": "disc_2",
+    "b": "boss_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stud Disc",
+     "es": "Unión: Disco macho"
+    }
+   }
+  },
+  {
+   "id": "stud_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Stud Disc",
+     "es": "Contorno: Disco macho"
+    }
+   }
+  },
+  {
+   "id": "stud_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stud_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stud Disc",
+     "es": "Sin colocar: Disco macho"
+    }
+   }
+  },
+  {
+   "id": "stud_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stud_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sew_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stud Disc 2",
+     "es": "Sin colocar: Disco macho 2"
+    }
+   }
+  },
+  {
+   "id": "stud_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "stud_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stud Disc",
+     "es": "Parte de: Disco macho"
+    }
+   }
+  },
+  {
+   "id": "stud_blank_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "stud_part"
+   },
+   "params": {
+    "count": {
+     "expr": "sew_holes_2"
+    },
+    "angle": {
+     "expr": "360 / sew_holes_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stud Disc 3",
+     "es": "Sin colocar: Disco macho 3"
+    }
+   }
+  },
+  {
+   "id": "stud_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stud_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(-band_inner + band_inner) / 2"
+    },
+    "y": {
+     "expr": "(-band_inner + band_inner) / 2"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stud Disc 2",
+     "es": "Parte de: Disco macho 2"
+    }
+   }
+  },
+  {
+   "id": "stud",
+   "type": "cut",
+   "inputs": {
+    "a": "stud_join",
+    "b": "stud_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Stud Disc",
+     "es": "Disco macho"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "stud"
+   },
+   "params": {
+    "x": {
+     "expr": "-offset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Snap Set",
+     "es": "Parte de: Juego de broche"
+    }
+   }
+  },
+  {
+   "id": "recess_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: recess",
+     "es": "Contorno: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "recess_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_t_2 - socket_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "entry_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: entry",
+     "es": "Contorno: entrada"
+    }
+   }
+  },
+  {
+   "id": "entry_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5 + lip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: entry 2",
+     "es": "Contorno: entrada 2"
+    }
+   }
+  },
+  {
+   "id": "entry_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "entry_outline",
+    "upper": "entry_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 + cone_h - step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: entry 3",
+     "es": "Contorno: entrada 3"
+    }
+   }
+  },
+  {
+   "id": "entry_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "entry_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: entry",
+     "es": "Sin colocar: entrada"
+    }
+   }
+  },
+  {
+   "id": "entry",
+   "type": "translate",
+   "inputs": {
+    "shape": "entry_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Entry",
+     "es": "Entrada"
+    }
+   }
+  },
+  {
+   "id": "disc_4",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_3",
+    "b": "entry"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Socket Disc",
+     "es": "Contorno: Disco hembra"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(band_outer + band_outer + (band_outer + band_outer) + disc_t_2 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Socket Disc",
+     "es": "Sin colocar: Disco hembra"
+    }
+   }
+  },
+  {
+   "id": "socket_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sew_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Socket Disc 2",
+     "es": "Sin colocar: Disco hembra 2"
+    }
+   }
+  },
+  {
+   "id": "socket_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "socket_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Socket Disc",
+     "es": "Parte de: Disco hembra"
+    }
+   }
+  },
+  {
+   "id": "socket_blank_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "socket_part"
+   },
+   "params": {
+    "count": {
+     "expr": "sew_holes_2"
+    },
+    "angle": {
+     "expr": "360 / sew_holes_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Socket Disc 3",
+     "es": "Sin colocar: Disco hembra 3"
+    }
+   }
+  },
+  {
+   "id": "socket_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(-band_outer + band_outer) / 2"
+    },
+    "y": {
+     "expr": "(-band_outer + band_outer) / 2"
+    },
+    "z": {
+     "expr": "disc_t_2 - (band_outer + band_outer + (band_outer + band_outer) + disc_t_2 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Socket Disc 2",
+     "es": "Parte de: Disco hembra 2"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_4",
+    "b": "socket_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Socket Disc",
+     "es": "Disco hembra"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket"
+   },
+   "params": {
+    "x": {
+     "expr": "offset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Snap Set 2",
+     "es": "Parte de: Juego de broche 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap Set",
+     "es": "Juego de broche"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "stud": "stud",
+  "socket": "socket"
+ }
+}
