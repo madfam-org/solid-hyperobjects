@@ -15,8 +15,8 @@ hinge_width     = 30;   // mm — width of mounting base
 leaf_length     = 30;   // mm — length of each base plate
 fn              = 0;    // quality override
 
-// At least 32 segments: a coarser ball would lock in its socket.
-$fn = fn > 0 ? max(fn, 32) : $preview ? 32 : 64;
+// At least 16 segments: facets shrink the ball, and at 8 the smallest one barely holds.
+$fn = fn > 0 ? max(fn, 16) : $preview ? 32 : 64;
 
 ball_r       = socket_diameter / 2;
 socket_r     = ball_r + clearance;

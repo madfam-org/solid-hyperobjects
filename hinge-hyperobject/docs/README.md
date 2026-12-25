@@ -31,13 +31,14 @@ everywhere the two face each other.
 - The stem leaves through a slot in the side of the socket and stands on the ball's own plate.
 - It swings 22° to 30° to either side, at least 90° up and down, and spins freely around its stem.
   Plates much wider than the socket meet sooner: 12° with an 8 mm ball on 100 mm plates.
+- Circles have at least 16 segments, whatever `fn` says: with 8, the smallest ball barely holds.
 - Every opening in the socket is three quarters of the ball's diameter, so the ball stays in.
-- Circles have at least 32 segments, whatever `fn` says: a coarser ball would lock in its socket.
 
-**Checked** on the exported meshes at 68 settings (2026-12-24): the defaults, the presets, both ends
-of every slider, random settings and extreme combinations. Each gives two closed bodies on the bed
-with the full clearance between them. One body was then moved against the other to look for
-collisions, and pulled in 26 directions to see that it stays. Nobody has printed this version yet.
+**Checked** on the exported meshes at 72 settings (2026-12-24): the defaults, the presets, the slider
+ends the constraints allow, random settings and extreme combinations. Each gives two closed bodies
+on the bed with the clearance between them. Then one body was moved against the other to look for
+collisions, the hinge was pushed along its pin, and the ball was pulled in 26 directions from six
+positions to see that it stays. Nobody has printed this version yet.
 
 ## Hyperobject Profile
 
