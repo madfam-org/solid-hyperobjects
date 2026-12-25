@@ -58,6 +58,8 @@ y4d-spec check ./lever-escapement --render --require-openscad --parity --opensca
 
 The three parts are turned together by `tools/escapement/verify_lever.py`, on every pull request. It moves them through one whole period of the balance by the laws above, on the real solids, and measures that nothing overlaps, that the wheel and the lever never part, that the balance is free while the lever rests, and that one tooth passes. It does the same for sets of parameters drawn at random from those the manifest accepts. It is a check of shape, not of friction or of timekeeping.
 
+The fork and the roller are turned together by `tools/escapement/verify_fork.py`, on every pull request, for the defaults, the presets and a hundred sets of parameters drawn at random from those the manifest accepts. Nothing may overlap: not the guard finger, not the pin as it leaves the slot, not the middle of the roller. It is a check of shape, on flat cuts of the cartridge's own geometry.
+
 ## En español
 
 El escape de casi todos los relojes mecánicos de pulsera: una rueda con dientes en forma de palo, un áncora con dos paletas y el platillo del volante que el áncora empuja. La rueda y las paletas se reparten el impulso, las caras de reposo están inclinadas para que la propia rueda sujete el áncora, y durante casi todo su giro el volante no toca nada. Las paletas se calculan a partir de la rueda, el levante, el reposo, la caída y el tiro, y la horquilla a partir del ángulo de levante del volante. Está dibujado unas diez veces más grande que el de un reloj de pulsera.
