@@ -58,7 +58,7 @@ Visualizador y configurador oficial: Yantra4D*
 reference motor, with the L-bracket chosen by a condition on `mounting_style`. `fn` changes
 nothing in a graph, whose circles are exact. Every node has a name in English and Spanish.
 
-- **Verification.** `graph-sweep` (hyperobjects-spec) compares the two solids at the defaults, every preset, both ends of every slider and a seeded set of random settings: 48 of 48 settings agree with `mount.py`, worst gap under 1e-6
+- **Verification.** `graph-sweep` (hyperobjects-spec) compares the two solids at the defaults, every preset, both ends of every slider and a seeded set of random settings: 48 of 48 settings agree with `mount.py`, worst gap under 1e-6, and the mesh is closed at each
   (2026-12-24).
 - **Known difference between the two scripts.** At `mounting_style = 1`, `mount.scad` and
   `mount.py` do not build the same bracket: the OpenSCAD one comes out as two loose bodies. The

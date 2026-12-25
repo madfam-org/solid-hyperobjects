@@ -30,18 +30,20 @@ All modes share `hinge_width` and `leaf_length` for consistent mounting dimensio
 - **Layer height**: Use 0.15-0.2mm layers for ball joint socket to get smooth articulation.
 - **Orientation**: Print all modes flat on the build plate. Living hinge web must be parallel to bed for proper layer adhesion.
 
-## Graph twins
+## Graph twin
 
-Each mode has a node-graph twin (graph format 1.1): `living_hinge.graph.json`,
-`pin_hinge.graph.json` and `ball_joint.graph.json`, with the same parameters and derivations as
-the `.scad` beside it. `fn` changes nothing in a graph, whose circles are exact. Every node has a
-name in English and Spanish.
+The living hinge has a node-graph twin, `living_hinge.graph.json` (graph format 1.1), with the
+same parameters and derivations as the `.scad` beside it. `fn` changes nothing in a graph, whose
+circles are exact. Every node has a name in English and Spanish.
 
 - **Verification.** OpenSCAD builds circles from facets, so `graph-sweep` (hyperobjects-spec)
-  renders each script at two facet counts and checks that it closes in on the graph's exact solid:
-  65 of 65 settings agree across the three modes (2026-12-24).
-- **Which one renders.** The scripts stay the source the platform renders and the oracle the
-  graphs are checked against.
+  renders the script at two facet counts and checks that it closes in on the graph's exact solid,
+  and that the graph's mesh is closed: 24 of 24 settings agree (2026-12-24).
+- **Which one renders.** The script stays the source the platform renders and the oracle the
+  graph is checked against.
+- **The other two modes have none yet.** Their scripts need a fix first. In `pin_hinge.scad` the
+  rings sit half a ring off their bridges, which joins both leaves into one body. In
+  `ball_joint.scad` the stem stays inside the ball. A graph would repeat both.
 
 ## OpenSCAD Libraries
 
