@@ -164,8 +164,9 @@ def test_every_preset_stays_under_the_stated_limit_at_its_real_height():
         squeeze, bending, glue = wall_by_elements(v)
         assert max(squeeze, bending, glue) < LIMIT, name
         if name == "banjo-rim":
-            long_squeeze = float(rows(7)[name][1])
-            assert squeeze / long_squeeze == pytest.approx(1.1, abs=0.05)
+            stated = re.search(r"its squeeze is ([\d.]+) MPa and the pull across stave glue ([\d.]+)",
+                               README).groups()
+            assert (squeeze, glue) == pytest.approx(tuple(map(float, stated)), abs=0.05)
 
 
 def test_the_wall_warning_is_the_same_limit():
@@ -254,19 +255,38 @@ def test_every_setting_reaches_the_graph(setting):
     assert tree(part, before) != tree(part, after)
 
 
+def build(part, values):
+    cq = pytest.importorskip("cadquery")
+    scope = {"cq": cq, "math": math, "target_part": part, **values}
+    exec(compile((HERE / "main.py").read_text(), "main.py", "exec"), scope)
+    solid = scope["result"]
+    assert solid.val().isValid() and len(solid.solids().vals()) == 1
+    return solid
+
+
 @pytest.mark.parametrize("setting", list(DEFAULTS))
 def test_every_setting_changes_the_solid(setting):
-    cq = pytest.importorskip("cadquery")
-    source = compile((HERE / "main.py").read_text(), "main.py", "exec")
-
     def measure(part, values):
-        scope = {"cq": cq, "math": math, "target_part": part, **values}
-        exec(source, scope)
-        solid = scope["result"].val()
-        assert solid.isValid() and len(scope["result"].solids().vals()) == 1
+        solid = build(part, values).val()
         box = solid.BoundingBox()
         return solid.Volume(), box.xlen, box.ylen, box.zlen
 
     part, before, after = moved(setting)
     one, two = measure(part, before), measure(part, after)
     assert max(abs(a - b) for a, b in zip(one, two)) > 0.01
+
+
+@pytest.mark.parametrize("name", ["conga-staves", "djembe-rings"])
+def test_neighbours_fit_without_overlap(name):
+    """The tongue of one piece lies in the groove of the next and touches nothing."""
+    v = PRESETS[name]
+    if name == "conga-staves":
+        one = build("stave", v)
+        two = one.rotate((0, 0, 0), (0, 0, 1), 360.0 / v["stave_count"])
+    else:
+        one, two = build("ring", {**v, "ring_number": 2}), build("ring", {**v, "ring_number": 3})
+    boxes = [s.val().BoundingBox() for s in (one, two)]
+    shared = [min(getattr(b, axis + "max") for b in boxes)
+              - max(getattr(b, axis + "min") for b in boxes) for axis in "xyz"]
+    assert min(shared) > v["tongue_depth"] * 0.8  # they do reach into each other
+    assert sum(s.Volume() for s in one.intersect(two).solids().vals()) < 0.01

@@ -84,7 +84,7 @@ The head pulls the edge inward with T and, bent down over it, presses it down wi
 What this leaves out:
 
 - The edge is thinner than the wall, and the holes concentrate stress. Neither is in the formula.
-- The formula needs λ × height of about 3 or more. The banjo rim is below that. Solved at its real height it bends more, and its squeeze is higher by about a tenth.
+- The formula needs λ × height of about 3 or more. The banjo rim is below that. Solved at its real height, its squeeze is 2.3 MPa and the pull across stave glue 0.7 MPa, at its foot.
 - Each lug carries the total pull divided by `rod_count`. The lug, its bolts and the wall around them are not calculated here.
 - In wood, the squeeze and the pull on the glue act across the grain, where wood is weakest. Compare them with the value for your wood across the grain, lowered for a load that never stops.
 
