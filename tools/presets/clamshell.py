@@ -291,9 +291,11 @@ def derive(src: dict, *, full: bool) -> tuple[dict, list[str]]:
     front_row_y = min(centre_y + sh / 2.0 + R["front_row_gap"],
                       D - R["edge_margin"])
 
-    v["dpad_center_x"] = rnd(-cluster_x)
+    # The hinge is on y = 0 and the player sits beyond y = D, looking at it with
+    # the controls facing up, so +X is on the player's LEFT. The D-pad goes there.
+    v["dpad_center_x"] = rnd(cluster_x)
     v["dpad_center_y"] = rnd(centre_y)
-    v["face_button_center_x"] = rnd(cluster_x)
+    v["face_button_center_x"] = rnd(-cluster_x)
     v["face_button_center_y"] = rnd(centre_y)
 
     face_n = src.get("face_button_count")
@@ -309,7 +311,9 @@ def derive(src: dict, *, full: bool) -> tuple[dict, list[str]]:
         fallbacks.append("stick count")
         stick_n = 0 if single else ARCHETYPE_BASE["stick_count"]
     v["stick_count"] = int(stick_n)
-    v["stick_first_center_x"] = rnd(-cluster_x)
+    # The row runs towards +X from its first stick. Two sticks fill both sides; a
+    # lone one is the circle pad, on the D-pad's side.
+    v["stick_first_center_x"] = rnd(cluster_x if v["stick_count"] == 1 else -cluster_x)
     v["stick_pitch_x"] = rnd(2.0 * cluster_x)
     v["stick_center_y"] = rnd(centre_y - R["stick_offset_y"])
 
@@ -341,12 +345,12 @@ def derive(src: dict, *, full: bool) -> tuple[dict, list[str]]:
     menu_n = int(menu_n)
     menu_span = R["menu_button_pitch"] * max(menu_n - 1, 0)
     v["menu_button_count"] = menu_n
-    v["menu_button_first_center_x"] = rnd(cluster_x - menu_span / 2.0)
+    v["menu_button_first_center_x"] = rnd(-cluster_x - menu_span / 2.0)
     v["menu_button_pitch_x"] = rnd(R["menu_button_pitch"])
     v["menu_button_center_y"] = rnd(front_row_y)
 
     speaker_span = R["speaker_hole_pitch"] * (R["speaker_hole_count"] - 1)
-    v["speaker_first_center_x"] = rnd(-cluster_x - speaker_span / 2.0)
+    v["speaker_first_center_x"] = rnd(cluster_x - speaker_span / 2.0)
     v["speaker_center_y"] = rnd(front_row_y)
 
     # ── L2 ports ─────────────────────────────────────────────────────────────

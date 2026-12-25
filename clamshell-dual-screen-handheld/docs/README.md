@@ -229,6 +229,12 @@ Sizes and positions of every control, and the whole cartridge slot and speaker
 grille, are archetype outright — the catalog records how many buttons a device
 has, never how large they are or where they sit.
 
+**Which side is left.** The hinge is at `y = 0` and the player sits at `+y`,
+looking at the screens towards `−y`, so the player's left is `+x`. The D-pad, a
+lone stick and the speaker grille are at `+x`; the face buttons and start/select
+are at `−x`. Until 2026-12-25 the family had these mirrored, which put the D-pad
+under the right thumb. Sizes and distances from the centre line did not change.
+
 ## Verification
 
 Run at the archetype defaults and at every one of the 13 presets, at
@@ -273,8 +279,10 @@ resolution ladder, and what the graph twin cannot yet express, lane by lane
 
 `configurable_screens` adds an optional lower display through the live
 `secondary_screen_present` parameter. The existing device, print-part and graph
-modes retain their defaults, all thirteen named preset value maps, and graph
-bytes. The new mode is CadQuery-only: the current graph does not express this
+modes kept their defaults, all thirteen named preset value maps, and graph
+bytes when it was added (2026-11-01). The control mirroring of 2026-12-25 moved
+all three together; `.github/fixtures/clamshell-legacy-values.json` locks them.
+The new mode is CadQuery-only: the current graph does not express this
 conditional screen. No parity exemption is added and no existing target is
 removed. The original graph mode's three default part targets remain verified;
 its legacy preset scoping is unchanged.
