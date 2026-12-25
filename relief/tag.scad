@@ -38,13 +38,13 @@ module rounded_rect(w, h, r) {
 }
 
 module tag_base() {
-    difference() {
-        linear_extrude(base_thickness)
+    linear_extrude(base_thickness)
+        difference() {
             rounded_rect(base_width, base_height, corner_r);
-        // Hanging hole
-        translate([hole_x, hole_y, -0.5])
-            cylinder(h = base_thickness + 1, r = hole_r);
-    }
+            // Hanging hole
+            translate([hole_x, hole_y])
+                circle(r = hole_r);
+        }
 }
 
 if (raised) {
@@ -52,15 +52,15 @@ if (raised) {
         tag_base();
         // Raised text, clipped to the tag's own ROUNDED outline (not a plain
         // rect) so the text is bounded by the same silhouette the plate has.
-        intersection() {
-            translate([base_width / 2, base_height / 2, base_thickness])
-                linear_extrude(text_depth)
-                    text(message, size = font_size, font = FONT,
-                         halign = "center", valign = "center");
-            translate([0, 0, base_thickness])
-                linear_extrude(text_depth)
+        // Clipped as a flat shape, then raised -- see plaque.scad.
+        translate([0, 0, base_thickness])
+            linear_extrude(text_depth)
+                intersection() {
+                    translate([base_width / 2, base_height / 2])
+                        text(message, size = font_size, font = FONT,
+                             halign = "center", valign = "center");
                     rounded_rect(base_width, base_height, corner_r);
-        }
+                }
     }
 } else {
     difference() {
