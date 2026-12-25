@@ -1,0 +1,1646 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tone-hole pipe (native graph)",
+  "notes": "The same solids as main.py. The derived values are the sound model, in order: note, air columns (len), first pass (near, low, spot, area), closed holes (sa, sb, sc, end), second pass (a, big, h, free, up, x), hole size (need, r). Hole n counts from the foot; a hole the count leaves out is parked away from the pipe."
+ },
+ "parameters": {
+  "lowest_note": {
+   "default": 74
+  },
+  "scale": {
+   "default": "0"
+  },
+  "pitch_a4": {
+   "default": 440
+  },
+  "air_temperature": {
+   "default": 20
+  },
+  "top_end": {
+   "default": "2"
+  },
+  "top_correction": {
+   "default": 14
+  },
+  "bore": {
+   "default": 12.7
+  },
+  "bore_foot": {
+   "default": 12.7
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "hole_count": {
+   "default": 6
+  },
+  "hole_diameter": {
+   "default": 8.0
+  },
+  "finger_reach": {
+   "default": 30
+  },
+  "finger_width": {
+   "default": 16
+  },
+  "lower_hand": {
+   "default": 3
+  },
+  "thumb_hole": {
+   "default": false
+  },
+  "hole_undersize": {
+   "default": 0.4
+  },
+  "foot_extra": {
+   "default": 1.0
+  },
+  "head_length": {
+   "default": 40
+  },
+  "joint_length": {
+   "default": 14
+  },
+  "joint_clearance": {
+   "default": 0.2
+  },
+  "groove_depth": {
+   "default": 0.4
+  }
+ },
+ "derived": [
+  {
+   "id": "octave",
+   "expr": "lowest_note < 60 ? 0.29730178 : lowest_note < 72 ? 0.59460356 : 1.18920712"
+  },
+  {
+   "id": "pc",
+   "expr": "lowest_note % 12"
+  },
+  {
+   "id": "semitone",
+   "expr": "pc == 1 ? 1.0594631 : pc == 2 ? 1.122462 : pc == 3 ? 1.1892071 : pc == 4 ? 1.259921 : pc == 5 ? 1.3348399 : pc == 6 ? 1.4142136 : pc == 7 ? 1.4983071 : pc == 8 ? 1.5874011 : pc == 9 ? 1.6817928 : pc == 10 ? 1.7817974 : pc == 11 ? 1.8877486 : 1"
+  },
+  {
+   "id": "lowest_hz",
+   "expr": "pitch_a4 * octave * semitone"
+  },
+  {
+   "id": "sound_speed",
+   "expr": "343200 + 585 * (air_temperature - 20)"
+  },
+  {
+   "id": "air_column",
+   "expr": "sound_speed / (top_end * lowest_hz)"
+  },
+  {
+   "id": "root_guess",
+   "expr": "(lowest_hz + 400) / 40"
+  },
+  {
+   "id": "root_hz",
+   "expr": "root_guess * (root_guess * root_guess + 3 * lowest_hz) / (3 * root_guess * root_guess + lowest_hz)"
+  },
+  {
+   "id": "mean_radius",
+   "expr": "(bore + bore_foot) / 4"
+  },
+  {
+   "id": "wall_drag",
+   "expr": "1.045 / (0.6465 * mean_radius * root_hz)"
+  },
+  {
+   "id": "len0",
+   "expr": "air_column / (1 + wall_drag)"
+  },
+  {
+   "id": "q1",
+   "expr": "scale == 0 ? 0.89089872 : scale == 1 ? 0.89089872 : scale == 2 ? 0.89089872 : 0.84089642"
+  },
+  {
+   "id": "len1",
+   "expr": "air_column * q1 / (1 + wall_drag * (1 + 3 * q1) / (3 + q1))"
+  },
+  {
+   "id": "q2",
+   "expr": "scale == 0 ? 0.79370053 : scale == 1 ? 0.84089642 : scale == 2 ? 0.79370053 : 0.74915354"
+  },
+  {
+   "id": "len2",
+   "expr": "air_column * q2 / (1 + wall_drag * (1 + 3 * q2) / (3 + q2))"
+  },
+  {
+   "id": "q3",
+   "expr": "scale == 0 ? 0.74915354 : scale == 1 ? 0.74915354 : scale == 2 ? 0.66741993 : 0.66741993"
+  },
+  {
+   "id": "len3",
+   "expr": "air_column * q3 / (1 + wall_drag * (1 + 3 * q3) / (3 + q3))"
+  },
+  {
+   "id": "q4",
+   "expr": "scale == 0 ? 0.66741993 : scale == 1 ? 0.66741993 : scale == 2 ? 0.59460356 : 0.56123102"
+  },
+  {
+   "id": "len4",
+   "expr": "air_column * q4 / (1 + wall_drag * (1 + 3 * q4) / (3 + q4))"
+  },
+  {
+   "id": "q5",
+   "expr": "scale == 0 ? 0.59460356 : scale == 1 ? 0.62996052 : scale == 2 ? 0.5 : 0.5"
+  },
+  {
+   "id": "len5",
+   "expr": "air_column * q5 / (1 + wall_drag * (1 + 3 * q5) / (3 + q5))"
+  },
+  {
+   "id": "q6",
+   "expr": "scale == 0 ? 0.52973155 : scale == 1 ? 0.56123102 : scale == 2 ? 0.44544936 : 0.42044821"
+  },
+  {
+   "id": "len6",
+   "expr": "air_column * q6 / (1 + wall_drag * (1 + 3 * q6) / (3 + q6))"
+  },
+  {
+   "id": "q7",
+   "expr": "scale == 0 ? 0.5 : scale == 1 ? 0.5 : scale == 2 ? 0.39685026 : 0.37457677"
+  },
+  {
+   "id": "len7",
+   "expr": "air_column * q7 / (1 + wall_drag * (1 + 3 * q7) / (3 + q7))"
+  },
+  {
+   "id": "q8",
+   "expr": "scale == 0 ? 0.44544936 : scale == 1 ? 0.44544936 : scale == 2 ? 0.33370996 : 0.33370996"
+  },
+  {
+   "id": "len8",
+   "expr": "air_column * q8 / (1 + wall_drag * (1 + 3 * q8) / (3 + q8))"
+  },
+  {
+   "id": "ratio",
+   "expr": "hole_diameter < 1.6 * mean_radius ? hole_diameter / (2 * mean_radius) : 0.8"
+  },
+  {
+   "id": "chimney",
+   "expr": "wall + mean_radius * ratio * (1.64 - ratio * (0.068 + ratio * (1.09 - ratio * (1.27 - 0.684 * ratio))))"
+  },
+  {
+   "id": "lift",
+   "expr": "chimney / (ratio * ratio)"
+  },
+  {
+   "id": "swell",
+   "expr": "wall + mean_radius * ratio * ratio / 8"
+  },
+  {
+   "id": "shrink",
+   "expr": "mean_radius * ratio * (0.37 - 0.087 * ratio)"
+  },
+  {
+   "id": "wave_a",
+   "expr": "top_end == 2 ? 0.2669 : 1.5847"
+  },
+  {
+   "id": "wave_b",
+   "expr": "top_end == 2 ? 3.2590 : -2.7630"
+  },
+  {
+   "id": "wave_c",
+   "expr": "top_end == 2 ? -3.8227 : 1.1436"
+  },
+  {
+   "id": "m1",
+   "expr": "len0 - len1 + 2 * lift"
+  },
+  {
+   "id": "near1",
+   "expr": "len0 - (len0 - len1 + m1 * (m1 * m1 - 3 * lift * lift) / (m1 * m1 - lift * lift)) / 2"
+  },
+  {
+   "id": "m2",
+   "expr": "len1 - len2 + 2 * lift"
+  },
+  {
+   "id": "near2",
+   "expr": "len1 - (len1 - len2 + m2 * (m2 * m2 - 3 * lift * lift) / (m2 * m2 - lift * lift)) / 2"
+  },
+  {
+   "id": "m3",
+   "expr": "len2 - len3 + 2 * lift"
+  },
+  {
+   "id": "near3",
+   "expr": "len2 - (len2 - len3 + m3 * (m3 * m3 - 3 * lift * lift) / (m3 * m3 - lift * lift)) / 2"
+  },
+  {
+   "id": "m4",
+   "expr": "len3 - len4 + 2 * lift"
+  },
+  {
+   "id": "near4",
+   "expr": "len3 - (len3 - len4 + m4 * (m4 * m4 - 3 * lift * lift) / (m4 * m4 - lift * lift)) / 2"
+  },
+  {
+   "id": "m5",
+   "expr": "len4 - len5 + 2 * lift"
+  },
+  {
+   "id": "near5",
+   "expr": "len4 - (len4 - len5 + m5 * (m5 * m5 - 3 * lift * lift) / (m5 * m5 - lift * lift)) / 2"
+  },
+  {
+   "id": "m6",
+   "expr": "len5 - len6 + 2 * lift"
+  },
+  {
+   "id": "near6",
+   "expr": "len5 - (len5 - len6 + m6 * (m6 * m6 - 3 * lift * lift) / (m6 * m6 - lift * lift)) / 2"
+  },
+  {
+   "id": "m7",
+   "expr": "len6 - len7 + 2 * lift"
+  },
+  {
+   "id": "near7",
+   "expr": "len6 - (len6 - len7 + m7 * (m7 * m7 - 3 * lift * lift) / (m7 * m7 - lift * lift)) / 2"
+  },
+  {
+   "id": "m8",
+   "expr": "len7 - len8 + 2 * lift"
+  },
+  {
+   "id": "near8",
+   "expr": "len7 - (len7 - len8 + m8 * (m8 * m8 - 3 * lift * lift) / (m8 * m8 - lift * lift)) / 2"
+  },
+  {
+   "id": "low2",
+   "expr": "near2 < near1 - (thumb_hole && hole_count == 2 ? 0 : finger_width) ? near2 : near1 - (thumb_hole && hole_count == 2 ? 0 : finger_width)"
+  },
+  {
+   "id": "low3",
+   "expr": "near3 < low2 - (thumb_hole && hole_count == 3 ? 0 : finger_width) ? near3 : low2 - (thumb_hole && hole_count == 3 ? 0 : finger_width)"
+  },
+  {
+   "id": "low4",
+   "expr": "near4 < low3 - (thumb_hole && hole_count == 4 ? 0 : finger_width) ? near4 : low3 - (thumb_hole && hole_count == 4 ? 0 : finger_width)"
+  },
+  {
+   "id": "low5",
+   "expr": "near5 < low4 - (thumb_hole && hole_count == 5 ? 0 : finger_width) ? near5 : low4 - (thumb_hole && hole_count == 5 ? 0 : finger_width)"
+  },
+  {
+   "id": "low6",
+   "expr": "near6 < low5 - (thumb_hole && hole_count == 6 ? 0 : finger_width) ? near6 : low5 - (thumb_hole && hole_count == 6 ? 0 : finger_width)"
+  },
+  {
+   "id": "low7",
+   "expr": "near7 < low6 - (thumb_hole && hole_count == 7 ? 0 : finger_width) ? near7 : low6 - (thumb_hole && hole_count == 7 ? 0 : finger_width)"
+  },
+  {
+   "id": "low8",
+   "expr": "near8 < low7 - (thumb_hole && hole_count == 8 ? 0 : finger_width) ? near8 : low7 - (thumb_hole && hole_count == 8 ? 0 : finger_width)"
+  },
+  {
+   "id": "spot7",
+   "expr": "7 < hole_count && lower_hand != 7 && low7 > low8 + finger_reach ? low8 + finger_reach : low7"
+  },
+  {
+   "id": "spot6",
+   "expr": "6 < hole_count && lower_hand != 6 && low6 > spot7 + finger_reach ? spot7 + finger_reach : low6"
+  },
+  {
+   "id": "spot5",
+   "expr": "5 < hole_count && lower_hand != 5 && low5 > spot6 + finger_reach ? spot6 + finger_reach : low5"
+  },
+  {
+   "id": "spot4",
+   "expr": "4 < hole_count && lower_hand != 4 && low4 > spot5 + finger_reach ? spot5 + finger_reach : low4"
+  },
+  {
+   "id": "spot3",
+   "expr": "3 < hole_count && lower_hand != 3 && low3 > spot4 + finger_reach ? spot4 + finger_reach : low3"
+  },
+  {
+   "id": "spot2",
+   "expr": "2 < hole_count && lower_hand != 2 && low2 > spot3 + finger_reach ? spot3 + finger_reach : low2"
+  },
+  {
+   "id": "spot1",
+   "expr": "1 < hole_count && lower_hand != 1 && near1 > spot2 + finger_reach ? spot2 + finger_reach : near1"
+  },
+  {
+   "id": "area8",
+   "expr": "8 > hole_count ? 0 : chimney * (len7 - len8) / ((len7 - low8) * (len8 - low8))"
+  },
+  {
+   "id": "area7",
+   "expr": "7 > hole_count ? 0 : chimney * (len6 - len7) / ((len6 - spot7) * (len7 - spot7))"
+  },
+  {
+   "id": "area6",
+   "expr": "6 > hole_count ? 0 : chimney * (len5 - len6) / ((len5 - spot6) * (len6 - spot6))"
+  },
+  {
+   "id": "area5",
+   "expr": "5 > hole_count ? 0 : chimney * (len4 - len5) / ((len4 - spot5) * (len5 - spot5))"
+  },
+  {
+   "id": "area4",
+   "expr": "4 > hole_count ? 0 : chimney * (len3 - len4) / ((len3 - spot4) * (len4 - spot4))"
+  },
+  {
+   "id": "area3",
+   "expr": "3 > hole_count ? 0 : chimney * (len2 - len3) / ((len2 - spot3) * (len3 - spot3))"
+  },
+  {
+   "id": "area2",
+   "expr": "2 > hole_count ? 0 : chimney * (len1 - len2) / ((len1 - spot2) * (len2 - spot2))"
+  },
+  {
+   "id": "area1",
+   "expr": "1 > hole_count ? 0 : chimney * (len0 - len1) / ((len0 - spot1) * (len1 - spot1))"
+  },
+  {
+   "id": "sa8",
+   "expr": "area8 * 1"
+  },
+  {
+   "id": "sb8",
+   "expr": "area8 * low8"
+  },
+  {
+   "id": "sc8",
+   "expr": "area8 * low8 * low8"
+  },
+  {
+   "id": "sa7",
+   "expr": "sa8 + area7"
+  },
+  {
+   "id": "sb7",
+   "expr": "sb8 + area7 * spot7"
+  },
+  {
+   "id": "sc7",
+   "expr": "sc8 + area7 * spot7 * spot7"
+  },
+  {
+   "id": "sa6",
+   "expr": "sa7 + area6"
+  },
+  {
+   "id": "sb6",
+   "expr": "sb7 + area6 * spot6"
+  },
+  {
+   "id": "sc6",
+   "expr": "sc7 + area6 * spot6 * spot6"
+  },
+  {
+   "id": "sa5",
+   "expr": "sa6 + area5"
+  },
+  {
+   "id": "sb5",
+   "expr": "sb6 + area5 * spot5"
+  },
+  {
+   "id": "sc5",
+   "expr": "sc6 + area5 * spot5 * spot5"
+  },
+  {
+   "id": "sa4",
+   "expr": "sa5 + area4"
+  },
+  {
+   "id": "sb4",
+   "expr": "sb5 + area4 * spot4"
+  },
+  {
+   "id": "sc4",
+   "expr": "sc5 + area4 * spot4 * spot4"
+  },
+  {
+   "id": "sa3",
+   "expr": "sa4 + area3"
+  },
+  {
+   "id": "sb3",
+   "expr": "sb4 + area3 * spot3"
+  },
+  {
+   "id": "sc3",
+   "expr": "sc4 + area3 * spot3 * spot3"
+  },
+  {
+   "id": "sa2",
+   "expr": "sa3 + area2"
+  },
+  {
+   "id": "sb2",
+   "expr": "sb3 + area2 * spot2"
+  },
+  {
+   "id": "sc2",
+   "expr": "sc3 + area2 * spot2 * spot2"
+  },
+  {
+   "id": "sa1",
+   "expr": "sa2 + area1"
+  },
+  {
+   "id": "sb1",
+   "expr": "sb2 + area1 * spot1"
+  },
+  {
+   "id": "sc1",
+   "expr": "sc2 + area1 * spot1 * spot1"
+  },
+  {
+   "id": "end0",
+   "expr": "len0 - (swell + shrink) * (wave_a * sa1 + wave_b * sb1 / len0 + wave_c * sc1 / (len0 * len0)) + shrink * sa1"
+  },
+  {
+   "id": "end1",
+   "expr": "len1 - (swell + shrink) * (wave_a * sa2 + wave_b * sb2 / len1 + wave_c * sc2 / (len1 * len1)) + shrink * sa2"
+  },
+  {
+   "id": "end2",
+   "expr": "len2 - (swell + shrink) * (wave_a * sa3 + wave_b * sb3 / len2 + wave_c * sc3 / (len2 * len2)) + shrink * sa3"
+  },
+  {
+   "id": "end3",
+   "expr": "len3 - (swell + shrink) * (wave_a * sa4 + wave_b * sb4 / len3 + wave_c * sc4 / (len3 * len3)) + shrink * sa4"
+  },
+  {
+   "id": "end4",
+   "expr": "len4 - (swell + shrink) * (wave_a * sa5 + wave_b * sb5 / len4 + wave_c * sc5 / (len4 * len4)) + shrink * sa5"
+  },
+  {
+   "id": "end5",
+   "expr": "len5 - (swell + shrink) * (wave_a * sa6 + wave_b * sb6 / len5 + wave_c * sc6 / (len5 * len5)) + shrink * sa6"
+  },
+  {
+   "id": "end6",
+   "expr": "len6 - (swell + shrink) * (wave_a * sa7 + wave_b * sb7 / len6 + wave_c * sc7 / (len6 * len6)) + shrink * sa7"
+  },
+  {
+   "id": "end7",
+   "expr": "len7 - (swell + shrink) * (wave_a * sa8 + wave_b * sb8 / len7 + wave_c * sc8 / (len7 * len7)) + shrink * sa8"
+  },
+  {
+   "id": "end8",
+   "expr": "len8 + 0"
+  },
+  {
+   "id": "tip",
+   "expr": "end0 - 0.30665 * bore_foot"
+  },
+  {
+   "id": "a1",
+   "expr": "(bore + (bore_foot - bore) * (spot1 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big1",
+   "expr": "hole_diameter < 1.6 * a1 ? hole_diameter / (2 * a1) : 0.8"
+  },
+  {
+   "id": "k1",
+   "expr": "13.159 * (end0 - end1) / (top_end * top_end * len1 * len1)"
+  },
+  {
+   "id": "h1",
+   "expr": "1 / (big1 * big1 / (wall + a1 * big1 * (1.64 - big1 * (0.068 + big1 * (1.09 - big1 * (1.27 - 0.684 * big1))))) - k1)"
+  },
+  {
+   "id": "g1",
+   "expr": "(end0 - end1) * (end0 - end1) + 4 * (end0 - end1) * h1"
+  },
+  {
+   "id": "m2_1",
+   "expr": "(end0 - end1) + 2 * h1"
+  },
+  {
+   "id": "s1",
+   "expr": "m2_1 * (m2_1 * m2_1 + 3 * g1) / (3 * m2_1 * m2_1 + g1)"
+  },
+  {
+   "id": "free1",
+   "expr": "end0 - ((end0 - end1) + s1 * (s1 * s1 + 3 * g1) / (3 * s1 * s1 + g1)) / 2"
+  },
+  {
+   "id": "a2",
+   "expr": "(bore + (bore_foot - bore) * (spot2 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big2",
+   "expr": "hole_diameter < 1.6 * a2 ? hole_diameter / (2 * a2) : 0.8"
+  },
+  {
+   "id": "k2",
+   "expr": "13.159 * (end1 - end2) / (top_end * top_end * len2 * len2)"
+  },
+  {
+   "id": "h2",
+   "expr": "1 / (big2 * big2 / (wall + a2 * big2 * (1.64 - big2 * (0.068 + big2 * (1.09 - big2 * (1.27 - 0.684 * big2))))) - k2)"
+  },
+  {
+   "id": "g2",
+   "expr": "(end1 - end2) * (end1 - end2) + 4 * (end1 - end2) * h2"
+  },
+  {
+   "id": "m2_2",
+   "expr": "(end1 - end2) + 2 * h2"
+  },
+  {
+   "id": "s2",
+   "expr": "m2_2 * (m2_2 * m2_2 + 3 * g2) / (3 * m2_2 * m2_2 + g2)"
+  },
+  {
+   "id": "free2",
+   "expr": "end1 - ((end1 - end2) + s2 * (s2 * s2 + 3 * g2) / (3 * s2 * s2 + g2)) / 2"
+  },
+  {
+   "id": "a3",
+   "expr": "(bore + (bore_foot - bore) * (spot3 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big3",
+   "expr": "hole_diameter < 1.6 * a3 ? hole_diameter / (2 * a3) : 0.8"
+  },
+  {
+   "id": "k3",
+   "expr": "13.159 * (end2 - end3) / (top_end * top_end * len3 * len3)"
+  },
+  {
+   "id": "h3",
+   "expr": "1 / (big3 * big3 / (wall + a3 * big3 * (1.64 - big3 * (0.068 + big3 * (1.09 - big3 * (1.27 - 0.684 * big3))))) - k3)"
+  },
+  {
+   "id": "g3",
+   "expr": "(end2 - end3) * (end2 - end3) + 4 * (end2 - end3) * h3"
+  },
+  {
+   "id": "m2_3",
+   "expr": "(end2 - end3) + 2 * h3"
+  },
+  {
+   "id": "s3",
+   "expr": "m2_3 * (m2_3 * m2_3 + 3 * g3) / (3 * m2_3 * m2_3 + g3)"
+  },
+  {
+   "id": "free3",
+   "expr": "end2 - ((end2 - end3) + s3 * (s3 * s3 + 3 * g3) / (3 * s3 * s3 + g3)) / 2"
+  },
+  {
+   "id": "a4",
+   "expr": "(bore + (bore_foot - bore) * (spot4 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big4",
+   "expr": "hole_diameter < 1.6 * a4 ? hole_diameter / (2 * a4) : 0.8"
+  },
+  {
+   "id": "k4",
+   "expr": "13.159 * (end3 - end4) / (top_end * top_end * len4 * len4)"
+  },
+  {
+   "id": "h4",
+   "expr": "1 / (big4 * big4 / (wall + a4 * big4 * (1.64 - big4 * (0.068 + big4 * (1.09 - big4 * (1.27 - 0.684 * big4))))) - k4)"
+  },
+  {
+   "id": "g4",
+   "expr": "(end3 - end4) * (end3 - end4) + 4 * (end3 - end4) * h4"
+  },
+  {
+   "id": "m2_4",
+   "expr": "(end3 - end4) + 2 * h4"
+  },
+  {
+   "id": "s4",
+   "expr": "m2_4 * (m2_4 * m2_4 + 3 * g4) / (3 * m2_4 * m2_4 + g4)"
+  },
+  {
+   "id": "free4",
+   "expr": "end3 - ((end3 - end4) + s4 * (s4 * s4 + 3 * g4) / (3 * s4 * s4 + g4)) / 2"
+  },
+  {
+   "id": "a5",
+   "expr": "(bore + (bore_foot - bore) * (spot5 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big5",
+   "expr": "hole_diameter < 1.6 * a5 ? hole_diameter / (2 * a5) : 0.8"
+  },
+  {
+   "id": "k5",
+   "expr": "13.159 * (end4 - end5) / (top_end * top_end * len5 * len5)"
+  },
+  {
+   "id": "h5",
+   "expr": "1 / (big5 * big5 / (wall + a5 * big5 * (1.64 - big5 * (0.068 + big5 * (1.09 - big5 * (1.27 - 0.684 * big5))))) - k5)"
+  },
+  {
+   "id": "g5",
+   "expr": "(end4 - end5) * (end4 - end5) + 4 * (end4 - end5) * h5"
+  },
+  {
+   "id": "m2_5",
+   "expr": "(end4 - end5) + 2 * h5"
+  },
+  {
+   "id": "s5",
+   "expr": "m2_5 * (m2_5 * m2_5 + 3 * g5) / (3 * m2_5 * m2_5 + g5)"
+  },
+  {
+   "id": "free5",
+   "expr": "end4 - ((end4 - end5) + s5 * (s5 * s5 + 3 * g5) / (3 * s5 * s5 + g5)) / 2"
+  },
+  {
+   "id": "a6",
+   "expr": "(bore + (bore_foot - bore) * (spot6 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big6",
+   "expr": "hole_diameter < 1.6 * a6 ? hole_diameter / (2 * a6) : 0.8"
+  },
+  {
+   "id": "k6",
+   "expr": "13.159 * (end5 - end6) / (top_end * top_end * len6 * len6)"
+  },
+  {
+   "id": "h6",
+   "expr": "1 / (big6 * big6 / (wall + a6 * big6 * (1.64 - big6 * (0.068 + big6 * (1.09 - big6 * (1.27 - 0.684 * big6))))) - k6)"
+  },
+  {
+   "id": "g6",
+   "expr": "(end5 - end6) * (end5 - end6) + 4 * (end5 - end6) * h6"
+  },
+  {
+   "id": "m2_6",
+   "expr": "(end5 - end6) + 2 * h6"
+  },
+  {
+   "id": "s6",
+   "expr": "m2_6 * (m2_6 * m2_6 + 3 * g6) / (3 * m2_6 * m2_6 + g6)"
+  },
+  {
+   "id": "free6",
+   "expr": "end5 - ((end5 - end6) + s6 * (s6 * s6 + 3 * g6) / (3 * s6 * s6 + g6)) / 2"
+  },
+  {
+   "id": "a7",
+   "expr": "(bore + (bore_foot - bore) * (spot7 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big7",
+   "expr": "hole_diameter < 1.6 * a7 ? hole_diameter / (2 * a7) : 0.8"
+  },
+  {
+   "id": "k7",
+   "expr": "13.159 * (end6 - end7) / (top_end * top_end * len7 * len7)"
+  },
+  {
+   "id": "h7",
+   "expr": "1 / (big7 * big7 / (wall + a7 * big7 * (1.64 - big7 * (0.068 + big7 * (1.09 - big7 * (1.27 - 0.684 * big7))))) - k7)"
+  },
+  {
+   "id": "g7",
+   "expr": "(end6 - end7) * (end6 - end7) + 4 * (end6 - end7) * h7"
+  },
+  {
+   "id": "m2_7",
+   "expr": "(end6 - end7) + 2 * h7"
+  },
+  {
+   "id": "s7",
+   "expr": "m2_7 * (m2_7 * m2_7 + 3 * g7) / (3 * m2_7 * m2_7 + g7)"
+  },
+  {
+   "id": "free7",
+   "expr": "end6 - ((end6 - end7) + s7 * (s7 * s7 + 3 * g7) / (3 * s7 * s7 + g7)) / 2"
+  },
+  {
+   "id": "a8",
+   "expr": "(bore + (bore_foot - bore) * (low8 - top_correction) / (tip - top_correction)) / 2"
+  },
+  {
+   "id": "big8",
+   "expr": "hole_diameter < 1.6 * a8 ? hole_diameter / (2 * a8) : 0.8"
+  },
+  {
+   "id": "k8",
+   "expr": "13.159 * (end7 - end8) / (top_end * top_end * len8 * len8)"
+  },
+  {
+   "id": "h8",
+   "expr": "1 / (big8 * big8 / (wall + a8 * big8 * (1.64 - big8 * (0.068 + big8 * (1.09 - big8 * (1.27 - 0.684 * big8))))) - k8)"
+  },
+  {
+   "id": "g8",
+   "expr": "(end7 - end8) * (end7 - end8) + 4 * (end7 - end8) * h8"
+  },
+  {
+   "id": "m2_8",
+   "expr": "(end7 - end8) + 2 * h8"
+  },
+  {
+   "id": "s8",
+   "expr": "m2_8 * (m2_8 * m2_8 + 3 * g8) / (3 * m2_8 * m2_8 + g8)"
+  },
+  {
+   "id": "free8",
+   "expr": "end7 - ((end7 - end8) + s8 * (s8 * s8 + 3 * g8) / (3 * s8 * s8 + g8)) / 2"
+  },
+  {
+   "id": "up2",
+   "expr": "free2 < free1 - (thumb_hole && hole_count == 2 ? 0 : finger_width) ? free2 : free1 - (thumb_hole && hole_count == 2 ? 0 : finger_width)"
+  },
+  {
+   "id": "up3",
+   "expr": "free3 < up2 - (thumb_hole && hole_count == 3 ? 0 : finger_width) ? free3 : up2 - (thumb_hole && hole_count == 3 ? 0 : finger_width)"
+  },
+  {
+   "id": "up4",
+   "expr": "free4 < up3 - (thumb_hole && hole_count == 4 ? 0 : finger_width) ? free4 : up3 - (thumb_hole && hole_count == 4 ? 0 : finger_width)"
+  },
+  {
+   "id": "up5",
+   "expr": "free5 < up4 - (thumb_hole && hole_count == 5 ? 0 : finger_width) ? free5 : up4 - (thumb_hole && hole_count == 5 ? 0 : finger_width)"
+  },
+  {
+   "id": "up6",
+   "expr": "free6 < up5 - (thumb_hole && hole_count == 6 ? 0 : finger_width) ? free6 : up5 - (thumb_hole && hole_count == 6 ? 0 : finger_width)"
+  },
+  {
+   "id": "up7",
+   "expr": "free7 < up6 - (thumb_hole && hole_count == 7 ? 0 : finger_width) ? free7 : up6 - (thumb_hole && hole_count == 7 ? 0 : finger_width)"
+  },
+  {
+   "id": "up8",
+   "expr": "free8 < up7 - (thumb_hole && hole_count == 8 ? 0 : finger_width) ? free8 : up7 - (thumb_hole && hole_count == 8 ? 0 : finger_width)"
+  },
+  {
+   "id": "x7",
+   "expr": "7 < hole_count && lower_hand != 7 && up7 > up8 + finger_reach ? up8 + finger_reach : up7"
+  },
+  {
+   "id": "x6",
+   "expr": "6 < hole_count && lower_hand != 6 && up6 > x7 + finger_reach ? x7 + finger_reach : up6"
+  },
+  {
+   "id": "x5",
+   "expr": "5 < hole_count && lower_hand != 5 && up5 > x6 + finger_reach ? x6 + finger_reach : up5"
+  },
+  {
+   "id": "x4",
+   "expr": "4 < hole_count && lower_hand != 4 && up4 > x5 + finger_reach ? x5 + finger_reach : up4"
+  },
+  {
+   "id": "x3",
+   "expr": "3 < hole_count && lower_hand != 3 && up3 > x4 + finger_reach ? x4 + finger_reach : up3"
+  },
+  {
+   "id": "x2",
+   "expr": "2 < hole_count && lower_hand != 2 && up2 > x3 + finger_reach ? x3 + finger_reach : up2"
+  },
+  {
+   "id": "x1",
+   "expr": "1 < hole_count && lower_hand != 1 && free1 > x2 + finger_reach ? x2 + finger_reach : free1"
+  },
+  {
+   "id": "need1",
+   "expr": "1 / ((end0 - end1) / ((end0 - x1) * (end1 - x1)) + k1)"
+  },
+  {
+   "id": "z1",
+   "expr": "(wall + 1.35 * a1 * big1) / (big1 * big1 * need1)"
+  },
+  {
+   "id": "u1",
+   "expr": "big1 * (1 + 3 * z1) / (3 + z1)"
+  },
+  {
+   "id": "v1",
+   "expr": "u1 - (need1 * u1 * u1 - wall - a1 * u1 * (1.64 - u1 * (0.068 + u1 * (1.09 - u1 * (1.27 - 0.684 * u1))))) / (2 * need1 * u1 - a1 * (1.64 - u1 * (0.136 + u1 * (3.27 - u1 * (5.08 - 3.42 * u1)))))"
+  },
+  {
+   "id": "r1",
+   "expr": "v1 - (need1 * v1 * v1 - wall - a1 * v1 * (1.64 - v1 * (0.068 + v1 * (1.09 - v1 * (1.27 - 0.684 * v1))))) / (2 * need1 * v1 - a1 * (1.64 - v1 * (0.136 + v1 * (3.27 - v1 * (5.08 - 3.42 * v1)))))"
+  },
+  {
+   "id": "need2",
+   "expr": "1 / ((end1 - end2) / ((end1 - x2) * (end2 - x2)) + k2)"
+  },
+  {
+   "id": "z2",
+   "expr": "(wall + 1.35 * a2 * big2) / (big2 * big2 * need2)"
+  },
+  {
+   "id": "u2",
+   "expr": "big2 * (1 + 3 * z2) / (3 + z2)"
+  },
+  {
+   "id": "v2",
+   "expr": "u2 - (need2 * u2 * u2 - wall - a2 * u2 * (1.64 - u2 * (0.068 + u2 * (1.09 - u2 * (1.27 - 0.684 * u2))))) / (2 * need2 * u2 - a2 * (1.64 - u2 * (0.136 + u2 * (3.27 - u2 * (5.08 - 3.42 * u2)))))"
+  },
+  {
+   "id": "r2",
+   "expr": "v2 - (need2 * v2 * v2 - wall - a2 * v2 * (1.64 - v2 * (0.068 + v2 * (1.09 - v2 * (1.27 - 0.684 * v2))))) / (2 * need2 * v2 - a2 * (1.64 - v2 * (0.136 + v2 * (3.27 - v2 * (5.08 - 3.42 * v2)))))"
+  },
+  {
+   "id": "need3",
+   "expr": "1 / ((end2 - end3) / ((end2 - x3) * (end3 - x3)) + k3)"
+  },
+  {
+   "id": "z3",
+   "expr": "(wall + 1.35 * a3 * big3) / (big3 * big3 * need3)"
+  },
+  {
+   "id": "u3",
+   "expr": "big3 * (1 + 3 * z3) / (3 + z3)"
+  },
+  {
+   "id": "v3",
+   "expr": "u3 - (need3 * u3 * u3 - wall - a3 * u3 * (1.64 - u3 * (0.068 + u3 * (1.09 - u3 * (1.27 - 0.684 * u3))))) / (2 * need3 * u3 - a3 * (1.64 - u3 * (0.136 + u3 * (3.27 - u3 * (5.08 - 3.42 * u3)))))"
+  },
+  {
+   "id": "r3",
+   "expr": "v3 - (need3 * v3 * v3 - wall - a3 * v3 * (1.64 - v3 * (0.068 + v3 * (1.09 - v3 * (1.27 - 0.684 * v3))))) / (2 * need3 * v3 - a3 * (1.64 - v3 * (0.136 + v3 * (3.27 - v3 * (5.08 - 3.42 * v3)))))"
+  },
+  {
+   "id": "need4",
+   "expr": "1 / ((end3 - end4) / ((end3 - x4) * (end4 - x4)) + k4)"
+  },
+  {
+   "id": "z4",
+   "expr": "(wall + 1.35 * a4 * big4) / (big4 * big4 * need4)"
+  },
+  {
+   "id": "u4",
+   "expr": "big4 * (1 + 3 * z4) / (3 + z4)"
+  },
+  {
+   "id": "v4",
+   "expr": "u4 - (need4 * u4 * u4 - wall - a4 * u4 * (1.64 - u4 * (0.068 + u4 * (1.09 - u4 * (1.27 - 0.684 * u4))))) / (2 * need4 * u4 - a4 * (1.64 - u4 * (0.136 + u4 * (3.27 - u4 * (5.08 - 3.42 * u4)))))"
+  },
+  {
+   "id": "r4",
+   "expr": "v4 - (need4 * v4 * v4 - wall - a4 * v4 * (1.64 - v4 * (0.068 + v4 * (1.09 - v4 * (1.27 - 0.684 * v4))))) / (2 * need4 * v4 - a4 * (1.64 - v4 * (0.136 + v4 * (3.27 - v4 * (5.08 - 3.42 * v4)))))"
+  },
+  {
+   "id": "need5",
+   "expr": "1 / ((end4 - end5) / ((end4 - x5) * (end5 - x5)) + k5)"
+  },
+  {
+   "id": "z5",
+   "expr": "(wall + 1.35 * a5 * big5) / (big5 * big5 * need5)"
+  },
+  {
+   "id": "u5",
+   "expr": "big5 * (1 + 3 * z5) / (3 + z5)"
+  },
+  {
+   "id": "v5",
+   "expr": "u5 - (need5 * u5 * u5 - wall - a5 * u5 * (1.64 - u5 * (0.068 + u5 * (1.09 - u5 * (1.27 - 0.684 * u5))))) / (2 * need5 * u5 - a5 * (1.64 - u5 * (0.136 + u5 * (3.27 - u5 * (5.08 - 3.42 * u5)))))"
+  },
+  {
+   "id": "r5",
+   "expr": "v5 - (need5 * v5 * v5 - wall - a5 * v5 * (1.64 - v5 * (0.068 + v5 * (1.09 - v5 * (1.27 - 0.684 * v5))))) / (2 * need5 * v5 - a5 * (1.64 - v5 * (0.136 + v5 * (3.27 - v5 * (5.08 - 3.42 * v5)))))"
+  },
+  {
+   "id": "need6",
+   "expr": "1 / ((end5 - end6) / ((end5 - x6) * (end6 - x6)) + k6)"
+  },
+  {
+   "id": "z6",
+   "expr": "(wall + 1.35 * a6 * big6) / (big6 * big6 * need6)"
+  },
+  {
+   "id": "u6",
+   "expr": "big6 * (1 + 3 * z6) / (3 + z6)"
+  },
+  {
+   "id": "v6",
+   "expr": "u6 - (need6 * u6 * u6 - wall - a6 * u6 * (1.64 - u6 * (0.068 + u6 * (1.09 - u6 * (1.27 - 0.684 * u6))))) / (2 * need6 * u6 - a6 * (1.64 - u6 * (0.136 + u6 * (3.27 - u6 * (5.08 - 3.42 * u6)))))"
+  },
+  {
+   "id": "r6",
+   "expr": "v6 - (need6 * v6 * v6 - wall - a6 * v6 * (1.64 - v6 * (0.068 + v6 * (1.09 - v6 * (1.27 - 0.684 * v6))))) / (2 * need6 * v6 - a6 * (1.64 - v6 * (0.136 + v6 * (3.27 - v6 * (5.08 - 3.42 * v6)))))"
+  },
+  {
+   "id": "need7",
+   "expr": "1 / ((end6 - end7) / ((end6 - x7) * (end7 - x7)) + k7)"
+  },
+  {
+   "id": "z7",
+   "expr": "(wall + 1.35 * a7 * big7) / (big7 * big7 * need7)"
+  },
+  {
+   "id": "u7",
+   "expr": "big7 * (1 + 3 * z7) / (3 + z7)"
+  },
+  {
+   "id": "v7",
+   "expr": "u7 - (need7 * u7 * u7 - wall - a7 * u7 * (1.64 - u7 * (0.068 + u7 * (1.09 - u7 * (1.27 - 0.684 * u7))))) / (2 * need7 * u7 - a7 * (1.64 - u7 * (0.136 + u7 * (3.27 - u7 * (5.08 - 3.42 * u7)))))"
+  },
+  {
+   "id": "r7",
+   "expr": "v7 - (need7 * v7 * v7 - wall - a7 * v7 * (1.64 - v7 * (0.068 + v7 * (1.09 - v7 * (1.27 - 0.684 * v7))))) / (2 * need7 * v7 - a7 * (1.64 - v7 * (0.136 + v7 * (3.27 - v7 * (5.08 - 3.42 * v7)))))"
+  },
+  {
+   "id": "need8",
+   "expr": "1 / ((end7 - end8) / ((end7 - up8) * (end8 - up8)) + k8)"
+  },
+  {
+   "id": "z8",
+   "expr": "(wall + 1.35 * a8 * big8) / (big8 * big8 * need8)"
+  },
+  {
+   "id": "u8",
+   "expr": "big8 * (1 + 3 * z8) / (3 + z8)"
+  },
+  {
+   "id": "v8",
+   "expr": "u8 - (need8 * u8 * u8 - wall - a8 * u8 * (1.64 - u8 * (0.068 + u8 * (1.09 - u8 * (1.27 - 0.684 * u8))))) / (2 * need8 * u8 - a8 * (1.64 - u8 * (0.136 + u8 * (3.27 - u8 * (5.08 - 3.42 * u8)))))"
+  },
+  {
+   "id": "r8",
+   "expr": "v8 - (need8 * v8 * v8 - wall - a8 * v8 * (1.64 - v8 * (0.068 + v8 * (1.09 - v8 * (1.27 - 0.684 * v8))))) / (2 * need8 * v8 - a8 * (1.64 - v8 * (0.136 + v8 * (3.27 - v8 * (5.08 - 3.42 * v8)))))"
+  },
+  {
+   "id": "taper",
+   "expr": "(bore_foot - bore) / (2 * (tip - top_correction))"
+  },
+  {
+   "id": "foot",
+   "expr": "tip - top_correction + foot_extra"
+  },
+  {
+   "id": "below",
+   "expr": "lower_hand == 2 ? x2 : lower_hand == 3 ? x3 : x4"
+  },
+  {
+   "id": "above",
+   "expr": "lower_hand == 2 ? x3 : lower_hand == 3 ? x4 : x5"
+  },
+  {
+   "id": "split",
+   "expr": "lower_hand < hole_count ? (below + above + joint_length) / 2 - top_correction : (head_length + foot) / 2"
+  },
+  {
+   "id": "socket_floor",
+   "expr": "split - joint_length"
+  },
+  {
+   "id": "head_tenon_start",
+   "expr": "head_length - joint_length + joint_clearance"
+  },
+  {
+   "id": "head_tenon_radius",
+   "expr": "(taper > 0 ? bore / 2 + taper * head_length : bore / 2 + taper * head_tenon_start) + wall / 2"
+  },
+  {
+   "id": "low_tenon_start",
+   "expr": "split - joint_length + joint_clearance"
+  },
+  {
+   "id": "low_tenon_radius",
+   "expr": "(taper > 0 ? bore / 2 + taper * split : bore / 2 + taper * low_tenon_start) + wall / 2"
+  },
+  {
+   "id": "socket_radius",
+   "expr": "low_tenon_radius + joint_clearance"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hole_1_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r1 * a1 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_1",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_1_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "1 > hole_count ? -600 : x1 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 1 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "hole_2_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r2 * a2 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_2_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "2 > hole_count ? -700 : x2 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 2 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_2",
+   "type": "union",
+   "inputs": {
+    "a": "hole_1",
+    "b": "hole_2"
+   }
+  },
+  {
+   "id": "hole_3_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r3 * a3 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_3_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "3 > hole_count ? -800 : x3 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 3 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_3",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_2",
+    "b": "hole_3"
+   }
+  },
+  {
+   "id": "hole_4_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r4 * a4 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_4_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "4 > hole_count ? -900 : x4 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 4 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_4",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_3",
+    "b": "hole_4"
+   }
+  },
+  {
+   "id": "hole_5_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r5 * a5 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_5_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "5 > hole_count ? -1000 : x5 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 5 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_5",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_4",
+    "b": "hole_5"
+   }
+  },
+  {
+   "id": "hole_6_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r6 * a6 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_6_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "6 > hole_count ? -1100 : x6 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 6 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_6",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_5",
+    "b": "hole_6"
+   }
+  },
+  {
+   "id": "hole_7_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r7 * a7 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_7_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "7 > hole_count ? -1200 : x7 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 7 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes_to_7",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_6",
+    "b": "hole_7"
+   }
+  },
+  {
+   "id": "hole_8_tool",
+   "type": "cylinder",
+   "params": {
+    "h": 60,
+    "r": {
+     "expr": "r8 * a8 - hole_undersize / 2"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_8_tool"
+   },
+   "params": {
+    "x": {
+     "expr": "8 > hole_count ? -1300 : up8 - top_correction"
+    },
+    "y": 0,
+    "z": {
+     "expr": "thumb_hole && hole_count == 8 ? -30 : 30"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "union",
+   "inputs": {
+    "a": "holes_to_7",
+    "b": "hole_8"
+   }
+  },
+  {
+   "id": "pipe_outline",
+   "type": "profile_polyline",
+   "params": {
+    "plane": "XY",
+    "points": [
+     [
+      {
+       "expr": "head_tenon_start"
+      },
+      {
+       "expr": "bore / 2 + taper * head_tenon_start"
+      }
+     ],
+     [
+      {
+       "expr": "head_tenon_start"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.65"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.65"
+      },
+      {
+       "expr": "head_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.35"
+      },
+      {
+       "expr": "head_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.35"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length"
+      },
+      {
+       "expr": "bore / 2 + taper * head_length + wall"
+      }
+     ],
+     [
+      {
+       "expr": "foot"
+      },
+      {
+       "expr": "bore / 2 + taper * foot + wall"
+      }
+     ],
+     [
+      {
+       "expr": "foot"
+      },
+      {
+       "expr": "bore / 2 + taper * foot"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pipe_blank",
+   "type": "revolve",
+   "inputs": {
+    "profile": "pipe_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   }
+  },
+  {
+   "id": "pipe",
+   "type": "cut",
+   "inputs": {
+    "a": "pipe_blank",
+    "b": "holes"
+   }
+  },
+  {
+   "id": "upper_joint_outline",
+   "type": "profile_polyline",
+   "params": {
+    "plane": "XY",
+    "points": [
+     [
+      {
+       "expr": "head_tenon_start"
+      },
+      {
+       "expr": "bore / 2 + taper * head_tenon_start"
+      }
+     ],
+     [
+      {
+       "expr": "head_tenon_start"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.65"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.65"
+      },
+      {
+       "expr": "head_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.35"
+      },
+      {
+       "expr": "head_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "head_length - joint_length * 0.35"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length"
+      },
+      {
+       "expr": "head_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "head_length"
+      },
+      {
+       "expr": "bore / 2 + taper * head_length + wall"
+      }
+     ],
+     [
+      {
+       "expr": "socket_floor - 1 - wall"
+      },
+      {
+       "expr": "bore / 2 + taper * (socket_floor - 1 - wall) + wall"
+      }
+     ],
+     [
+      {
+       "expr": "socket_floor - 1"
+      },
+      {
+       "expr": "socket_radius + wall"
+      }
+     ],
+     [
+      {
+       "expr": "split"
+      },
+      {
+       "expr": "socket_radius + wall"
+      }
+     ],
+     [
+      {
+       "expr": "split"
+      },
+      {
+       "expr": "socket_radius"
+      }
+     ],
+     [
+      {
+       "expr": "socket_floor"
+      },
+      {
+       "expr": "socket_radius"
+      }
+     ],
+     [
+      {
+       "expr": "socket_floor"
+      },
+      {
+       "expr": "bore / 2 + taper * socket_floor"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "upper_joint_blank",
+   "type": "revolve",
+   "inputs": {
+    "profile": "upper_joint_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   }
+  },
+  {
+   "id": "upper_joint",
+   "type": "cut",
+   "inputs": {
+    "a": "upper_joint_blank",
+    "b": "holes"
+   }
+  },
+  {
+   "id": "lower_joint_outline",
+   "type": "profile_polyline",
+   "params": {
+    "plane": "XY",
+    "points": [
+     [
+      {
+       "expr": "low_tenon_start"
+      },
+      {
+       "expr": "bore / 2 + taper * low_tenon_start"
+      }
+     ],
+     [
+      {
+       "expr": "low_tenon_start"
+      },
+      {
+       "expr": "low_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "split - joint_length * 0.65"
+      },
+      {
+       "expr": "low_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "split - joint_length * 0.65"
+      },
+      {
+       "expr": "low_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "split - joint_length * 0.35"
+      },
+      {
+       "expr": "low_tenon_radius - groove_depth"
+      }
+     ],
+     [
+      {
+       "expr": "split - joint_length * 0.35"
+      },
+      {
+       "expr": "low_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "split"
+      },
+      {
+       "expr": "low_tenon_radius"
+      }
+     ],
+     [
+      {
+       "expr": "split"
+      },
+      {
+       "expr": "bore / 2 + taper * split + wall"
+      }
+     ],
+     [
+      {
+       "expr": "foot"
+      },
+      {
+       "expr": "bore / 2 + taper * foot + wall"
+      }
+     ],
+     [
+      {
+       "expr": "foot"
+      },
+      {
+       "expr": "bore / 2 + taper * foot"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lower_joint_blank",
+   "type": "revolve",
+   "inputs": {
+    "profile": "lower_joint_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   }
+  },
+  {
+   "id": "lower_joint",
+   "type": "cut",
+   "inputs": {
+    "a": "lower_joint_blank",
+    "b": "holes"
+   }
+  }
+ ],
+ "outputs": {
+  "pipe": "pipe",
+  "upper_joint": "upper_joint",
+  "lower_joint": "lower_joint"
+ }
+}
