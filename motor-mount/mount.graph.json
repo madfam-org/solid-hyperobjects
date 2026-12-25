@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "NEMA Motor Mount (graph twin)",
+    "notes": "Twin of mount.py: the same NEMA table, parameters and order of operations. The table is a pair of conditionals per dimension, 17 being the default as in get_nema_dims. Each square of four holes is one cylinder repeated by two linear patterns. The bracket is a select between the plate and the plate with its wall. mount.py cuts the wall opening centred on the base plane, not on the middle of the wall, and the twin does the same. fn is not read: it counts the segments of an OpenSCAD circle, and a circle here is exact."
+  },
+  "parameters": {
+    "nema_size": {"default": 17},
+    "wall_thickness": {"default": 4},
+    "base_thickness": {"default": 5},
+    "mounting_style": {"default": 0}
+  },
+  "derived": [
+    {"id": "face_w", "expr": "nema_size == 23 ? 56.4 : (nema_size == 34 ? 86.0 : 42.3)"},
+    {"id": "hole_spacing", "expr": "nema_size == 23 ? 47.14 : (nema_size == 34 ? 69.6 : 31.0)"},
+    {"id": "shaft_hole_d", "expr": "nema_size == 23 ? 38.1 : (nema_size == 34 ? 73.0 : 22.0)"},
+    {"id": "screw_d", "expr": "nema_size == 23 ? 5.5 : (nema_size == 34 ? 5.5 : 3.0)"},
+    {"id": "body_len", "expr": "nema_size == 23 ? 56.0 : (nema_size == 34 ? 66.0 : 48.0)"},
+    {"id": "plate_size", "expr": "face_w + wall_thickness * 2"},
+    {"id": "mount_hole_d", "expr": "5"},
+    {"id": "mount_hole_spacing", "expr": "plate_size - 10"},
+    {"id": "wall_h", "expr": "face_w + base_thickness"},
+    {"id": "wall_y", "expr": "-plate_size / 2 + wall_thickness / 2"},
+    {"id": "through", "expr": "base_thickness + 2"}
+  ],
+  "nodes": [
+    {"id": "plate_blank", "type": "box", "params": {"w": {"expr": "plate_size"}, "d": {"expr": "plate_size"}, "h": {"expr": "base_thickness"}}, "meta": {"label": {"en": "Unplaced: plate", "es": "Sin colocar: placa"}}},
+    {"id": "plate", "type": "translate", "inputs": {"shape": "plate_blank"}, "params": {"z": {"expr": "base_thickness / 2"}}, "meta": {"label": {"en": "Plate", "es": "Placa"}}},
+    {"id": "shaft_bore_outline", "type": "profile_circle", "params": {"r": {"expr": "(shaft_hole_d + 1) / 2"}}, "meta": {"label": {"en": "Outline: shaft opening", "es": "Contorno: paso del eje"}}},
+    {"id": "shaft_bore_blank", "type": "extrude", "inputs": {"profile": "shaft_bore_outline"}, "params": {"height": {"expr": "through"}}, "meta": {"label": {"en": "Unplaced: shaft opening", "es": "Sin colocar: paso del eje"}}},
+    {"id": "shaft_bore", "type": "translate", "inputs": {"shape": "shaft_bore_blank"}, "params": {"z": -1.0}, "meta": {"label": {"en": "Shaft opening", "es": "Paso del eje"}}},
+    {"id": "plate_bored", "type": "cut", "inputs": {"a": "plate", "b": "shaft_bore"}, "meta": {"label": {"en": "Plate with opening", "es": "Placa con paso"}}},
+    {"id": "motor_hole_outline", "type": "profile_circle", "params": {"r": {"expr": "(screw_d + 0.3) / 2"}}, "meta": {"label": {"en": "Outline: first motor hole", "es": "Contorno: primer agujero (motor)"}}},
+    {"id": "motor_hole_blank", "type": "extrude", "inputs": {"profile": "motor_hole_outline"}, "params": {"height": {"expr": "through"}}, "meta": {"label": {"en": "Unplaced: first motor hole", "es": "Sin colocar: primer agujero (motor)"}}},
+    {"id": "motor_hole", "type": "translate", "inputs": {"shape": "motor_hole_blank"}, "params": {"x": {"expr": "-hole_spacing / 2"}, "y": {"expr": "-hole_spacing / 2"}, "z": -1.0}, "meta": {"label": {"en": "First motor hole", "es": "Primer agujero (motor)"}}},
+    {"id": "motor_pair", "type": "pattern_linear", "inputs": {"shape": "motor_hole"}, "params": {"count": 2, "dx": {"expr": "hole_spacing"}, "dy": 0}, "meta": {"label": {"en": "Pair of motor holes", "es": "Par de agujeros (motor)"}}},
+    {"id": "motor_holes", "type": "pattern_linear", "inputs": {"shape": "motor_pair"}, "params": {"count": 2, "dx": 0.0, "dy": {"expr": "hole_spacing"}}, "meta": {"label": {"en": "Motor holes", "es": "Agujeros (motor)"}}},
+    {"id": "mounting_hole_outline", "type": "profile_circle", "params": {"r": {"expr": "mount_hole_d / 2"}}, "meta": {"label": {"en": "Outline: first mounting hole", "es": "Contorno: primer agujero (montaje)"}}},
+    {"id": "mounting_hole_blank", "type": "extrude", "inputs": {"profile": "mounting_hole_outline"}, "params": {"height": {"expr": "through"}}, "meta": {"label": {"en": "Unplaced: first mounting hole", "es": "Sin colocar: primer agujero (montaje)"}}},
+    {"id": "mounting_hole", "type": "translate", "inputs": {"shape": "mounting_hole_blank"}, "params": {"x": {"expr": "-mount_hole_spacing / 2"}, "y": {"expr": "-mount_hole_spacing / 2"}, "z": -1.0}, "meta": {"label": {"en": "First mounting hole", "es": "Primer agujero (montaje)"}}},
+    {"id": "mounting_pair", "type": "pattern_linear", "inputs": {"shape": "mounting_hole"}, "params": {"count": 2, "dx": {"expr": "mount_hole_spacing"}, "dy": 0}, "meta": {"label": {"en": "Pair of mounting holes", "es": "Par de agujeros (montaje)"}}},
+    {"id": "mounting_holes", "type": "pattern_linear", "inputs": {"shape": "mounting_pair"}, "params": {"count": 2, "dx": 0.0, "dy": {"expr": "mount_hole_spacing"}}, "meta": {"label": {"en": "Mounting holes", "es": "Agujeros (montaje)"}}},
+    {"id": "plate_screwed", "type": "cut", "inputs": {"a": "plate_bored", "b": "motor_holes"}, "meta": {"label": {"en": "Plate with motor holes", "es": "Placa con agujeros (motor)"}}},
+    {"id": "flat_plate", "type": "cut", "inputs": {"a": "plate_screwed", "b": "mounting_holes"}, "meta": {"label": {"en": "Flat mount", "es": "Soporte plano"}}},
+    {"id": "wall_blank", "type": "box", "params": {"w": {"expr": "plate_size"}, "d": {"expr": "wall_thickness"}, "h": {"expr": "wall_h"}}, "meta": {"label": {"en": "Unplaced: wall", "es": "Sin colocar: pared"}}},
+    {"id": "wall", "type": "translate", "inputs": {"shape": "wall_blank"}, "params": {"y": {"expr": "wall_y"}, "z": {"expr": "wall_h / 2"}}, "meta": {"label": {"en": "Wall", "es": "Pared"}}},
+    {"id": "lightening_outline", "type": "profile_circle", "params": {"plane": "XZ", "r": {"expr": "face_w * 0.5 / 2"}}, "meta": {"label": {"en": "Outline: wall opening", "es": "Contorno: hueco de la pared"}}},
+    {"id": "lightening_blank", "type": "extrude", "inputs": {"profile": "lightening_outline"}, "params": {"height": {"expr": "wall_thickness + 2"}}, "meta": {"label": {"en": "Unplaced: wall opening", "es": "Sin colocar: hueco de la pared"}}},
+    {"id": "lightening", "type": "translate", "inputs": {"shape": "lightening_blank"}, "params": {"y": {"expr": "wall_y + wall_thickness / 2 + 1"}}, "meta": {"label": {"en": "Wall opening", "es": "Hueco de la pared"}}},
+    {"id": "wall_open", "type": "cut", "inputs": {"a": "wall", "b": "lightening"}, "meta": {"label": {"en": "Wall with opening", "es": "Pared con hueco"}}},
+    {"id": "bracket", "type": "union", "inputs": {"a": "flat_plate", "b": "wall_open"}, "meta": {"label": {"en": "Plate with wall", "es": "Placa con pared"}}},
+    {"id": "mount", "type": "select", "inputs": {"if_true": "bracket", "if_false": "flat_plate"}, "params": {"when": {"expr": "mounting_style == 1"}}, "meta": {"label": {"en": "Mount", "es": "Soporte"}}},
+    {"id": "motor_body_blank", "type": "box", "params": {"w": {"expr": "face_w"}, "d": {"expr": "face_w"}, "h": {"expr": "body_len"}}, "meta": {"label": {"en": "Unplaced: motor body", "es": "Sin colocar: cuerpo del motor"}}},
+    {"id": "motor_body", "type": "translate", "inputs": {"shape": "motor_body_blank"}, "params": {"z": {"expr": "base_thickness + body_len / 2"}}, "meta": {"label": {"en": "Motor body", "es": "Cuerpo del motor"}}},
+    {"id": "motor_boss_outline", "type": "profile_circle", "params": {"r": {"expr": "(shaft_hole_d + 2) / 2"}}, "meta": {"label": {"en": "Outline: motor front boss", "es": "Contorno: resalte del motor"}}},
+    {"id": "motor_boss_blank", "type": "extrude", "inputs": {"profile": "motor_boss_outline"}, "params": {"height": 2.0}, "meta": {"label": {"en": "Unplaced: motor front boss", "es": "Sin colocar: resalte del motor"}}},
+    {"id": "motor_boss", "type": "translate", "inputs": {"shape": "motor_boss_blank"}, "params": {"z": {"expr": "base_thickness"}}, "meta": {"label": {"en": "Motor front boss", "es": "Resalte del motor"}}},
+    {"id": "motor_shaft_outline", "type": "profile_circle", "params": {"r": 2.5}, "meta": {"label": {"en": "Outline: motor shaft", "es": "Contorno: eje del motor"}}},
+    {"id": "motor_shaft_blank", "type": "extrude", "inputs": {"profile": "motor_shaft_outline"}, "params": {"height": {"expr": "10 + body_len + 5"}}, "meta": {"label": {"en": "Unplaced: motor shaft", "es": "Sin colocar: eje del motor"}}},
+    {"id": "motor_shaft", "type": "translate", "inputs": {"shape": "motor_shaft_blank"}, "params": {"z": {"expr": "base_thickness - 10"}}, "meta": {"label": {"en": "Motor shaft", "es": "Eje del motor"}}},
+    {"id": "motor_front", "type": "union", "inputs": {"a": "motor_body", "b": "motor_boss"}, "meta": {"label": {"en": "Boss and shaft", "es": "Resalte y eje"}}},
+    {"id": "nema_reference", "type": "union", "inputs": {"a": "motor_front", "b": "motor_shaft"}, "meta": {"label": {"en": "Reference motor", "es": "Motor de referencia"}}}
+  ],
+  "outputs": {
+    "mount": "mount",
+    "nema_reference": "nema_reference"
+  }
+}

@@ -52,6 +52,20 @@ Visualizador y configurador oficial: Yantra4D*
 - `wall_thickness >= 3` — Minimum 3mm thickness for structural rigidity (error)
 - `base_thickness >= 3` — Base must be at least 3mm for screw support (error)
 
+## Graph twin
+
+`mount.graph.json` is a node-graph twin of `mount.py` (graph format 1.1): the mount and the
+reference motor, with the L-bracket chosen by a condition on `mounting_style`. `fn` changes
+nothing in a graph, whose circles are exact. Every node has a name in English and Spanish.
+
+- **Verification.** `graph-sweep` (hyperobjects-spec) compares the two solids at the defaults, every preset, both ends of every slider and a seeded set of random settings: 48 of 48 settings agree with `mount.py`, worst gap under 1e-6
+  (2026-12-24).
+- **Known difference between the two scripts.** At `mounting_style = 1`, `mount.scad` and
+  `mount.py` do not build the same bracket: the OpenSCAD one comes out as two loose bodies. The
+  graph follows `mount.py`. No preset uses that style.
+- **Which one renders.** The scripts stay the source the platform renders and the oracle the
+  graph is checked against.
+
 ## Assembly Steps
 
 1. **Print the mount**

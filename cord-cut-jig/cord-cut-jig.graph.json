@@ -1,0 +1,64 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Cord Cut Jig (graph twin)",
+    "notes": "Twin of main.py: the same parameters, constants and order of operations. The two screw holes of each part are one cylinder repeated by a linear pattern, as pushPoints repeats it. EPS (through-cut overshoot) and CHANNEL_CLR keep main.py's names and values."
+  },
+  "parameters": {
+    "cord_d": {"default": 5.0},
+    "screw_d": {"default": 4.5},
+    "base_t": {"default": 10.0},
+    "peg_d": {"default": 10.0},
+    "peg_h": {"default": 25.0},
+    "base_l": {"default": 70.0},
+    "base_w": {"default": 40.0},
+    "block_l": {"default": 60.0},
+    "block_w": {"default": 60.0},
+    "block_h": {"default": 25.0},
+    "blade_w": {"default": 1.2}
+  },
+  "derived": [
+    {"id": "EPS", "expr": "1"},
+    {"id": "CHANNEL_CLR", "expr": "0.5"},
+    {"id": "top", "expr": "base_t + peg_h"},
+    {"id": "peg_screw_x", "expr": "base_l / 2 - (screw_d + 4)"},
+    {"id": "half_w", "expr": "block_w / 2"},
+    {"id": "ch", "expr": "(cord_d + CHANNEL_CLR) / 2"},
+    {"id": "depth", "expr": "0.75 * cord_d"},
+    {"id": "slot_depth", "expr": "depth + 2"},
+    {"id": "cut_screw_x", "expr": "block_l / 2 - (screw_d + 4)"},
+    {"id": "cut_screw_y", "expr": "half_w - (screw_d + 4)"}
+  ],
+  "nodes": [
+    {"id": "peg_block_blank", "type": "box", "params": {"w": {"expr": "base_l"}, "d": {"expr": "base_w"}, "h": {"expr": "top"}}, "meta": {"label": {"en": "Unplaced: peg block", "es": "Sin colocar: bloque con clavija"}}},
+    {"id": "peg_block", "type": "translate", "inputs": {"shape": "peg_block_blank"}, "params": {"z": {"expr": "top / 2"}}, "meta": {"label": {"en": "Peg block", "es": "Bloque con clavija"}}},
+    {"id": "waste_block_blank", "type": "box", "params": {"w": {"expr": "base_l + 2 * EPS"}, "d": {"expr": "base_w + 2 * EPS"}, "h": {"expr": "peg_h + EPS"}}, "meta": {"label": {"en": "Unplaced: block to remove", "es": "Sin colocar: bloque sobrante"}}},
+    {"id": "waste_block", "type": "translate", "inputs": {"shape": "waste_block_blank"}, "params": {"z": {"expr": "base_t + (peg_h + EPS) / 2"}}, "meta": {"label": {"en": "Block to remove", "es": "Bloque sobrante"}}},
+    {"id": "peg_outline", "type": "profile_circle", "params": {"r": {"expr": "peg_d / 2"}}, "meta": {"label": {"en": "Outline: peg", "es": "Contorno: clavija"}}},
+    {"id": "peg_blank", "type": "extrude", "inputs": {"profile": "peg_outline"}, "params": {"height": {"expr": "peg_h + 4 * EPS"}}, "meta": {"label": {"en": "Unplaced: peg", "es": "Sin colocar: clavija"}}},
+    {"id": "peg", "type": "translate", "inputs": {"shape": "peg_blank"}, "params": {"z": {"expr": "base_t - EPS"}}, "meta": {"label": {"en": "Peg", "es": "Clavija"}}},
+    {"id": "waste", "type": "cut", "inputs": {"a": "waste_block", "b": "peg"}, "meta": {"label": {"en": "Material around the peg", "es": "Material alrededor"}}},
+    {"id": "anchor_blank", "type": "cut", "inputs": {"a": "peg_block", "b": "waste"}, "meta": {"label": {"en": "Base with peg", "es": "Base con clavija"}}},
+    {"id": "peg_screw_outline", "type": "profile_circle", "params": {"r": {"expr": "screw_d / 2"}}, "meta": {"label": {"en": "Outline: first peg screw hole", "es": "Contorno: primer agujero (clavija)"}}},
+    {"id": "peg_screw_blank", "type": "extrude", "inputs": {"profile": "peg_screw_outline"}, "params": {"height": {"expr": "base_t + 2 * EPS"}}, "meta": {"label": {"en": "Unplaced: first peg screw hole", "es": "Sin colocar: primer agujero (clavija)"}}},
+    {"id": "peg_screw", "type": "translate", "inputs": {"shape": "peg_screw_blank"}, "params": {"x": {"expr": "-peg_screw_x"}, "z": {"expr": "-EPS"}}, "meta": {"label": {"en": "First peg screw hole", "es": "Primer agujero (clavija)"}}},
+    {"id": "peg_screws", "type": "pattern_linear", "inputs": {"shape": "peg_screw"}, "params": {"count": 2, "dx": {"expr": "2 * peg_screw_x"}, "dy": 0}, "meta": {"label": {"en": "Peg screw holes", "es": "Agujeros (clavija)"}}},
+    {"id": "anchor_peg", "type": "cut", "inputs": {"a": "anchor_blank", "b": "peg_screws"}, "meta": {"label": {"en": "Anchor peg", "es": "Clavija de anclaje"}}},
+    {"id": "cut_outline", "type": "profile_polyline", "params": {"plane": "YZ", "points": [[{"expr": "-half_w"}, 0], [{"expr": "half_w"}, 0], [{"expr": "half_w"}, {"expr": "block_h"}], [{"expr": "ch"}, {"expr": "block_h"}], [{"expr": "ch"}, {"expr": "block_h - depth"}], [{"expr": "-ch"}, {"expr": "block_h - depth"}], [{"expr": "-ch"}, {"expr": "block_h"}], [{"expr": "-half_w"}, {"expr": "block_h"}]]}, "meta": {"label": {"en": "Channel profile", "es": "Perfil con canal"}}},
+    {"id": "cut_bar", "type": "extrude", "inputs": {"profile": "cut_outline"}, "params": {"height": {"expr": "block_l"}}, "meta": {"label": {"en": "Unplaced: channel bar", "es": "Sin colocar: barra con canal"}}},
+    {"id": "cut_channel", "type": "translate", "inputs": {"shape": "cut_bar"}, "params": {"x": {"expr": "-block_l / 2"}}, "meta": {"label": {"en": "Channel bar", "es": "Barra con canal"}}},
+    {"id": "blade_slot_blank", "type": "box", "params": {"w": {"expr": "blade_w"}, "d": {"expr": "block_w + 2 * EPS"}, "h": {"expr": "slot_depth + EPS"}}, "meta": {"label": {"en": "Unplaced: blade slot", "es": "Sin colocar: ranura de la hoja"}}},
+    {"id": "blade_slot", "type": "translate", "inputs": {"shape": "blade_slot_blank"}, "params": {"z": {"expr": "block_h - slot_depth + (slot_depth + EPS) / 2"}}, "meta": {"label": {"en": "Blade slot", "es": "Ranura de la hoja"}}},
+    {"id": "cut_slotted", "type": "cut", "inputs": {"a": "cut_channel", "b": "blade_slot"}, "meta": {"label": {"en": "Bar with blade slot", "es": "Barra con ranura"}}},
+    {"id": "cut_screw_outline", "type": "profile_circle", "params": {"r": {"expr": "screw_d / 2"}}, "meta": {"label": {"en": "Outline: first block screw hole", "es": "Contorno: primer agujero (bloque)"}}},
+    {"id": "cut_screw_blank", "type": "extrude", "inputs": {"profile": "cut_screw_outline"}, "params": {"height": {"expr": "block_h + 2 * EPS"}}, "meta": {"label": {"en": "Unplaced: first block screw hole", "es": "Sin colocar: primer agujero (bloque)"}}},
+    {"id": "cut_screw", "type": "translate", "inputs": {"shape": "cut_screw_blank"}, "params": {"x": {"expr": "-cut_screw_x"}, "y": {"expr": "cut_screw_y"}, "z": {"expr": "-EPS"}}, "meta": {"label": {"en": "First block screw hole", "es": "Primer agujero (bloque)"}}},
+    {"id": "cut_screws", "type": "pattern_linear", "inputs": {"shape": "cut_screw"}, "params": {"count": 2, "dx": {"expr": "2 * cut_screw_x"}, "dy": {"expr": "-2 * cut_screw_y"}}, "meta": {"label": {"en": "Block screw holes", "es": "Agujeros (bloque)"}}},
+    {"id": "cut_block", "type": "cut", "inputs": {"a": "cut_slotted", "b": "cut_screws"}, "meta": {"label": {"en": "Cut block", "es": "Bloque de corte"}}}
+  ],
+  "outputs": {
+    "anchor_peg": "anchor_peg",
+    "cut_block": "cut_block"
+  }
+}

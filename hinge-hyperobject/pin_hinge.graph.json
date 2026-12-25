@@ -1,0 +1,55 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Pin Hinge (graph)",
+    "notes": "Rebuild of pin_hinge.scad. The knuckles are one ring repeated num_knuckles times; the bridges alternate sides, so each side is its own pattern of every second station, starting with the left. A ring starts at its station and its bridge is centred on it, as in the source. fn is not read: it counts the segments of an OpenSCAD circle, and a circle here is exact."
+  },
+  "parameters": {
+    "hinge_width": {"default": 30},
+    "leaf_length": {"default": 30},
+    "pin_diameter": {"default": 4},
+    "clearance": {"default": 0.4},
+    "num_knuckles": {"default": 4}
+  },
+  "derived": [
+    {"id": "leaf_h", "expr": "3"},
+    {"id": "knuckle_od", "expr": "pin_diameter * 2.5"},
+    {"id": "knuckle_w", "expr": "(hinge_width - (num_knuckles - 1) * clearance) / num_knuckles"},
+    {"id": "station", "expr": "knuckle_w + clearance"},
+    {"id": "start_x", "expr": "-hinge_width / 2 + knuckle_w / 2"},
+    {"id": "odd", "expr": "num_knuckles % 2"},
+    {"id": "leaf_y", "expr": "leaf_length / 2 + knuckle_od / 2"}
+  ],
+  "nodes": [
+    {"id": "left_leaf_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: left leaf", "es": "Sin colocar: hoja izquierda"}}},
+    {"id": "left_leaf", "type": "translate", "inputs": {"shape": "left_leaf_blank"}, "params": {"y": {"expr": "-leaf_y"}, "z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "Left leaf", "es": "Hoja izquierda"}}},
+    {"id": "right_leaf_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: right leaf", "es": "Sin colocar: hoja derecha"}}},
+    {"id": "right_leaf", "type": "translate", "inputs": {"shape": "right_leaf_blank"}, "params": {"y": {"expr": "leaf_y"}, "z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "Right leaf", "es": "Hoja derecha"}}},
+    {"id": "barrel_outline", "type": "profile_circle", "params": {"plane": "YZ", "r": {"expr": "knuckle_od / 2"}}, "meta": {"label": {"en": "Outline: knuckle cylinder", "es": "Contorno: cilindro del nudillo"}}},
+    {"id": "barrel_blank", "type": "extrude", "inputs": {"profile": "barrel_outline"}, "params": {"height": {"expr": "knuckle_w"}}, "meta": {"label": {"en": "Unplaced: knuckle cylinder", "es": "Sin colocar: cilindro del nudillo"}}},
+    {"id": "barrel", "type": "translate", "inputs": {"shape": "barrel_blank"}, "params": {"x": {"expr": "start_x"}}, "meta": {"label": {"en": "Knuckle cylinder", "es": "Cilindro del nudillo"}}},
+    {"id": "barrel_bore_outline", "type": "profile_circle", "params": {"plane": "YZ", "r": {"expr": "(pin_diameter + clearance) / 2"}}, "meta": {"label": {"en": "Outline: pin hole", "es": "Contorno: agujero del pasador"}}},
+    {"id": "barrel_bore_blank", "type": "extrude", "inputs": {"profile": "barrel_bore_outline"}, "params": {"height": {"expr": "knuckle_w + 1"}}, "meta": {"label": {"en": "Unplaced: pin hole", "es": "Sin colocar: agujero del pasador"}}},
+    {"id": "barrel_bore", "type": "translate", "inputs": {"shape": "barrel_bore_blank"}, "params": {"x": {"expr": "start_x"}}, "meta": {"label": {"en": "Pin hole", "es": "Agujero del pasador"}}},
+    {"id": "knuckle", "type": "cut", "inputs": {"a": "barrel", "b": "barrel_bore"}, "meta": {"label": {"en": "First knuckle", "es": "Primer nudillo"}}},
+    {"id": "knuckles", "type": "pattern_linear", "inputs": {"shape": "knuckle"}, "params": {"count": {"expr": "num_knuckles"}, "dx": {"expr": "station"}, "dy": 0}, "meta": {"label": {"en": "Knuckles", "es": "Nudillos"}}},
+    {"id": "left_bridge_blank", "type": "box", "params": {"w": {"expr": "knuckle_w"}, "d": {"expr": "knuckle_od / 2"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: first left bridge", "es": "Sin colocar: primer puente izquierdo"}}},
+    {"id": "left_bridge", "type": "translate", "inputs": {"shape": "left_bridge_blank"}, "params": {"x": {"expr": "start_x"}, "y": {"expr": "-knuckle_od / 2"}, "z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "First left bridge", "es": "Primer puente izquierdo"}}},
+    {"id": "left_bridges", "type": "pattern_linear", "inputs": {"shape": "left_bridge"}, "params": {"count": {"expr": "(num_knuckles + odd) / 2"}, "dx": {"expr": "2 * station"}, "dy": 0}, "meta": {"label": {"en": "Left bridges", "es": "Puentes izquierdos"}}},
+    {"id": "right_bridge_blank", "type": "box", "params": {"w": {"expr": "knuckle_w"}, "d": {"expr": "knuckle_od / 2"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: first right bridge", "es": "Sin colocar: primer puente derecho"}}},
+    {"id": "right_bridge", "type": "translate", "inputs": {"shape": "right_bridge_blank"}, "params": {"x": {"expr": "start_x + station"}, "y": {"expr": "knuckle_od / 2"}, "z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "First right bridge", "es": "Primer puente derecho"}}},
+    {"id": "right_bridges", "type": "pattern_linear", "inputs": {"shape": "right_bridge"}, "params": {"count": {"expr": "(num_knuckles - odd) / 2"}, "dx": {"expr": "2 * station"}, "dy": 0}, "meta": {"label": {"en": "Right bridges", "es": "Puentes derechos"}}},
+    {"id": "pin_outline", "type": "profile_circle", "params": {"plane": "YZ", "r": {"expr": "pin_diameter / 2"}}, "meta": {"label": {"en": "Outline: pin", "es": "Contorno: pasador"}}},
+    {"id": "pin_blank", "type": "extrude", "inputs": {"profile": "pin_outline"}, "params": {"height": {"expr": "hinge_width"}}, "meta": {"label": {"en": "Unplaced: pin", "es": "Sin colocar: pasador"}}},
+    {"id": "pin", "type": "translate", "inputs": {"shape": "pin_blank"}, "params": {"x": {"expr": "-hinge_width / 2"}}, "meta": {"label": {"en": "Pin", "es": "Pasador"}}},
+    {"id": "leaves", "type": "union", "inputs": {"a": "left_leaf", "b": "right_leaf"}, "meta": {"label": {"en": "Both leaves", "es": "Las dos hojas"}}},
+    {"id": "leaves_and_knuckles", "type": "union", "inputs": {"a": "leaves", "b": "knuckles"}, "meta": {"label": {"en": "Leaves and knuckles", "es": "Hojas y nudillos"}}},
+    {"id": "left_joined", "type": "union", "inputs": {"a": "leaves_and_knuckles", "b": "left_bridges"}, "meta": {"label": {"en": "With left bridges", "es": "Con puentes izquierdos"}}},
+    {"id": "both_joined", "type": "union", "inputs": {"a": "left_joined", "b": "right_bridges"}, "meta": {"label": {"en": "With all bridges", "es": "Con todos los puentes"}}},
+    {"id": "hinge_body", "type": "union", "inputs": {"a": "both_joined", "b": "pin"}, "meta": {"label": {"en": "Hinge body", "es": "Cuerpo de bisagra"}}}
+  ],
+  "outputs": {
+    "hinge_body": "hinge_body"
+  }
+}

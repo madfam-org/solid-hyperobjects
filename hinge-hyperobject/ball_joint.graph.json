@@ -1,0 +1,56 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Ball Joint (graph)",
+    "notes": "Rebuild of ball_joint.scad: ball, stem, slotted socket and two base plates. SIN_OPENING is the sine of the fixed 55 degree opening angle; it is a constant in the source, so nothing a user can move is frozen by it. fn is not read: it counts the segments of an OpenSCAD circle, and a circle here is exact."
+  },
+  "parameters": {
+    "socket_diameter": {"default": 15},
+    "clearance": {"default": 0.4},
+    "hinge_width": {"default": 30},
+    "leaf_length": {"default": 30}
+  },
+  "derived": [
+    {"id": "SIN_OPENING", "expr": "0.8191520442889918"},
+    {"id": "base_h", "expr": "3"},
+    {"id": "ball_r", "expr": "socket_diameter / 2"},
+    {"id": "socket_r", "expr": "ball_r + clearance"},
+    {"id": "shell_t", "expr": "2 > ball_r * 0.3 ? 2 : ball_r * 0.3"},
+    {"id": "socket_outer", "expr": "socket_r + shell_t"},
+    {"id": "stem_d", "expr": "ball_r * 0.6"},
+    {"id": "plate_y", "expr": "leaf_length / 2 + socket_outer"}
+  ],
+  "nodes": [
+    {"id": "ball_blank", "type": "sphere", "params": {"r": {"expr": "ball_r"}}, "meta": {"label": {"en": "Unplaced: ball", "es": "Sin colocar: bola"}}},
+    {"id": "ball", "type": "translate", "inputs": {"shape": "ball_blank"}, "params": {"z": {"expr": "socket_outer"}}, "meta": {"label": {"en": "Ball", "es": "Bola"}}},
+    {"id": "stem_outline", "type": "profile_circle", "params": {"r": {"expr": "stem_d / 2"}}, "meta": {"label": {"en": "Outline: stem", "es": "Contorno: vástago"}}},
+    {"id": "stem_blank", "type": "extrude", "inputs": {"profile": "stem_outline"}, "params": {"height": {"expr": "socket_outer"}}, "meta": {"label": {"en": "Unplaced: stem", "es": "Sin colocar: vástago"}}},
+    {"id": "stem", "type": "translate", "inputs": {"shape": "stem_blank"}, "params": {"z": {"expr": "socket_outer / 2"}}, "meta": {"label": {"en": "Stem", "es": "Vástago"}}},
+    {"id": "ball_plate_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "base_h"}}, "meta": {"label": {"en": "Unplaced: ball base", "es": "Sin colocar: base de la bola"}}},
+    {"id": "ball_plate", "type": "translate", "inputs": {"shape": "ball_plate_blank"}, "params": {"y": {"expr": "-plate_y"}, "z": {"expr": "base_h / 2"}}, "meta": {"label": {"en": "Ball base", "es": "Base de la bola"}}},
+    {"id": "ball_bridge_blank", "type": "box", "params": {"w": {"expr": "stem_d"}, "d": {"expr": "socket_outer"}, "h": {"expr": "base_h"}}, "meta": {"label": {"en": "Unplaced: ball bridge", "es": "Sin colocar: puente de la bola"}}},
+    {"id": "ball_bridge", "type": "translate", "inputs": {"shape": "ball_bridge_blank"}, "params": {"y": {"expr": "-socket_outer / 2"}, "z": {"expr": "base_h / 2"}}, "meta": {"label": {"en": "Ball bridge", "es": "Puente de la bola"}}},
+    {"id": "shell_outer", "type": "sphere", "params": {"r": {"expr": "socket_outer"}}, "meta": {"label": {"en": "Socket, outer ball", "es": "Cuenca, bola exterior"}}},
+    {"id": "shell_inner", "type": "sphere", "params": {"r": {"expr": "socket_r"}}, "meta": {"label": {"en": "Socket, inner ball", "es": "Cuenca, bola interior"}}},
+    {"id": "shell_hollow", "type": "cut", "inputs": {"a": "shell_outer", "b": "shell_inner"}, "meta": {"label": {"en": "Hollow ball", "es": "Bola hueca"}}},
+    {"id": "opening_outline", "type": "profile_circle", "params": {"r": {"expr": "socket_outer * SIN_OPENING"}}, "meta": {"label": {"en": "Outline: socket mouth", "es": "Contorno: boca de la cuenca"}}},
+    {"id": "opening_blank", "type": "extrude", "inputs": {"profile": "opening_outline"}, "params": {"height": {"expr": "socket_outer"}}, "meta": {"label": {"en": "Unplaced: socket mouth", "es": "Sin colocar: boca de la cuenca"}}},
+    {"id": "opening", "type": "translate", "inputs": {"shape": "opening_blank"}, "params": {"z": {"expr": "socket_outer / 2"}}, "meta": {"label": {"en": "Socket mouth", "es": "Boca de la cuenca"}}},
+    {"id": "shell_open", "type": "cut", "inputs": {"a": "shell_hollow", "b": "opening"}, "meta": {"label": {"en": "Open socket", "es": "Cuenca abierta"}}},
+    {"id": "socket", "type": "translate", "inputs": {"shape": "shell_open"}, "params": {"z": {"expr": "socket_outer"}}, "meta": {"label": {"en": "Socket", "es": "Cuenca"}}},
+    {"id": "socket_plate_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "base_h"}}, "meta": {"label": {"en": "Unplaced: socket base", "es": "Sin colocar: base de la cuenca"}}},
+    {"id": "socket_plate", "type": "translate", "inputs": {"shape": "socket_plate_blank"}, "params": {"y": {"expr": "plate_y"}, "z": {"expr": "base_h / 2"}}, "meta": {"label": {"en": "Socket base", "es": "Base de la cuenca"}}},
+    {"id": "socket_bridge_blank", "type": "box", "params": {"w": {"expr": "hinge_width * 0.4"}, "d": {"expr": "socket_outer"}, "h": {"expr": "base_h"}}, "meta": {"label": {"en": "Unplaced: socket bridge", "es": "Sin colocar: puente de la cuenca"}}},
+    {"id": "socket_bridge", "type": "translate", "inputs": {"shape": "socket_bridge_blank"}, "params": {"y": {"expr": "socket_outer / 2"}, "z": {"expr": "base_h / 2"}}, "meta": {"label": {"en": "Socket bridge", "es": "Puente de la cuenca"}}},
+    {"id": "ball_and_stem", "type": "union", "inputs": {"a": "ball", "b": "stem"}, "meta": {"label": {"en": "Ball and stem", "es": "Bola y vástago"}}},
+    {"id": "ball_side_1", "type": "union", "inputs": {"a": "ball_and_stem", "b": "ball_plate"}, "meta": {"label": {"en": "With ball base", "es": "Con base de la bola"}}},
+    {"id": "ball_side", "type": "union", "inputs": {"a": "ball_side_1", "b": "ball_bridge"}, "meta": {"label": {"en": "Ball side", "es": "Lado de la bola"}}},
+    {"id": "with_socket", "type": "union", "inputs": {"a": "ball_side", "b": "socket"}, "meta": {"label": {"en": "With socket", "es": "Con cuenca"}}},
+    {"id": "with_plate", "type": "union", "inputs": {"a": "with_socket", "b": "socket_plate"}, "meta": {"label": {"en": "With socket base", "es": "Con base de la cuenca"}}},
+    {"id": "hinge_body", "type": "union", "inputs": {"a": "with_plate", "b": "socket_bridge"}, "meta": {"label": {"en": "Hinge body", "es": "Cuerpo de bisagra"}}}
+  ],
+  "outputs": {
+    "hinge_body": "hinge_body"
+  }
+}
