@@ -47,6 +47,8 @@ y4d-spec check ./pin-pallet-escapement --render --require-openscad --parity --op
 
 `family.py` is the authored source; `main.py` is generated from it and from `commons-lib/hardware/` (`clock_teeth`, `clock_levers`).
 
+The fork and the roller are turned together by `tools/escapement/verify_fork.py`, on every pull request, for the defaults, the presets and a hundred sets of parameters drawn at random from those the manifest accepts. Nothing may overlap: not the guard finger, not the pin as it leaves the slot, not the middle of the roller. It is a check of shape, on flat cuts of the cartridge's own geometry. The wheel is not part of it.
+
 ## En español
 
 El escape de áncora de los despertadores y relojes de bolsillo baratos: en lugar de piedras talladas, el áncora lleva dos clavijas redondas, y todo el impulso viene de la pendiente de los dientes de la rueda. No necesita joyero, y por eso pudo fabricarse por millones. Los dientes se calculan a partir de las clavijas, el levante, el reposo y la caída. Trabaja con el platillo doble del escape de áncora suiza de estos comunes, hecho para la misma horquilla.
