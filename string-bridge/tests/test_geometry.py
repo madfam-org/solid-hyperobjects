@@ -5,6 +5,7 @@ Needs CadQuery. Run from the repository root:
 """
 
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import cadquery as cq
@@ -16,7 +17,7 @@ MANIFEST = json.loads((HERE / "project.json").read_text())
 PARAMETERS = {p["id"]: p for p in MANIFEST["parameters"]}
 PARTS = {m["id"]: m["parts"] for m in MANIFEST["modes"]}
 # What a setting needs to be in play, and a value to move to where 10 % would not be allowed.
-NEEDS = {"course_spacing": {"course_size": 2}, "slot_width": {}, "waist_width": {"foot_width": 6}}
+NEEDS = {"course_spacing": {"course_size": 2}}
 MOVES = {"string_count": 5, "course_size": 2, "crest_radius": 200, "top_level": -3, "foot_count": 2,
          "corner_radius": 2.0, "waist_width": 48}
 
@@ -29,10 +30,20 @@ def build(part, **values):
     return solids[0]
 
 
-def measure(part, **values):
-    solid = build(part, **values)
-    box = solid.BoundingBox()
-    return (solid.Volume(), box.xmin, box.xmax, box.ymin, box.ymax, box.zmin, box.zmax)
+@lru_cache(maxsize=None)
+def cached(part, values):
+    return build(part, **dict(values))
+
+
+def differ(part, before, after):
+    """By volume or box, or else by what one solid has and the other has not: a slot that only
+    moves sideways keeps both."""
+    a, b = (cached(part, tuple(sorted(v.items()))) for v in (before, after))
+    p, q = a.BoundingBox(), b.BoundingBox()
+    if max(abs(a.Volume() - b.Volume()), abs(p.xmin - q.xmin), abs(p.xmax - q.xmax),
+           abs(p.ymax - q.ymax), abs(p.zmin - q.zmin), abs(p.zmax - q.zmax)) > 0.01:
+        return True
+    return a.cut(b).Volume() + b.cut(a).Volume() > 0.01
 
 
 @pytest.mark.parametrize("key", sorted(PARAMETERS))
@@ -40,10 +51,7 @@ def test_setting_changes_the_solid(key):
     for mode in PARAMETERS[key].get("visible_in_modes") or list(PARTS):
         needs = NEEDS.get(key, {})
         moved = {**needs, key: MOVES.get(key, PARAMETERS[key]["default"] * 1.1)}
-        assert any(
-            max(abs(a - b) for a, b in zip(measure(part, **needs), measure(part, **moved))) > 0.01
-            for part in PARTS[mode]
-        ), f"{key} moves nothing in mode {mode}"
+        assert any(differ(part, needs, moved) for part in PARTS[mode]), f"{key}: nothing in {mode}"
 
 
 @pytest.mark.parametrize("treble,bass", [(1.0, 2.5), (0.0, 6.0)])
