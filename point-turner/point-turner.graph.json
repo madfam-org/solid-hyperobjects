@@ -1,0 +1,616 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Point Turner"
+ },
+ "parameters": {
+  "tool_len": {
+   "default": 150.0
+  },
+  "presser_w": {
+   "default": 34.0
+  },
+  "point_w": {
+   "default": 3.0
+  },
+  "tool_t": {
+   "default": 5.0
+  },
+  "edge_bevel": {
+   "default": 1.4
+  },
+  "grip_pocket": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "point_w_2",
+   "expr": "max(1.5, min(point_w, 8))"
+  },
+  {
+   "id": "nose",
+   "expr": "point_w_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "-nose"
+  },
+  {
+   "id": "presser_w_2",
+   "expr": "max(16, min(presser_w, 60))"
+  },
+  {
+   "id": "half",
+   "expr": "presser_w_2 / 2"
+  },
+  {
+   "id": "tool_len_2",
+   "expr": "max(70, min(tool_len, 260))"
+  },
+  {
+   "id": "y_paddle",
+   "expr": "tool_len_2 * 0.16"
+  },
+  {
+   "id": "waist",
+   "expr": "max(half * 0.52, point_w_2)"
+  },
+  {
+   "id": "y_waist",
+   "expr": "tool_len_2 * 0.42"
+  },
+  {
+   "id": "y_blade",
+   "expr": "tool_len_2 * 0.74"
+  },
+  {
+   "id": "tool_t_2",
+   "expr": "max(3, min(tool_t, 12))"
+  },
+  {
+   "id": "edge_bevel_2",
+   "expr": "max(0, edge_bevel)"
+  },
+  {
+   "id": "dish_r",
+   "expr": "max(min(presser_w_2 * 0.22, tool_len_2 * 0.06), 3)"
+  },
+  {
+   "id": "grip_pocket_2",
+   "expr": "max(0, grip_pocket)"
+  },
+  {
+   "id": "wide",
+   "expr": "max(presser_w_2 * 0.62, point_w_2 + 4)"
+  },
+  {
+   "id": "half_2",
+   "expr": "wide / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "tool_len_2 * 0.55"
+  },
+  {
+   "id": "y_paddle_2",
+   "expr": "step_2 * 0.16"
+  },
+  {
+   "id": "waist_2",
+   "expr": "max(half_2 * 0.52, point_w_2)"
+  },
+  {
+   "id": "y_waist_2",
+   "expr": "step_2 * 0.42"
+  },
+  {
+   "id": "y_blade_2",
+   "expr": "step_2 * 0.74"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blade_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step * 0.9"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "-half"
+      },
+      {
+       "expr": "tool_len_2 * 0.055"
+      }
+     ],
+     [
+      {
+       "expr": "-half"
+      },
+      {
+       "expr": "y_paddle"
+      }
+     ],
+     [
+      {
+       "expr": "-waist"
+      },
+      {
+       "expr": "y_waist"
+      }
+     ],
+     [
+      {
+       "expr": "-waist * 0.8"
+      },
+      {
+       "expr": "y_blade"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "tool_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "nose"
+      },
+      {
+       "expr": "tool_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "waist * 0.8"
+      },
+      {
+       "expr": "y_blade"
+      }
+     ],
+     [
+      {
+       "expr": "waist"
+      },
+      {
+       "expr": "y_waist"
+      }
+     ],
+     [
+      {
+       "expr": "half"
+      },
+      {
+       "expr": "y_paddle"
+      }
+     ],
+     [
+      {
+       "expr": "half"
+      },
+      {
+       "expr": "tool_len_2 * 0.055"
+      }
+     ],
+     [
+      {
+       "expr": "nose * 0.9"
+      },
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blade",
+     "es": "Contorno: hoja"
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blade_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tool_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade",
+     "es": "Hoja"
+    }
+   }
+  },
+  {
+   "id": "blade_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "blade"
+   },
+   "params": {
+    "edges": "|Z",
+    "distance": {
+     "expr": "edge_bevel_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 2",
+     "es": "Hoja 2"
+    }
+   }
+  },
+  {
+   "id": "blade_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "blade_2",
+    "if_false": "blade"
+   },
+   "params": {
+    "when": {
+     "expr": "edge_bevel_2 > 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade",
+     "es": "Parte de: hoja"
+    }
+   }
+  },
+  {
+   "id": "dish_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "dish_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "dish_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "dish_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "grip_pocket_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "dish",
+   "type": "translate",
+   "inputs": {
+    "shape": "dish_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_waist"
+    },
+    "z": {
+     "expr": "tool_t_2 - grip_pocket_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "blade_3",
+   "type": "cut",
+   "inputs": {
+    "a": "blade_part",
+    "b": "dish"
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 3",
+     "es": "Hoja 3"
+    }
+   }
+  },
+  {
+   "id": "dish_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "dish_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_waist"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "blade_4",
+   "type": "cut",
+   "inputs": {
+    "a": "blade_3",
+    "b": "dish_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 4",
+     "es": "Hoja 4"
+    }
+   }
+  },
+  {
+   "id": "turner",
+   "type": "select",
+   "inputs": {
+    "if_true": "blade_4",
+    "if_false": "blade_part"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_pocket_2 > 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Full Turner",
+     "es": "Vuelve-puntas completo"
+    }
+   }
+  },
+  {
+   "id": "blade_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step * 0.9"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "-half_2"
+      },
+      {
+       "expr": "step_2 * 0.055"
+      }
+     ],
+     [
+      {
+       "expr": "-half_2"
+      },
+      {
+       "expr": "y_paddle_2"
+      }
+     ],
+     [
+      {
+       "expr": "-waist_2"
+      },
+      {
+       "expr": "y_waist_2"
+      }
+     ],
+     [
+      {
+       "expr": "-waist_2 * 0.8"
+      },
+      {
+       "expr": "y_blade_2"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "nose"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "waist_2 * 0.8"
+      },
+      {
+       "expr": "y_blade_2"
+      }
+     ],
+     [
+      {
+       "expr": "waist_2"
+      },
+      {
+       "expr": "y_waist_2"
+      }
+     ],
+     [
+      {
+       "expr": "half_2"
+      },
+      {
+       "expr": "y_paddle_2"
+      }
+     ],
+     [
+      {
+       "expr": "half_2"
+      },
+      {
+       "expr": "step_2 * 0.055"
+      }
+     ],
+     [
+      {
+       "expr": "nose * 0.9"
+      },
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blade 2",
+     "es": "Contorno: hoja 2"
+    }
+   }
+  },
+  {
+   "id": "blade_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blade_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "tool_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 5",
+     "es": "Hoja 5"
+    }
+   }
+  },
+  {
+   "id": "blade_6",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "blade_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "distance": {
+     "expr": "edge_bevel_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blade 6",
+     "es": "Hoja 6"
+    }
+   }
+  },
+  {
+   "id": "point",
+   "type": "select",
+   "inputs": {
+    "if_true": "blade_6",
+    "if_false": "blade_5"
+   },
+   "params": {
+    "when": {
+     "expr": "edge_bevel_2 > 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket Point",
+     "es": "Punta de bolsillo"
+    }
+   }
+  },
+  {
+   "id": "big",
+   "type": "translate",
+   "inputs": {
+    "shape": "turner"
+   },
+   "params": {
+    "x": {
+     "expr": "-presser_w_2 * 0.75"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "small",
+   "type": "translate",
+   "inputs": {
+    "shape": "point"
+   },
+   "params": {
+    "x": {
+     "expr": "presser_w_2 * 0.75"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "big",
+    "b": "small"
+   },
+   "meta": {
+    "label": {
+     "en": "Both Tools",
+     "es": "Ambas herramientas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "turner": "turner",
+  "point": "point",
+  "set": "set"
+ }
+}

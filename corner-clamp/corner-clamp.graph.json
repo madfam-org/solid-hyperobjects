@@ -1,0 +1,940 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Corner Assembly Clamp"
+ },
+ "parameters": {
+  "mat_thick": {
+   "default": 18.0
+  },
+  "mat_width": {
+   "default": 60.0
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "height": {
+   "default": 40.0
+  },
+  "screw_bore": {
+   "default": 6.5
+  },
+  "band_w": {
+   "default": 25.0
+  },
+  "band_t": {
+   "default": 2.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer",
+   "expr": "mat_thick + 2 * wall"
+  },
+  {
+   "id": "leg",
+   "expr": "max(mat_width, outer)"
+  },
+  {
+   "id": "step",
+   "expr": "leg + 1"
+  },
+  {
+   "id": "step_2",
+   "expr": "step / 2"
+  },
+  {
+   "id": "z0",
+   "expr": "height / 2 - band_w / 2"
+  },
+  {
+   "id": "corner",
+   "expr": "outer / 2"
+  },
+  {
+   "id": "diag",
+   "expr": "max(2, corner * 1.41421356 - 2 * wall)"
+  },
+  {
+   "id": "step_3",
+   "expr": "corner / 2"
+  },
+  {
+   "id": "screw_len",
+   "expr": "diag + 2 * wall"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prism_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg"
+    },
+    "d": {
+     "expr": "outer"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism",
+     "es": "Sin colocar: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "leg / 2"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism",
+     "es": "Prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer"
+    },
+    "d": {
+     "expr": "leg"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 2",
+     "es": "Sin colocar: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "leg / 2"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 2",
+     "es": "Prisma 2"
+    }
+   }
+  },
+  {
+   "id": "safe_fillet_z_join",
+   "type": "union",
+   "inputs": {
+    "a": "prism",
+    "b": "prism_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: fillet",
+     "es": "Unión: redondeo"
+    }
+   }
+  },
+  {
+   "id": "safe_fillet_z",
+   "type": "fillet",
+   "inputs": {
+    "shape": "safe_fillet_z_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall * 0.6, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "mat_thick"
+    },
+    "h": {
+     "expr": "height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 3",
+     "es": "Sin colocar: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "(height + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 3",
+     "es": "Prisma 3"
+    }
+   }
+  },
+  {
+   "id": "poc_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_3"
+   },
+   "params": {
+    "x": {
+     "expr": "wall"
+    },
+    "y": {
+     "expr": "wall / 2 + mat_thick / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "corner_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "safe_fillet_z",
+    "b": "poc_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Right-Angle Jaw",
+     "es": "Corte: Mordaza en Ángulo Recto"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mat_thick"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 4",
+     "es": "Sin colocar: prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "(height + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 4",
+     "es": "Prisma 4"
+    }
+   }
+  },
+  {
+   "id": "poc_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_4"
+   },
+   "params": {
+    "x": {
+     "expr": "wall / 2 + mat_thick / 2"
+    },
+    "y": {
+     "expr": "wall"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "corner_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_clamp_cut",
+    "b": "poc_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Right-Angle Jaw 2",
+     "es": "Corte: Mordaza en Ángulo Recto 2"
+    }
+   }
+  },
+  {
+   "id": "bore_x_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_bore / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_x_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_x_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_x_blank"
+   },
+   "params": {
+    "x": -1,
+    "y": {
+     "expr": "leg * 0.6"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "corner_clamp_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_clamp_cut_2",
+    "b": "bore_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Right-Angle Jaw 3",
+     "es": "Corte: Mordaza en Ángulo Recto 3"
+    }
+   }
+  },
+  {
+   "id": "bore_y_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_bore / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_y_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_y_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_y_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "leg * 0.6"
+    },
+    "y": 1,
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "corner_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_clamp_cut_3",
+    "b": "bore_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Right-Angle Jaw",
+     "es": "Mordaza en Ángulo Recto"
+    }
+   }
+  },
+  {
+   "id": "safe_fillet_z_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "safe_fillet_z_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall * 0.5, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "band_corner_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "safe_fillet_z_2",
+    "b": "poc_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap-Clamp Corner",
+     "es": "Corte: Esquina con Fleje"
+    }
+   }
+  },
+  {
+   "id": "band_corner_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "band_corner_cut",
+    "b": "poc_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap-Clamp Corner 2",
+     "es": "Corte: Esquina con Fleje 2"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "band_t"
+    },
+    "h": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 5",
+     "es": "Sin colocar: prisma 5"
+    }
+   }
+  },
+  {
+   "id": "prism_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 5",
+     "es": "Prisma 5"
+    }
+   }
+  },
+  {
+   "id": "slot_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_5"
+   },
+   "params": {
+    "x": {
+     "expr": "wall"
+    },
+    "y": {
+     "expr": "-outer / 2 + band_t / 2"
+    },
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "band_corner_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "band_corner_cut_2",
+    "b": "slot_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap-Clamp Corner 3",
+     "es": "Corte: Esquina con Fleje 3"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "band_t"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 6",
+     "es": "Sin colocar: prisma 6"
+    }
+   }
+  },
+  {
+   "id": "prism_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 6",
+     "es": "Prisma 6"
+    }
+   }
+  },
+  {
+   "id": "slot_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_6"
+   },
+   "params": {
+    "x": {
+     "expr": "-outer / 2 + band_t / 2"
+    },
+    "y": {
+     "expr": "wall"
+    },
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "band_corner",
+   "type": "cut",
+   "inputs": {
+    "a": "band_corner_cut_3",
+    "b": "slot_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Strap-Clamp Corner",
+     "es": "Esquina con Fleje"
+    }
+   }
+  },
+  {
+   "id": "picture_frame_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "safe_fillet_z_join",
+    "b": "poc_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Miter Corner",
+     "es": "Corte: Esquina de Inglete"
+    }
+   }
+  },
+  {
+   "id": "picture_frame_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "picture_frame_cut",
+    "b": "poc_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Miter Corner 2",
+     "es": "Corte: Esquina de Inglete 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "diag"
+    },
+    "d": 1.6,
+    "h": {
+     "expr": "height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(height + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 3",
+     "es": "Sin colocar: ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "picture_frame_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "picture_frame_cut_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Miter Corner 3",
+     "es": "Corte: Esquina de Inglete 3"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "screw_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 2",
+     "es": "Sin colocar: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 3",
+     "es": "Sin colocar: tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - screw_len * 0.354"
+    },
+    "y": {
+     "expr": "step_3 - screw_len * 0.354"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "picture_frame_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "picture_frame_cut_3",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Miter Corner 4",
+     "es": "Corte: Esquina de Inglete 4"
+    }
+   }
+  },
+  {
+   "id": "picture_frame",
+   "type": "fillet",
+   "inputs": {
+    "shape": "picture_frame_cut_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall * 0.4, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Miter Corner",
+     "es": "Esquina de Inglete"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "corner_clamp": "corner_clamp",
+  "band_corner": "band_corner",
+  "picture_frame": "picture_frame"
+ }
+}

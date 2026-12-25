@@ -1,0 +1,998 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Firestarter / Ferro Handle"
+ },
+ "parameters": {
+  "rod_d": {
+   "default": 8.0
+  },
+  "fit": {
+   "default": 0.3
+  },
+  "socket_depth": {
+   "default": 20.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "grip_len": {
+   "default": 75.0
+  },
+  "grub_d": {
+   "default": 3.2
+  },
+  "lanyard_d": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0.1, min(fit, 0.8))"
+  },
+  {
+   "id": "rod_d_2",
+   "expr": "max(4, min(rod_d, 12))"
+  },
+  {
+   "id": "bore_d",
+   "expr": "rod_d_2 + fit_2"
+  },
+  {
+   "id": "grip_d",
+   "expr": "bore_d + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "grip_d / 2"
+  },
+  {
+   "id": "grip_len_2",
+   "expr": "max(45, min(grip_len, 140))"
+  },
+  {
+   "id": "rib_r",
+   "expr": "step + 0.8"
+  },
+  {
+   "id": "n_ribs",
+   "expr": "max(3, floor(grip_len_2 / 16))"
+  },
+  {
+   "id": "socket_depth_2",
+   "expr": "max(10, min(socket_depth, grip_len_2 - 8))"
+  },
+  {
+   "id": "lanyard_d_2",
+   "expr": "max(3, min(lanyard_d, 8))"
+  },
+  {
+   "id": "step_2",
+   "expr": "-(step + 1)"
+  },
+  {
+   "id": "lz",
+   "expr": "min(6, (grip_len_2 - socket_depth_2) * 0.5)"
+  },
+  {
+   "id": "grub_d_2",
+   "expr": "max(2, min(grub_d, 5))"
+  },
+  {
+   "id": "gz",
+   "expr": "grip_len_2 - socket_depth_2 * 0.4"
+  },
+  {
+   "id": "body_w",
+   "expr": "grip_d + 4"
+  },
+  {
+   "id": "body_t",
+   "expr": "rod_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_t / 2"
+  },
+  {
+   "id": "slot_span",
+   "expr": "body_w * 0.55"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(1.6, wall_2 * 0.5)"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "min(16, grip_len_2 * 0.28)"
+  },
+  {
+   "id": "step_4",
+   "expr": "grip_len_2 / 2"
+  },
+  {
+   "id": "tog_len",
+   "expr": "min(grip_len_2, socket_depth_2 + wall_2 + 12)"
+  },
+  {
+   "id": "gz_2",
+   "expr": "tog_len - socket_depth_2 * 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rod_handle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Ferro Rod Handle",
+     "es": "Contorno: Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_handle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "grip_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ferro Rod Handle",
+     "es": "Parte de: Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rod_handle_part"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "min(3, wall_2 * 0.6)"
+    },
+    "faces": "<Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ferro Rod Handle 2",
+     "es": "Parte de: Mango de Varilla Ferro 2"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rib_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Ferro Rod Handle 2",
+     "es": "Contorno: Mango de Varilla Ferro 2"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_handle_outline_2"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Ferro Rod Handle",
+     "es": "Sin colocar: Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_handle_blank"
+   },
+   "params": {
+    "z": 8.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ferro Rod Handle 3",
+     "es": "Parte de: Mango de Varilla Ferro 3"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rod_handle_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n_ribs"
+    },
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "(grip_len_2 - 20) / max(1, n_ribs - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ferro Rod Handle 4",
+     "es": "Parte de: Mango de Varilla Ferro 4"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_join",
+   "type": "union",
+   "inputs": {
+    "a": "rod_handle_part_2",
+    "b": "rod_handle_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ferro Rod Handle",
+     "es": "Unión: Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_part_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rod_handle_join"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.4)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ferro Rod Handle 5",
+     "es": "Parte de: Mango de Varilla Ferro 5"
+    }
+   }
+  },
+  {
+   "id": "end_socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: end socket",
+     "es": "Contorno: casquillo de extremo"
+    }
+   }
+  },
+  {
+   "id": "end_socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "end_socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: end socket",
+     "es": "Sin colocar: casquillo de extremo"
+    }
+   }
+  },
+  {
+   "id": "end_socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_socket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "grip_len_2 - socket_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "End socket",
+     "es": "Casquillo de extremo"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rod_handle_part_5",
+    "b": "end_socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Ferro Rod Handle",
+     "es": "Corte: Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lanyard_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross hole",
+     "es": "Contorno: agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(step + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross hole",
+     "es": "Sin colocar: agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "cross_hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "lz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole",
+     "es": "Agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "rod_handle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rod_handle_cut",
+    "b": "cross_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Ferro Rod Handle 2",
+     "es": "Corte: Mango de Varilla Ferro 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "grub_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross hole 2",
+     "es": "Contorno: agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "(step + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross hole 2",
+     "es": "Sin colocar: agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "gz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole 2",
+     "es": "Agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "rod_handle",
+   "type": "cut",
+   "inputs": {
+    "a": "rod_handle_cut_2",
+    "b": "cross_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ferro Rod Handle",
+     "es": "Mango de Varilla Ferro"
+    }
+   }
+  },
+  {
+   "id": "fillet_all_z_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "grip_len_2"
+    },
+    "h": {
+     "expr": "body_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fillet",
+     "es": "Sin colocar: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_all_z_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "fillet_all_z_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet",
+     "es": "Parte de: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_all_z",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_all_z_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(6, body_w * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "striker_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_span"
+    },
+    "width": {
+     "expr": "slot_w"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "striker_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "striker_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "striker",
+   "type": "translate",
+   "inputs": {
+    "shape": "striker_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4 - slot_depth / 2 + 0.5"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "striker_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_all_z",
+    "b": "striker"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Striker / Scraper Holder",
+     "es": "Corte: Portarrascador"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "grub_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross hole 3",
+     "es": "Contorno: agujero de cruz 3"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_hole_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "(step_3 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross hole 3",
+     "es": "Sin colocar: agujero de cruz 3"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_3 + 1)"
+    },
+    "z": {
+     "expr": "body_t * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole 3",
+     "es": "Agujero de cruz 3"
+    }
+   }
+  },
+  {
+   "id": "striker_holder_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4 - slot_depth * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Striker / Scraper Holder",
+     "es": "Parte de: Portarrascador"
+    }
+   }
+  },
+  {
+   "id": "striker_holder_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "striker_holder_cut",
+    "b": "striker_holder_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Striker / Scraper Holder 2",
+     "es": "Corte: Portarrascador 2"
+    }
+   }
+  },
+  {
+   "id": "rod_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_d / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod bore",
+     "es": "Contorno: hueco de varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod bore",
+     "es": "Sin colocar: hueco de varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(step_4 + 0.5)"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod bore",
+     "es": "Hueco de varilla"
+    }
+   }
+  },
+  {
+   "id": "striker_holder_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "striker_holder_cut_2",
+    "b": "rod_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Striker / Scraper Holder 3",
+     "es": "Corte: Portarrascador 3"
+    }
+   }
+  },
+  {
+   "id": "lan_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lanyard_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: network",
+     "es": "Contorno: red"
+    }
+   }
+  },
+  {
+   "id": "lan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_t + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: network",
+     "es": "Sin colocar: red"
+    }
+   }
+  },
+  {
+   "id": "lan",
+   "type": "translate",
+   "inputs": {
+    "shape": "lan_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Network",
+     "es": "Red"
+    }
+   }
+  },
+  {
+   "id": "striker_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "striker_holder_cut_3",
+    "b": "lan"
+   },
+   "meta": {
+    "label": {
+     "en": "Striker / Scraper Holder",
+     "es": "Portarrascador"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Keychain Fire Toggle",
+     "es": "Contorno: Llavero de Fuego"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "combo_toggle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tog_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keychain Fire Toggle",
+     "es": "Parte de: Llavero de Fuego"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "combo_toggle_part"
+   },
+   "params": {
+    "edges": "%Circle",
+    "radius": {
+     "expr": "min(2.5, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keychain Fire Toggle 2",
+     "es": "Parte de: Llavero de Fuego 2"
+    }
+   }
+  },
+  {
+   "id": "end_socket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_socket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tog_len - socket_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "End socket 2",
+     "es": "Casquillo de extremo 2"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "combo_toggle_part_2",
+    "b": "end_socket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keychain Fire Toggle",
+     "es": "Corte: Llavero de Fuego"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole 4",
+     "es": "Agujero de cruz 4"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "combo_toggle_cut",
+    "b": "cross_hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keychain Fire Toggle 2",
+     "es": "Corte: Llavero de Fuego 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "gz_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole 5",
+     "es": "Agujero de cruz 5"
+    }
+   }
+  },
+  {
+   "id": "combo_toggle",
+   "type": "cut",
+   "inputs": {
+    "a": "combo_toggle_cut_2",
+    "b": "cross_hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Keychain Fire Toggle",
+     "es": "Llavero de Fuego"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rod_handle": "rod_handle",
+  "striker_holder": "striker_holder",
+  "combo_toggle": "combo_toggle"
+ }
+}

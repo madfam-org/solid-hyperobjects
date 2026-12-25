@@ -1,0 +1,855 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Syringe / Dosing Aid"
+ },
+ "parameters": {
+  "aid_type": {
+   "default": "plunger_stop",
+   "map": {
+    "plunger_stop": 0,
+    "syringe_holder": 1,
+    "med_cup": 2
+   }
+  },
+  "barrel_dia": {
+   "default": 20.0
+  },
+  "shaft_dia": {
+   "default": 7.0
+  },
+  "stop_depth": {
+   "default": 15.0
+  },
+  "cup_ml": {
+   "default": 30.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "clearance": {
+   "default": 0.5
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1.5))"
+  },
+  {
+   "id": "barrel_dia_2",
+   "expr": "max(6, min(barrel_dia, 40))"
+  },
+  {
+   "id": "sock_r",
+   "expr": "(barrel_dia_2 + 2 * clearance_2) / 2"
+  },
+  {
+   "id": "base_r",
+   "expr": "sock_r + wall_2 + 8"
+  },
+  {
+   "id": "floor",
+   "expr": "max(wall_2 + 1, 3)"
+  },
+  {
+   "id": "stop_depth_2",
+   "expr": "max(3, min(stop_depth, 80))"
+  },
+  {
+   "id": "depth",
+   "expr": "min(stop_depth_2 + 10, 45)"
+  },
+  {
+   "id": "total_h",
+   "expr": "depth + floor"
+  },
+  {
+   "id": "cup_ml_2",
+   "expr": "max(2, min(cup_ml, 120))"
+  },
+  {
+   "id": "vol_mm3",
+   "expr": "cup_ml_2 * 1000"
+  },
+  {
+   "id": "r_in",
+   "expr": "pow(vol_mm3 / 3.9269908169872414, 0.3333333333333333)"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_in + wall_2"
+  },
+  {
+   "id": "base",
+   "expr": "max(wall_2 + 0.5, 2.5)"
+  },
+  {
+   "id": "h_in",
+   "expr": "1.25 * r_in"
+  },
+  {
+   "id": "total_h_2",
+   "expr": "h_in + base"
+  },
+  {
+   "id": "z",
+   "expr": "base + h_in * 0.25"
+  },
+  {
+   "id": "z_2",
+   "expr": "base + h_in * 0.5"
+  },
+  {
+   "id": "z_3",
+   "expr": "base + h_in * 0.75"
+  },
+  {
+   "id": "shaft_dia_2",
+   "expr": "max(3, min(shaft_dia, 20))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(shaft_dia_2 + 2 * clearance_2) / 2"
+  },
+  {
+   "id": "ring_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(shaft_dia_2 * 0.55, 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "syringe_holder_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Syringe Holder",
+     "es": "Contorno: Soporte"
+    }
+   }
+  },
+  {
+   "id": "syringe_holder_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "syringe_holder_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Syringe Holder",
+     "es": "Parte de: Soporte"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "syringe_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "syringe_holder_part",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Syringe Holder",
+     "es": "Corte: Soporte"
+    }
+   }
+  },
+  {
+   "id": "relief_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r - wall_2 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: relief",
+     "es": "Contorno: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "relief_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "min(floor * 0.6, 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank"
+   },
+   "params": {
+    "z": -0.001
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "syringe_holder_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "syringe_holder_cut",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Syringe Holder 2",
+     "es": "Corte: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "syringe_holder",
+   "type": "fillet",
+   "inputs": {
+    "shape": "syringe_holder_cut_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(3, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Syringe Holder",
+     "es": "Soporte"
+    }
+   }
+  },
+  {
+   "id": "med_cup_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Measuring Cup",
+     "es": "Contorno: Taza Medidora"
+    }
+   }
+  },
+  {
+   "id": "med_cup_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "med_cup_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Measuring Cup",
+     "es": "Parte de: Taza Medidora"
+    }
+   }
+  },
+  {
+   "id": "bowl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bowl",
+     "es": "Contorno: tazón"
+    }
+   }
+  },
+  {
+   "id": "bowl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bowl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h_in + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bowl",
+     "es": "Sin colocar: tazón"
+    }
+   }
+  },
+  {
+   "id": "bowl",
+   "type": "translate",
+   "inputs": {
+    "shape": "bowl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bowl",
+     "es": "Tazón"
+    }
+   }
+  },
+  {
+   "id": "med_cup_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "med_cup_part",
+    "b": "bowl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Measuring Cup",
+     "es": "Corte: Taza Medidora"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out + 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": 0.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove 2",
+     "es": "Contorno: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline_2"
+   },
+   "params": {
+    "height": 0.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove 2",
+     "es": "Parte de: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "groove_part",
+    "b": "groove_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "med_cup_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "med_cup_cut",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Measuring Cup 2",
+     "es": "Corte: Taza Medidora 2"
+    }
+   }
+  },
+  {
+   "id": "groove_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "med_cup_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "med_cup_cut_2",
+    "b": "groove_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Measuring Cup 3",
+     "es": "Corte: Taza Medidora 3"
+    }
+   }
+  },
+  {
+   "id": "groove_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 3",
+     "es": "Surco 3"
+    }
+   }
+  },
+  {
+   "id": "med_cup_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "med_cup_cut_3",
+    "b": "groove_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Measuring Cup 4",
+     "es": "Corte: Taza Medidora 4"
+    }
+   }
+  },
+  {
+   "id": "med_cup",
+   "type": "fillet",
+   "inputs": {
+    "shape": "med_cup_cut_4"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Measuring Cup",
+     "es": "Taza Medidora"
+    }
+   }
+  },
+  {
+   "id": "plunger_stop_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "syringe_holder",
+    "if_false": "med_cup"
+   },
+   "params": {
+    "when": {
+     "expr": "aid_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plunger Stop",
+     "es": "Parte de: Tope de Émbolo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stop_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "stop_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * wall_2 + 2"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "stop_depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_r"
+    },
+    "z": {
+     "expr": "stop_depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": 12,
+    "d": {
+     "expr": "max(shaft_dia_2, 8)"
+    },
+    "h": {
+     "expr": "stop_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(ring_r + 5)"
+    },
+    "z": {
+     "expr": "stop_depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "build_plunger_stop_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_2",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plunger stop",
+     "es": "Unión: tope de émbolo"
+    }
+   }
+  },
+  {
+   "id": "build_plunger_stop",
+   "type": "fillet",
+   "inputs": {
+    "shape": "build_plunger_stop_join"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(0.8, wall_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger stop",
+     "es": "Tope de émbolo"
+    }
+   }
+  },
+  {
+   "id": "plunger_stop",
+   "type": "select",
+   "inputs": {
+    "if_true": "plunger_stop_part",
+    "if_false": "build_plunger_stop"
+   },
+   "params": {
+    "when": {
+     "expr": "aid_type == 1 || aid_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger Stop",
+     "es": "Tope de Émbolo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "plunger_stop": "plunger_stop",
+  "syringe_holder": "syringe_holder",
+  "med_cup": "med_cup"
+ }
+}

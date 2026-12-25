@@ -1,0 +1,3072 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pulley Block"
+ },
+ "parameters": {
+  "sheave_d": {
+   "default": 90.0
+  },
+  "sheave_w": {
+   "default": 16.0
+  },
+  "axle_d": {
+   "default": 8.0
+  },
+  "pitch_d": {
+   "default": 0.0
+  },
+  "rim_gap": {
+   "default": 4.0
+  },
+  "side_gap": {
+   "default": 1.5
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "flare_a": {
+   "default": 0.0
+  },
+  "flare_b": {
+   "default": 0.0
+  },
+  "exit_up": {
+   "default": 0.0
+  },
+  "pivot_d": {
+   "default": 8.0
+  },
+  "lug_rise": {
+   "default": 12.0
+  },
+  "mount_bolt_d": {
+   "default": 5.5
+  },
+  "plate_t": {
+   "default": 6.0
+  },
+  "stem_d": {
+   "default": 16.0
+  },
+  "stem_bore": {
+   "default": 6.0
+  },
+  "stem_l": {
+   "default": 24.0
+  },
+  "collar_t": {
+   "default": 6.0
+  },
+  "ring_w": {
+   "default": 1.1
+  },
+  "ring_d": {
+   "default": 15.2
+  },
+  "ring_at": {
+   "default": 20.2
+  },
+  "foot": {
+   "default": "rim",
+   "map": {
+    "rim": 0,
+    "cheek": 1
+   }
+  },
+  "foot_h": {
+   "default": 0.0
+  },
+  "foot_t": {
+   "default": 6.0
+  },
+  "foot_bolt_d": {
+   "default": 5.5
+  },
+  "foot_pa": {
+   "default": 0.0
+  },
+  "foot_pb": {
+   "default": 40.0
+  },
+  "foot_shift": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "lug_r",
+   "expr": "pivot_d / 2 + max(wall, 4)"
+  },
+  {
+   "id": "SHEAVE_R",
+   "expr": "sheave_d / 2"
+  },
+  {
+   "id": "IN_R",
+   "expr": "SHEAVE_R + rim_gap"
+  },
+  {
+   "id": "OUT_R",
+   "expr": "IN_R + wall"
+  },
+  {
+   "id": "pivot_z",
+   "expr": "OUT_R + lug_rise"
+  },
+  {
+   "id": "step",
+   "expr": "OUT_R * OUT_R"
+  },
+  {
+   "id": "chord_z",
+   "expr": "sqrt(step - lug_r * lug_r)"
+  },
+  {
+   "id": "IN_W",
+   "expr": "sheave_w + 2 * side_gap"
+  },
+  {
+   "id": "OUT_W",
+   "expr": "IN_W + 2 * wall"
+  },
+  {
+   "id": "side",
+   "expr": "OUT_W / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "side * 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-side"
+  },
+  {
+   "id": "b",
+   "expr": "flare_b * 0.017453292519943295"
+  },
+  {
+   "id": "LEG_OUT",
+   "expr": "SHEAVE_R + rim_gap / 2"
+  },
+  {
+   "id": "MOUTH_HALF",
+   "expr": "asin(min(0.999, LEG_OUT / IN_R))"
+  },
+  {
+   "id": "MOUTH_B",
+   "expr": "MOUTH_HALF + b"
+  },
+  {
+   "id": "MOUTH_A",
+   "expr": "MOUTH_HALF + flare_a * 0.017453292519943295"
+  },
+  {
+   "id": "low",
+   "expr": "(MOUTH_A - MOUTH_B) / 2"
+  },
+  {
+   "id": "top",
+   "expr": "3.141592653589793 + low"
+  },
+  {
+   "id": "step_4",
+   "expr": "sin(top)"
+  },
+  {
+   "id": "step_5",
+   "expr": "IN_R * step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "cos(top)"
+  },
+  {
+   "id": "step_7",
+   "expr": "-IN_R"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 * step_6"
+  },
+  {
+   "id": "far",
+   "expr": "OUT_R + 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "-far"
+  },
+  {
+   "id": "step_10",
+   "expr": "far * sin(low)"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_9 * cos(low)"
+  },
+  {
+   "id": "step_12",
+   "expr": "IN_W / 2 * 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "-(IN_W / 2)"
+  },
+  {
+   "id": "neck",
+   "expr": "0.6 * OUT_R"
+  },
+  {
+   "id": "tab",
+   "expr": "3 * mount_bolt_d"
+  },
+  {
+   "id": "half",
+   "expr": "OUT_R + tab"
+  },
+  {
+   "id": "top_2",
+   "expr": "OUT_R + plate_t"
+  },
+  {
+   "id": "chord_z_2",
+   "expr": "sqrt(step - neck * neck)"
+  },
+  {
+   "id": "lip_r",
+   "expr": "stem_d / 2 + 4.1"
+  },
+  {
+   "id": "PITCH_R",
+   "expr": "(pitch_d > 0 ? pitch_d : sheave_d - 10) / 2"
+  },
+  {
+   "id": "stem_y",
+   "expr": "-PITCH_R"
+  },
+  {
+   "id": "step_14",
+   "expr": "stem_y - lip_r - 1"
+  },
+  {
+   "id": "SEAT_Z",
+   "expr": "-(OUT_R + 1)"
+  },
+  {
+   "id": "top_3",
+   "expr": "SEAT_Z + collar_t"
+  },
+  {
+   "id": "step_15",
+   "expr": "max(0, stem_y + lip_r + 1)"
+  },
+  {
+   "id": "reach",
+   "expr": "hypot(step_15, SEAT_Z)"
+  },
+  {
+   "id": "tangent",
+   "expr": "atan2(SEAT_Z, step_15) + acos(min(1, OUT_R / reach))"
+  },
+  {
+   "id": "step_16",
+   "expr": "cos(tangent)"
+  },
+  {
+   "id": "step_17",
+   "expr": "OUT_R * step_16"
+  },
+  {
+   "id": "step_18",
+   "expr": "sin(tangent)"
+  },
+  {
+   "id": "step_19",
+   "expr": "OUT_R * step_18"
+  },
+  {
+   "id": "reach_2",
+   "expr": "hypot(step_14, top_3)"
+  },
+  {
+   "id": "tangent_2",
+   "expr": "atan2(top_3, step_14) - acos(min(1, OUT_R / reach_2))"
+  },
+  {
+   "id": "step_20",
+   "expr": "tangent - tangent_2"
+  },
+  {
+   "id": "step_21",
+   "expr": "step_20 / 6.283185307179586"
+  },
+  {
+   "id": "step_22",
+   "expr": "ceil(step_21)"
+  },
+  {
+   "id": "step_23",
+   "expr": "6.283185307179586 * step_22"
+  },
+  {
+   "id": "step_24",
+   "expr": "tangent_2 + step_23"
+  },
+  {
+   "id": "step_25",
+   "expr": "tangent + step_24"
+  },
+  {
+   "id": "step_26",
+   "expr": "step_25 / 2"
+  },
+  {
+   "id": "step_27",
+   "expr": "cos(step_26)"
+  },
+  {
+   "id": "step_28",
+   "expr": "OUT_R * step_27"
+  },
+  {
+   "id": "step_29",
+   "expr": "sin(step_26)"
+  },
+  {
+   "id": "step_30",
+   "expr": "OUT_R * step_29"
+  },
+  {
+   "id": "step_31",
+   "expr": "cos(step_24)"
+  },
+  {
+   "id": "step_32",
+   "expr": "OUT_R * step_31"
+  },
+  {
+   "id": "step_33",
+   "expr": "sin(step_24)"
+  },
+  {
+   "id": "step_34",
+   "expr": "OUT_R * step_33"
+  },
+  {
+   "id": "step_35",
+   "expr": "SEAT_Z - stem_l"
+  },
+  {
+   "id": "lip",
+   "expr": "1.25 * wall"
+  },
+  {
+   "id": "up",
+   "expr": "exit_up * 0.017453292519943295"
+  },
+  {
+   "id": "a",
+   "expr": "1.5707963267948966 + up - acos((LEG_OUT + lip) / (IN_R + lip))"
+  },
+  {
+   "id": "step_36",
+   "expr": "sin(a)"
+  },
+  {
+   "id": "run",
+   "expr": "lip * 0.7071067811865475"
+  },
+  {
+   "id": "step_37",
+   "expr": "cos(a)"
+  },
+  {
+   "id": "rise",
+   "expr": "IN_R + lip * 0.2928932188134524"
+  },
+  {
+   "id": "step_38",
+   "expr": "rise * step_37 + run * step_36"
+  },
+  {
+   "id": "step_39",
+   "expr": "rise * step_36 + run * -step_37"
+  },
+  {
+   "id": "rise_2",
+   "expr": "IN_R + lip * 0.9999999999999999"
+  },
+  {
+   "id": "step_40",
+   "expr": "rise_2 * step_37 + lip * step_36"
+  },
+  {
+   "id": "step_41",
+   "expr": "rise_2 * step_36 + lip * -step_37"
+  },
+  {
+   "id": "FAR",
+   "expr": "2 * OUT_R + 10"
+  },
+  {
+   "id": "rise_3",
+   "expr": "rise_2 + FAR"
+  },
+  {
+   "id": "step_42",
+   "expr": "rise_3 * step_37"
+  },
+  {
+   "id": "step_43",
+   "expr": "step_42 + lip * step_36"
+  },
+  {
+   "id": "step_44",
+   "expr": "rise_3 * step_36"
+  },
+  {
+   "id": "step_45",
+   "expr": "step_44 + lip * -step_37"
+  },
+  {
+   "id": "side_2",
+   "expr": "FAR + 1"
+  },
+  {
+   "id": "drop",
+   "expr": "step_35 - FAR"
+  },
+  {
+   "id": "LEG_IN",
+   "expr": "2 * PITCH_R - SHEAVE_R - rim_gap / 2"
+  },
+  {
+   "id": "low_2",
+   "expr": "6.283185307179586 - acos(LEG_IN / IN_R)"
+  },
+  {
+   "id": "step_46",
+   "expr": "a + low_2"
+  },
+  {
+   "id": "step_47",
+   "expr": "step_46 / 2"
+  },
+  {
+   "id": "step_48",
+   "expr": "cos(step_47)"
+  },
+  {
+   "id": "step_49",
+   "expr": "IN_R * step_48"
+  },
+  {
+   "id": "step_50",
+   "expr": "sin(step_47)"
+  },
+  {
+   "id": "step_51",
+   "expr": "IN_R * step_50"
+  },
+  {
+   "id": "z1",
+   "expr": "SEAT_Z - ring_at"
+  },
+  {
+   "id": "step_52",
+   "expr": "z1 - ring_w"
+  },
+  {
+   "id": "foot_height",
+   "expr": "foot_h > 0 ? foot_h : side + foot_t + 2 * foot_bolt_d"
+  },
+  {
+   "id": "step_53",
+   "expr": "-foot_height"
+  },
+  {
+   "id": "step_54",
+   "expr": "step_53 + foot_t / 2"
+  },
+  {
+   "id": "room",
+   "expr": "foot_pb / 2 - foot_bolt_d"
+  },
+  {
+   "id": "between",
+   "expr": "room > foot_bolt_d - 0.000001 ? room : 0"
+  },
+  {
+   "id": "least",
+   "expr": "max(axle_d / 2 + wall + 0.5, 0.35 * OUT_R) + 0.07"
+  },
+  {
+   "id": "step_55",
+   "expr": "max(foot_pa / 2 + foot_bolt_d - 1, least)"
+  },
+  {
+   "id": "step_56",
+   "expr": "(step_54 + (step_3 + wall / 2)) / 2"
+  },
+  {
+   "id": "step_57",
+   "expr": "-FAR"
+  },
+  {
+   "id": "lane_depth",
+   "expr": "(LEG_OUT - step_57 * sin(b)) / cos(b)"
+  },
+  {
+   "id": "s",
+   "expr": "sqrt(IN_R * IN_R - LEG_OUT * LEG_OUT)"
+  },
+  {
+   "id": "step_58",
+   "expr": "LEG_OUT * cos(flare_a * 0.017453292519943295) + s * sin(flare_a * 0.017453292519943295)"
+  },
+  {
+   "id": "step_59",
+   "expr": "s * cos(flare_a * 0.017453292519943295) - LEG_OUT * sin(flare_a * 0.017453292519943295)"
+  },
+  {
+   "id": "step_60",
+   "expr": "LEG_OUT * sin(b) - s * cos(b)"
+  },
+  {
+   "id": "step_61",
+   "expr": "-s * sin(b) - LEG_OUT * cos(b)"
+  },
+  {
+   "id": "post",
+   "expr": "foot_height - foot_t - side"
+  },
+  {
+   "id": "step_62",
+   "expr": "step_3 - min(wall, post / 2)"
+  },
+  {
+   "id": "step_63",
+   "expr": "side + 1"
+  },
+  {
+   "id": "step_64",
+   "expr": "step_63 - step_62"
+  },
+  {
+   "id": "step_65",
+   "expr": "step_62 + step_63"
+  },
+  {
+   "id": "step_66",
+   "expr": "step_65 / 2"
+  },
+  {
+   "id": "step_67",
+   "expr": "step_53 + foot_t + 1 - (step_53 - 1)"
+  },
+  {
+   "id": "step_68",
+   "expr": "step_53 - 1 + (step_53 + foot_t + 1)"
+  },
+  {
+   "id": "step_69",
+   "expr": "step_68 / 2"
+  },
+  {
+   "id": "step_70",
+   "expr": "foot_shift + -foot_pb / 2"
+  },
+  {
+   "id": "step_71",
+   "expr": "max(foot_pb / 2 + foot_bolt_d - 1, least)"
+  },
+  {
+   "id": "room_2",
+   "expr": "foot_pa / 2 - foot_bolt_d"
+  },
+  {
+   "id": "between_2",
+   "expr": "room_2 > foot_bolt_d - 0.000001 ? room_2 : 0"
+  },
+  {
+   "id": "step_72",
+   "expr": "step_55 * between > between_2 * step_71"
+  },
+  {
+   "id": "row_y",
+   "expr": "max(foot_pb / 2 + foot_bolt_d - 1, 0.35 * OUT_R + 0.07)"
+  },
+  {
+   "id": "row_x",
+   "expr": "min(side, between_2)"
+  },
+  {
+   "id": "step_73",
+   "expr": "row_x == side && row_y > room"
+  },
+  {
+   "id": "step_74",
+   "expr": "step_73 ? row_y : room"
+  },
+  {
+   "id": "step_75",
+   "expr": "foot_shift - step_74"
+  },
+  {
+   "id": "y0",
+   "expr": "max(step_75, (-0.9) * OUT_R)"
+  },
+  {
+   "id": "edge",
+   "expr": "foot_shift - max(foot_pb / 2 + foot_bolt_d, 0.35 * OUT_R + 0.07 + 1)"
+  },
+  {
+   "id": "lane_depth_2",
+   "expr": "(LEG_OUT - edge * sin(b)) / cos(b)"
+  },
+  {
+   "id": "step_76",
+   "expr": "max(OUT_R, lane_depth_2)"
+  },
+  {
+   "id": "step_77",
+   "expr": "step_76 + foot_t"
+  },
+  {
+   "id": "step_78",
+   "expr": "step_77 + 2 * foot_bolt_d"
+  },
+  {
+   "id": "foot_height_2",
+   "expr": "foot_h > 0 ? foot_h : step_78"
+  },
+  {
+   "id": "step_79",
+   "expr": "-foot_height_2"
+  },
+  {
+   "id": "base",
+   "expr": "step_79 + foot_t / 2"
+  },
+  {
+   "id": "step_80",
+   "expr": "foot_shift + step_74"
+  },
+  {
+   "id": "y1",
+   "expr": "min(step_80, 0.9 * OUT_R)"
+  },
+  {
+   "id": "step_81",
+   "expr": "y1 * y1"
+  },
+  {
+   "id": "step_82",
+   "expr": "step - step_81"
+  },
+  {
+   "id": "chord_z_3",
+   "expr": "sqrt(step_82)"
+  },
+  {
+   "id": "step_83",
+   "expr": "-chord_z_3"
+  },
+  {
+   "id": "step_84",
+   "expr": "y0 * y0"
+  },
+  {
+   "id": "step_85",
+   "expr": "step - step_84"
+  },
+  {
+   "id": "chord_z_4",
+   "expr": "sqrt(step_85)"
+  },
+  {
+   "id": "step_86",
+   "expr": "-chord_z_4"
+  },
+  {
+   "id": "step_87",
+   "expr": "step_74 + 1"
+  },
+  {
+   "id": "step_88",
+   "expr": "max(foot_pb / 2 + foot_bolt_d, step_87)"
+  },
+  {
+   "id": "step_89",
+   "expr": "2 * step_88"
+  },
+  {
+   "id": "step_90",
+   "expr": "step_79 - 1"
+  },
+  {
+   "id": "step_91",
+   "expr": "step_79 + foot_t"
+  },
+  {
+   "id": "step_92",
+   "expr": "step_91 + 1"
+  },
+  {
+   "id": "step_93",
+   "expr": "step_92 - step_90"
+  },
+  {
+   "id": "step_94",
+   "expr": "step_90 + step_92"
+  },
+  {
+   "id": "step_95",
+   "expr": "step_94 / 2"
+  },
+  {
+   "id": "step_96",
+   "expr": "foot_shift - step_88"
+  },
+  {
+   "id": "step_97",
+   "expr": "step_96 * sin(b)"
+  },
+  {
+   "id": "step_98",
+   "expr": "LEG_OUT - step_97"
+  },
+  {
+   "id": "lane_depth_3",
+   "expr": "step_98 / cos(b)"
+  },
+  {
+   "id": "step_99",
+   "expr": "lane_depth_3 + 2"
+  },
+  {
+   "id": "step_100",
+   "expr": "foot_height_2 - foot_t"
+  },
+  {
+   "id": "step_101",
+   "expr": "step_100 >= step_99"
+  },
+  {
+   "id": "step_102",
+   "expr": "step_100 >= far"
+  },
+  {
+   "id": "step_103",
+   "expr": "step_102 && step_101"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outline_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "lug_r"
+       },
+       {
+        "expr": "pivot_z"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "pivot_z + lug_r"
+       }
+      ],
+      "to": [
+       {
+        "expr": "-lug_r"
+       },
+       {
+        "expr": "pivot_z"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-lug_r"
+       },
+       {
+        "expr": "chord_z"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "-OUT_R"
+       }
+      ],
+      "to": [
+       {
+        "expr": "lug_r"
+       },
+       {
+        "expr": "chord_z"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "outline_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outline_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "outline",
+   "type": "translate",
+   "inputs": {
+    "shape": "outline_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tool_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "via": [
+       {
+        "expr": "step_5"
+       },
+       {
+        "expr": "step_8"
+       }
+      ],
+      "to": [
+       {
+        "expr": "IN_R * sin(-MOUTH_B)"
+       },
+       {
+        "expr": "step_7 * cos(-MOUTH_B)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "far * sin(-MOUTH_B)"
+       },
+       {
+        "expr": "step_9 * cos(-MOUTH_B)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_10"
+       },
+       {
+        "expr": "step_11"
+       }
+      ],
+      "to": [
+       {
+        "expr": "far * sin(MOUTH_A)"
+       },
+       {
+        "expr": "step_9 * cos(MOUTH_A)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "IN_R * sin(MOUTH_A)"
+       },
+       {
+        "expr": "step_7 * cos(MOUTH_A)"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tool_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "cut_pocket",
+   "type": "cut",
+   "inputs": {
+    "a": "outline",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut pocket",
+     "es": "Cavidad de corte"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "axle_d / 2"
+    },
+    "h": {
+     "expr": "OUT_W + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "bore_x",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_pocket",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "pivot_d / 2"
+    },
+    "h": {
+     "expr": "OUT_W + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "tool_blank_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tool_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "pivot_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Hanging Block",
+     "es": "Garrucha Colgante"
+    }
+   }
+  },
+  {
+   "id": "outline_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "neck"
+       },
+       {
+        "expr": "OUT_R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "half"
+       },
+       {
+        "expr": "OUT_R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "half"
+       },
+       {
+        "expr": "top_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-half"
+       },
+       {
+        "expr": "top_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-half"
+       },
+       {
+        "expr": "OUT_R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-neck"
+       },
+       {
+        "expr": "OUT_R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-neck"
+       },
+       {
+        "expr": "chord_z_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "-OUT_R"
+       }
+      ],
+      "to": [
+       {
+        "expr": "neck"
+       },
+       {
+        "expr": "chord_z_2"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "outline_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outline_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "outline_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "outline_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "cut_pocket_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outline_2",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut pocket 2",
+     "es": "Cavidad de corte 2"
+    }
+   }
+  },
+  {
+   "id": "bore_x_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_pocket_2",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "h": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(OUT_R + tab / 2)"
+    },
+    "z": {
+     "expr": "top_2 - plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "block_fixed_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Fixed Block",
+     "es": "Corte: Garrucha Fija"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "OUT_R + tab / 2"
+    },
+    "z": {
+     "expr": "top_2 - plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "block_fixed",
+   "type": "cut",
+   "inputs": {
+    "a": "block_fixed_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Fixed Block",
+     "es": "Garrucha Fija"
+    }
+   }
+  },
+  {
+   "id": "prism_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step_14"
+       },
+       {
+        "expr": "top_3"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_14"
+       },
+       {
+        "expr": "SEAT_Z"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_15"
+       },
+       {
+        "expr": "SEAT_Z"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_17"
+       },
+       {
+        "expr": "step_19"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_28"
+       },
+       {
+        "expr": "step_30"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_32"
+       },
+       {
+        "expr": "step_34"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism",
+     "es": "Contorno: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism",
+     "es": "Sin colocar: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism",
+     "es": "Prisma"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "2 * lip_r / 2"
+    },
+    "h": {
+     "expr": "top_3 + (OUT_R + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 3",
+     "es": "Sin colocar: cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "stem_y"
+    },
+    "z": {
+     "expr": "(SEAT_Z + top_3) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "bore_x_join",
+   "type": "union",
+   "inputs": {
+    "a": "prism",
+    "b": "cyl_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore",
+     "es": "Unión: hueco"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "stem_d / 2"
+    },
+    "h": {
+     "expr": "SEAT_Z + collar_t / 2 - step_35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 4",
+     "es": "Sin colocar: cilindro 4"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "stem_y"
+    },
+    "z": {
+     "expr": "(step_35 + (SEAT_Z + collar_t / 2)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "bore_x_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bore_x_join",
+    "b": "cyl_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 2",
+     "es": "Unión: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "swivel_pocket_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "via": [
+       {
+        "expr": "step_38"
+       },
+       {
+        "expr": "step_39"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_40"
+       },
+       {
+        "expr": "step_41"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_43"
+       },
+       {
+        "expr": "step_45"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_43"
+       },
+       {
+        "expr": "2 * FAR"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "side_2"
+       },
+       {
+        "expr": "2 * FAR"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "side_2"
+       },
+       {
+        "expr": "drop"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "LEG_IN"
+       },
+       {
+        "expr": "drop"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "IN_R * cos(low_2)"
+       },
+       {
+        "expr": "IN_R * sin(low_2)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_49"
+       },
+       {
+        "expr": "step_51"
+       }
+      ],
+      "to": [
+       {
+        "expr": "IN_R * step_37"
+       },
+       {
+        "expr": "IN_R * step_36"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "swivel_pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "swivel_pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "swivel_pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "swivel_pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "bore_x_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x_join_2",
+    "b": "swivel_pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bore",
+     "es": "Corte: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_x_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x_cut",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "stem_bore / 2"
+    },
+    "h": {
+     "expr": "1 - step_35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 5",
+     "es": "Sin colocar: cilindro 5"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "stem_y"
+    },
+    "z": {
+     "expr": "(step_35 - 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "block_swivel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x_3",
+    "b": "cyl_z_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Swivel Block",
+     "es": "Corte: Garrucha Giratoria"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank_4",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "(stem_d + 2) / 2"
+    },
+    "h": {
+     "expr": "z1 - step_52"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 6",
+     "es": "Sin colocar: cilindro 6"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "stem_y"
+    },
+    "z": {
+     "expr": "(step_52 + z1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 4",
+     "es": "Cilindro 4"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank_5",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "ring_d / 2"
+    },
+    "h": {
+     "expr": "z1 + 1 - (step_52 - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 7",
+     "es": "Sin colocar: cilindro 7"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "stem_y"
+    },
+    "z": {
+     "expr": "(step_52 - 1 + (z1 + 1)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 5",
+     "es": "Cilindro 5"
+    }
+   }
+  },
+  {
+   "id": "block_swivel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl_z_4",
+    "b": "cyl_z_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Swivel Block 2",
+     "es": "Corte: Garrucha Giratoria 2"
+    }
+   }
+  },
+  {
+   "id": "block_swivel",
+   "type": "cut",
+   "inputs": {
+    "a": "block_swivel_cut",
+    "b": "block_swivel_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Swivel Block",
+     "es": "Garrucha Giratoria"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "2 * OUT_R / 2"
+    },
+    "h": {
+     "expr": "side + side"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 8",
+     "es": "Sin colocar: cilindro 8"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_x_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 9",
+     "es": "Sin colocar: cilindro 9"
+    }
+   }
+  },
+  {
+   "id": "cyl_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_3 + side) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 6",
+     "es": "Cilindro 6"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3 + wall / 2 - step_54"
+    },
+    "d": {
+     "expr": "2 * between"
+    },
+    "h": {
+     "expr": "2 * step_55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: corner pocket",
+     "es": "Sin colocar: cavidad de esquina"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "corner_pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_56"
+    },
+    "y": {
+     "expr": "foot_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner pocket",
+     "es": "Parte de: cavidad de esquina"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_join",
+   "type": "union",
+   "inputs": {
+    "a": "cyl_x",
+    "b": "corner_pocket_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: corner pocket",
+     "es": "Unión: cavidad de esquina"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_t"
+    },
+    "d": {
+     "expr": "2 * (foot_pb / 2 + foot_bolt_d)"
+    },
+    "h": {
+     "expr": "2 * (step_55 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: corner pocket 2",
+     "es": "Sin colocar: cavidad de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "corner_pocket_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_54"
+    },
+    "y": {
+     "expr": "foot_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner pocket 2",
+     "es": "Parte de: cavidad de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "corner_pocket_join",
+    "b": "corner_pocket_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: corner pocket 2",
+     "es": "Unión: cavidad de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step_57"
+       },
+       {
+        "expr": "-lane_depth"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_57"
+       },
+       {
+        "expr": "FAR"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "(LEG_OUT + FAR * sin(flare_a * 0.017453292519943295)) / cos(flare_a * 0.017453292519943295)"
+       },
+       {
+        "expr": "FAR"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_58"
+       },
+       {
+        "expr": "step_59"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "IN_R * cos((b - flare_a * 0.017453292519943295) / 2 - 0.7853981633974483)"
+       },
+       {
+        "expr": "IN_R * sin((b - flare_a * 0.017453292519943295) / 2 - 0.7853981633974483)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_60"
+       },
+       {
+        "expr": "step_61"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 2",
+     "es": "Contorno: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 2",
+     "es": "Sin colocar: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 2",
+     "es": "Prisma 2"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket_join_2",
+    "b": "prism_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner pocket",
+     "es": "Cavidad de esquina"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "axle_d / 2"
+    },
+    "h": {
+     "expr": "step_64"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 10",
+     "es": "Sin colocar: cilindro 10"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_x_blank_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 11",
+     "es": "Sin colocar: cilindro 11"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_66"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 7",
+     "es": "Cilindro 7"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket",
+    "b": "cyl_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek",
+     "es": "Corte: mejilla de esquina"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank_5",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "foot_bolt_d / 2"
+    },
+    "h": {
+     "expr": "step_67"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 12",
+     "es": "Sin colocar: cilindro 12"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_blank_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_x_blank_5"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 13",
+     "es": "Sin colocar: cilindro 13"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "step_69"
+    },
+    "y": {
+     "expr": "step_70"
+    },
+    "z": {
+     "expr": "-foot_pa / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 8",
+     "es": "Cilindro 8"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_cut",
+    "b": "cyl_x_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 2",
+     "es": "Corte: mejilla de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "step_69"
+    },
+    "y": {
+     "expr": "foot_shift + foot_pb / 2"
+    },
+    "z": {
+     "expr": "-foot_pa / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 9",
+     "es": "Cilindro 9"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_cut_2",
+    "b": "cyl_x_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 3",
+     "es": "Corte: mejilla de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_cheek_cut",
+    "if_false": "build_corner_cheek_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "foot_pa <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner cheek",
+     "es": "Parte de: mejilla de esquina"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3 + wall / 2 - step_54"
+    },
+    "d": {
+     "expr": "2 * step_71"
+    },
+    "h": {
+     "expr": "2 * between_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: corner pocket 3",
+     "es": "Sin colocar: cavidad de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "corner_pocket_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_56"
+    },
+    "y": {
+     "expr": "foot_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner pocket 3",
+     "es": "Parte de: cavidad de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "cyl_x",
+    "b": "corner_pocket_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: corner pocket 3",
+     "es": "Unión: cavidad de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_t"
+    },
+    "d": {
+     "expr": "2 * (step_71 + 1)"
+    },
+    "h": {
+     "expr": "2 * (foot_pa / 2 + foot_bolt_d)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: corner pocket 4",
+     "es": "Sin colocar: cavidad de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "corner_pocket_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_54"
+    },
+    "y": {
+     "expr": "foot_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner pocket 4",
+     "es": "Parte de: cavidad de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "corner_pocket_join_3",
+    "b": "corner_pocket_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: corner pocket 4",
+     "es": "Unión: cavidad de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_2",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket_join_4",
+    "b": "prism_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner pocket 2",
+     "es": "Cavidad de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket_2",
+    "b": "cyl_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 4",
+     "es": "Corte: mejilla de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_cut_4",
+    "b": "cyl_x_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 5",
+     "es": "Corte: mejilla de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_cut_5",
+    "b": "cyl_x_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 6",
+     "es": "Corte: mejilla de esquina 6"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_cheek_part",
+    "if_false": "build_corner_cheek_cut_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner cheek 2",
+     "es": "Parte de: mejilla de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "step_69"
+    },
+    "y": {
+     "expr": "step_70"
+    },
+    "z": {
+     "expr": "foot_pa / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 10",
+     "es": "Cilindro 10"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_part_2",
+    "b": "cyl_x_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner cheek 7",
+     "es": "Corte: mejilla de esquina 7"
+    }
+   }
+  },
+  {
+   "id": "cyl_x_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_x_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "step_69"
+    },
+    "y": {
+     "expr": "foot_shift + foot_pb / 2"
+    },
+    "z": {
+     "expr": "foot_pa / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 11",
+     "es": "Cilindro 11"
+    }
+   }
+  },
+  {
+   "id": "build_corner_cheek",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_cheek_cut_7",
+    "b": "cyl_x_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner cheek",
+     "es": "Mejilla de esquina"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_3",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "y0"
+       },
+       {
+        "expr": "base"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "y1"
+       },
+       {
+        "expr": "base"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "y1"
+       },
+       {
+        "expr": "step_83"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "OUT_R"
+       }
+      ],
+      "to": [
+       {
+        "expr": "y0"
+       },
+       {
+        "expr": "step_86"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 3",
+     "es": "Contorno: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 3",
+     "es": "Sin colocar: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 3",
+     "es": "Prisma 3"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * max(foot_pa / 2 + foot_bolt_d, step_63)"
+    },
+    "d": {
+     "expr": "step_89"
+    },
+    "h": {
+     "expr": "foot_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: corner pocket 5",
+     "es": "Sin colocar: cavidad de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "corner_pocket_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "foot_shift"
+    },
+    "z": {
+     "expr": "base"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner pocket 5",
+     "es": "Parte de: cavidad de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "prism_3",
+    "b": "corner_pocket_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: corner pocket 5",
+     "es": "Unión: cavidad de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "corner_pocket_3",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket_join_5",
+    "b": "prism_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner pocket 3",
+     "es": "Cavidad de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "bore_x_4",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_pocket_3",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_blank_6",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "foot_bolt_d / 2"
+    },
+    "h": {
+     "expr": "step_93"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 14",
+     "es": "Sin colocar: cilindro 14"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "-foot_pa / 2"
+    },
+    "y": {
+     "expr": "step_70"
+    },
+    "z": {
+     "expr": "step_95"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 12",
+     "es": "Cilindro 12"
+    }
+   }
+  },
+  {
+   "id": "build_corner_rim_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_x_4",
+    "b": "cyl_z_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner rim",
+     "es": "Corte: borde de esquina"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "-foot_pa / 2"
+    },
+    "y": {
+     "expr": "foot_shift + foot_pb / 2"
+    },
+    "z": {
+     "expr": "step_95"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 13",
+     "es": "Cilindro 13"
+    }
+   }
+  },
+  {
+   "id": "build_corner_rim_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_rim_cut",
+    "b": "cyl_z_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner rim 2",
+     "es": "Corte: borde de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "build_corner_rim_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "bore_x_4",
+    "if_false": "build_corner_rim_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "foot_pa <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: corner rim",
+     "es": "Parte de: borde de esquina"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_pa / 2"
+    },
+    "y": {
+     "expr": "step_70"
+    },
+    "z": {
+     "expr": "step_95"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 14",
+     "es": "Cilindro 14"
+    }
+   }
+  },
+  {
+   "id": "build_corner_rim_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_rim_part",
+    "b": "cyl_z_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner rim 3",
+     "es": "Corte: borde de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_z_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_z_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_pa / 2"
+    },
+    "y": {
+     "expr": "foot_shift + foot_pb / 2"
+    },
+    "z": {
+     "expr": "step_95"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 15",
+     "es": "Cilindro 15"
+    }
+   }
+  },
+  {
+   "id": "build_corner_rim",
+   "type": "cut",
+   "inputs": {
+    "a": "build_corner_rim_cut_3",
+    "b": "cyl_z_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner rim",
+     "es": "Borde de esquina"
+    }
+   }
+  },
+  {
+   "id": "block_corner_part",
+   "type": "require",
+   "inputs": {
+    "shape": "build_corner_rim"
+   },
+   "params": {
+    "when": {
+     "expr": "step_103"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Block",
+     "es": "Parte de: Garrucha de Esquina"
+    }
+   }
+  },
+  {
+   "id": "block_corner",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_cheek",
+    "if_false": "block_corner_part"
+   },
+   "params": {
+    "when": {
+     "expr": "foot == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Block",
+     "es": "Garrucha de Esquina"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "block": "block",
+  "block_fixed": "block_fixed",
+  "block_swivel": "block_swivel",
+  "block_corner": "block_corner"
+ }
+}

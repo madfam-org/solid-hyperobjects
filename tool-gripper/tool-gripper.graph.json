@@ -1,0 +1,791 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Broom / Tool Wall Gripper"
+ },
+ "parameters": {
+  "handle_dia": {
+   "default": 25.0
+  },
+  "mouth_factor": {
+   "default": 0.78
+  },
+  "jaw_wall": {
+   "default": 3.0
+  },
+  "jaw_depth": {
+   "default": 16.0
+  },
+  "plate_thick": {
+   "default": 4.0
+  },
+  "plate_margin": {
+   "default": 8.0
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "count": {
+   "default": 3
+  },
+  "spacing": {
+   "default": 70.0
+  }
+ },
+ "derived": [
+  {
+   "id": "jaw_wall_2",
+   "expr": "max(1.6, jaw_wall)"
+  },
+  {
+   "id": "handle_dia_2",
+   "expr": "max(6, handle_dia)"
+  },
+  {
+   "id": "width",
+   "expr": "handle_dia_2 + 2 * (jaw_wall_2 + plate_margin)"
+  },
+  {
+   "id": "r_handle",
+   "expr": "handle_dia_2 / 2"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_handle + jaw_wall_2"
+  },
+  {
+   "id": "height",
+   "expr": "2 * r_out + 2 * plate_margin"
+  },
+  {
+   "id": "r",
+   "expr": "screw_dia / 2"
+  },
+  {
+   "id": "step",
+   "expr": "max(r + 2, plate_margin)"
+  },
+  {
+   "id": "depth",
+   "expr": "max(handle_dia_2 * 0.5, jaw_depth)"
+  },
+  {
+   "id": "mouth_factor_2",
+   "expr": "max(0.5, min(0.95, mouth_factor))"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "mouth_factor_2 * handle_dia_2"
+  },
+  {
+   "id": "lip_h",
+   "expr": "min(jaw_wall_2 * 1.5, r_out * 0.5)"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * r_out - lip_h + lip_h / 2"
+  },
+  {
+   "id": "pitch",
+   "expr": "max(handle_dia_2 + 2 * jaw_wall_2 + 6, spacing)"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(2, min(8, count))"
+  },
+  {
+   "id": "width_2",
+   "expr": "(count_2 - 1) * pitch + handle_dia_2 + 2 * (jaw_wall_2 + plate_margin)"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - count_2) * pitch / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "plate_thick"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(plate_margin / 2, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_thick + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "height - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_handle"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-depth / 2"
+    },
+    "z": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "depth + 2"
+    },
+    "h": {
+     "expr": "r_out * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "r_out + r_handle * 0.5 + r_out * 2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "jaw",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw",
+     "es": "Mordaza"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "jaw_wall_2"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(mouth_w / 2 + jaw_wall_2 / 2)"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "jaw_2",
+   "type": "union",
+   "inputs": {
+    "a": "jaw",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw 2",
+     "es": "Mordaza 2"
+    }
+   }
+  },
+  {
+   "id": "lip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mouth_w / 2 + jaw_wall_2 / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "jaw_3",
+   "type": "union",
+   "inputs": {
+    "a": "jaw_2",
+    "b": "lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw 3",
+     "es": "Mordaza 3"
+    }
+   }
+  },
+  {
+   "id": "jaw_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "jaw_3"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_margin"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw 4",
+     "es": "Mordaza 4"
+    }
+   }
+  },
+  {
+   "id": "gripper",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "jaw_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Gripper",
+     "es": "Sujetador Individual"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "plate_thick"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick"
+    },
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(plate_margin / 2, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": 1,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw hole",
+     "es": "Parte de: agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_holes_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw hole 2",
+     "es": "Parte de: agujero de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_6",
+    "b": "screw_holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole",
+     "es": "Corte: agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": 1,
+    "z": {
+     "expr": "height - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw hole 3",
+     "es": "Parte de: agujero de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_holes_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw hole 4",
+     "es": "Parte de: agujero de tornillo 4"
+    }
+   }
+  },
+  {
+   "id": "screw_holes",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_cut",
+    "b": "screw_holes_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw hole",
+     "es": "Agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "jaw_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "jaw_3"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "plate_margin"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw 5",
+     "es": "Mordaza 5"
+    }
+   }
+  },
+  {
+   "id": "gripper_strip_part",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "jaw_5"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Gripper Strip",
+     "es": "Parte de: Tira de Sujetadores"
+    }
+   }
+  },
+  {
+   "id": "gripper_strip",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes",
+    "b": "gripper_strip_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Gripper Strip",
+     "es": "Tira de Sujetadores"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "gripper": "gripper",
+  "gripper_strip": "gripper_strip"
+ }
+}

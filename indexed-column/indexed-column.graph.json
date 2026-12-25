@@ -1,0 +1,7087 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Indexed Column"
+ },
+ "parameters": {
+  "column_w": {
+   "default": 50.0
+  },
+  "column_d": {
+   "default": 50.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "length": {
+   "default": 700.0
+  },
+  "hole_d": {
+   "default": 10.5
+  },
+  "hole_pitch": {
+   "default": 50.0
+  },
+  "first_hole": {
+   "default": 50.0
+  },
+  "hole_count": {
+   "default": 12
+  },
+  "through": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "BORE_W",
+   "expr": "column_w - 2 * wall"
+  },
+  {
+   "id": "BORE_D",
+   "expr": "column_d - 2 * wall"
+  },
+  {
+   "id": "depth",
+   "expr": "column_d + 2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "1 + wall + BORE_D / 2"
+  },
+  {
+   "id": "depth_3",
+   "expr": "through ? depth : depth_2"
+  },
+  {
+   "id": "HOLE_COUNT",
+   "expr": "max(1, round(hole_count))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "column_w"
+    },
+    "d": {
+     "expr": "column_d"
+    },
+    "h": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "BORE_W"
+    },
+    "d": {
+     "expr": "BORE_D"
+    },
+    "h": {
+     "expr": "length + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "row_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row",
+     "es": "Contorno: fila"
+    }
+   }
+  },
+  {
+   "id": "row_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row",
+     "es": "Parte de: fila"
+    }
+   }
+  },
+  {
+   "id": "row_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 2",
+     "es": "Contorno: fila 2"
+    }
+   }
+  },
+  {
+   "id": "row_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 2",
+     "es": "Parte de: fila 2"
+    }
+   }
+  },
+  {
+   "id": "row_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 3",
+     "es": "Contorno: fila 3"
+    }
+   }
+  },
+  {
+   "id": "row_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 3",
+     "es": "Parte de: fila 3"
+    }
+   }
+  },
+  {
+   "id": "row_join",
+   "type": "union",
+   "inputs": {
+    "a": "row_part_2",
+    "b": "row_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row",
+     "es": "Unión: fila"
+    }
+   }
+  },
+  {
+   "id": "row_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 4",
+     "es": "Contorno: fila 4"
+    }
+   }
+  },
+  {
+   "id": "row_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 4",
+     "es": "Parte de: fila 4"
+    }
+   }
+  },
+  {
+   "id": "row_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "row_part",
+    "b": "row_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 2",
+     "es": "Unión: fila 2"
+    }
+   }
+  },
+  {
+   "id": "row_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 2 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 5",
+     "es": "Contorno: fila 5"
+    }
+   }
+  },
+  {
+   "id": "row_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 5",
+     "es": "Parte de: fila 5"
+    }
+   }
+  },
+  {
+   "id": "row_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_2",
+    "b": "row_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 3",
+     "es": "Unión: fila 3"
+    }
+   }
+  },
+  {
+   "id": "row_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 3 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 6",
+     "es": "Contorno: fila 6"
+    }
+   }
+  },
+  {
+   "id": "row_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 6",
+     "es": "Parte de: fila 6"
+    }
+   }
+  },
+  {
+   "id": "row_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_3",
+    "b": "row_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 4",
+     "es": "Unión: fila 4"
+    }
+   }
+  },
+  {
+   "id": "row_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 4 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 7",
+     "es": "Contorno: fila 7"
+    }
+   }
+  },
+  {
+   "id": "row_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 7",
+     "es": "Parte de: fila 7"
+    }
+   }
+  },
+  {
+   "id": "row_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_4",
+    "b": "row_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 5",
+     "es": "Unión: fila 5"
+    }
+   }
+  },
+  {
+   "id": "row_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 5 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 8",
+     "es": "Contorno: fila 8"
+    }
+   }
+  },
+  {
+   "id": "row_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 8",
+     "es": "Parte de: fila 8"
+    }
+   }
+  },
+  {
+   "id": "row_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_5",
+    "b": "row_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 6",
+     "es": "Unión: fila 6"
+    }
+   }
+  },
+  {
+   "id": "row_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 6 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 9",
+     "es": "Contorno: fila 9"
+    }
+   }
+  },
+  {
+   "id": "row_part_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_9"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 9",
+     "es": "Parte de: fila 9"
+    }
+   }
+  },
+  {
+   "id": "row_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_6",
+    "b": "row_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 7",
+     "es": "Unión: fila 7"
+    }
+   }
+  },
+  {
+   "id": "row_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 7 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 10",
+     "es": "Contorno: fila 10"
+    }
+   }
+  },
+  {
+   "id": "row_part_10",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 10",
+     "es": "Parte de: fila 10"
+    }
+   }
+  },
+  {
+   "id": "row_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_7",
+    "b": "row_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 8",
+     "es": "Unión: fila 8"
+    }
+   }
+  },
+  {
+   "id": "row_outline_11",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 8 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 11",
+     "es": "Contorno: fila 11"
+    }
+   }
+  },
+  {
+   "id": "row_part_11",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_11"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 11",
+     "es": "Parte de: fila 11"
+    }
+   }
+  },
+  {
+   "id": "row_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_8",
+    "b": "row_part_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 9",
+     "es": "Unión: fila 9"
+    }
+   }
+  },
+  {
+   "id": "row_outline_12",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 9 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 12",
+     "es": "Contorno: fila 12"
+    }
+   }
+  },
+  {
+   "id": "row_part_12",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_12"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 12",
+     "es": "Parte de: fila 12"
+    }
+   }
+  },
+  {
+   "id": "row_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_9",
+    "b": "row_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 10",
+     "es": "Unión: fila 10"
+    }
+   }
+  },
+  {
+   "id": "row_outline_13",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 10 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 13",
+     "es": "Contorno: fila 13"
+    }
+   }
+  },
+  {
+   "id": "row_part_13",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_13"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 13",
+     "es": "Parte de: fila 13"
+    }
+   }
+  },
+  {
+   "id": "row_join_11",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_10",
+    "b": "row_part_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 11",
+     "es": "Unión: fila 11"
+    }
+   }
+  },
+  {
+   "id": "row_outline_14",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 11 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 14",
+     "es": "Contorno: fila 14"
+    }
+   }
+  },
+  {
+   "id": "row_part_14",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_14"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 14",
+     "es": "Parte de: fila 14"
+    }
+   }
+  },
+  {
+   "id": "row_join_12",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_11",
+    "b": "row_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 12",
+     "es": "Unión: fila 12"
+    }
+   }
+  },
+  {
+   "id": "row_outline_15",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 12 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 15",
+     "es": "Contorno: fila 15"
+    }
+   }
+  },
+  {
+   "id": "row_part_15",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_15"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 15",
+     "es": "Parte de: fila 15"
+    }
+   }
+  },
+  {
+   "id": "row_join_13",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_12",
+    "b": "row_part_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 13",
+     "es": "Unión: fila 13"
+    }
+   }
+  },
+  {
+   "id": "row_outline_16",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 13 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 16",
+     "es": "Contorno: fila 16"
+    }
+   }
+  },
+  {
+   "id": "row_part_16",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_16"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 16",
+     "es": "Parte de: fila 16"
+    }
+   }
+  },
+  {
+   "id": "row_join_14",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_13",
+    "b": "row_part_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 14",
+     "es": "Unión: fila 14"
+    }
+   }
+  },
+  {
+   "id": "row_outline_17",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 2 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 17",
+     "es": "Contorno: fila 17"
+    }
+   }
+  },
+  {
+   "id": "row_part_17",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_17"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 17",
+     "es": "Parte de: fila 17"
+    }
+   }
+  },
+  {
+   "id": "row_join_15",
+   "type": "union",
+   "inputs": {
+    "a": "row_join",
+    "b": "row_part_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 15",
+     "es": "Unión: fila 15"
+    }
+   }
+  },
+  {
+   "id": "row_outline_18",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 3 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 18",
+     "es": "Contorno: fila 18"
+    }
+   }
+  },
+  {
+   "id": "row_part_18",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_18"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 18",
+     "es": "Parte de: fila 18"
+    }
+   }
+  },
+  {
+   "id": "row_join_16",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_15",
+    "b": "row_part_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 16",
+     "es": "Unión: fila 16"
+    }
+   }
+  },
+  {
+   "id": "row_outline_19",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 4 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 19",
+     "es": "Contorno: fila 19"
+    }
+   }
+  },
+  {
+   "id": "row_part_19",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_19"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 19",
+     "es": "Parte de: fila 19"
+    }
+   }
+  },
+  {
+   "id": "row_join_17",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_16",
+    "b": "row_part_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 17",
+     "es": "Unión: fila 17"
+    }
+   }
+  },
+  {
+   "id": "row_outline_20",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 5 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 20",
+     "es": "Contorno: fila 20"
+    }
+   }
+  },
+  {
+   "id": "row_part_20",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_20"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 20",
+     "es": "Parte de: fila 20"
+    }
+   }
+  },
+  {
+   "id": "row_join_18",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_17",
+    "b": "row_part_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 18",
+     "es": "Unión: fila 18"
+    }
+   }
+  },
+  {
+   "id": "row_outline_21",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 6 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 21",
+     "es": "Contorno: fila 21"
+    }
+   }
+  },
+  {
+   "id": "row_part_21",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_21"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 21",
+     "es": "Parte de: fila 21"
+    }
+   }
+  },
+  {
+   "id": "row_join_19",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_18",
+    "b": "row_part_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 19",
+     "es": "Unión: fila 19"
+    }
+   }
+  },
+  {
+   "id": "row_outline_22",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 7 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 22",
+     "es": "Contorno: fila 22"
+    }
+   }
+  },
+  {
+   "id": "row_part_22",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_22"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 22",
+     "es": "Parte de: fila 22"
+    }
+   }
+  },
+  {
+   "id": "row_join_20",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_19",
+    "b": "row_part_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 20",
+     "es": "Unión: fila 20"
+    }
+   }
+  },
+  {
+   "id": "row_outline_23",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 8 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 23",
+     "es": "Contorno: fila 23"
+    }
+   }
+  },
+  {
+   "id": "row_part_23",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_23"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 23",
+     "es": "Parte de: fila 23"
+    }
+   }
+  },
+  {
+   "id": "row_join_21",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_20",
+    "b": "row_part_23"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 21",
+     "es": "Unión: fila 21"
+    }
+   }
+  },
+  {
+   "id": "row_outline_24",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 9 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 24",
+     "es": "Contorno: fila 24"
+    }
+   }
+  },
+  {
+   "id": "row_part_24",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_24"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 24",
+     "es": "Parte de: fila 24"
+    }
+   }
+  },
+  {
+   "id": "row_join_22",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_21",
+    "b": "row_part_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 22",
+     "es": "Unión: fila 22"
+    }
+   }
+  },
+  {
+   "id": "row_outline_25",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 10 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 25",
+     "es": "Contorno: fila 25"
+    }
+   }
+  },
+  {
+   "id": "row_part_25",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_25"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 25",
+     "es": "Parte de: fila 25"
+    }
+   }
+  },
+  {
+   "id": "row_join_23",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_22",
+    "b": "row_part_25"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 23",
+     "es": "Unión: fila 23"
+    }
+   }
+  },
+  {
+   "id": "row_outline_26",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 11 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 26",
+     "es": "Contorno: fila 26"
+    }
+   }
+  },
+  {
+   "id": "row_part_26",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_26"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 26",
+     "es": "Parte de: fila 26"
+    }
+   }
+  },
+  {
+   "id": "row_join_24",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_23",
+    "b": "row_part_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 24",
+     "es": "Unión: fila 24"
+    }
+   }
+  },
+  {
+   "id": "row_outline_27",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 12 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 27",
+     "es": "Contorno: fila 27"
+    }
+   }
+  },
+  {
+   "id": "row_part_27",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_27"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 27",
+     "es": "Parte de: fila 27"
+    }
+   }
+  },
+  {
+   "id": "row_join_25",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_24",
+    "b": "row_part_27"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 25",
+     "es": "Unión: fila 25"
+    }
+   }
+  },
+  {
+   "id": "row_outline_28",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 13 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 28",
+     "es": "Contorno: fila 28"
+    }
+   }
+  },
+  {
+   "id": "row_part_28",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_28"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 28",
+     "es": "Parte de: fila 28"
+    }
+   }
+  },
+  {
+   "id": "row_join_26",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_25",
+    "b": "row_part_28"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 26",
+     "es": "Unión: fila 26"
+    }
+   }
+  },
+  {
+   "id": "row_outline_29",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 14 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 29",
+     "es": "Contorno: fila 29"
+    }
+   }
+  },
+  {
+   "id": "row_part_29",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_29"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 29",
+     "es": "Parte de: fila 29"
+    }
+   }
+  },
+  {
+   "id": "row_join_27",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_26",
+    "b": "row_part_29"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 27",
+     "es": "Unión: fila 27"
+    }
+   }
+  },
+  {
+   "id": "row_outline_30",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 14 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 30",
+     "es": "Contorno: fila 30"
+    }
+   }
+  },
+  {
+   "id": "row_part_30",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_30"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 30",
+     "es": "Parte de: fila 30"
+    }
+   }
+  },
+  {
+   "id": "row_join_28",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_14",
+    "b": "row_part_30"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 28",
+     "es": "Unión: fila 28"
+    }
+   }
+  },
+  {
+   "id": "row_outline_31",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 15 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 31",
+     "es": "Contorno: fila 31"
+    }
+   }
+  },
+  {
+   "id": "row_part_31",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_31"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 31",
+     "es": "Parte de: fila 31"
+    }
+   }
+  },
+  {
+   "id": "row_join_29",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_28",
+    "b": "row_part_31"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 29",
+     "es": "Unión: fila 29"
+    }
+   }
+  },
+  {
+   "id": "row_outline_32",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 16 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 32",
+     "es": "Contorno: fila 32"
+    }
+   }
+  },
+  {
+   "id": "row_part_32",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_32"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 32",
+     "es": "Parte de: fila 32"
+    }
+   }
+  },
+  {
+   "id": "row_join_30",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_29",
+    "b": "row_part_32"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 30",
+     "es": "Unión: fila 30"
+    }
+   }
+  },
+  {
+   "id": "row_outline_33",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 17 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 33",
+     "es": "Contorno: fila 33"
+    }
+   }
+  },
+  {
+   "id": "row_part_33",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_33"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 33",
+     "es": "Parte de: fila 33"
+    }
+   }
+  },
+  {
+   "id": "row_join_31",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_30",
+    "b": "row_part_33"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 31",
+     "es": "Unión: fila 31"
+    }
+   }
+  },
+  {
+   "id": "row_outline_34",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 15 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 34",
+     "es": "Contorno: fila 34"
+    }
+   }
+  },
+  {
+   "id": "row_part_34",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_34"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 34",
+     "es": "Parte de: fila 34"
+    }
+   }
+  },
+  {
+   "id": "row_join_32",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_27",
+    "b": "row_part_34"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 32",
+     "es": "Unión: fila 32"
+    }
+   }
+  },
+  {
+   "id": "row_outline_35",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 16 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 35",
+     "es": "Contorno: fila 35"
+    }
+   }
+  },
+  {
+   "id": "row_part_35",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_35"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 35",
+     "es": "Parte de: fila 35"
+    }
+   }
+  },
+  {
+   "id": "row_join_33",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_32",
+    "b": "row_part_35"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 33",
+     "es": "Unión: fila 33"
+    }
+   }
+  },
+  {
+   "id": "row_outline_36",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 17 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 36",
+     "es": "Contorno: fila 36"
+    }
+   }
+  },
+  {
+   "id": "row_part_36",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_36"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 36",
+     "es": "Parte de: fila 36"
+    }
+   }
+  },
+  {
+   "id": "row_join_34",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_33",
+    "b": "row_part_36"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 34",
+     "es": "Unión: fila 34"
+    }
+   }
+  },
+  {
+   "id": "row_outline_37",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 18 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 37",
+     "es": "Contorno: fila 37"
+    }
+   }
+  },
+  {
+   "id": "row_part_37",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_37"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 37",
+     "es": "Parte de: fila 37"
+    }
+   }
+  },
+  {
+   "id": "row_join_35",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_34",
+    "b": "row_part_37"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 35",
+     "es": "Unión: fila 35"
+    }
+   }
+  },
+  {
+   "id": "row_outline_38",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 19 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 38",
+     "es": "Contorno: fila 38"
+    }
+   }
+  },
+  {
+   "id": "row_part_38",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_38"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 38",
+     "es": "Parte de: fila 38"
+    }
+   }
+  },
+  {
+   "id": "row_join_36",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_35",
+    "b": "row_part_38"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 36",
+     "es": "Unión: fila 36"
+    }
+   }
+  },
+  {
+   "id": "row_outline_39",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 20 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 39",
+     "es": "Contorno: fila 39"
+    }
+   }
+  },
+  {
+   "id": "row_part_39",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_39"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 39",
+     "es": "Parte de: fila 39"
+    }
+   }
+  },
+  {
+   "id": "row_join_37",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_36",
+    "b": "row_part_39"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 37",
+     "es": "Unión: fila 37"
+    }
+   }
+  },
+  {
+   "id": "row_outline_40",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 40",
+     "es": "Contorno: fila 40"
+    }
+   }
+  },
+  {
+   "id": "row_part_40",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_40"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 40",
+     "es": "Parte de: fila 40"
+    }
+   }
+  },
+  {
+   "id": "row_outline_41",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 41",
+     "es": "Contorno: fila 41"
+    }
+   }
+  },
+  {
+   "id": "row_part_41",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_41"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 41",
+     "es": "Parte de: fila 41"
+    }
+   }
+  },
+  {
+   "id": "row_join_38",
+   "type": "union",
+   "inputs": {
+    "a": "row_part_40",
+    "b": "row_part_41"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 38",
+     "es": "Unión: fila 38"
+    }
+   }
+  },
+  {
+   "id": "row_outline_42",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 2 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 42",
+     "es": "Contorno: fila 42"
+    }
+   }
+  },
+  {
+   "id": "row_part_42",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_42"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 42",
+     "es": "Parte de: fila 42"
+    }
+   }
+  },
+  {
+   "id": "row_join_39",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_38",
+    "b": "row_part_42"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 39",
+     "es": "Unión: fila 39"
+    }
+   }
+  },
+  {
+   "id": "row_outline_43",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 3 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 43",
+     "es": "Contorno: fila 43"
+    }
+   }
+  },
+  {
+   "id": "row_part_43",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_43"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 43",
+     "es": "Parte de: fila 43"
+    }
+   }
+  },
+  {
+   "id": "row_join_40",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_39",
+    "b": "row_part_43"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 40",
+     "es": "Unión: fila 40"
+    }
+   }
+  },
+  {
+   "id": "row_outline_44",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 4 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 44",
+     "es": "Contorno: fila 44"
+    }
+   }
+  },
+  {
+   "id": "row_part_44",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_44"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 44",
+     "es": "Parte de: fila 44"
+    }
+   }
+  },
+  {
+   "id": "row_join_41",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_40",
+    "b": "row_part_44"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 41",
+     "es": "Unión: fila 41"
+    }
+   }
+  },
+  {
+   "id": "row_outline_45",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 5 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 45",
+     "es": "Contorno: fila 45"
+    }
+   }
+  },
+  {
+   "id": "row_part_45",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_45"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 45",
+     "es": "Parte de: fila 45"
+    }
+   }
+  },
+  {
+   "id": "row_join_42",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_41",
+    "b": "row_part_45"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 42",
+     "es": "Unión: fila 42"
+    }
+   }
+  },
+  {
+   "id": "row_outline_46",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 6 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 46",
+     "es": "Contorno: fila 46"
+    }
+   }
+  },
+  {
+   "id": "row_part_46",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_46"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 46",
+     "es": "Parte de: fila 46"
+    }
+   }
+  },
+  {
+   "id": "row_join_43",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_42",
+    "b": "row_part_46"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 43",
+     "es": "Unión: fila 43"
+    }
+   }
+  },
+  {
+   "id": "row_outline_47",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 7 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 47",
+     "es": "Contorno: fila 47"
+    }
+   }
+  },
+  {
+   "id": "row_part_47",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_47"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 47",
+     "es": "Parte de: fila 47"
+    }
+   }
+  },
+  {
+   "id": "row_join_44",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_43",
+    "b": "row_part_47"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 44",
+     "es": "Unión: fila 44"
+    }
+   }
+  },
+  {
+   "id": "row_outline_48",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 8 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 48",
+     "es": "Contorno: fila 48"
+    }
+   }
+  },
+  {
+   "id": "row_part_48",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_48"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 48",
+     "es": "Parte de: fila 48"
+    }
+   }
+  },
+  {
+   "id": "row_join_45",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_44",
+    "b": "row_part_48"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 45",
+     "es": "Unión: fila 45"
+    }
+   }
+  },
+  {
+   "id": "row_outline_49",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 9 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 49",
+     "es": "Contorno: fila 49"
+    }
+   }
+  },
+  {
+   "id": "row_part_49",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_49"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 49",
+     "es": "Parte de: fila 49"
+    }
+   }
+  },
+  {
+   "id": "row_join_46",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_45",
+    "b": "row_part_49"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 46",
+     "es": "Unión: fila 46"
+    }
+   }
+  },
+  {
+   "id": "row_outline_50",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 10 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 50",
+     "es": "Contorno: fila 50"
+    }
+   }
+  },
+  {
+   "id": "row_part_50",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_50"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 50",
+     "es": "Parte de: fila 50"
+    }
+   }
+  },
+  {
+   "id": "row_join_47",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_46",
+    "b": "row_part_50"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 47",
+     "es": "Unión: fila 47"
+    }
+   }
+  },
+  {
+   "id": "row_outline_51",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 11 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 51",
+     "es": "Contorno: fila 51"
+    }
+   }
+  },
+  {
+   "id": "row_part_51",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_51"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 51",
+     "es": "Parte de: fila 51"
+    }
+   }
+  },
+  {
+   "id": "row_join_48",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_47",
+    "b": "row_part_51"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 48",
+     "es": "Unión: fila 48"
+    }
+   }
+  },
+  {
+   "id": "row_outline_52",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 12 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 52",
+     "es": "Contorno: fila 52"
+    }
+   }
+  },
+  {
+   "id": "row_part_52",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_52"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 52",
+     "es": "Parte de: fila 52"
+    }
+   }
+  },
+  {
+   "id": "row_join_49",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_48",
+    "b": "row_part_52"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 49",
+     "es": "Unión: fila 49"
+    }
+   }
+  },
+  {
+   "id": "row_outline_53",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 13 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 53",
+     "es": "Contorno: fila 53"
+    }
+   }
+  },
+  {
+   "id": "row_part_53",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_53"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 53",
+     "es": "Parte de: fila 53"
+    }
+   }
+  },
+  {
+   "id": "row_join_50",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_49",
+    "b": "row_part_53"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 50",
+     "es": "Unión: fila 50"
+    }
+   }
+  },
+  {
+   "id": "row_outline_54",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 14 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 54",
+     "es": "Contorno: fila 54"
+    }
+   }
+  },
+  {
+   "id": "row_part_54",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_54"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 54",
+     "es": "Parte de: fila 54"
+    }
+   }
+  },
+  {
+   "id": "row_join_51",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_50",
+    "b": "row_part_54"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 51",
+     "es": "Unión: fila 51"
+    }
+   }
+  },
+  {
+   "id": "row_outline_55",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 15 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 55",
+     "es": "Contorno: fila 55"
+    }
+   }
+  },
+  {
+   "id": "row_part_55",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_55"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 55",
+     "es": "Parte de: fila 55"
+    }
+   }
+  },
+  {
+   "id": "row_join_52",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_51",
+    "b": "row_part_55"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 52",
+     "es": "Unión: fila 52"
+    }
+   }
+  },
+  {
+   "id": "row_outline_56",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 16 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 56",
+     "es": "Contorno: fila 56"
+    }
+   }
+  },
+  {
+   "id": "row_part_56",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_56"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 56",
+     "es": "Parte de: fila 56"
+    }
+   }
+  },
+  {
+   "id": "row_join_53",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_52",
+    "b": "row_part_56"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 53",
+     "es": "Unión: fila 53"
+    }
+   }
+  },
+  {
+   "id": "row_outline_57",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 17 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 57",
+     "es": "Contorno: fila 57"
+    }
+   }
+  },
+  {
+   "id": "row_part_57",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_57"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 57",
+     "es": "Parte de: fila 57"
+    }
+   }
+  },
+  {
+   "id": "row_join_54",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_53",
+    "b": "row_part_57"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 54",
+     "es": "Unión: fila 54"
+    }
+   }
+  },
+  {
+   "id": "row_outline_58",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 18 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 58",
+     "es": "Contorno: fila 58"
+    }
+   }
+  },
+  {
+   "id": "row_part_58",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_58"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 58",
+     "es": "Parte de: fila 58"
+    }
+   }
+  },
+  {
+   "id": "row_join_55",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_54",
+    "b": "row_part_58"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 55",
+     "es": "Unión: fila 55"
+    }
+   }
+  },
+  {
+   "id": "row_outline_59",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 19 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 59",
+     "es": "Contorno: fila 59"
+    }
+   }
+  },
+  {
+   "id": "row_part_59",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_59"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 59",
+     "es": "Parte de: fila 59"
+    }
+   }
+  },
+  {
+   "id": "row_join_56",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_55",
+    "b": "row_part_59"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 56",
+     "es": "Unión: fila 56"
+    }
+   }
+  },
+  {
+   "id": "row_outline_60",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 20 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 60",
+     "es": "Contorno: fila 60"
+    }
+   }
+  },
+  {
+   "id": "row_part_60",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_60"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 60",
+     "es": "Parte de: fila 60"
+    }
+   }
+  },
+  {
+   "id": "row_join_57",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_56",
+    "b": "row_part_60"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 57",
+     "es": "Unión: fila 57"
+    }
+   }
+  },
+  {
+   "id": "row_outline_61",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 21 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 61",
+     "es": "Contorno: fila 61"
+    }
+   }
+  },
+  {
+   "id": "row_part_61",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_61"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 61",
+     "es": "Parte de: fila 61"
+    }
+   }
+  },
+  {
+   "id": "row_join_58",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_57",
+    "b": "row_part_61"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 58",
+     "es": "Unión: fila 58"
+    }
+   }
+  },
+  {
+   "id": "row_outline_62",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 21 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 62",
+     "es": "Contorno: fila 62"
+    }
+   }
+  },
+  {
+   "id": "row_part_62",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_62"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 62",
+     "es": "Parte de: fila 62"
+    }
+   }
+  },
+  {
+   "id": "row_join_59",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_37",
+    "b": "row_part_62"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 59",
+     "es": "Unión: fila 59"
+    }
+   }
+  },
+  {
+   "id": "row_outline_63",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 22 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 63",
+     "es": "Contorno: fila 63"
+    }
+   }
+  },
+  {
+   "id": "row_part_63",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_63"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 63",
+     "es": "Parte de: fila 63"
+    }
+   }
+  },
+  {
+   "id": "row_join_60",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_59",
+    "b": "row_part_63"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 60",
+     "es": "Unión: fila 60"
+    }
+   }
+  },
+  {
+   "id": "row_outline_64",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 23 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 64",
+     "es": "Contorno: fila 64"
+    }
+   }
+  },
+  {
+   "id": "row_part_64",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_64"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 64",
+     "es": "Parte de: fila 64"
+    }
+   }
+  },
+  {
+   "id": "row_join_61",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_60",
+    "b": "row_part_64"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 61",
+     "es": "Unión: fila 61"
+    }
+   }
+  },
+  {
+   "id": "row_outline_65",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 24 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 65",
+     "es": "Contorno: fila 65"
+    }
+   }
+  },
+  {
+   "id": "row_part_65",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_65"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 65",
+     "es": "Parte de: fila 65"
+    }
+   }
+  },
+  {
+   "id": "row_join_62",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_61",
+    "b": "row_part_65"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 62",
+     "es": "Unión: fila 62"
+    }
+   }
+  },
+  {
+   "id": "row_outline_66",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 25 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 66",
+     "es": "Contorno: fila 66"
+    }
+   }
+  },
+  {
+   "id": "row_part_66",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_66"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 66",
+     "es": "Parte de: fila 66"
+    }
+   }
+  },
+  {
+   "id": "row_join_63",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_62",
+    "b": "row_part_66"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 63",
+     "es": "Unión: fila 63"
+    }
+   }
+  },
+  {
+   "id": "row_outline_67",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 26 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 67",
+     "es": "Contorno: fila 67"
+    }
+   }
+  },
+  {
+   "id": "row_part_67",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_67"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 67",
+     "es": "Parte de: fila 67"
+    }
+   }
+  },
+  {
+   "id": "row_join_64",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_63",
+    "b": "row_part_67"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 64",
+     "es": "Unión: fila 64"
+    }
+   }
+  },
+  {
+   "id": "row_outline_68",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 27 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 68",
+     "es": "Contorno: fila 68"
+    }
+   }
+  },
+  {
+   "id": "row_part_68",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_68"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 68",
+     "es": "Parte de: fila 68"
+    }
+   }
+  },
+  {
+   "id": "row_join_65",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_64",
+    "b": "row_part_68"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 65",
+     "es": "Unión: fila 65"
+    }
+   }
+  },
+  {
+   "id": "row_outline_69",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 22 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 69",
+     "es": "Contorno: fila 69"
+    }
+   }
+  },
+  {
+   "id": "row_part_69",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_69"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 69",
+     "es": "Parte de: fila 69"
+    }
+   }
+  },
+  {
+   "id": "row_join_66",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_58",
+    "b": "row_part_69"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 66",
+     "es": "Unión: fila 66"
+    }
+   }
+  },
+  {
+   "id": "row_outline_70",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 23 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 70",
+     "es": "Contorno: fila 70"
+    }
+   }
+  },
+  {
+   "id": "row_part_70",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_70"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 70",
+     "es": "Parte de: fila 70"
+    }
+   }
+  },
+  {
+   "id": "row_join_67",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_66",
+    "b": "row_part_70"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 67",
+     "es": "Unión: fila 67"
+    }
+   }
+  },
+  {
+   "id": "row_outline_71",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 24 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 71",
+     "es": "Contorno: fila 71"
+    }
+   }
+  },
+  {
+   "id": "row_part_71",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_71"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 71",
+     "es": "Parte de: fila 71"
+    }
+   }
+  },
+  {
+   "id": "row_join_68",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_67",
+    "b": "row_part_71"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 68",
+     "es": "Unión: fila 68"
+    }
+   }
+  },
+  {
+   "id": "row_outline_72",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 25 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 72",
+     "es": "Contorno: fila 72"
+    }
+   }
+  },
+  {
+   "id": "row_part_72",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_72"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 72",
+     "es": "Parte de: fila 72"
+    }
+   }
+  },
+  {
+   "id": "row_join_69",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_68",
+    "b": "row_part_72"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 69",
+     "es": "Unión: fila 69"
+    }
+   }
+  },
+  {
+   "id": "row_outline_73",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 26 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 73",
+     "es": "Contorno: fila 73"
+    }
+   }
+  },
+  {
+   "id": "row_part_73",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_73"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 73",
+     "es": "Parte de: fila 73"
+    }
+   }
+  },
+  {
+   "id": "row_join_70",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_69",
+    "b": "row_part_73"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 70",
+     "es": "Unión: fila 70"
+    }
+   }
+  },
+  {
+   "id": "row_outline_74",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 27 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 74",
+     "es": "Contorno: fila 74"
+    }
+   }
+  },
+  {
+   "id": "row_part_74",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_74"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 74",
+     "es": "Parte de: fila 74"
+    }
+   }
+  },
+  {
+   "id": "row_join_71",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_70",
+    "b": "row_part_74"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 71",
+     "es": "Unión: fila 71"
+    }
+   }
+  },
+  {
+   "id": "row_outline_75",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 28 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 75",
+     "es": "Contorno: fila 75"
+    }
+   }
+  },
+  {
+   "id": "row_part_75",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_75"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 75",
+     "es": "Parte de: fila 75"
+    }
+   }
+  },
+  {
+   "id": "row_join_72",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_71",
+    "b": "row_part_75"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 72",
+     "es": "Unión: fila 72"
+    }
+   }
+  },
+  {
+   "id": "row_outline_76",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 29 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 76",
+     "es": "Contorno: fila 76"
+    }
+   }
+  },
+  {
+   "id": "row_part_76",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_76"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 76",
+     "es": "Parte de: fila 76"
+    }
+   }
+  },
+  {
+   "id": "row_join_73",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_72",
+    "b": "row_part_76"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 73",
+     "es": "Unión: fila 73"
+    }
+   }
+  },
+  {
+   "id": "row_outline_77",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 30 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 77",
+     "es": "Contorno: fila 77"
+    }
+   }
+  },
+  {
+   "id": "row_part_77",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_77"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 77",
+     "es": "Parte de: fila 77"
+    }
+   }
+  },
+  {
+   "id": "row_join_74",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_73",
+    "b": "row_part_77"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 74",
+     "es": "Unión: fila 74"
+    }
+   }
+  },
+  {
+   "id": "row_outline_78",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 31 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 78",
+     "es": "Contorno: fila 78"
+    }
+   }
+  },
+  {
+   "id": "row_part_78",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_78"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 78",
+     "es": "Parte de: fila 78"
+    }
+   }
+  },
+  {
+   "id": "row_join_75",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_74",
+    "b": "row_part_78"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 75",
+     "es": "Unión: fila 75"
+    }
+   }
+  },
+  {
+   "id": "row_outline_79",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 28 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 79",
+     "es": "Contorno: fila 79"
+    }
+   }
+  },
+  {
+   "id": "row_part_79",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_79"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 79",
+     "es": "Parte de: fila 79"
+    }
+   }
+  },
+  {
+   "id": "row_join_76",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_65",
+    "b": "row_part_79"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 76",
+     "es": "Unión: fila 76"
+    }
+   }
+  },
+  {
+   "id": "row_outline_80",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 29 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 80",
+     "es": "Contorno: fila 80"
+    }
+   }
+  },
+  {
+   "id": "row_part_80",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_80"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 80",
+     "es": "Parte de: fila 80"
+    }
+   }
+  },
+  {
+   "id": "row_join_77",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_76",
+    "b": "row_part_80"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 77",
+     "es": "Unión: fila 77"
+    }
+   }
+  },
+  {
+   "id": "row_outline_81",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 30 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 81",
+     "es": "Contorno: fila 81"
+    }
+   }
+  },
+  {
+   "id": "row_part_81",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_81"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 81",
+     "es": "Parte de: fila 81"
+    }
+   }
+  },
+  {
+   "id": "row_join_78",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_77",
+    "b": "row_part_81"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 78",
+     "es": "Unión: fila 78"
+    }
+   }
+  },
+  {
+   "id": "row_outline_82",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 31 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 82",
+     "es": "Contorno: fila 82"
+    }
+   }
+  },
+  {
+   "id": "row_part_82",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_82"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 82",
+     "es": "Parte de: fila 82"
+    }
+   }
+  },
+  {
+   "id": "row_join_79",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_78",
+    "b": "row_part_82"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 79",
+     "es": "Unión: fila 79"
+    }
+   }
+  },
+  {
+   "id": "row_outline_83",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 32 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 83",
+     "es": "Contorno: fila 83"
+    }
+   }
+  },
+  {
+   "id": "row_part_83",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_83"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 83",
+     "es": "Parte de: fila 83"
+    }
+   }
+  },
+  {
+   "id": "row_join_80",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_79",
+    "b": "row_part_83"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 80",
+     "es": "Unión: fila 80"
+    }
+   }
+  },
+  {
+   "id": "row_outline_84",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 32 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 84",
+     "es": "Contorno: fila 84"
+    }
+   }
+  },
+  {
+   "id": "row_part_84",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_84"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 84",
+     "es": "Parte de: fila 84"
+    }
+   }
+  },
+  {
+   "id": "row_join_81",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_75",
+    "b": "row_part_84"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 81",
+     "es": "Unión: fila 81"
+    }
+   }
+  },
+  {
+   "id": "row_outline_85",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 33 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 85",
+     "es": "Contorno: fila 85"
+    }
+   }
+  },
+  {
+   "id": "row_part_85",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_85"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 85",
+     "es": "Parte de: fila 85"
+    }
+   }
+  },
+  {
+   "id": "row_join_82",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_81",
+    "b": "row_part_85"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 82",
+     "es": "Unión: fila 82"
+    }
+   }
+  },
+  {
+   "id": "row_outline_86",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 34 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 86",
+     "es": "Contorno: fila 86"
+    }
+   }
+  },
+  {
+   "id": "row_part_86",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_86"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 86",
+     "es": "Parte de: fila 86"
+    }
+   }
+  },
+  {
+   "id": "row_join_83",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_82",
+    "b": "row_part_86"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 83",
+     "es": "Unión: fila 83"
+    }
+   }
+  },
+  {
+   "id": "row_outline_87",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 35 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 87",
+     "es": "Contorno: fila 87"
+    }
+   }
+  },
+  {
+   "id": "row_part_87",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_87"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 87",
+     "es": "Parte de: fila 87"
+    }
+   }
+  },
+  {
+   "id": "row_join_84",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_83",
+    "b": "row_part_87"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 84",
+     "es": "Unión: fila 84"
+    }
+   }
+  },
+  {
+   "id": "row_outline_88",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 36 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 88",
+     "es": "Contorno: fila 88"
+    }
+   }
+  },
+  {
+   "id": "row_part_88",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_88"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 88",
+     "es": "Parte de: fila 88"
+    }
+   }
+  },
+  {
+   "id": "row_join_85",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_84",
+    "b": "row_part_88"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 85",
+     "es": "Unión: fila 85"
+    }
+   }
+  },
+  {
+   "id": "row_outline_89",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 33 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 89",
+     "es": "Contorno: fila 89"
+    }
+   }
+  },
+  {
+   "id": "row_part_89",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_89"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 89",
+     "es": "Parte de: fila 89"
+    }
+   }
+  },
+  {
+   "id": "row_join_86",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_80",
+    "b": "row_part_89"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 86",
+     "es": "Unión: fila 86"
+    }
+   }
+  },
+  {
+   "id": "row_outline_90",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 34 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 90",
+     "es": "Contorno: fila 90"
+    }
+   }
+  },
+  {
+   "id": "row_part_90",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_90"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 90",
+     "es": "Parte de: fila 90"
+    }
+   }
+  },
+  {
+   "id": "row_join_87",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_86",
+    "b": "row_part_90"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 87",
+     "es": "Unión: fila 87"
+    }
+   }
+  },
+  {
+   "id": "row_outline_91",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 35 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 91",
+     "es": "Contorno: fila 91"
+    }
+   }
+  },
+  {
+   "id": "row_part_91",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_91"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 91",
+     "es": "Parte de: fila 91"
+    }
+   }
+  },
+  {
+   "id": "row_join_88",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_87",
+    "b": "row_part_91"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 88",
+     "es": "Unión: fila 88"
+    }
+   }
+  },
+  {
+   "id": "row_outline_92",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 36 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 92",
+     "es": "Contorno: fila 92"
+    }
+   }
+  },
+  {
+   "id": "row_part_92",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_92"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 92",
+     "es": "Parte de: fila 92"
+    }
+   }
+  },
+  {
+   "id": "row_join_89",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_88",
+    "b": "row_part_92"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 89",
+     "es": "Unión: fila 89"
+    }
+   }
+  },
+  {
+   "id": "row_outline_93",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 37 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 93",
+     "es": "Contorno: fila 93"
+    }
+   }
+  },
+  {
+   "id": "row_part_93",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_93"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 93",
+     "es": "Parte de: fila 93"
+    }
+   }
+  },
+  {
+   "id": "row_join_90",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_89",
+    "b": "row_part_93"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 90",
+     "es": "Unión: fila 90"
+    }
+   }
+  },
+  {
+   "id": "row_outline_94",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 38 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 94",
+     "es": "Contorno: fila 94"
+    }
+   }
+  },
+  {
+   "id": "row_part_94",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_94"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 94",
+     "es": "Parte de: fila 94"
+    }
+   }
+  },
+  {
+   "id": "row_join_91",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_90",
+    "b": "row_part_94"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 91",
+     "es": "Unión: fila 91"
+    }
+   }
+  },
+  {
+   "id": "row_outline_95",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 39 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 95",
+     "es": "Contorno: fila 95"
+    }
+   }
+  },
+  {
+   "id": "row_part_95",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_95"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 95",
+     "es": "Parte de: fila 95"
+    }
+   }
+  },
+  {
+   "id": "row_join_92",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_91",
+    "b": "row_part_95"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 92",
+     "es": "Unión: fila 92"
+    }
+   }
+  },
+  {
+   "id": "row_outline_96",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 40 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 96",
+     "es": "Contorno: fila 96"
+    }
+   }
+  },
+  {
+   "id": "row_part_96",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_96"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 96",
+     "es": "Parte de: fila 96"
+    }
+   }
+  },
+  {
+   "id": "row_join_93",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_92",
+    "b": "row_part_96"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 93",
+     "es": "Unión: fila 93"
+    }
+   }
+  },
+  {
+   "id": "row_outline_97",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 41 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 97",
+     "es": "Contorno: fila 97"
+    }
+   }
+  },
+  {
+   "id": "row_part_97",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_97"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 97",
+     "es": "Parte de: fila 97"
+    }
+   }
+  },
+  {
+   "id": "row_join_94",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_93",
+    "b": "row_part_97"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 94",
+     "es": "Unión: fila 94"
+    }
+   }
+  },
+  {
+   "id": "row_outline_98",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 42 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 98",
+     "es": "Contorno: fila 98"
+    }
+   }
+  },
+  {
+   "id": "row_part_98",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_98"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 98",
+     "es": "Parte de: fila 98"
+    }
+   }
+  },
+  {
+   "id": "row_join_95",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_94",
+    "b": "row_part_98"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 95",
+     "es": "Unión: fila 95"
+    }
+   }
+  },
+  {
+   "id": "row_outline_99",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 43 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 99",
+     "es": "Contorno: fila 99"
+    }
+   }
+  },
+  {
+   "id": "row_part_99",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_99"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 99",
+     "es": "Parte de: fila 99"
+    }
+   }
+  },
+  {
+   "id": "row_join_96",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_95",
+    "b": "row_part_99"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 96",
+     "es": "Unión: fila 96"
+    }
+   }
+  },
+  {
+   "id": "row_outline_100",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 44 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 100",
+     "es": "Contorno: fila 100"
+    }
+   }
+  },
+  {
+   "id": "row_part_100",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_100"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 100",
+     "es": "Parte de: fila 100"
+    }
+   }
+  },
+  {
+   "id": "row_join_97",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_96",
+    "b": "row_part_100"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 97",
+     "es": "Unión: fila 97"
+    }
+   }
+  },
+  {
+   "id": "row_outline_101",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 45 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 101",
+     "es": "Contorno: fila 101"
+    }
+   }
+  },
+  {
+   "id": "row_part_101",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_101"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 101",
+     "es": "Parte de: fila 101"
+    }
+   }
+  },
+  {
+   "id": "row_join_98",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_97",
+    "b": "row_part_101"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 98",
+     "es": "Unión: fila 98"
+    }
+   }
+  },
+  {
+   "id": "row_outline_102",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 46 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 102",
+     "es": "Contorno: fila 102"
+    }
+   }
+  },
+  {
+   "id": "row_part_102",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_102"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 102",
+     "es": "Parte de: fila 102"
+    }
+   }
+  },
+  {
+   "id": "row_join_99",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_98",
+    "b": "row_part_102"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 99",
+     "es": "Unión: fila 99"
+    }
+   }
+  },
+  {
+   "id": "row_outline_103",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 47 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 103",
+     "es": "Contorno: fila 103"
+    }
+   }
+  },
+  {
+   "id": "row_part_103",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_103"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 103",
+     "es": "Parte de: fila 103"
+    }
+   }
+  },
+  {
+   "id": "row_join_100",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_99",
+    "b": "row_part_103"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 100",
+     "es": "Unión: fila 100"
+    }
+   }
+  },
+  {
+   "id": "row_outline_104",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 48 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 104",
+     "es": "Contorno: fila 104"
+    }
+   }
+  },
+  {
+   "id": "row_part_104",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_104"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 104",
+     "es": "Parte de: fila 104"
+    }
+   }
+  },
+  {
+   "id": "row_join_101",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_100",
+    "b": "row_part_104"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 101",
+     "es": "Unión: fila 101"
+    }
+   }
+  },
+  {
+   "id": "row_outline_105",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 49 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 105",
+     "es": "Contorno: fila 105"
+    }
+   }
+  },
+  {
+   "id": "row_part_105",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_105"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 105",
+     "es": "Parte de: fila 105"
+    }
+   }
+  },
+  {
+   "id": "row_join_102",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_101",
+    "b": "row_part_105"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 102",
+     "es": "Unión: fila 102"
+    }
+   }
+  },
+  {
+   "id": "row_outline_106",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 37 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 106",
+     "es": "Contorno: fila 106"
+    }
+   }
+  },
+  {
+   "id": "row_part_106",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_106"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 106",
+     "es": "Parte de: fila 106"
+    }
+   }
+  },
+  {
+   "id": "row_join_103",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_85",
+    "b": "row_part_106"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 103",
+     "es": "Unión: fila 103"
+    }
+   }
+  },
+  {
+   "id": "row_outline_107",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 38 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 107",
+     "es": "Contorno: fila 107"
+    }
+   }
+  },
+  {
+   "id": "row_part_107",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_107"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 107",
+     "es": "Parte de: fila 107"
+    }
+   }
+  },
+  {
+   "id": "row_join_104",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_103",
+    "b": "row_part_107"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 104",
+     "es": "Unión: fila 104"
+    }
+   }
+  },
+  {
+   "id": "row_outline_108",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 39 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 108",
+     "es": "Contorno: fila 108"
+    }
+   }
+  },
+  {
+   "id": "row_part_108",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_108"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 108",
+     "es": "Parte de: fila 108"
+    }
+   }
+  },
+  {
+   "id": "row_join_105",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_104",
+    "b": "row_part_108"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 105",
+     "es": "Unión: fila 105"
+    }
+   }
+  },
+  {
+   "id": "row_outline_109",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 40 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 109",
+     "es": "Contorno: fila 109"
+    }
+   }
+  },
+  {
+   "id": "row_part_109",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_109"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 109",
+     "es": "Parte de: fila 109"
+    }
+   }
+  },
+  {
+   "id": "row_join_106",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_105",
+    "b": "row_part_109"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 106",
+     "es": "Unión: fila 106"
+    }
+   }
+  },
+  {
+   "id": "row_outline_110",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 41 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 110",
+     "es": "Contorno: fila 110"
+    }
+   }
+  },
+  {
+   "id": "row_part_110",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_110"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 110",
+     "es": "Parte de: fila 110"
+    }
+   }
+  },
+  {
+   "id": "row_join_107",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_106",
+    "b": "row_part_110"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 107",
+     "es": "Unión: fila 107"
+    }
+   }
+  },
+  {
+   "id": "row_outline_111",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 42 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 111",
+     "es": "Contorno: fila 111"
+    }
+   }
+  },
+  {
+   "id": "row_part_111",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_111"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 111",
+     "es": "Parte de: fila 111"
+    }
+   }
+  },
+  {
+   "id": "row_join_108",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_107",
+    "b": "row_part_111"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 108",
+     "es": "Unión: fila 108"
+    }
+   }
+  },
+  {
+   "id": "row_outline_112",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 43 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 112",
+     "es": "Contorno: fila 112"
+    }
+   }
+  },
+  {
+   "id": "row_part_112",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_112"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 112",
+     "es": "Parte de: fila 112"
+    }
+   }
+  },
+  {
+   "id": "row_join_109",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_108",
+    "b": "row_part_112"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 109",
+     "es": "Unión: fila 109"
+    }
+   }
+  },
+  {
+   "id": "row_outline_113",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 44 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 113",
+     "es": "Contorno: fila 113"
+    }
+   }
+  },
+  {
+   "id": "row_part_113",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_113"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 113",
+     "es": "Parte de: fila 113"
+    }
+   }
+  },
+  {
+   "id": "row_join_110",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_109",
+    "b": "row_part_113"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 110",
+     "es": "Unión: fila 110"
+    }
+   }
+  },
+  {
+   "id": "row_outline_114",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 45 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 114",
+     "es": "Contorno: fila 114"
+    }
+   }
+  },
+  {
+   "id": "row_part_114",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_114"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 114",
+     "es": "Parte de: fila 114"
+    }
+   }
+  },
+  {
+   "id": "row_join_111",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_110",
+    "b": "row_part_114"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 111",
+     "es": "Unión: fila 111"
+    }
+   }
+  },
+  {
+   "id": "row_outline_115",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 46 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 115",
+     "es": "Contorno: fila 115"
+    }
+   }
+  },
+  {
+   "id": "row_part_115",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_115"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 115",
+     "es": "Parte de: fila 115"
+    }
+   }
+  },
+  {
+   "id": "row_join_112",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_111",
+    "b": "row_part_115"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 112",
+     "es": "Unión: fila 112"
+    }
+   }
+  },
+  {
+   "id": "row_outline_116",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 47 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 116",
+     "es": "Contorno: fila 116"
+    }
+   }
+  },
+  {
+   "id": "row_part_116",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_116"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 116",
+     "es": "Parte de: fila 116"
+    }
+   }
+  },
+  {
+   "id": "row_join_113",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_112",
+    "b": "row_part_116"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 113",
+     "es": "Unión: fila 113"
+    }
+   }
+  },
+  {
+   "id": "row_outline_117",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 48 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 117",
+     "es": "Contorno: fila 117"
+    }
+   }
+  },
+  {
+   "id": "row_part_117",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_117"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 117",
+     "es": "Parte de: fila 117"
+    }
+   }
+  },
+  {
+   "id": "row_join_114",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_113",
+    "b": "row_part_117"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 114",
+     "es": "Unión: fila 114"
+    }
+   }
+  },
+  {
+   "id": "row_outline_118",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 49 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 118",
+     "es": "Contorno: fila 118"
+    }
+   }
+  },
+  {
+   "id": "row_part_118",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_118"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 118",
+     "es": "Parte de: fila 118"
+    }
+   }
+  },
+  {
+   "id": "row_join_115",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_114",
+    "b": "row_part_118"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 115",
+     "es": "Unión: fila 115"
+    }
+   }
+  },
+  {
+   "id": "row_outline_119",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 50 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 119",
+     "es": "Contorno: fila 119"
+    }
+   }
+  },
+  {
+   "id": "row_part_119",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_119"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 119",
+     "es": "Parte de: fila 119"
+    }
+   }
+  },
+  {
+   "id": "row_join_116",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_115",
+    "b": "row_part_119"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 116",
+     "es": "Unión: fila 116"
+    }
+   }
+  },
+  {
+   "id": "row_outline_120",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 51 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 120",
+     "es": "Contorno: fila 120"
+    }
+   }
+  },
+  {
+   "id": "row_part_120",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_120"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 120",
+     "es": "Parte de: fila 120"
+    }
+   }
+  },
+  {
+   "id": "row_join_117",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_116",
+    "b": "row_part_120"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 117",
+     "es": "Unión: fila 117"
+    }
+   }
+  },
+  {
+   "id": "row_outline_121",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 52 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 121",
+     "es": "Contorno: fila 121"
+    }
+   }
+  },
+  {
+   "id": "row_part_121",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_121"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 121",
+     "es": "Parte de: fila 121"
+    }
+   }
+  },
+  {
+   "id": "row_join_118",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_117",
+    "b": "row_part_121"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 118",
+     "es": "Unión: fila 118"
+    }
+   }
+  },
+  {
+   "id": "row_outline_122",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 53 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 122",
+     "es": "Contorno: fila 122"
+    }
+   }
+  },
+  {
+   "id": "row_part_122",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_122"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 122",
+     "es": "Parte de: fila 122"
+    }
+   }
+  },
+  {
+   "id": "row_join_119",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_118",
+    "b": "row_part_122"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 119",
+     "es": "Unión: fila 119"
+    }
+   }
+  },
+  {
+   "id": "row_outline_123",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "y": {
+     "expr": "first_hole + 54 * hole_pitch"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: row 123",
+     "es": "Contorno: fila 123"
+    }
+   }
+  },
+  {
+   "id": "row_part_123",
+   "type": "extrude",
+   "inputs": {
+    "profile": "row_outline_123"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 123",
+     "es": "Parte de: fila 123"
+    }
+   }
+  },
+  {
+   "id": "row_join_120",
+   "type": "union",
+   "inputs": {
+    "a": "row_join_119",
+    "b": "row_part_123"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: row 120",
+     "es": "Unión: fila 120"
+    }
+   }
+  },
+  {
+   "id": "row_part_124",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_116",
+    "if_false": "row_join_120"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 51"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 124",
+     "es": "Parte de: fila 124"
+    }
+   }
+  },
+  {
+   "id": "row_part_125",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_102",
+    "if_false": "row_part_124"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 50"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 125",
+     "es": "Parte de: fila 125"
+    }
+   }
+  },
+  {
+   "id": "row_part_126",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_101",
+    "if_false": "row_part_125"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 49"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 126",
+     "es": "Parte de: fila 126"
+    }
+   }
+  },
+  {
+   "id": "row_part_127",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_97",
+    "if_false": "row_part_126"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 127",
+     "es": "Parte de: fila 127"
+    }
+   }
+  },
+  {
+   "id": "row_part_128",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_85",
+    "if_false": "row_part_127"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 37"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 128",
+     "es": "Parte de: fila 128"
+    }
+   }
+  },
+  {
+   "id": "row_part_129",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_80",
+    "if_false": "row_part_128"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 33"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 129",
+     "es": "Parte de: fila 129"
+    }
+   }
+  },
+  {
+   "id": "row_part_130",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_75",
+    "if_false": "row_part_129"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 32"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 130",
+     "es": "Parte de: fila 130"
+    }
+   }
+  },
+  {
+   "id": "row_part_131",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_74",
+    "if_false": "row_part_130"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 31"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 131",
+     "es": "Parte de: fila 131"
+    }
+   }
+  },
+  {
+   "id": "row_part_132",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_73",
+    "if_false": "row_part_131"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 30"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 132",
+     "es": "Parte de: fila 132"
+    }
+   }
+  },
+  {
+   "id": "row_part_133",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_65",
+    "if_false": "row_part_132"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 133",
+     "es": "Parte de: fila 133"
+    }
+   }
+  },
+  {
+   "id": "row_part_134",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_62",
+    "if_false": "row_part_133"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 25"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 134",
+     "es": "Parte de: fila 134"
+    }
+   }
+  },
+  {
+   "id": "row_part_135",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_61",
+    "if_false": "row_part_134"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 24"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 135",
+     "es": "Parte de: fila 135"
+    }
+   }
+  },
+  {
+   "id": "row_part_136",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_60",
+    "if_false": "row_part_135"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 23"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 136",
+     "es": "Parte de: fila 136"
+    }
+   }
+  },
+  {
+   "id": "row_part_137",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_58",
+    "if_false": "row_part_136"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 137",
+     "es": "Parte de: fila 137"
+    }
+   }
+  },
+  {
+   "id": "row_part_138",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_37",
+    "if_false": "row_part_137"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 138",
+     "es": "Parte de: fila 138"
+    }
+   }
+  },
+  {
+   "id": "row_part_139",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_36",
+    "if_false": "row_part_138"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 139",
+     "es": "Parte de: fila 139"
+    }
+   }
+  },
+  {
+   "id": "row_part_140",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_35",
+    "if_false": "row_part_139"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 19"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 140",
+     "es": "Parte de: fila 140"
+    }
+   }
+  },
+  {
+   "id": "row_part_141",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_31",
+    "if_false": "row_part_140"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 141",
+     "es": "Parte de: fila 141"
+    }
+   }
+  },
+  {
+   "id": "row_part_142",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_30",
+    "if_false": "row_part_141"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 142",
+     "es": "Parte de: fila 142"
+    }
+   }
+  },
+  {
+   "id": "row_part_143",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_29",
+    "if_false": "row_part_142"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 143",
+     "es": "Parte de: fila 143"
+    }
+   }
+  },
+  {
+   "id": "row_part_144",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_27",
+    "if_false": "row_part_143"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 144",
+     "es": "Parte de: fila 144"
+    }
+   }
+  },
+  {
+   "id": "row_part_145",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_14",
+    "if_false": "row_part_144"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 145",
+     "es": "Parte de: fila 145"
+    }
+   }
+  },
+  {
+   "id": "row_part_146",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_13",
+    "if_false": "row_part_145"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 146",
+     "es": "Parte de: fila 146"
+    }
+   }
+  },
+  {
+   "id": "row_part_147",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_12",
+    "if_false": "row_part_146"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 147",
+     "es": "Parte de: fila 147"
+    }
+   }
+  },
+  {
+   "id": "row_part_148",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_11",
+    "if_false": "row_part_147"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 148",
+     "es": "Parte de: fila 148"
+    }
+   }
+  },
+  {
+   "id": "row_part_149",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_10",
+    "if_false": "row_part_148"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 149",
+     "es": "Parte de: fila 149"
+    }
+   }
+  },
+  {
+   "id": "row_part_150",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_9",
+    "if_false": "row_part_149"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 150",
+     "es": "Parte de: fila 150"
+    }
+   }
+  },
+  {
+   "id": "row_part_151",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_8",
+    "if_false": "row_part_150"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 151",
+     "es": "Parte de: fila 151"
+    }
+   }
+  },
+  {
+   "id": "row_part_152",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_7",
+    "if_false": "row_part_151"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 152",
+     "es": "Parte de: fila 152"
+    }
+   }
+  },
+  {
+   "id": "row_part_153",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_6",
+    "if_false": "row_part_152"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 153",
+     "es": "Parte de: fila 153"
+    }
+   }
+  },
+  {
+   "id": "row_part_154",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_5",
+    "if_false": "row_part_153"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 154",
+     "es": "Parte de: fila 154"
+    }
+   }
+  },
+  {
+   "id": "row_part_155",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_4",
+    "if_false": "row_part_154"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 155",
+     "es": "Parte de: fila 155"
+    }
+   }
+  },
+  {
+   "id": "row_part_156",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join_3",
+    "if_false": "row_part_155"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 156",
+     "es": "Parte de: fila 156"
+    }
+   }
+  },
+  {
+   "id": "row_part_157",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_join",
+    "if_false": "row_part_156"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: row 157",
+     "es": "Parte de: fila 157"
+    }
+   }
+  },
+  {
+   "id": "row_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "row_part",
+    "if_false": "row_part_157"
+   },
+   "params": {
+    "when": {
+     "expr": "HOLE_COUNT == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: row",
+     "es": "Sin colocar: fila"
+    }
+   }
+  },
+  {
+   "id": "row",
+   "type": "translate",
+   "inputs": {
+    "shape": "row_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "column_d / 2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Row",
+     "es": "Fila"
+    }
+   }
+  },
+  {
+   "id": "column",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "row"
+   },
+   "meta": {
+    "label": {
+     "en": "Indexed Column",
+     "es": "Columna Indexada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "column": "column"
+ }
+}

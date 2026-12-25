@@ -1,0 +1,950 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Trellis / Plant Clip"
+ },
+ "parameters": {
+  "stem_dia": {
+   "default": 10.0
+  },
+  "stake_dia": {
+   "default": 11.0
+  },
+  "wire_dia": {
+   "default": 3.0
+  },
+  "mouth": {
+   "default": 0.7
+  },
+  "width": {
+   "default": 10.0
+  },
+  "wall": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 5))"
+  },
+  {
+   "id": "stem_dia_2",
+   "expr": "max(3, min(stem_dia, 40))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(stem_dia_2 + 0.4) / 2"
+  },
+  {
+   "id": "stem_outer",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(4, min(width, 30))"
+  },
+  {
+   "id": "mouth_2",
+   "expr": "max(0.4, min(mouth, 0.95))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(1.2, mouth_2 * stem_dia_2)"
+  },
+  {
+   "id": "step",
+   "expr": "width_2 + 2"
+  },
+  {
+   "id": "stake_dia_2",
+   "expr": "max(3, min(stake_dia, 40))"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "(stake_dia_2 + 0.4) / 2"
+  },
+  {
+   "id": "stake_outer",
+   "expr": "bore_r_2 + wall_2"
+  },
+  {
+   "id": "stem_cx",
+   "expr": "(wall_2 * 0.6 - (stem_outer + stake_outer)) / 2"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(1.2, mouth_2 * stake_dia_2)"
+  },
+  {
+   "id": "sep",
+   "expr": "stem_outer + stake_outer - wall_2 * 0.6"
+  },
+  {
+   "id": "stake_cx",
+   "expr": "sep / 2"
+  },
+  {
+   "id": "wire_dia_2",
+   "expr": "max(1.5, min(wire_dia, 12))"
+  },
+  {
+   "id": "wire_outer",
+   "expr": "(wire_dia_2 + 0.3) / 2 + wall_2"
+  },
+  {
+   "id": "wire_cy",
+   "expr": "-(stem_outer + wire_dia_2 * 0.6)"
+  },
+  {
+   "id": "rib_r",
+   "expr": "max(1, wall_2 * 0.7)"
+  },
+  {
+   "id": "coil_r",
+   "expr": "(stem_dia_2 + 1.5) / 2 + wall_2 * 0.4"
+  },
+  {
+   "id": "pitch",
+   "expr": "max(width_2, wall_2 * 2)"
+  },
+  {
+   "id": "height",
+   "expr": "pitch * 1.6"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stem_outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "stem_outer * 1.6"
+    },
+    "d": {
+     "expr": "slot_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "stem_outer * 0.6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "c_loop",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "x": {
+     "expr": "stem_cx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Loop",
+     "es": "Lazo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stake_outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 4",
+     "es": "Contorno: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 4",
+     "es": "Parte de: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "stake_outer * 1.6"
+    },
+    "d": {
+     "expr": "slot_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 3",
+     "es": "Sin colocar: ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "stake_outer * 0.6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "ring_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_3",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 4",
+     "es": "Anillo 4"
+    }
+   }
+  },
+  {
+   "id": "c_loop_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_4"
+   },
+   "params": {
+    "x": {
+     "expr": "stake_cx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Loop 2",
+     "es": "Lazo 2"
+    }
+   }
+  },
+  {
+   "id": "stake_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "c_loop",
+    "b": "c_loop_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stake Clip",
+     "es": "Unión: Clip de Estaca"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sep + 2"
+    },
+    "d": {
+     "expr": "min(width_2, wall_2 * 2.5)"
+    },
+    "h": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "stake_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "stake_clip_join",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stake Clip 2",
+     "es": "Unión: Clip de Estaca 2"
+    }
+   }
+  },
+  {
+   "id": "stake_clip",
+   "type": "fillet",
+   "inputs": {
+    "shape": "stake_clip_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 0.8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stake Clip",
+     "es": "Clip de Estaca"
+    }
+   }
+  },
+  {
+   "id": "slot_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "ring_5",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 5",
+     "es": "Anillo 5"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wire_outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wire ring",
+     "es": "Contorno: anillo de alambre"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wire_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wire ring",
+     "es": "Parte de: anillo de alambre"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wire_dia_2 / 2 + 0.15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wire ring 2",
+     "es": "Contorno: anillo de alambre 2"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wire_ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wire ring 2",
+     "es": "Parte de: anillo de alambre 2"
+    }
+   }
+  },
+  {
+   "id": "wire_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "wire_ring_part",
+    "b": "wire_ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wire ring",
+     "es": "Anillo de alambre"
+    }
+   }
+  },
+  {
+   "id": "wslot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "max(1, wire_dia_2 * 0.8)"
+    },
+    "d": {
+     "expr": "wire_outer * 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "wslot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wslot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wslot",
+   "type": "translate",
+   "inputs": {
+    "shape": "wslot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-wire_outer * 0.6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "wire_ring",
+    "b": "wslot"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wire ring",
+     "es": "Sin colocar: anillo de alambre"
+    }
+   }
+  },
+  {
+   "id": "wire_ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wire_ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wire_cy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wire ring 2",
+     "es": "Anillo de alambre 2"
+    }
+   }
+  },
+  {
+   "id": "wire_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_5",
+    "b": "wire_ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wire Clip",
+     "es": "Unión: Clip de Alambre"
+    }
+   }
+  },
+  {
+   "id": "web_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(width_2, wall_2 * 2.5)"
+    },
+    "d": {
+     "expr": "abs(wire_cy) + 2"
+    },
+    "h": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web 2",
+     "es": "Sin colocar: alma 2"
+    }
+   }
+  },
+  {
+   "id": "web_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "wire_cy / 2"
+    },
+    "z": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web 2",
+     "es": "Alma 2"
+    }
+   }
+  },
+  {
+   "id": "wire_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "wire_clip_join",
+    "b": "web_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wire Clip 2",
+     "es": "Unión: Clip de Alambre 2"
+    }
+   }
+  },
+  {
+   "id": "wire_clip",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wire_clip_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 0.8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Wire Clip",
+     "es": "Clip de Alambre"
+    }
+   }
+  },
+  {
+   "id": "coil_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rib_r"
+    },
+    "x": {
+     "expr": "coil_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: coil",
+     "es": "Contorno: bobina"
+    }
+   }
+  },
+  {
+   "id": "coil",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "coil_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch"
+    },
+    "height": {
+     "expr": "height"
+    },
+    "radius": {
+     "expr": "coil_r"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Coil",
+     "es": "Bobina"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "coil_r * 1.6"
+    },
+    "d": {
+     "expr": "rib_r * 2"
+    },
+    "h": {
+     "expr": "rib_r * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "coil_r * 0.3"
+    },
+    "z": {
+     "expr": "rib_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "spiral_clip",
+   "type": "union",
+   "inputs": {
+    "a": "coil",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Spiral Wrap",
+     "es": "Espiral"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stake_clip": "stake_clip",
+  "wire_clip": "wire_clip",
+  "spiral_clip": "spiral_clip"
+ }
+}

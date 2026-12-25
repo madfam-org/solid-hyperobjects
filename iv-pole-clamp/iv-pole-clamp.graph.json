@@ -1,0 +1,1158 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "IV Pole Clamp"
+ },
+ "parameters": {
+  "pole_dia": {
+   "default": 22.0
+  },
+  "grip_fit": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "clamp_h": {
+   "default": 26.0
+  },
+  "kerf": {
+   "default": 2.2
+  },
+  "bolt_dia": {
+   "default": 5.3
+  },
+  "nut_af": {
+   "default": 8.1
+  },
+  "dove_w": {
+   "default": 18.0
+  },
+  "dove_h": {
+   "default": 8.0
+  },
+  "dove_angle": {
+   "default": 60.0
+  },
+  "hook_len": {
+   "default": 26.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 20))"
+  },
+  {
+   "id": "grip_fit_2",
+   "expr": "max(0, min(grip_fit, 2))"
+  },
+  {
+   "id": "pole_dia_2",
+   "expr": "max(10, min(pole_dia, 60))"
+  },
+  {
+   "id": "R_BORE",
+   "expr": "pole_dia_2 / 2 + grip_fit_2"
+  },
+  {
+   "id": "R_OUT",
+   "expr": "R_BORE + wall_2"
+  },
+  {
+   "id": "clamp_h_2",
+   "expr": "max(8, min(clamp_h, 90))"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2, min(bolt_dia, 12))"
+  },
+  {
+   "id": "EAR_W",
+   "expr": "max(bolt_dia_2 + 3, wall_2 * 1.2)"
+  },
+  {
+   "id": "EAR_L",
+   "expr": "max(bolt_dia_2 * 2.2, wall_2 * 2)"
+  },
+  {
+   "id": "EAR_Y",
+   "expr": "R_OUT + EAR_L / 2 - 0.4"
+  },
+  {
+   "id": "BOLT_Z",
+   "expr": "clamp_h_2 / 2"
+  },
+  {
+   "id": "dove_angle_2",
+   "expr": "max(40, min(dove_angle, 80))"
+  },
+  {
+   "id": "FLANK",
+   "expr": "(90 - dove_angle_2) * 0.017453292519943295"
+  },
+  {
+   "id": "dove_h_2",
+   "expr": "max(2, min(dove_h, 40))"
+  },
+  {
+   "id": "DOVE_H",
+   "expr": "min(dove_h_2, R_OUT * 1.5)"
+  },
+  {
+   "id": "DOVE_H_2",
+   "expr": "max(1, DOVE_H)"
+  },
+  {
+   "id": "dove_w_2",
+   "expr": "max(6, min(dove_w, 80))"
+  },
+  {
+   "id": "DOVE_W",
+   "expr": "min(dove_w_2, 2 * R_OUT * 0.9)"
+  },
+  {
+   "id": "DOVE_W_2",
+   "expr": "max(3, DOVE_W)"
+  },
+  {
+   "id": "step",
+   "expr": "DOVE_W_2 - 2 * DOVE_H_2 * tan(FLANK)"
+  },
+  {
+   "id": "DOVE_NARROW",
+   "expr": "max(1.5, step)"
+  },
+  {
+   "id": "step_2",
+   "expr": "-DOVE_NARROW"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "DOVE_NARROW / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "-R_OUT"
+  },
+  {
+   "id": "y_face",
+   "expr": "step_5 + 0.2"
+  },
+  {
+   "id": "step_6",
+   "expr": "clamp_h_2 + 2"
+  },
+  {
+   "id": "kerf_2",
+   "expr": "max(0.8, min(kerf, 10))"
+  },
+  {
+   "id": "KERF",
+   "expr": "min(kerf_2, wall_2 * 0.9, R_BORE * 1.2)"
+  },
+  {
+   "id": "KERF_2",
+   "expr": "max(0.4, KERF)"
+  },
+  {
+   "id": "step_7",
+   "expr": "EAR_Y + EAR_L / 2"
+  },
+  {
+   "id": "length",
+   "expr": "step_7 + 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "length / 2"
+  },
+  {
+   "id": "BOLT_R",
+   "expr": "min(bolt_dia_2 / 2, clamp_h_2 / 4)"
+  },
+  {
+   "id": "BOLT_R_2",
+   "expr": "max(0.6, BOLT_R)"
+  },
+  {
+   "id": "span",
+   "expr": "EAR_W + 6"
+  },
+  {
+   "id": "nut_af_2",
+   "expr": "max(3, min(nut_af, 22))"
+  },
+  {
+   "id": "NUT_AF",
+   "expr": "min(nut_af_2, EAR_W - 1)"
+  },
+  {
+   "id": "NUT_AF_2",
+   "expr": "max(2 * BOLT_R_2 + 0.6, NUT_AF)"
+  },
+  {
+   "id": "step_9",
+   "expr": "NUT_AF_2 / 0.8660254037844387"
+  },
+  {
+   "id": "step_10",
+   "expr": "NUT_AF_2 * 0.8"
+  },
+  {
+   "id": "pocket_d",
+   "expr": "min(EAR_W * 0.4, step_10)"
+  },
+  {
+   "id": "step_11",
+   "expr": "pocket_d + 0.5"
+  },
+  {
+   "id": "HOOK_T",
+   "expr": "max(2.5, wall_2 * 0.5)"
+  },
+  {
+   "id": "hook_len_2",
+   "expr": "max(8, min(hook_len, 90))"
+  },
+  {
+   "id": "lip_h",
+   "expr": "max(4, hook_len_2 * 0.3)"
+  },
+  {
+   "id": "plate_w",
+   "expr": "DOVE_W_2 + 2 * max(3, wall_2 * 0.7)"
+  },
+  {
+   "id": "plate_th",
+   "expr": "DOVE_H_2 + HOOK_T"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_3 - 0.2"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_4 + 0.2"
+  },
+  {
+   "id": "step_14",
+   "expr": "plate_th / 2 - DOVE_H_2"
+  },
+  {
+   "id": "hole_r",
+   "expr": "min(BOLT_R_2, plate_w / 6)"
+  },
+  {
+   "id": "step_15",
+   "expr": "4 * hole_r"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_15 + 4"
+  },
+  {
+   "id": "step_17",
+   "expr": "clamp_h_2 > step_16"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R_OUT"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "ears_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "EAR_W"
+    },
+    "d": {
+     "expr": "EAR_L"
+    },
+    "h": {
+     "expr": "clamp_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ears",
+   "type": "translate",
+   "inputs": {
+    "shape": "ears_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "EAR_Y"
+    },
+    "z": {
+     "expr": "BOLT_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "clamp_ring",
+   "type": "union",
+   "inputs": {
+    "a": "ring",
+    "b": "ears"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp ring",
+     "es": "Anillo de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "prof_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_3"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_4"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "DOVE_W_2 / 2"
+      },
+      {
+       "expr": "-DOVE_H_2"
+      }
+     ],
+     [
+      {
+       "expr": "-DOVE_W_2 / 2"
+      },
+      {
+       "expr": "-DOVE_H_2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "prof",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prof_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "dovetail",
+   "type": "translate",
+   "inputs": {
+    "shape": "prof"
+   },
+   "params": {
+    "y": {
+     "expr": "y_face"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail",
+     "es": "Cola de milano"
+    }
+   }
+  },
+  {
+   "id": "dovetail_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_ring",
+    "b": "dovetail"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dovetail Clamp",
+     "es": "Unión: Abrazadera con Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "pole_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R_BORE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pole bore",
+     "es": "Contorno: hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "pole_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pole_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pole bore",
+     "es": "Sin colocar: hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "pole_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "pole_bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Pole bore",
+     "es": "Hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "dovetail_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_clamp_join",
+    "b": "pole_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Clamp",
+     "es": "Corte: Abrazadera con Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "kerf_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "KERF_2"
+    },
+    "d": {
+     "expr": "length"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: kerf cut",
+     "es": "Sin colocar: corte de corte"
+    }
+   }
+  },
+  {
+   "id": "kerf_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "kerf_cut_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "-1 + step_6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Kerf cut",
+     "es": "Corte de corte"
+    }
+   }
+  },
+  {
+   "id": "dovetail_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_clamp_cut",
+    "b": "kerf_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Clamp 2",
+     "es": "Corte: Abrazadera con Cola de Milano 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOLT_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "span"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-span / 2"
+    },
+    "y": {
+     "expr": "EAR_Y"
+    },
+    "z": {
+     "expr": "BOLT_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "hexp_outline",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "step_9"
+    },
+    "sides": 6,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "hexp",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hexp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "hexp_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hexp"
+   },
+   "params": {
+    "x": {
+     "expr": "-EAR_W / 2 - 0.5"
+    },
+    "y": {
+     "expr": "EAR_Y"
+    },
+    "z": {
+     "expr": "BOLT_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bolt_cut",
+   "type": "union",
+   "inputs": {
+    "a": "cyl_3",
+    "b": "hexp_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt cut",
+     "es": "Corte de perno"
+    }
+   }
+  },
+  {
+   "id": "dovetail_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_clamp_cut_2",
+    "b": "bolt_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail Clamp",
+     "es": "Abrazadera con Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "stem_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(4, HOOK_T * 1.6)"
+    },
+    "d": {
+     "expr": "hook_len_2"
+    },
+    "h": {
+     "expr": "HOOK_T"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stem",
+     "es": "Sin colocar: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5 - hook_len_2 / 2 + 0.2"
+    },
+    "z": {
+     "expr": "HOOK_T / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "hook_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_ring",
+    "b": "stem"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bag-Hook Clamp",
+     "es": "Unión: Abrazadera con Gancho"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(4, HOOK_T * 1.6)"
+    },
+    "d": {
+     "expr": "HOOK_T"
+    },
+    "h": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5 - hook_len_2 + HOOK_T / 2 + 0.2"
+    },
+    "z": {
+     "expr": "lip_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "hook_clamp_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "hook_clamp_join",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bag-Hook Clamp 2",
+     "es": "Unión: Abrazadera con Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "hook_clamp_join_2",
+    "b": "pole_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bag-Hook Clamp",
+     "es": "Corte: Abrazadera con Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "hook_clamp_cut",
+    "b": "kerf_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bag-Hook Clamp 2",
+     "es": "Corte: Abrazadera con Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "hook_clamp_cut_2",
+    "b": "bolt_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Bag-Hook Clamp",
+     "es": "Abrazadera con Gancho"
+    }
+   }
+  },
+  {
+   "id": "dovetail_shoe_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_th"
+    },
+    "h": {
+     "expr": "clamp_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Dovetail Shoe",
+     "es": "Sin colocar: Zapata de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "dovetail_shoe_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "dovetail_shoe_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "BOLT_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dovetail Shoe",
+     "es": "Parte de: Zapata de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_12"
+      },
+      {
+       "expr": "plate_th / 2 + 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "step_13"
+      },
+      {
+       "expr": "plate_th / 2 + 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "DOVE_W_2 / 2 + 0.2"
+      },
+      {
+       "expr": "step_14"
+      }
+     ],
+     [
+      {
+       "expr": "-DOVE_W_2 / 2 - 0.2"
+      },
+      {
+       "expr": "step_14"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "dovetail_shoe_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_shoe_part",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Shoe",
+     "es": "Corte: Zapata de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "h_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_th / 2 - 1"
+    },
+    "z": {
+     "expr": "clamp_h_2 * 0.28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_th / 2 - 1"
+    },
+    "z": {
+     "expr": "clamp_h_2 * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "union",
+   "inputs": {
+    "a": "h",
+    "b": "h_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "dovetail_shoe_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_shoe_cut",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Shoe 2",
+     "es": "Corte: Zapata de Cola de Milano 2"
+    }
+   }
+  },
+  {
+   "id": "dovetail_shoe",
+   "type": "select",
+   "inputs": {
+    "if_true": "dovetail_shoe_cut_2",
+    "if_false": "dovetail_shoe_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail Shoe",
+     "es": "Zapata de Cola de Milano"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dovetail_clamp": "dovetail_clamp",
+  "hook_clamp": "hook_clamp",
+  "dovetail_shoe": "dovetail_shoe"
+ }
+}

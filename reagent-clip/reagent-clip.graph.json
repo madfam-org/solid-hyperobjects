@@ -1,0 +1,942 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Reagent Bottle Clip"
+ },
+ "parameters": {
+  "bottle_dia": {
+   "default": 54.0
+  },
+  "neck_dia": {
+   "default": 28.0
+  },
+  "label_w": {
+   "default": 40.0
+  },
+  "label_h": {
+   "default": 24.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "clip_h": {
+   "default": 18.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 2))"
+  },
+  {
+   "id": "bottle_dia_2",
+   "expr": "max(15, min(bottle_dia, 120))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bottle_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "clip_or",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "clip_h_2",
+   "expr": "max(8, min(clip_h, 60))"
+  },
+  {
+   "id": "step",
+   "expr": "clip_h_2 + 2"
+  },
+  {
+   "id": "mouth",
+   "expr": "max(3, bottle_dia_2 * 0.78)"
+  },
+  {
+   "id": "label_w_2",
+   "expr": "max(15, min(label_w, 90))"
+  },
+  {
+   "id": "label_h_2",
+   "expr": "max(10, min(label_h, 70))"
+  },
+  {
+   "id": "step_2",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "neck_dia_2",
+   "expr": "max(10, min(neck_dia, 80))"
+  },
+  {
+   "id": "collar_bore",
+   "expr": "neck_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "collar_or",
+   "expr": "collar_bore + wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "disc_r",
+   "expr": "max(neck_dia_2, 20) / 2 + wall_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "band_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "clip_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: band",
+     "es": "Contorno: banda"
+    }
+   }
+  },
+  {
+   "id": "band",
+   "type": "extrude",
+   "inputs": {
+    "profile": "band_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Band",
+     "es": "Banda"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "band_2",
+   "type": "cut",
+   "inputs": {
+    "a": "band",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Band 2",
+     "es": "Banda 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth"
+    },
+    "d": {
+     "expr": "clip_or * 2.2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_or"
+    },
+    "z": {
+     "expr": "step / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "band_3",
+   "type": "cut",
+   "inputs": {
+    "a": "band_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Band 3",
+     "es": "Banda 3"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "label_w_2 + 2 * wall_2"
+    },
+    "d": {
+     "expr": "label_h_2 + 2 * wall_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, 2.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "label_w_2"
+    },
+    "d": {
+     "expr": "label_h_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 * 0.6 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plate_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-clip_or + 0.8"
+    },
+    "z": {
+     "expr": "clip_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "label_clip",
+   "type": "union",
+   "inputs": {
+    "a": "band_3",
+    "b": "plate_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Label Clip",
+     "es": "Clip de Etiqueta"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_bore"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "collar_2",
+   "type": "cut",
+   "inputs": {
+    "a": "collar",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 2",
+     "es": "Collarín 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "neck_dia_2 * 0.5"
+    },
+    "d": {
+     "expr": "collar_or * 2.2"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "collar_or"
+    },
+    "z": {
+     "expr": "step_3 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "collar_3",
+   "type": "cut",
+   "inputs": {
+    "a": "collar_2",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 3",
+     "es": "Collarín 3"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 3"
+    },
+    "d": {
+     "expr": "wall_2 * 2.5"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge",
+     "es": "Sin colocar: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-collar_or + wall_2 * 2.5 / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "neck_tag_join",
+   "type": "union",
+   "inputs": {
+    "a": "collar_3",
+    "b": "bridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Neck Tag",
+     "es": "Unión: Etiqueta de Cuello"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-collar_or - wall_2 - label_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "neck_tag",
+   "type": "union",
+   "inputs": {
+    "a": "neck_tag_join",
+    "b": "plate_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Neck Tag",
+     "es": "Etiqueta de Cuello"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": "<Z",
+    "distance": {
+     "expr": "min(0.8, wall_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r * 0.28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "disc_r * 0.28"
+    },
+    "d": {
+     "expr": "disc_r * 0.7"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "disc_r"
+    },
+    "z": {
+     "expr": "step_3 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "disc_4",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_3",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r * 0.85"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r * 0.42"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "cap_marker",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_4",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap Marker",
+     "es": "Marcador de Tapa"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "label_clip": "label_clip",
+  "neck_tag": "neck_tag",
+  "cap_marker": "cap_marker"
+ }
+}

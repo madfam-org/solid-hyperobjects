@@ -1,0 +1,1160 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Motor Soft-Mount Pod"
+ },
+ "parameters": {
+  "motor_pattern": {
+   "default": "16x16",
+   "map": {
+    "9x9": 0,
+    "16x16": 1,
+    "19x19": 2
+   }
+  },
+  "plate_thick": {
+   "default": 4.0
+  },
+  "bore_d": {
+   "default": 10.0
+  },
+  "arm_width": {
+   "default": 12.0
+  },
+  "arm_thick": {
+   "default": 5.0
+  },
+  "clamp_wall": {
+   "default": 3.0
+  },
+  "iso_gap": {
+   "default": 2.4
+  },
+  "flex_slots": {
+   "default": 3
+  },
+  "foot_dia": {
+   "default": 16.0
+  },
+  "foot_drop": {
+   "default": 14.0
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w",
+   "expr": "max(21, bore_d + 8)"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(28, bore_d + 8)"
+  },
+  {
+   "id": "step",
+   "expr": "motor_pattern == 0 ? plate_w : (motor_pattern == 1 ? plate_w_2 : 31)"
+  },
+  {
+   "id": "z_plate_bot",
+   "expr": "-plate_thick"
+  },
+  {
+   "id": "step_2",
+   "expr": "plate_w / 2"
+  },
+  {
+   "id": "bore_r",
+   "expr": "max(1, min(bore_d / 2, step_2 - 1.2 - 3))"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_w_2 / 2"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "max(1, min(bore_d / 2, step_3 - 1.7 - 3))"
+  },
+  {
+   "id": "bore_r_3",
+   "expr": "max(1, min(bore_d / 2, 10.8))"
+  },
+  {
+   "id": "step_4",
+   "expr": "motor_pattern == 0 ? bore_r : (motor_pattern == 1 ? bore_r_2 : bore_r_3)"
+  },
+  {
+   "id": "step_5",
+   "expr": "plate_thick / 2 + z_plate_bot / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - (-(plate_thick / 2) + z_plate_bot / 2)"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_2 + step_2 + (step_2 + step_2) + step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + 1"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 * 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_3 + step_3 + (step_3 + step_3) + step_6"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_10 + 1"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 * 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "motor_pattern == 1 ? step_12 : (62 + step_6 + 1) * 2"
+  },
+  {
+   "id": "step_14",
+   "expr": "motor_pattern == 0 ? step_9 : step_13"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_5 - step_8"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_5 - step_11"
+  },
+  {
+   "id": "step_17",
+   "expr": "motor_pattern == 1 ? step_16 : step_5 - (62 + step_6 + 1)"
+  },
+  {
+   "id": "step_18",
+   "expr": "motor_pattern == 0 ? step_15 : step_17"
+  },
+  {
+   "id": "step_19",
+   "expr": "motor_pattern == 0 ? 1.2 : 1.7"
+  },
+  {
+   "id": "step_20",
+   "expr": "motor_pattern == 0 ? 4.5 : (motor_pattern == 1 ? 8 : 9.5)"
+  },
+  {
+   "id": "step_21",
+   "expr": "motor_pattern == 0 ? -4.5 : (motor_pattern == 1 ? -8 : -9.5)"
+  },
+  {
+   "id": "neck_width",
+   "expr": "max(arm_width, 5.3999999999999995)"
+  },
+  {
+   "id": "neck_width_2",
+   "expr": "max(arm_width, 9.6)"
+  },
+  {
+   "id": "neck_width_3",
+   "expr": "max(arm_width, 11.4)"
+  },
+  {
+   "id": "step_22",
+   "expr": "motor_pattern == 0 ? neck_width : (motor_pattern == 1 ? neck_width_2 : neck_width_3)"
+  },
+  {
+   "id": "z_clamp_top",
+   "expr": "z_plate_bot - iso_gap"
+  },
+  {
+   "id": "h",
+   "expr": "z_plate_bot + 0.01 - z_clamp_top"
+  },
+  {
+   "id": "h_2",
+   "expr": "z_plate_bot - z_clamp_top"
+  },
+  {
+   "id": "step_23",
+   "expr": "h_2 / (flex_slots + 1)"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(0.8, step_23 * 0.5)"
+  },
+  {
+   "id": "clamp_w",
+   "expr": "arm_width + 2 * clamp_wall"
+  },
+  {
+   "id": "clamp_h",
+   "expr": "arm_thick + 2 * clamp_wall"
+  },
+  {
+   "id": "h_3",
+   "expr": "z_plate_bot + 0.01 + plate_thick"
+  },
+  {
+   "id": "z_foot_top",
+   "expr": "z_plate_bot - foot_drop"
+  },
+  {
+   "id": "h_4",
+   "expr": "z_plate_bot - z_foot_top"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "plate_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_plate_bot / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "plate_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_19"
+    },
+    "x": {
+     "expr": "step_20"
+    },
+    "y": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 2",
+     "es": "Contorno: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_19"
+    },
+    "x": {
+     "expr": "step_20"
+    },
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 3",
+     "es": "Contorno: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 3",
+     "es": "Parte de: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_part_2",
+    "b": "plate_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plate",
+     "es": "Unión: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_19"
+    },
+    "x": {
+     "expr": "step_21"
+    },
+    "y": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 4",
+     "es": "Contorno: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 4",
+     "es": "Parte de: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_join",
+    "b": "plate_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plate 2",
+     "es": "Unión: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_19"
+    },
+    "x": {
+     "expr": "step_21"
+    },
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 5",
+     "es": "Contorno: placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 5",
+     "es": "Parte de: placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "union",
+   "inputs": {
+    "a": "plate_join_2",
+    "b": "plate_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 6",
+     "es": "Parte de: placa 6"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "plate_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "neck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_22"
+    },
+    "d": {
+     "expr": "step_22"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck",
+     "es": "Sin colocar: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(z_plate_bot + 0.01 + z_clamp_top) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "flex_slots_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "motor_pattern == 0 ? plate_w * 0.75 : (motor_pattern == 1 ? plate_w_2 * 0.75 : 23.25)"
+    },
+    "d": {
+     "expr": "arm_width + 4"
+    },
+    "h": {
+     "expr": "slot_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slot",
+     "es": "Parte de: ranura"
+    }
+   }
+  },
+  {
+   "id": "flex_slots_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "flex_slots_part"
+   },
+   "params": {
+    "count": {
+     "expr": "flex_slots + 1 - 1"
+    },
+    "x": {
+     "expr": "motor_pattern == 0 ? ((1 + i) % 2 == 0 ? plate_w * 0.25 : -plate_w * 0.25) : (motor_pattern == 1 ? ((1 + i) % 2 == 0 ? plate_w_2 * 0.25 : -plate_w_2 * 0.25) : ((1 + i) % 2 == 0 ? 7.75 : -7.75))"
+    },
+    "z": {
+     "expr": "(1 + i) * step_23"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "flex_slots_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flex_slots_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_clamp_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "neck_2",
+   "type": "cut",
+   "inputs": {
+    "a": "neck",
+    "b": "flex_slots_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Neck 2",
+     "es": "Cuello 2"
+    }
+   }
+  },
+  {
+   "id": "soft_mount_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "neck",
+    "if_false": "neck_2"
+   },
+   "params": {
+    "when": {
+     "expr": "h_2 <= 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Soft Mount",
+     "es": "Parte de: Montura Blanda"
+    }
+   }
+  },
+  {
+   "id": "soft_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "soft_mount_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Soft Mount",
+     "es": "Unión: Montura Blanda"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "clamp_w"
+    },
+    "h": {
+     "expr": "clamp_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_clamp_top - clamp_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "motor_pattern == 0 ? plate_w + 2 : (motor_pattern == 1 ? plate_w_2 + 2 : 33)"
+    },
+    "d": {
+     "expr": "arm_width"
+    },
+    "h": {
+     "expr": "arm_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_clamp_top - clamp_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "kerf_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "motor_pattern == 0 ? plate_w + 2 : (motor_pattern == 1 ? plate_w_2 + 2 : 33)"
+    },
+    "d": 1.2,
+    "h": {
+     "expr": "(clamp_h - arm_thick) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: kerf",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "kerf",
+   "type": "translate",
+   "inputs": {
+    "shape": "kerf_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_clamp_top - clamp_h + (clamp_h - arm_thick) / 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Kerf",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "kerf"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "soft_mount",
+   "type": "union",
+   "inputs": {
+    "a": "soft_mount_join",
+    "b": "block_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Soft Mount",
+     "es": "Montura Blanda"
+    }
+   }
+  },
+  {
+   "id": "neck_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_22"
+    },
+    "d": {
+     "expr": "step_22"
+    },
+    "h": {
+     "expr": "h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck 2",
+     "es": "Sin colocar: cuello 2"
+    }
+   }
+  },
+  {
+   "id": "neck_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(z_plate_bot + 0.01 - plate_thick) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck 3",
+     "es": "Cuello 3"
+    }
+   }
+  },
+  {
+   "id": "rigid_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "neck_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rigid Mount",
+     "es": "Unión: Montura Rigida"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_plate_bot - clamp_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_plate_bot - clamp_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "cut",
+   "inputs": {
+    "a": "block_4",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "kerf_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "kerf_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_plate_bot - clamp_h + (clamp_h - arm_thick) / 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Kerf 2",
+     "es": "Corte 2"
+    }
+   }
+  },
+  {
+   "id": "block_6",
+   "type": "cut",
+   "inputs": {
+    "a": "block_5",
+    "b": "kerf_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "rigid_mount",
+   "type": "union",
+   "inputs": {
+    "a": "rigid_mount_join",
+    "b": "block_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Rigid Mount",
+     "es": "Montura Rigida"
+    }
+   }
+  },
+  {
+   "id": "neck_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_22"
+    },
+    "d": {
+     "expr": "step_22"
+    },
+    "h": {
+     "expr": "h_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck 3",
+     "es": "Sin colocar: cuello 3"
+    }
+   }
+  },
+  {
+   "id": "neck_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "(z_plate_bot + z_foot_top) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck 4",
+     "es": "Cuello 4"
+    }
+   }
+  },
+  {
+   "id": "skid_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "neck_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Skid Mount",
+     "es": "Unión: Montura con Pata"
+    }
+   }
+  },
+  {
+   "id": "foot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(3, foot_dia / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: foot",
+     "es": "Contorno: pie"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "foot_outline"
+   },
+   "params": {
+    "height": -7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_foot_top + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "foot"
+   },
+   "params": {
+    "edges": "<Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "skid_mount",
+   "type": "union",
+   "inputs": {
+    "a": "skid_mount_join",
+    "b": "foot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Skid Mount",
+     "es": "Montura con Pata"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "soft_mount": "soft_mount",
+  "rigid_mount": "rigid_mount",
+  "skid_mount": "skid_mount"
+ }
+}

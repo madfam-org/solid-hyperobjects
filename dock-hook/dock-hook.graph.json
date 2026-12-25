@@ -1,0 +1,985 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Monitor / Laptop Dock Hook"
+ },
+ "parameters": {
+  "edge_t": {
+   "default": 25.0
+  },
+  "grip_depth": {
+   "default": 40.0
+  },
+  "width": {
+   "default": 40.0
+  },
+  "reach": {
+   "default": 45.0
+  },
+  "lip": {
+   "default": 18.0
+  },
+  "slot_w": {
+   "default": 7.0
+  },
+  "slots": {
+   "default": 4
+  },
+  "cradle_w": {
+   "default": 26.0
+  },
+  "thick": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "grip_depth_2",
+   "expr": "max(20, min(grip_depth, 90))"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(20, min(width, 120))"
+  },
+  {
+   "id": "thick_2",
+   "expr": "max(3, min(thick, 15))"
+  },
+  {
+   "id": "edge_t_2",
+   "expr": "max(6, min(edge_t, 60))"
+  },
+  {
+   "id": "total_h",
+   "expr": "edge_t_2 + 2 * thick_2"
+  },
+  {
+   "id": "lead",
+   "expr": "min(thick_2 * 1.2, edge_t_2 * 0.4)"
+  },
+  {
+   "id": "step",
+   "expr": "lead * 2"
+  },
+  {
+   "id": "reach_2",
+   "expr": "max(15, min(reach, 120))"
+  },
+  {
+   "id": "step_2",
+   "expr": "thick_2 / 2"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(6, min(lip, 50))"
+  },
+  {
+   "id": "lip_x",
+   "expr": "-reach_2"
+  },
+  {
+   "id": "comb_d",
+   "expr": "thick_2 * 2.2"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(3, min(slot_w, 20))"
+  },
+  {
+   "id": "comb_h",
+   "expr": "max(slot_w_2 * 1.6, 16)"
+  },
+  {
+   "id": "step_3",
+   "expr": "-(comb_d / 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "comb_d + 2"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "comb_h * 0.65"
+  },
+  {
+   "id": "slots_2",
+   "expr": "max(1, min(slots, 10))"
+  },
+  {
+   "id": "pitch",
+   "expr": "width_2 / slots_2"
+  },
+  {
+   "id": "comb_top",
+   "expr": "thick_2 + comb_h"
+  },
+  {
+   "id": "slot_r",
+   "expr": "slot_w_2 / 2"
+  },
+  {
+   "id": "cradle_w_2",
+   "expr": "max(12, min(cradle_w, width_2, 80))"
+  },
+  {
+   "id": "cradle_r",
+   "expr": "cradle_w_2 * 0.55"
+  },
+  {
+   "id": "block_h",
+   "expr": "cradle_r + thick_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "grip_depth_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "grip_depth_2 / 2"
+    },
+    "z": {
+     "expr": "total_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "grip_depth_2"
+    },
+    "d": {
+     "expr": "width_2 + 2"
+    },
+    "h": {
+     "expr": "edge_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "grip_depth_2 / 2 + thick_2"
+    },
+    "z": {
+     "expr": "thick_2 + edge_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "dock_hook_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock Shelf Hook",
+     "es": "Corte: Gancho de Repisa"
+    }
+   }
+  },
+  {
+   "id": "top_wedge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "width_2 + 2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top wedge",
+     "es": "Sin colocar: cuña de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_wedge_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_wedge_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top wedge 2",
+     "es": "Sin colocar: cuña de parte superior 2"
+    }
+   }
+  },
+  {
+   "id": "top_wedge_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "top_wedge_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top wedge 3",
+     "es": "Sin colocar: cuña de parte superior 3"
+    }
+   }
+  },
+  {
+   "id": "top_wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_wedge_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "grip_depth_2"
+    },
+    "z": {
+     "expr": "thick_2 + edge_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top wedge",
+     "es": "Cuña de parte superior"
+    }
+   }
+  },
+  {
+   "id": "dock_hook_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dock_hook_cut",
+    "b": "top_wedge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock Shelf Hook 2",
+     "es": "Corte: Gancho de Repisa 2"
+    }
+   }
+  },
+  {
+   "id": "bot_wedge_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "top_wedge_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bottom wedge",
+     "es": "Sin colocar: cuña de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bot_wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bot_wedge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "grip_depth_2"
+    },
+    "z": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom wedge",
+     "es": "Cuña de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "dock_hook_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "dock_hook_cut_2",
+    "b": "bot_wedge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock Shelf Hook 3",
+     "es": "Corte: Gancho de Repisa 3"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-(reach_2 / 2)"
+    },
+    "z": {
+     "expr": "thick_2 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "dock_hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "dock_hook_cut_3",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dock Shelf Hook",
+     "es": "Unión: Gancho de Repisa"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "thick_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "lip_x + step_2"
+    },
+    "z": {
+     "expr": "thick_2 + lip_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "dock_hook_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "dock_hook_join",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dock Shelf Hook 2",
+     "es": "Unión: Gancho de Repisa 2"
+    }
+   }
+  },
+  {
+   "id": "dock_hook",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dock_hook_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(thick_2 * 0.4, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dock Shelf Hook",
+     "es": "Gancho de Repisa"
+    }
+   }
+  },
+  {
+   "id": "box_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "comb_d"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "comb_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 5",
+     "es": "Sin colocar: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "thick_2 + comb_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_join",
+   "type": "union",
+   "inputs": {
+    "a": "dock_hook_cut_3",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cable Drop Comb",
+     "es": "Unión: Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_4"
+    },
+    "d": {
+     "expr": "slot_w_2"
+    },
+    "h": {
+     "expr": "slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cable Drop Comb",
+     "es": "Sin colocar: Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cable_drop_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "-width_2 / 2 + 0.5 * pitch"
+    },
+    "z": {
+     "expr": "comb_top - slot_depth + slot_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Drop Comb",
+     "es": "Parte de: Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cable_drop_part"
+   },
+   "params": {
+    "count": {
+     "expr": "slots_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Drop Comb 2",
+     "es": "Parte de: Peine para Cables 2"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cable_drop_join",
+    "b": "cable_drop_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Cable Drop Comb",
+     "es": "Corte: Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "slot_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Cable Drop Comb",
+     "es": "Contorno: Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cable_drop_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cable Drop Comb 2",
+     "es": "Sin colocar: Peine para Cables 2"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cable_drop_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cable Drop Comb 3",
+     "es": "Sin colocar: Peine para Cables 3"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cable_drop_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cable Drop Comb 4",
+     "es": "Sin colocar: Peine para Cables 4"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cable_drop_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "-width_2 / 2 + 0.5 * pitch"
+    },
+    "z": {
+     "expr": "comb_top - slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Drop Comb 3",
+     "es": "Parte de: Peine para Cables 3"
+    }
+   }
+  },
+  {
+   "id": "cable_drop_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cable_drop_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "slots_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Drop Comb 4",
+     "es": "Parte de: Peine para Cables 4"
+    }
+   }
+  },
+  {
+   "id": "cable_drop",
+   "type": "cut",
+   "inputs": {
+    "a": "cable_drop_cut",
+    "b": "cable_drop_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cable Drop Comb",
+     "es": "Peine para Cables"
+    }
+   }
+  },
+  {
+   "id": "box_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach_2"
+    },
+    "d": {
+     "expr": "cradle_w_2"
+    },
+    "h": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 6",
+     "es": "Sin colocar: caja 6"
+    }
+   }
+  },
+  {
+   "id": "box_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "-(reach_2 / 2)"
+    },
+    "z": {
+     "expr": "thick_2 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 6",
+     "es": "Caja 6"
+    }
+   }
+  },
+  {
+   "id": "headset_hanger_join",
+   "type": "union",
+   "inputs": {
+    "a": "dock_hook_cut_3",
+    "b": "box_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Headset Cradle Hanger",
+     "es": "Unión: Colgador de Auriculares"
+    }
+   }
+  },
+  {
+   "id": "box_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cradle_r * 2 + thick_2"
+    },
+    "d": {
+     "expr": "cradle_w_2 + 2 * thick_2"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 7",
+     "es": "Sin colocar: caja 7"
+    }
+   }
+  },
+  {
+   "id": "box_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_7"
+   },
+   "params": {
+    "x": {
+     "expr": "lip_x - (cradle_r + step_2)"
+    },
+    "z": {
+     "expr": "thick_2 + block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 7",
+     "es": "Caja 7"
+    }
+   }
+  },
+  {
+   "id": "headset_hanger_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "headset_hanger_join",
+    "b": "box_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Headset Cradle Hanger 2",
+     "es": "Unión: Colgador de Auriculares 2"
+    }
+   }
+  },
+  {
+   "id": "trough_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trough",
+     "es": "Contorno: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trough_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cradle_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough",
+     "es": "Sin colocar: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "lip_x - (cradle_r + step_2)"
+    },
+    "y": {
+     "expr": "cradle_w_2 / 2"
+    },
+    "z": {
+     "expr": "thick_2 + block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough",
+     "es": "Canaleta"
+    }
+   }
+  },
+  {
+   "id": "headset_hanger_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "headset_hanger_join_2",
+    "b": "trough"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Headset Cradle Hanger",
+     "es": "Corte: Colgador de Auriculares"
+    }
+   }
+  },
+  {
+   "id": "headset_hanger",
+   "type": "fillet",
+   "inputs": {
+    "shape": "headset_hanger_cut"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(thick_2 * 0.4, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Headset Cradle Hanger",
+     "es": "Colgador de Auriculares"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "dock_hook": "dock_hook",
+  "cable_drop": "cable_drop",
+  "headset_hanger": "headset_hanger"
+ }
+}

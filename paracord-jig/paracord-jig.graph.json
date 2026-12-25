@@ -1,0 +1,1092 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Paracord Buckle / Jig"
+ },
+ "parameters": {
+  "cord_d": {
+   "default": 4.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "strap_w": {
+   "default": 25.0
+  },
+  "jig_len": {
+   "default": 120.0
+  },
+  "pin_count": {
+   "default": 6
+  },
+  "lock_len": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 0.8))"
+  },
+  {
+   "id": "strap_w_2",
+   "expr": "max(12, min(strap_w, 50))"
+  },
+  {
+   "id": "inner_w",
+   "expr": "strap_w_2 + 2 * clearance_2"
+  },
+  {
+   "id": "frame_w",
+   "expr": "inner_w + step"
+  },
+  {
+   "id": "bar",
+   "expr": "wall_2 + 1"
+  },
+  {
+   "id": "win_len",
+   "expr": "strap_w_2 * 0.42 + 3"
+  },
+  {
+   "id": "frame_len",
+   "expr": "2 * win_len + 3 * bar"
+  },
+  {
+   "id": "cord_d_2",
+   "expr": "max(2, min(cord_d, 8))"
+  },
+  {
+   "id": "body_h",
+   "expr": "cord_d_2 + step"
+  },
+  {
+   "id": "step_2",
+   "expr": "body_h / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "frame_len / 2 - bar - win_len / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "win_len / 2 - (frame_len / 2 - bar)"
+  },
+  {
+   "id": "jig_len_2",
+   "expr": "max(60, min(jig_len, 260))"
+  },
+  {
+   "id": "base_w",
+   "expr": "cord_d_2 * 3 + step"
+  },
+  {
+   "id": "base_h",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "block_len",
+   "expr": "body_h + 4"
+  },
+  {
+   "id": "block_h",
+   "expr": "body_h + 2"
+  },
+  {
+   "id": "bx",
+   "expr": "block_len / 2 - jig_len_2 / 2"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(cord_d_2 + clearance_2) / 2"
+  },
+  {
+   "id": "bx_2",
+   "expr": "jig_len_2 / 2 - block_len / 2"
+  },
+  {
+   "id": "pin_r",
+   "expr": "max(1.5, cord_d_2 * 0.45)"
+  },
+  {
+   "id": "pin_h",
+   "expr": "cord_d_2 + wall_2 + 2"
+  },
+  {
+   "id": "pin_count_2",
+   "expr": "round(pin_count)"
+  },
+  {
+   "id": "pin_count_3",
+   "expr": "max(2, min(pin_count_2, 16))"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, pin_count_3)"
+  },
+  {
+   "id": "usable",
+   "expr": "jig_len_2 - 2 * (block_len + 4)"
+  },
+  {
+   "id": "lock_len_2",
+   "expr": "max(14, min(lock_len, 40))"
+  },
+  {
+   "id": "off",
+   "expr": "cord_d_2 * 0.75"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "frame_w"
+    },
+    "d": {
+     "expr": "frame_len"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "fillet_z",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "obround_through_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "inner_w"
+    },
+    "width": {
+     "expr": "win_len"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: through slot",
+     "es": "Contorno: ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "obround_through_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "obround_through_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through slot",
+     "es": "Sin colocar: ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "obround_through",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_through_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Through slot",
+     "es": "Ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "win_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_through"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "win_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "win_blank"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 2",
+     "es": "Sin colocar: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_z",
+    "b": "win"
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "obround_through_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_through_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Through slot 2",
+     "es": "Ranura pasante 2"
+    }
+   }
+  },
+  {
+   "id": "win_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_through_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 3",
+     "es": "Sin colocar: ventana 3"
+    }
+   }
+  },
+  {
+   "id": "win_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "win_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 4",
+     "es": "Sin colocar: ventana 4"
+    }
+   }
+  },
+  {
+   "id": "win_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window 2",
+     "es": "Ventana 2"
+    }
+   }
+  },
+  {
+   "id": "side_buckle",
+   "type": "cut",
+   "inputs": {
+    "a": "slab_2",
+    "b": "win_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Side-Release Buckle",
+     "es": "Hebilla de Liberación Lateral"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "jig_len_2"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, base_w * 0.25)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_len"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_z_2",
+    "b": "fillet_z_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracelet Weaving Jig",
+     "es": "Unión: Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "anchor_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: anchor",
+     "es": "Contorno: ancla"
+    }
+   }
+  },
+  {
+   "id": "anchor_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "anchor_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: anchor",
+     "es": "Sin colocar: ancla"
+    }
+   }
+  },
+  {
+   "id": "anchor",
+   "type": "translate",
+   "inputs": {
+    "shape": "anchor_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Anchor",
+     "es": "Ancla"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bracelet_jig_join",
+    "b": "anchor"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bracelet Weaving Jig",
+     "es": "Corte: Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "blk_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx_2"
+    },
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bracelet_jig_cut",
+    "b": "fillet_z_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracelet Weaving Jig 2",
+     "es": "Unión: Plantilla para Pulseras 2"
+    }
+   }
+  },
+  {
+   "id": "anchor_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "anchor_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Anchor 2",
+     "es": "Ancla 2"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bracelet_jig_join_2",
+    "b": "anchor_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bracelet Weaving Jig 2",
+     "es": "Corte: Plantilla para Pulseras 2"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Bracelet Weaving Jig",
+     "es": "Contorno: Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bracelet_jig_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pin_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Bracelet Weaving Jig",
+     "es": "Sin colocar: Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bracelet_jig_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(2 * (block_len + 4) - jig_len_2) / 2"
+    },
+    "z": {
+     "expr": "base_h - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracelet Weaving Jig",
+     "es": "Parte de: Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bracelet_jig_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "1 / (n - 1) * usable"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracelet Weaving Jig 2",
+     "es": "Parte de: Plantilla para Pulseras 2"
+    }
+   }
+  },
+  {
+   "id": "bracelet_jig",
+   "type": "union",
+   "inputs": {
+    "a": "bracelet_jig_cut_2",
+    "b": "bracelet_jig_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bracelet Weaving Jig",
+     "es": "Plantilla para Pulseras"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "lock_len_2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fillet",
+     "es": "Sin colocar: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "fillet_z_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet",
+     "es": "Parte de: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_z_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_z_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(5, base_w * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 5",
+     "es": "Redondeo 5"
+    }
+   }
+  },
+  {
+   "id": "cord_lock_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_z_5"
+   },
+   "params": {
+    "edges": "|X and >Z",
+    "radius": {
+     "expr": "min(2, body_h * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Barrel Cord Lock",
+     "es": "Parte de: Tensor de Cordón"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lock_len_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-off"
+    },
+    "y": {
+     "expr": "-lock_len_2 / 2 - 0.5"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cord_lock_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cord_lock_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Barrel Cord Lock",
+     "es": "Corte: Tensor de Cordón"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    },
+    "y": {
+     "expr": "-lock_len_2 / 2 - 0.5"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "cord_lock_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cord_lock_cut",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Barrel Cord Lock 2",
+     "es": "Corte: Tensor de Cordón 2"
+    }
+   }
+  },
+  {
+   "id": "pinch_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "base_w + 4"
+    },
+    "width": {
+     "expr": "max(1.6, wall_2 * 0.6)"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "pinch_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pinch_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "pinch_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pinch_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pinch",
+   "type": "translate",
+   "inputs": {
+    "shape": "pinch_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h * 0.45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cord_lock",
+   "type": "cut",
+   "inputs": {
+    "a": "cord_lock_cut_2",
+    "b": "pinch"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel Cord Lock",
+     "es": "Tensor de Cordón"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "side_buckle": "side_buckle",
+  "bracelet_jig": "bracelet_jig",
+  "cord_lock": "cord_lock"
+ }
+}

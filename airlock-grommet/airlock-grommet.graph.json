@@ -1,0 +1,1056 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Fermentation Airlock Grommet & Fitting"
+ },
+ "parameters": {
+  "bore_dia": {
+   "default": 12.5
+  },
+  "stem_dia": {
+   "default": 9.5
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "flange_dia": {
+   "default": 20.0
+  },
+  "groove_w": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "barb_dia": {
+   "default": 9.0
+  }
+ },
+ "derived": [
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 0.8))"
+  },
+  {
+   "id": "bore_dia_2",
+   "expr": "max(8, min(bore_dia, 40))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bore_dia_2 / 2"
+  },
+  {
+   "id": "waist_r",
+   "expr": "bore_r - clearance_2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "groove_w_2",
+   "expr": "max(1.5, min(groove_w, 8))"
+  },
+  {
+   "id": "total_h",
+   "expr": "groove_w_2 + 2 * wall_2"
+  },
+  {
+   "id": "flange_dia_2",
+   "expr": "max(bore_dia_2 + 4, min(flange_dia, bore_dia_2 + 30))"
+  },
+  {
+   "id": "lip_r",
+   "expr": "bore_r + max(1, wall_2 * 0.6)"
+  },
+  {
+   "id": "stem_dia_2",
+   "expr": "max(4, min(stem_dia, bore_dia_2 - 1, 30))"
+  },
+  {
+   "id": "stem_r",
+   "expr": "stem_dia_2 / 2"
+  },
+  {
+   "id": "hole_r",
+   "expr": "stem_r + clearance_2"
+  },
+  {
+   "id": "inner_wall",
+   "expr": "wall_2 * 0.7"
+  },
+  {
+   "id": "inner_r",
+   "expr": "stem_r + 2"
+  },
+  {
+   "id": "moat_r",
+   "expr": "inner_r + inner_wall + 6"
+  },
+  {
+   "id": "outer_r",
+   "expr": "moat_r + wall_2"
+  },
+  {
+   "id": "spigot_or",
+   "expr": "stem_r + inner_wall"
+  },
+  {
+   "id": "barb_dia_2",
+   "expr": "max(4, min(barb_dia, 16))"
+  },
+  {
+   "id": "barb_r",
+   "expr": "barb_dia_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "barb_r - 0.2"
+  },
+  {
+   "id": "inner_r_2",
+   "expr": "max(1.5, barb_r - 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "grommet_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "waist_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Grommet",
+     "es": "Contorno: Ojal"
+    }
+   }
+  },
+  {
+   "id": "grommet_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grommet_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Grommet",
+     "es": "Parte de: Ojal"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "grommet_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Grommet 2",
+     "es": "Parte de: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "grommet_join",
+   "type": "union",
+   "inputs": {
+    "a": "grommet_part",
+    "b": "grommet_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Grommet",
+     "es": "Unión: Ojal"
+    }
+   }
+  },
+  {
+   "id": "bead_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "waist_r - 0.2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "lip_r"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "waist_r - 0.2"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bead",
+     "es": "Contorno: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "revolve",
+   "inputs": {
+    "profile": "bead_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "grommet_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "grommet_join",
+    "b": "bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Grommet 2",
+     "es": "Unión: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "grommet",
+   "type": "cut",
+   "inputs": {
+    "a": "grommet_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Grommet",
+     "es": "Ojal"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Airlock Body",
+     "es": "Contorno: Cuerpo del Airlock"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "airlock_body_outline"
+   },
+   "params": {
+    "height": 34
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Airlock Body",
+     "es": "Parte de: Cuerpo del Airlock"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "airlock_body_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Airlock Body 2",
+     "es": "Parte de: Cuerpo del Airlock 2"
+    }
+   }
+  },
+  {
+   "id": "moat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "moat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "moat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "moat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "34 - wall_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "moat",
+   "type": "translate",
+   "inputs": {
+    "shape": "moat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "airlock_body_part_2",
+    "b": "moat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Airlock Body",
+     "es": "Corte: Cuerpo del Airlock"
+    }
+   }
+  },
+  {
+   "id": "pipe_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_r + inner_wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pipe",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "pipe_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pipe_outline"
+   },
+   "params": {
+    "height": 28
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pipe",
+     "es": "Sin colocar: tubo"
+    }
+   }
+  },
+  {
+   "id": "pipe",
+   "type": "translate",
+   "inputs": {
+    "shape": "pipe_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pipe",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_join",
+   "type": "union",
+   "inputs": {
+    "a": "airlock_body_cut",
+    "b": "pipe"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Airlock Body",
+     "es": "Unión: Cuerpo del Airlock"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "28 + wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "airlock_body_join",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Airlock Body 2",
+     "es": "Corte: Cuerpo del Airlock 2"
+    }
+   }
+  },
+  {
+   "id": "spigot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "spigot_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: spigot",
+     "es": "Contorno: espiga"
+    }
+   }
+  },
+  {
+   "id": "spigot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spigot_outline"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spigot",
+     "es": "Sin colocar: espiga"
+    }
+   }
+  },
+  {
+   "id": "spigot",
+   "type": "translate",
+   "inputs": {
+    "shape": "spigot_blank"
+   },
+   "params": {
+    "z": -7.99
+   },
+   "meta": {
+    "label": {
+     "en": "Spigot",
+     "es": "Espiga"
+    }
+   }
+  },
+  {
+   "id": "airlock_body_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "airlock_body_cut_2",
+    "b": "spigot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Airlock Body 2",
+     "es": "Unión: Cuerpo del Airlock 2"
+    }
+   }
+  },
+  {
+   "id": "spg_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stem_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "spg_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spg_bore_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "spg_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "spg_bore_blank"
+   },
+   "params": {
+    "z": -8
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "airlock_body",
+   "type": "cut",
+   "inputs": {
+    "a": "airlock_body_join_2",
+    "b": "spg_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Airlock Body",
+     "es": "Cuerpo del Airlock"
+    }
+   }
+  },
+  {
+   "id": "stem_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stem_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stem",
+     "es": "Contorno: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stem_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_r + 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "z": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "blowoff_adapter_join",
+   "type": "union",
+   "inputs": {
+    "a": "stem",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blow-off Adapter",
+     "es": "Unión: Adaptador Blow-off"
+    }
+   }
+  },
+  {
+   "id": "col_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: column",
+     "es": "Contorno: columna"
+    }
+   }
+  },
+  {
+   "id": "col_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "col_outline"
+   },
+   "params": {
+    "height": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "col",
+   "type": "translate",
+   "inputs": {
+    "shape": "col_blank"
+   },
+   "params": {
+    "z": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "blowoff_adapter_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "blowoff_adapter_join",
+    "b": "col"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blow-off Adapter 2",
+     "es": "Unión: Adaptador Blow-off 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      23.6
+     ],
+     [
+      {
+       "expr": "barb_r + 1.2"
+      },
+      25
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      26.4
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "revolve",
+   "inputs": {
+    "profile": "ridge_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "blowoff_adapter_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "blowoff_adapter_join_2",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blow-off Adapter 3",
+     "es": "Unión: Adaptador Blow-off 3"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      30.6
+     ],
+     [
+      {
+       "expr": "barb_r + 1.2"
+      },
+      32
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      33.4
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 2",
+     "es": "Contorno: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "ridge_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "blowoff_adapter_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "blowoff_adapter_join_3",
+    "b": "ridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blow-off Adapter 4",
+     "es": "Unión: Adaptador Blow-off 4"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 42
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "blowoff_adapter",
+   "type": "cut",
+   "inputs": {
+    "a": "blowoff_adapter_join_4",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Blow-off Adapter",
+     "es": "Adaptador Blow-off"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "grommet": "grommet",
+  "airlock_body": "airlock_body",
+  "blowoff_adapter": "blowoff_adapter"
+ }
+}

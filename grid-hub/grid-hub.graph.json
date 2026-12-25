@@ -1,0 +1,1157 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Modular Grid Interoperability Hub"
+ },
+ "parameters": {
+  "gx": {
+   "default": 1
+  },
+  "gy": {
+   "default": 1
+  },
+  "base_th": {
+   "default": 5.0
+  },
+  "back_th": {
+   "default": 6.0
+  },
+  "cleat_ang": {
+   "default": 45.0
+  },
+  "wall": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "gx_2",
+   "expr": "max(1, min(gx, 4))"
+  },
+  {
+   "id": "total_w",
+   "expr": "gx_2 * 42"
+  },
+  {
+   "id": "back_th_2",
+   "expr": "max(4, min(back_th, 12))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "y_back",
+   "expr": "-back_th_2 / 2"
+  },
+  {
+   "id": "cleat_ang_2",
+   "expr": "max(30, min(cleat_ang, 60))"
+  },
+  {
+   "id": "depth",
+   "expr": "min(18 / tan(cleat_ang_2 * 0.017453292519943295), 14) + back_th_2"
+  },
+  {
+   "id": "gy_2",
+   "expr": "max(1, min(gy, 4))"
+  },
+  {
+   "id": "total_h",
+   "expr": "gy_2 * 42"
+  },
+  {
+   "id": "base_th_2",
+   "expr": "max(3, min(base_th, 10))"
+  },
+  {
+   "id": "slab_h",
+   "expr": "4.75 + base_th_2"
+  },
+  {
+   "id": "z_floor",
+   "expr": "slab_h - 4.75"
+  },
+  {
+   "id": "x0",
+   "expr": "(42 - total_w) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(42 - total_h) / 2"
+  },
+  {
+   "id": "step",
+   "expr": "back_th_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "10 + step"
+  },
+  {
+   "id": "tip_y",
+   "expr": "step - step_2"
+  },
+  {
+   "id": "w",
+   "expr": "max(1, gx_2 * 2) * 25"
+  },
+  {
+   "id": "h",
+   "expr": "max(1, gy_2 * 2) * 25"
+  },
+  {
+   "id": "x0_2",
+   "expr": "(25 - w) / 2"
+  },
+  {
+   "id": "y0_2",
+   "expr": "(25 - h) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_w"
+    },
+    "d": {
+     "expr": "back_th_2"
+    },
+    "h": 26
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": 13
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "wall_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "rail_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "y_back"
+      },
+      24
+     ],
+     [
+      {
+       "expr": "y_back - depth"
+      },
+      24
+     ],
+     [
+      {
+       "expr": "y_back"
+      },
+      6
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rail",
+     "es": "Contorno: riel"
+    }
+   }
+  },
+  {
+   "id": "rail_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rail_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_w / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail",
+     "es": "Sin colocar: riel"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(total_w / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "rail"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_w"
+    },
+    "d": {
+     "expr": "total_h"
+    },
+    "h": {
+     "expr": "slab_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "slab_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3.75,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "slab_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 35.6,
+    "d": 35.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab",
+     "es": "Contorno: losa"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": 39.9,
+    "d": 39.9
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 2",
+     "es": "Contorno: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "slab_outline",
+    "upper": "slab_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 3",
+     "es": "Contorno: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_4",
+   "type": "profile_rect",
+   "params": {
+    "w": 39.9,
+    "d": 39.9
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 4",
+     "es": "Contorno: losa 4"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_5",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "slab_outline_3",
+    "upper": "slab_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 + 1.8 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 5",
+     "es": "Contorno: losa 5"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_6",
+   "type": "profile_rect",
+   "params": {
+    "w": 41.5,
+    "d": 41.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 6",
+     "es": "Contorno: losa 6"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_7",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "slab_outline_5",
+    "upper": "slab_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 + 1.8 + 0.8 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 7",
+     "es": "Contorno: losa 7"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "slab_outline_7"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slab",
+     "es": "Parte de: losa"
+    }
+   }
+  },
+  {
+   "id": "slab_outline_8",
+   "type": "profile_rect",
+   "params": {
+    "w": 41.5,
+    "d": 41.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slab 8",
+     "es": "Contorno: losa 8"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slab_outline_8"
+   },
+   "params": {
+    "height": 0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 3",
+     "es": "Sin colocar: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "slab_h - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slab 2",
+     "es": "Parte de: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_join",
+   "type": "union",
+   "inputs": {
+    "a": "slab_part",
+    "b": "slab_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: slab",
+     "es": "Unión: losa"
+    }
+   }
+  },
+  {
+   "id": "slab_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "slab_join"
+   },
+   "params": {
+    "count": {
+     "expr": "gx_2"
+    },
+    "dx": 42,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slab 3",
+     "es": "Parte de: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "slab_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "gy_2"
+    },
+    "dx": 0,
+    "dy": 42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slab 4",
+     "es": "Parte de: losa 4"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "slab_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slab_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "gridfinity_cleat",
+   "type": "union",
+   "inputs": {
+    "a": "hook",
+    "b": "base"
+   },
+   "meta": {
+    "label": {
+     "en": "Gridfinity → Cleat",
+     "es": "Gridfinity → Cuña"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": 41.4,
+    "d": {
+     "expr": "back_th_2"
+    },
+    "h": 40
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, 5.175)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "seg_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.875,
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment",
+     "es": "Sin colocar: segmento"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 2",
+     "es": "Sin colocar: segmento 2"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "seg_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 3",
+     "es": "Sin colocar: segmento 3"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "seg_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 4",
+     "es": "Sin colocar: segmento 4"
+    }
+   }
+  },
+  {
+   "id": "seg_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_4"
+   },
+   "params": {
+    "x": -12.7,
+    "y": {
+     "expr": "step"
+    },
+    "z": 24.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: segment",
+     "es": "Parte de: segmento"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_5",
+   "type": "cylinder",
+   "params": {
+    "r": 2.875,
+    "h": 8.875
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 5",
+     "es": "Sin colocar: segmento 5"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_5"
+   },
+   "params": {
+    "z": 4.4375
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 6",
+     "es": "Sin colocar: segmento 6"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "seg_blank_6"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 7",
+     "es": "Sin colocar: segmento 7"
+    }
+   }
+  },
+  {
+   "id": "seg_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_7"
+   },
+   "params": {
+    "x": -12.7,
+    "y": {
+     "expr": "tip_y"
+    },
+    "z": 27.675
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: segment 2",
+     "es": "Parte de: segmento 2"
+    }
+   }
+  },
+  {
+   "id": "seg",
+   "type": "union",
+   "inputs": {
+    "a": "seg_part",
+    "b": "seg_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Segment",
+     "es": "Segmento"
+    }
+   }
+  },
+  {
+   "id": "seg_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_4"
+   },
+   "params": {
+    "x": 12.7,
+    "y": {
+     "expr": "step"
+    },
+    "z": 24.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: segment 3",
+     "es": "Parte de: segmento 3"
+    }
+   }
+  },
+  {
+   "id": "seg_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_7"
+   },
+   "params": {
+    "x": 12.7,
+    "y": {
+     "expr": "tip_y"
+    },
+    "z": 27.675
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: segment 4",
+     "es": "Parte de: segmento 4"
+    }
+   }
+  },
+  {
+   "id": "seg_2",
+   "type": "union",
+   "inputs": {
+    "a": "seg_part_3",
+    "b": "seg_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Segment 2",
+     "es": "Segmento 2"
+    }
+   }
+  },
+  {
+   "id": "posts",
+   "type": "union",
+   "inputs": {
+    "a": "seg",
+    "b": "seg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "pegboard_grid_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "posts"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pegboard → Gridfinity",
+     "es": "Unión: Panel → Gridfinity"
+    }
+   }
+  },
+  {
+   "id": "pegboard_grid",
+   "type": "union",
+   "inputs": {
+    "a": "pegboard_grid_join",
+    "b": "base"
+   },
+   "meta": {
+    "label": {
+     "en": "Pegboard → Gridfinity",
+     "es": "Panel → Gridfinity"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "h"
+    },
+    "h": {
+     "expr": "back_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 6.2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "back_th_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "max(1, gx_2 * 2)"
+    },
+    "dx": 25,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 4",
+     "es": "Sin colocar: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "y0_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "max(1, gy_2 * 2)"
+    },
+    "dx": 0,
+    "dy": 25,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 3",
+     "es": "Parte de: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_4",
+    "b": "plate_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_2"
+   },
+   "params": {
+    "z": {
+     "expr": "back_th_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "multiboard_tile",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "base_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Multiboard ↔ Gridfinity",
+     "es": "Multiboard ↔ Gridfinity"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "gridfinity_cleat": "gridfinity_cleat",
+  "pegboard_grid": "pegboard_grid",
+  "multiboard_tile": "multiboard_tile"
+ }
+}

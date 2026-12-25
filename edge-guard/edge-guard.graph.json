@@ -1,0 +1,588 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Edge Guard"
+ },
+ "parameters": {
+  "edge_t": {
+   "default": 22.0
+  },
+  "grip": {
+   "default": 18.0
+  },
+  "fit": {
+   "default": 0.4
+  },
+  "cushion": {
+   "default": 10.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "length": {
+   "default": 120.0
+  },
+  "corner_arm": {
+   "default": 55.0
+  }
+ },
+ "derived": [
+  {
+   "id": "cushion_2",
+   "expr": "max(4, min(cushion, 30))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0.1, min(fit, 1.2))"
+  },
+  {
+   "id": "edge_t_2",
+   "expr": "max(6, min(edge_t, 60))"
+  },
+  {
+   "id": "slot",
+   "expr": "edge_t_2 + fit_2"
+  },
+  {
+   "id": "outer_t",
+   "expr": "slot + 2 * wall_2 + cushion_2"
+  },
+  {
+   "id": "corner_arm_2",
+   "expr": "max(30, min(corner_arm, 120))"
+  },
+  {
+   "id": "grip_2",
+   "expr": "max(8, min(grip, 50))"
+  },
+  {
+   "id": "body_z",
+   "expr": "grip_2 + wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "body_z / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "-outer_t / 2 + wall_2 + slot / 2"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(40, min(length, 300))"
+  },
+  {
+   "id": "pad_w",
+   "expr": "max(edge_t_2 + 2 * cushion_2, 30)"
+  },
+  {
+   "id": "pad_l",
+   "expr": "length_2 * 0.5"
+  },
+  {
+   "id": "pad_h",
+   "expr": "cushion_2 + wall_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_t"
+    },
+    "d": {
+     "expr": "corner_arm_2"
+    },
+    "h": {
+     "expr": "body_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot"
+    },
+    "d": {
+     "expr": "corner_arm_2 + 2"
+    },
+    "h": {
+     "expr": "grip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "grip_2 / 2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "guard_section_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: guard section",
+     "es": "Corte: sección de guarda"
+    }
+   }
+  },
+  {
+   "id": "guard_section_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "guard_section_cut"
+   },
+   "params": {
+    "edges": "|Y and >X",
+    "radius": {
+     "expr": "min(cushion_2 * 0.9, body_z * 0.45)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: guard section",
+     "es": "Parte de: sección de guarda"
+    }
+   }
+  },
+  {
+   "id": "guard_section",
+   "type": "fillet",
+   "inputs": {
+    "shape": "guard_section_part"
+   },
+   "params": {
+    "edges": "|Y and <X",
+    "radius": {
+     "expr": "min(wall_2 * 0.6, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Guard section",
+     "es": "Sección de guarda"
+    }
+   }
+  },
+  {
+   "id": "run_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "guard_section"
+   },
+   "params": {
+    "y": {
+     "expr": "corner_arm_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "run_x_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "guard_section"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "run_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "run_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "corner_arm_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "corner",
+   "type": "union",
+   "inputs": {
+    "a": "run_y",
+    "b": "run_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner",
+     "es": "Esquina"
+    }
+   }
+  },
+  {
+   "id": "fill_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_t"
+    },
+    "d": {
+     "expr": "outer_t"
+    },
+    "h": {
+     "expr": "body_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fill",
+     "es": "Sin colocar: relleno"
+    }
+   }
+  },
+  {
+   "id": "fill",
+   "type": "translate",
+   "inputs": {
+    "shape": "fill_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fill",
+     "es": "Relleno"
+    }
+   }
+  },
+  {
+   "id": "fill_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fill"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(outer_t * 0.45, cushion_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fill 2",
+     "es": "Relleno 2"
+    }
+   }
+  },
+  {
+   "id": "corner_guard",
+   "type": "union",
+   "inputs": {
+    "a": "corner",
+    "b": "fill_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Guard",
+     "es": "Protector de Esquina"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_t"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "body_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot"
+    },
+    "d": {
+     "expr": "length_2 + 2"
+    },
+    "h": {
+     "expr": "grip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "grip_2 / 2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "edge_strip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "pocket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Edge Strip",
+     "es": "Corte: Tira de Borde"
+    }
+   }
+  },
+  {
+   "id": "edge_strip_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "edge_strip_cut"
+   },
+   "params": {
+    "edges": "|Y and >X",
+    "radius": {
+     "expr": "min(cushion_2 * 0.9, body_z * 0.45)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Edge Strip",
+     "es": "Parte de: Tira de Borde"
+    }
+   }
+  },
+  {
+   "id": "edge_strip",
+   "type": "fillet",
+   "inputs": {
+    "shape": "edge_strip_part"
+   },
+   "params": {
+    "edges": "|Y and <X",
+    "radius": {
+     "expr": "min(wall_2 * 0.6, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Strip",
+     "es": "Tira de Borde"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_w"
+    },
+    "d": {
+     "expr": "pad_l"
+    },
+    "h": {
+     "expr": "pad_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "pad_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(pad_w * 0.3, pad_l * 0.3, cushion_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "cushion_bumper",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(cushion_2 * 0.8, pad_h * 0.45)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cushion Bumper",
+     "es": "Tope Acolchado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "corner_guard": "corner_guard",
+  "edge_strip": "edge_strip",
+  "cushion_bumper": "cushion_bumper"
+ }
+}

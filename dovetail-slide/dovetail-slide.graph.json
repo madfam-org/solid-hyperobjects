@@ -1,0 +1,810 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Dovetail Optics Slide"
+ },
+ "parameters": {
+  "dovetail_w": {
+   "default": 20.0
+  },
+  "dovetail_ang": {
+   "default": 60.0
+  },
+  "rail_h": {
+   "default": 10.0
+  },
+  "rail_len": {
+   "default": 75.0
+  },
+  "carriage_len": {
+   "default": 30.0
+  },
+  "fit_clear": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "bolt_d": {
+   "default": 4.3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 12))"
+  },
+  {
+   "id": "dovetail_ang_2",
+   "expr": "max(45, min(dovetail_ang, 75))"
+  },
+  {
+   "id": "flank_from_vert",
+   "expr": "dovetail_ang_2 / 2"
+  },
+  {
+   "id": "rail_h_2",
+   "expr": "max(6, min(rail_h, 20))"
+  },
+  {
+   "id": "flank_dx",
+   "expr": "rail_h_2 * tan(flank_from_vert * 0.017453292519943295)"
+  },
+  {
+   "id": "dovetail_w_2",
+   "expr": "max(10, min(dovetail_w, 40))"
+  },
+  {
+   "id": "base_w",
+   "expr": "dovetail_w_2 + 2 * flank_dx + 2 * wall_2"
+  },
+  {
+   "id": "rail_len_2",
+   "expr": "max(30, min(rail_len, 200))"
+  },
+  {
+   "id": "base_h",
+   "expr": "max(4, rail_h_2 * 0.55)"
+  },
+  {
+   "id": "htw",
+   "expr": "dovetail_w_2 / 2"
+  },
+  {
+   "id": "hbw",
+   "expr": "htw + flank_dx"
+  },
+  {
+   "id": "bolt_d_2",
+   "expr": "max(2.5, min(bolt_d, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "max(0.6, bolt_d_2 / 2)"
+  },
+  {
+   "id": "fit_clear_2",
+   "expr": "max(0.1, min(fit_clear, 0.8))"
+  },
+  {
+   "id": "ch_h",
+   "expr": "rail_h_2 + fit_clear_2"
+  },
+  {
+   "id": "ch_flank_dx",
+   "expr": "ch_h * tan(flank_from_vert * 0.017453292519943295)"
+  },
+  {
+   "id": "ch_top_w",
+   "expr": "dovetail_w_2 + 2 * fit_clear_2"
+  },
+  {
+   "id": "ch_bot_w",
+   "expr": "ch_top_w + 2 * ch_flank_dx"
+  },
+  {
+   "id": "body_w",
+   "expr": "ch_bot_w + 2 * wall_2"
+  },
+  {
+   "id": "carriage_len_2",
+   "expr": "max(15, min(carriage_len, 80))"
+  },
+  {
+   "id": "body_h",
+   "expr": "ch_h + wall_2"
+  },
+  {
+   "id": "htw_2",
+   "expr": "ch_top_w / 2"
+  },
+  {
+   "id": "hbw_2",
+   "expr": "htw_2 + ch_flank_dx"
+  },
+  {
+   "id": "depth",
+   "expr": "max(2.5, body_h - ch_h - 0.8)"
+  },
+  {
+   "id": "step_2",
+   "expr": "body_w / 2"
+  },
+  {
+   "id": "slit_x",
+   "expr": "step_2 - wall_2 * 0.5"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + 1"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 * 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "-step_3"
+  },
+  {
+   "id": "scr_z",
+   "expr": "ch_h + (body_h - ch_h) * 0.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "rail_len_2"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "rail_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "-htw"
+      },
+      {
+       "expr": "rail_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ridge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rail_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "rail_len_2 / 2"
+    },
+    "z": {
+     "expr": "base_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "rail_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dovetail Rail",
+     "es": "Unión: Riel de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_h - (-0.5) + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-rail_len_2 * 0.3"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "rail_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_join",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Rail",
+     "es": "Corte: Riel de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "rail_len_2 * 0.3"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail Rail",
+     "es": "Riel de Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "carriage_len_2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-hbw_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw_2"
+      },
+      {
+       "expr": "ch_h + 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "-htw_2"
+      },
+      {
+       "expr": "ch_h + 0.5"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(carriage_len_2 + 2) / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(carriage_len_2 + 2) / 2"
+    },
+    "z": -0.02
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "carriage_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sliding Carriage",
+     "es": "Corte: Carro Deslizante"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(depth + 0.01)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-carriage_len_2 * 0.25"
+    },
+    "z": {
+     "expr": "body_h + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "carriage_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "carriage_cut",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sliding Carriage 2",
+     "es": "Corte: Carro Deslizante 2"
+    }
+   }
+  },
+  {
+   "id": "carriage_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "carriage_cut_2",
+    "if_false": "carriage_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "carriage_len_2 > 24"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sliding Carriage",
+     "es": "Parte de: Carro Deslizante"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "carriage_len_2 > 24 ? carriage_len_2 * 0.25 : 0"
+    },
+    "z": {
+     "expr": "body_h + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "carriage",
+   "type": "cut",
+   "inputs": {
+    "a": "carriage_part",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Sliding Carriage",
+     "es": "Carro Deslizante"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": 1.6,
+    "d": {
+     "expr": "carriage_len_2 + 2"
+    },
+    "h": {
+     "expr": "ch_h * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slit_x"
+    },
+    "z": {
+     "expr": "ch_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "carriage_cut",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Locking Carriage",
+     "es": "Corte: Carro de Bloqueo"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "scr_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_cut",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Locking Carriage",
+     "es": "Carro de Bloqueo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rail": "rail",
+  "carriage": "carriage",
+  "clamp": "clamp"
+ }
+}

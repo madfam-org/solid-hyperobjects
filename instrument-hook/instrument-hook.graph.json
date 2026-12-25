@@ -1,0 +1,1597 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Instrument Wall Hook"
+ },
+ "parameters": {
+  "neck_w": {
+   "default": 52
+  },
+  "arm_gap": {
+   "default": 32
+  },
+  "arm_thick": {
+   "default": 12
+  },
+  "reach": {
+   "default": 55
+  },
+  "plate_w": {
+   "default": 70
+  },
+  "plate_h": {
+   "default": 90
+  },
+  "plate_t": {
+   "default": 8
+  },
+  "screw_dia": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "arm_thick_2",
+   "expr": "max(6, min(arm_thick, 22))"
+  },
+  {
+   "id": "neck_w_2",
+   "expr": "max(18, min(neck_w, 90))"
+  },
+  {
+   "id": "step",
+   "expr": "neck_w_2 + 2 * arm_thick_2"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(step + 8, min(plate_w, 260))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(5, min(plate_t, 16))"
+  },
+  {
+   "id": "arm_gap_2",
+   "expr": "max(18, min(arm_gap, 70))"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(arm_gap_2 + 40, min(plate_h, 200))"
+  },
+  {
+   "id": "step_2",
+   "expr": "-plate_t_2 / 2"
+  },
+  {
+   "id": "reach_2",
+   "expr": "max(30, min(reach, 110))"
+  },
+  {
+   "id": "step_3",
+   "expr": "reach_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "arm_gap_2 + arm_thick_2"
+  },
+  {
+   "id": "base_z",
+   "expr": "(plate_h_2 - step_4) / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "arm_thick_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + base_z"
+  },
+  {
+   "id": "lip_h",
+   "expr": "arm_thick_2 + 6"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_5 + (reach_2 - arm_thick_2)"
+  },
+  {
+   "id": "step_8",
+   "expr": "lip_h / 2 + base_z"
+  },
+  {
+   "id": "half",
+   "expr": "neck_w_2 / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_4 / 2 + base_z"
+  },
+  {
+   "id": "trough_r",
+   "expr": "min(half * 0.9, step_4 * 0.5)"
+  },
+  {
+   "id": "step_10",
+   "expr": "base_z + 1.2 + trough_r"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(3, min(screw_dia, 9))"
+  },
+  {
+   "id": "r",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "inset",
+   "expr": "max(16, screw_dia_2 + 10)"
+  },
+  {
+   "id": "step_11",
+   "expr": "plate_h_2 - inset"
+  },
+  {
+   "id": "neck_w_3",
+   "expr": "min(neck_w_2, 40)"
+  },
+  {
+   "id": "step_12",
+   "expr": "neck_w_3 + 2 * arm_thick_2"
+  },
+  {
+   "id": "pw",
+   "expr": "max(step_12 + 6, 56)"
+  },
+  {
+   "id": "ph",
+   "expr": "max(arm_gap_2 + 34, 74)"
+  },
+  {
+   "id": "reach_3",
+   "expr": "min(reach_2, 48)"
+  },
+  {
+   "id": "step_13",
+   "expr": "reach_3 / 2"
+  },
+  {
+   "id": "base_z_2",
+   "expr": "(ph - step_4) / 2"
+  },
+  {
+   "id": "half_2",
+   "expr": "neck_w_3 / 2"
+  },
+  {
+   "id": "trough_r_2",
+   "expr": "min(half_2 * 0.9, step_4 * 0.5)"
+  },
+  {
+   "id": "step_14",
+   "expr": "base_z_2 + 1.2 + trough_r_2"
+  },
+  {
+   "id": "span",
+   "expr": "step + 26"
+  },
+  {
+   "id": "pw_2",
+   "expr": "max(plate_w_2, 2 * span + 10)"
+  },
+  {
+   "id": "step_15",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "span / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_t_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "plate_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "shelf_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "reach_2"
+    },
+    "h": {
+     "expr": "arm_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shelf",
+     "es": "Sin colocar: repisa"
+    }
+   }
+  },
+  {
+   "id": "shelf",
+   "type": "translate",
+   "inputs": {
+    "shape": "shelf_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf",
+     "es": "Repisa"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "arm_thick_2"
+    },
+    "h": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "arm_join",
+   "type": "union",
+   "inputs": {
+    "a": "shelf",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm",
+     "es": "Unión: brazo"
+    }
+   }
+  },
+  {
+   "id": "side_l_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_thick_2"
+    },
+    "d": {
+     "expr": "reach_2"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: side",
+     "es": "Sin colocar: lado"
+    }
+   }
+  },
+  {
+   "id": "side_l",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (-half - arm_thick_2)"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side",
+     "es": "Lado"
+    }
+   }
+  },
+  {
+   "id": "arm_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join",
+    "b": "side_l"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 2",
+     "es": "Unión: brazo 2"
+    }
+   }
+  },
+  {
+   "id": "side_r",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + half"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 2",
+     "es": "Lado 2"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_2",
+    "b": "side_r"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "trough_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "trough_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trough",
+     "es": "Contorno: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trough_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "reach_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough",
+     "es": "Sin colocar: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough",
+     "es": "Canaleta"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "cut",
+   "inputs": {
+    "a": "arm",
+    "b": "trough"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "guitar_hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Guitar Hook",
+     "es": "Unión: Gancho de Guitarra"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "guitar_hook_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "guitar_hook_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Guitar Hook",
+     "es": "Corte: Gancho de Guitarra"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "guitar_hook",
+   "type": "cut",
+   "inputs": {
+    "a": "guitar_hook_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Guitar Hook",
+     "es": "Gancho de Guitarra"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw"
+    },
+    "d": {
+     "expr": "plate_t_2"
+    },
+    "h": {
+     "expr": "ph"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "ph / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "shelf_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_12"
+    },
+    "d": {
+     "expr": "reach_3"
+    },
+    "h": {
+     "expr": "arm_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shelf 2",
+     "es": "Sin colocar: repisa 2"
+    }
+   }
+  },
+  {
+   "id": "shelf_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shelf_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "step_5 + base_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf 2",
+     "es": "Repisa 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_12"
+    },
+    "d": {
+     "expr": "arm_thick_2"
+    },
+    "h": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip 2",
+     "es": "Sin colocar: labio 2"
+    }
+   }
+  },
+  {
+   "id": "lip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5 + (reach_3 - arm_thick_2)"
+    },
+    "z": {
+     "expr": "lip_h / 2 + base_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "arm_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_2",
+    "b": "lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 3",
+     "es": "Unión: brazo 3"
+    }
+   }
+  },
+  {
+   "id": "side_l_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_thick_2"
+    },
+    "d": {
+     "expr": "reach_3"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: side 2",
+     "es": "Sin colocar: lado 2"
+    }
+   }
+  },
+  {
+   "id": "side_l_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (-half_2 - arm_thick_2)"
+    },
+    "y": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "step_4 / 2 + base_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 3",
+     "es": "Lado 3"
+    }
+   }
+  },
+  {
+   "id": "arm_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_3",
+    "b": "side_l_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 4",
+     "es": "Unión: brazo 4"
+    }
+   }
+  },
+  {
+   "id": "side_r_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + half_2"
+    },
+    "y": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "step_4 / 2 + base_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 4",
+     "es": "Lado 4"
+    }
+   }
+  },
+  {
+   "id": "arm_3",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_4",
+    "b": "side_r_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 3",
+     "es": "Brazo 3"
+    }
+   }
+  },
+  {
+   "id": "trough_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "trough_r_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trough 2",
+     "es": "Contorno: canaleta 2"
+    }
+   }
+  },
+  {
+   "id": "trough_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trough_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "reach_3 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough 2",
+     "es": "Sin colocar: canaleta 2"
+    }
+   }
+  },
+  {
+   "id": "trough_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough 2",
+     "es": "Canaleta 2"
+    }
+   }
+  },
+  {
+   "id": "arm_4",
+   "type": "cut",
+   "inputs": {
+    "a": "arm_3",
+    "b": "trough_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 4",
+     "es": "Brazo 4"
+    }
+   }
+  },
+  {
+   "id": "violin_hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "arm_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Violin / Ukulele Hook",
+     "es": "Unión: Gancho de Violín / Ukulele"
+    }
+   }
+  },
+  {
+   "id": "violin_hook_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "violin_hook_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Violin / Ukulele Hook",
+     "es": "Corte: Gancho de Violín / Ukulele"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "ph - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "violin_hook",
+   "type": "cut",
+   "inputs": {
+    "a": "violin_hook_cut",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Violin / Ukulele Hook",
+     "es": "Gancho de Violín / Ukulele"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw_2"
+    },
+    "d": {
+     "expr": "plate_t_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "plate_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "shelf_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "shelf_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf 3",
+     "es": "Repisa 3"
+    }
+   }
+  },
+  {
+   "id": "lip_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 3",
+     "es": "Labio 3"
+    }
+   }
+  },
+  {
+   "id": "arm_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_3",
+    "b": "lip_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 5",
+     "es": "Unión: brazo 5"
+    }
+   }
+  },
+  {
+   "id": "side_l_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (step_15 - half - arm_thick_2)"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 5",
+     "es": "Lado 5"
+    }
+   }
+  },
+  {
+   "id": "arm_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_5",
+    "b": "side_l_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 6",
+     "es": "Unión: brazo 6"
+    }
+   }
+  },
+  {
+   "id": "side_r_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (step_15 + half)"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 6",
+     "es": "Lado 6"
+    }
+   }
+  },
+  {
+   "id": "arm_5",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_6",
+    "b": "side_r_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 5",
+     "es": "Brazo 5"
+    }
+   }
+  },
+  {
+   "id": "trough_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "y": -1,
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough 3",
+     "es": "Canaleta 3"
+    }
+   }
+  },
+  {
+   "id": "arm_6",
+   "type": "cut",
+   "inputs": {
+    "a": "arm_5",
+    "b": "trough_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 6",
+     "es": "Brazo 6"
+    }
+   }
+  },
+  {
+   "id": "stud_holes_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_6",
+    "b": "arm_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: stud hole",
+     "es": "Unión: agujero de espárrago"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "stud_holes_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "stud_holes_join",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: stud hole",
+     "es": "Corte: agujero de espárrago"
+    }
+   }
+  },
+  {
+   "id": "cutter_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "y": 3,
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "stud_holes",
+   "type": "cut",
+   "inputs": {
+    "a": "stud_holes_cut",
+    "b": "cutter_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Stud hole",
+     "es": "Agujero de espárrago"
+    }
+   }
+  },
+  {
+   "id": "shelf_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "shelf_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf 4",
+     "es": "Repisa 4"
+    }
+   }
+  },
+  {
+   "id": "lip_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 4",
+     "es": "Labio 4"
+    }
+   }
+  },
+  {
+   "id": "arm_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_4",
+    "b": "lip_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 7",
+     "es": "Unión: brazo 7"
+    }
+   }
+  },
+  {
+   "id": "side_l_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (step_16 - half - arm_thick_2)"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 7",
+     "es": "Lado 7"
+    }
+   }
+  },
+  {
+   "id": "arm_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_7",
+    "b": "side_l_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: arm 8",
+     "es": "Unión: brazo 8"
+    }
+   }
+  },
+  {
+   "id": "side_r_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_l_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 + (step_16 + half)"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 8",
+     "es": "Lado 8"
+    }
+   }
+  },
+  {
+   "id": "arm_7",
+   "type": "union",
+   "inputs": {
+    "a": "arm_join_8",
+    "b": "side_r_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 7",
+     "es": "Brazo 7"
+    }
+   }
+  },
+  {
+   "id": "trough_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "y": -1,
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough 4",
+     "es": "Canaleta 4"
+    }
+   }
+  },
+  {
+   "id": "arm_8",
+   "type": "cut",
+   "inputs": {
+    "a": "arm_7",
+    "b": "trough_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 8",
+     "es": "Brazo 8"
+    }
+   }
+  },
+  {
+   "id": "multi_hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "stud_holes",
+    "b": "arm_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Double Hook",
+     "es": "Unión: Gancho Doble"
+    }
+   }
+  },
+  {
+   "id": "cutter_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 6",
+     "es": "Cortador 6"
+    }
+   }
+  },
+  {
+   "id": "multi_hook_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_hook_join",
+    "b": "cutter_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Double Hook",
+     "es": "Corte: Gancho Doble"
+    }
+   }
+  },
+  {
+   "id": "cutter_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "y": 3,
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 7",
+     "es": "Cortador 7"
+    }
+   }
+  },
+  {
+   "id": "multi_hook",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_hook_cut",
+    "b": "cutter_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Double Hook",
+     "es": "Gancho Doble"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "guitar_hook": "guitar_hook",
+  "violin_hook": "violin_hook",
+  "multi_hook": "multi_hook"
+ }
+}

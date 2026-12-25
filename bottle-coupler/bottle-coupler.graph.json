@@ -1,0 +1,891 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bottle-to-Bottle Coupler"
+ },
+ "parameters": {
+  "clearance": {
+   "default": 0.4
+  },
+  "turns": {
+   "default": 3.5
+  },
+  "wall": {
+   "default": 2.8
+  },
+  "web_th": {
+   "default": 3.0
+  },
+  "bore_margin": {
+   "default": 1.6
+  },
+  "vortex_dia": {
+   "default": 8.0
+  },
+  "funnel_dia": {
+   "default": 90.0
+  },
+  "funnel_h": {
+   "default": 55.0
+  },
+  "funnel_wall": {
+   "default": 1.8
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.8, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "27.43 + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "thr_major + 2 * wall_2"
+  },
+  {
+   "id": "web_th_2",
+   "expr": "max(1.6, min(web_th, 8))"
+  },
+  {
+   "id": "base_th",
+   "expr": "max(1.6, web_th_2 * 0.5)"
+  },
+  {
+   "id": "turns_2",
+   "expr": "max(1.5, min(turns, 3.5))"
+  },
+  {
+   "id": "half_turns",
+   "expr": "floor(max(0.5, turns_2)) + 0.5"
+  },
+  {
+   "id": "thread_h",
+   "expr": "2.7 * half_turns"
+  },
+  {
+   "id": "body_h",
+   "expr": "thread_h + base_th + 1.5"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "web_lo",
+   "expr": "thread_h + 0.6"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.6"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - 1.4850000000000003)"
+  },
+  {
+   "id": "total_h",
+   "expr": "body_h + body_h"
+  },
+  {
+   "id": "bore_margin_2",
+   "expr": "max(1, min(bore_margin, 5))"
+  },
+  {
+   "id": "chan_r",
+   "expr": "max(1, bore_r - bore_margin_2)"
+  },
+  {
+   "id": "step",
+   "expr": "total_h + 2"
+  },
+  {
+   "id": "web_hi",
+   "expr": "total_h - web_lo"
+  },
+  {
+   "id": "step_2",
+   "expr": "total_h - web_hi"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + 1"
+  },
+  {
+   "id": "vortex_dia_2",
+   "expr": "max(2, min(vortex_dia, 18))"
+  },
+  {
+   "id": "orifice_r",
+   "expr": "max(1, min(vortex_dia_2, 2 * chan_r - 1) / 2)"
+  },
+  {
+   "id": "funnel_wall_2",
+   "expr": "max(1.2, min(funnel_wall, 4))"
+  },
+  {
+   "id": "throat_r",
+   "expr": "max(1, min(bore_r - bore_margin_2, bore_r - 1.5))"
+  },
+  {
+   "id": "base_out_r",
+   "expr": "max(throat_r + funnel_wall_2, outer_d / 2 - 0.5)"
+  },
+  {
+   "id": "funnel_dia_2",
+   "expr": "max(40, min(funnel_dia, 160))"
+  },
+  {
+   "id": "mouth_r",
+   "expr": "funnel_dia_2 / 2"
+  },
+  {
+   "id": "funnel_h_2",
+   "expr": "max(20, min(funnel_h, 120))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "segB_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "segB_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "segB_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "web_lo"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "segB_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "segB_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      -0.8640000000000001
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.37800000000000006
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.37800000000000006
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      0.8640000000000001
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": 2.7,
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": 1.35
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "segB_blank",
+   "type": "union",
+   "inputs": {
+    "a": "segB_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "segB_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "segB_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "segB",
+   "type": "translate",
+   "inputs": {
+    "shape": "segB_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "coupler",
+   "type": "union",
+   "inputs": {
+    "a": "segB_blank",
+    "b": "segB"
+   },
+   "meta": {
+    "label": {
+     "en": "Coupler",
+     "es": "Acoplador"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "chan_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "straight_coupler",
+   "type": "cut",
+   "inputs": {
+    "a": "coupler",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Straight Coupler",
+     "es": "Acoplador Recto"
+    }
+   }
+  },
+  {
+   "id": "lower_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "chan_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lower block",
+     "es": "Contorno: bloque inferior"
+    }
+   }
+  },
+  {
+   "id": "lower_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lower_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "web_lo + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lower block",
+     "es": "Sin colocar: bloque inferior"
+    }
+   }
+  },
+  {
+   "id": "lower",
+   "type": "translate",
+   "inputs": {
+    "shape": "lower_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "coupler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "coupler",
+    "b": "lower"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: coupler",
+     "es": "Corte: acoplador"
+    }
+   }
+  },
+  {
+   "id": "upper_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "chan_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: upper block",
+     "es": "Contorno: bloque superior"
+    }
+   }
+  },
+  {
+   "id": "upper_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "upper_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upper block",
+     "es": "Sin colocar: bloque superior"
+    }
+   }
+  },
+  {
+   "id": "upper",
+   "type": "translate",
+   "inputs": {
+    "shape": "upper_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "web_hi"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "coupler_2",
+   "type": "cut",
+   "inputs": {
+    "a": "coupler_cut",
+    "b": "upper"
+   },
+   "meta": {
+    "label": {
+     "en": "Coupler 2",
+     "es": "Acoplador 2"
+    }
+   }
+  },
+  {
+   "id": "orifice_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "orifice_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: orifice",
+     "es": "Contorno: orificio"
+    }
+   }
+  },
+  {
+   "id": "orifice_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "orifice_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: orifice",
+     "es": "Sin colocar: orificio"
+    }
+   }
+  },
+  {
+   "id": "orifice",
+   "type": "translate",
+   "inputs": {
+    "shape": "orifice_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Orifice",
+     "es": "Orificio"
+    }
+   }
+  },
+  {
+   "id": "tornado_coupler",
+   "type": "cut",
+   "inputs": {
+    "a": "coupler_2",
+    "b": "orifice"
+   },
+   "meta": {
+    "label": {
+     "en": "Tornado Tube",
+     "es": "Tubo Tornado"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mouth_r + funnel_wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "outer_outline",
+    "upper": "outer_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "funnel_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 3",
+     "es": "Contorno: bloque exterior 3"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "outer_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend",
+     "es": "Sin colocar: transición"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "funnel_coupler_join",
+   "type": "union",
+   "inputs": {
+    "a": "segB_blank",
+    "b": "outer"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Funnel Coupler",
+     "es": "Unión: Acoplador Embudo"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "throat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mouth_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 2",
+     "es": "Contorno: bloque interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "inner_outline",
+    "upper": "inner_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "funnel_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 3",
+     "es": "Contorno: bloque interior 3"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "inner_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend 2",
+     "es": "Sin colocar: transición 2"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "funnel_coupler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "funnel_coupler_join",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Funnel Coupler",
+     "es": "Corte: Acoplador Embudo"
+    }
+   }
+  },
+  {
+   "id": "throat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "throat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: throat",
+     "es": "Contorno: garganta"
+    }
+   }
+  },
+  {
+   "id": "throat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "throat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: throat",
+     "es": "Sin colocar: garganta"
+    }
+   }
+  },
+  {
+   "id": "throat",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Throat",
+     "es": "Garganta"
+    }
+   }
+  },
+  {
+   "id": "funnel_coupler",
+   "type": "cut",
+   "inputs": {
+    "a": "funnel_coupler_cut",
+    "b": "throat"
+   },
+   "meta": {
+    "label": {
+     "en": "Funnel Coupler",
+     "es": "Acoplador Embudo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "straight_coupler": "straight_coupler",
+  "tornado_coupler": "tornado_coupler",
+  "funnel_coupler": "funnel_coupler"
+ }
+}

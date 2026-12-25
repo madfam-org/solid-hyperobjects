@@ -1,0 +1,1080 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Egg / Produce Tray"
+ },
+ "parameters": {
+  "cup_dia": {
+   "default": 45
+  },
+  "cup_depth": {
+   "default": 26
+  },
+  "cols": {
+   "default": 6
+  },
+  "rows": {
+   "default": 2
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "floor": {
+   "default": 2.5
+  },
+  "stack_lip": {
+   "default": 6.0
+  },
+  "compart_h": {
+   "default": 40.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "cup_dia_2",
+   "expr": "max(20, min(cup_dia, 90))"
+  },
+  {
+   "id": "cell",
+   "expr": "cup_dia_2 + wall_2"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 8))"
+  },
+  {
+   "id": "tray_w",
+   "expr": "cols_2 * cell + wall_2"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 8))"
+  },
+  {
+   "id": "tray_d",
+   "expr": "rows_2 * cell + wall_2"
+  },
+  {
+   "id": "cup_depth_2",
+   "expr": "max(8, min(cup_depth, 60))"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1.6, min(floor, 8))"
+  },
+  {
+   "id": "tray_h",
+   "expr": "floor_2 + cup_depth_2"
+  },
+  {
+   "id": "step",
+   "expr": "min(wall_2 * 1.2, 4)"
+  },
+  {
+   "id": "cup_r",
+   "expr": "cup_dia_2 / 2"
+  },
+  {
+   "id": "ch",
+   "expr": "min(2, cup_depth_2 * 0.15)"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - cols_2) * cell / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rows_2) * cell / 2"
+  },
+  {
+   "id": "stack_lip_2",
+   "expr": "max(2, min(stack_lip, 15))"
+  },
+  {
+   "id": "step_2",
+   "expr": "stack_lip_2 + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_2 + 2"
+  },
+  {
+   "id": "ncx",
+   "expr": "max(2, cols_2)"
+  },
+  {
+   "id": "tray_w_2",
+   "expr": "ncx * cell + wall_2"
+  },
+  {
+   "id": "ncy",
+   "expr": "max(2, rows_2)"
+  },
+  {
+   "id": "tray_d_2",
+   "expr": "ncy * cell + wall_2"
+  },
+  {
+   "id": "compart_h_2",
+   "expr": "max(10, min(compart_h, 80))"
+  },
+  {
+   "id": "tray_h_2",
+   "expr": "floor_2 + compart_h_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "tray_w_2 - step_3"
+  },
+  {
+   "id": "step_6",
+   "expr": "tray_d_2 - step_3"
+  },
+  {
+   "id": "step_7",
+   "expr": "-tray_w_2 / 2 + wall_2 - wall_2 / 2 + cell"
+  },
+  {
+   "id": "step_8",
+   "expr": "-tray_d_2 / 2 + wall_2 - wall_2 / 2 + cell"
+  },
+  {
+   "id": "tray_h_3",
+   "expr": "floor_2 + 8"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tray_blank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "tray_d"
+    },
+    "h": {
+     "expr": "tray_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank tray",
+     "es": "Sin colocar: bandeja en bruto"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blank tray",
+     "es": "Parte de: bandeja en bruto"
+    }
+   }
+  },
+  {
+   "id": "tray_blank",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_blank_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blank tray",
+     "es": "Bandeja en bruto"
+    }
+   }
+  },
+  {
+   "id": "cup_cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cup_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cup cutter",
+     "es": "Contorno: cortador de copa"
+    }
+   }
+  },
+  {
+   "id": "cup_cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cup_cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cup_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cup cutter",
+     "es": "Sin colocar: cortador de copa"
+    }
+   }
+  },
+  {
+   "id": "cup_cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cup_cutter_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h - cup_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cup cutter",
+     "es": "Parte de: cortador de copa"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cup_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cup_r + ch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ch + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h - ch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "cup_cutter",
+   "type": "union",
+   "inputs": {
+    "a": "cup_cutter_part",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup cutter",
+     "es": "Cortador de copa"
+    }
+   }
+  },
+  {
+   "id": "egg_tray_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cup_cutter"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "cell"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Egg Tray",
+     "es": "Sin colocar: Bandeja de Huevos"
+    }
+   }
+  },
+  {
+   "id": "egg_tray_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "egg_tray_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Egg Tray",
+     "es": "Parte de: Bandeja de Huevos"
+    }
+   }
+  },
+  {
+   "id": "egg_tray_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "egg_tray_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "cell"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Egg Tray 2",
+     "es": "Parte de: Bandeja de Huevos 2"
+    }
+   }
+  },
+  {
+   "id": "egg_tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_blank",
+    "b": "egg_tray_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Egg Tray",
+     "es": "Corte: Bandeja de Huevos"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "tray_d"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w - step_3"
+    },
+    "d": {
+     "expr": "tray_d - step_3"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "stack_lip_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "egg_tray",
+   "type": "union",
+   "inputs": {
+    "a": "egg_tray_cut",
+    "b": "stack_lip_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Egg Tray",
+     "es": "Bandeja de Huevos"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w_2"
+    },
+    "d": {
+     "expr": "tray_d_2"
+    },
+    "h": {
+     "expr": "tray_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank tray 2",
+     "es": "Sin colocar: bandeja en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blank tray 2",
+     "es": "Parte de: bandeja en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_blank_part_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blank tray 2",
+     "es": "Bandeja en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "compart_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(compart_h_2 + 1) / 2 + floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_blank_2",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Produce Tray",
+     "es": "Corte: Bandeja de Verduras"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "compart_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Produce Tray",
+     "es": "Sin colocar: Bandeja de Verduras"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "produce_tray_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "compart_h_2 / 2 + floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Produce Tray",
+     "es": "Parte de: Bandeja de Verduras"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "produce_tray_part"
+   },
+   "params": {
+    "count": {
+     "expr": "ncx - 1"
+    },
+    "dx": {
+     "expr": "cell"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Produce Tray 2",
+     "es": "Parte de: Bandeja de Verduras 2"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "compart_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Produce Tray 2",
+     "es": "Sin colocar: Bandeja de Verduras 2"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "produce_tray_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "compart_h_2 / 2 + floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Produce Tray 3",
+     "es": "Parte de: Bandeja de Verduras 3"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "produce_tray_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "ncy - 1"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "cell"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Produce Tray 4",
+     "es": "Parte de: Bandeja de Verduras 4"
+    }
+   }
+  },
+  {
+   "id": "produce_tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "produce_tray_part_2",
+    "b": "produce_tray_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Produce Tray",
+     "es": "Unión: Bandeja de Verduras"
+    }
+   }
+  },
+  {
+   "id": "produce_tray",
+   "type": "union",
+   "inputs": {
+    "a": "produce_tray_cut",
+    "b": "produce_tray_join"
+   },
+   "meta": {
+    "label": {
+     "en": "Produce Tray",
+     "es": "Bandeja de Verduras"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w_2"
+    },
+    "d": {
+     "expr": "tray_d_2"
+    },
+    "h": {
+     "expr": "tray_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank tray 3",
+     "es": "Sin colocar: bandeja en bruto 3"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blank tray 3",
+     "es": "Parte de: bandeja en bruto 3"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_blank_part_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Blank tray 3",
+     "es": "Bandeja en bruto 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "tray_h_3 - floor_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(tray_h_3 - floor_2 + 1) / 2 + floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "stacking_tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_blank_3",
+    "b": "cavity_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stacking Tray",
+     "es": "Corte: Bandeja Apilable"
+    }
+   }
+  },
+  {
+   "id": "outer_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w_2"
+    },
+    "d": {
+     "expr": "tray_d_2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 2",
+     "es": "Sin colocar: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block 2",
+     "es": "Sin colocar: bloque interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "rim_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim 2",
+     "es": "Borde 2"
+    }
+   }
+  },
+  {
+   "id": "stack_lip_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_2"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h_3 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "stacking_tray",
+   "type": "union",
+   "inputs": {
+    "a": "stacking_tray_cut",
+    "b": "stack_lip_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Stacking Tray",
+     "es": "Bandeja Apilable"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "egg_tray": "egg_tray",
+  "produce_tray": "produce_tray",
+  "stacking_tray": "stacking_tray"
+ }
+}

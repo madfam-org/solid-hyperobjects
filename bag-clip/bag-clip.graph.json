@@ -1,0 +1,1175 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sprung Bag Clip"
+ },
+ "parameters": {
+  "clip_width": {
+   "default": 40
+  },
+  "jaw_length": {
+   "default": 28
+  },
+  "jaw_height": {
+   "default": 12
+  },
+  "beam_thick": {
+   "default": 2.4
+  },
+  "mouth_gap": {
+   "default": 1.2
+  },
+  "tail_len": {
+   "default": 8.0
+  },
+  "catch": {
+   "default": "friction",
+   "map": {
+    "friction": 0,
+    "snap-hook": 1
+   }
+  },
+  "grip_teeth": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "tail_len_2",
+   "expr": "max(0, tail_len)"
+  },
+  {
+   "id": "x_tail",
+   "expr": "-tail_len_2"
+  },
+  {
+   "id": "jaw_length_2",
+   "expr": "max(8, jaw_length)"
+  },
+  {
+   "id": "jaw_height_2",
+   "expr": "max(6, jaw_height)"
+  },
+  {
+   "id": "beam_thick_2",
+   "expr": "max(1.2, min(beam_thick, (jaw_height_2 - 1.5) / 2))"
+  },
+  {
+   "id": "throat",
+   "expr": "jaw_height_2 - 2 * beam_thick_2"
+  },
+  {
+   "id": "mouth_gap_2",
+   "expr": "max(0.4, min(mouth_gap, throat))"
+  },
+  {
+   "id": "close",
+   "expr": "max(0, (throat - mouth_gap_2) / 2)"
+  },
+  {
+   "id": "step",
+   "expr": "beam_thick_2 + close"
+  },
+  {
+   "id": "upper_under",
+   "expr": "jaw_height_2 - beam_thick_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "upper_under - close"
+  },
+  {
+   "id": "clip_width_2",
+   "expr": "max(8, clip_width)"
+  },
+  {
+   "id": "edge_r",
+   "expr": "min(beam_thick_2 * 0.4, mouth_gap_2 * 0.35, throat * 0.3, 0.6)"
+  },
+  {
+   "id": "step_3",
+   "expr": "edge_r >= 0.25"
+  },
+  {
+   "id": "rib_h",
+   "expr": "min(0.8, max(0.3, throat * 0.25))"
+  },
+  {
+   "id": "step_4",
+   "expr": "rib_h + 0.1"
+  },
+  {
+   "id": "reach",
+   "expr": "jaw_length_2 - 5"
+  },
+  {
+   "id": "step_5",
+   "expr": "reach / 4"
+  },
+  {
+   "id": "step_6",
+   "expr": "beam_thick_2 + step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "upper_under - rib_h + step_4 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + 0.1"
+  },
+  {
+   "id": "base_z",
+   "expr": "beam_thick_2 - 0.4"
+  },
+  {
+   "id": "max_rise",
+   "expr": "max(0, upper_under - beam_thick_2 - 0.6)"
+  },
+  {
+   "id": "rise",
+   "expr": "min(3.2, max_rise)"
+  },
+  {
+   "id": "step_9",
+   "expr": "base_z + rise"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 - 1"
+  },
+  {
+   "id": "ridge_h",
+   "expr": "min(1.4, base_z)"
+  },
+  {
+   "id": "step_11",
+   "expr": "ridge_h + 0.1"
+  },
+  {
+   "id": "clip_width_3",
+   "expr": "clip_width * 1.8"
+  },
+  {
+   "id": "clip_width_4",
+   "expr": "max(8, clip_width_3)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "add_ribs_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "x_tail"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "beam_thick_2"
+      },
+      {
+       "expr": "beam_thick_2"
+      }
+     ],
+     [
+      {
+       "expr": "beam_thick_2"
+      },
+      {
+       "expr": "upper_under"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "jaw_height_2"
+      }
+     ],
+     [
+      {
+       "expr": "x_tail"
+      },
+      {
+       "expr": "jaw_height_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "add_ribs_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib",
+     "es": "Parte de: nervio"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "add_ribs_part"
+   },
+   "params": {
+    "edges": "|Y and <X",
+    "radius": {
+     "expr": "edge_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 2",
+     "es": "Parte de: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_ribs_part_2",
+    "if_false": "add_ribs_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 3",
+     "es": "Parte de: nervio 3"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_blank_2",
+   "type": "box",
+   "params": {
+    "w": 0.8,
+    "d": {
+     "expr": "clip_width_2"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib 2",
+     "es": "Sin colocar: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "beam_thick_2 - 0.1 + step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 4",
+     "es": "Parte de: nervio 4"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_ribs_part_4"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "step_5"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 5",
+     "es": "Parte de: nervio 5"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_join",
+   "type": "union",
+   "inputs": {
+    "a": "add_ribs_part_3",
+    "b": "add_ribs_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: rib",
+     "es": "Unión: nervio"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 6",
+     "es": "Parte de: nervio 6"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_ribs_part_6"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "step_5"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 7",
+     "es": "Parte de: nervio 7"
+    }
+   }
+  },
+  {
+   "id": "add_ribs",
+   "type": "union",
+   "inputs": {
+    "a": "add_ribs_join",
+    "b": "add_ribs_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "add_snap",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_ribs",
+    "if_false": "add_ribs_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_teeth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Snap",
+     "es": "Broche"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "jaw_length_2 - 1.6"
+      },
+      {
+       "expr": "base_z"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "base_z"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 2.4"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 2.4"
+      },
+      {
+       "expr": "step_10"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 1.6"
+      },
+      {
+       "expr": "step_10"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook",
+     "es": "Contorno: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "add_snap_join",
+   "type": "union",
+   "inputs": {
+    "a": "add_snap",
+    "b": "hook"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: snap",
+     "es": "Unión: broche"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "clip_width_2"
+    },
+    "h": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "jaw_length_2 - 2.4 - 0.8"
+    },
+    "z": {
+     "expr": "upper_under - 0.1 + step_11 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "add_snap_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_snap_join",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap 2",
+     "es": "Broche 2"
+    }
+   }
+  },
+  {
+   "id": "clip_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_snap",
+    "if_false": "add_snap_2"
+   },
+   "params": {
+    "when": {
+     "expr": "rise < 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clip",
+     "es": "Parte de: Pinza"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "clip_part",
+    "if_false": "add_snap"
+   },
+   "params": {
+    "when": {
+     "expr": "catch == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Pinza"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "x_tail"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "beam_thick_2"
+      },
+      {
+       "expr": "beam_thick_2"
+      }
+     ],
+     [
+      {
+       "expr": "beam_thick_2"
+      },
+      {
+       "expr": "upper_under"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "jaw_height_2"
+      }
+     ],
+     [
+      {
+       "expr": "x_tail"
+      },
+      {
+       "expr": "jaw_height_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 2",
+     "es": "Contorno: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "add_ribs_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib 3",
+     "es": "Sin colocar: nervio 3"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 8",
+     "es": "Parte de: nervio 8"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_9",
+   "type": "fillet",
+   "inputs": {
+    "shape": "add_ribs_part_8"
+   },
+   "params": {
+    "edges": "|Y and <X",
+    "radius": {
+     "expr": "edge_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 9",
+     "es": "Parte de: nervio 9"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_ribs_part_9",
+    "if_false": "add_ribs_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 10",
+     "es": "Parte de: nervio 10"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_blank_4",
+   "type": "box",
+   "params": {
+    "w": 0.8,
+    "d": {
+     "expr": "clip_width_4"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib 4",
+     "es": "Sin colocar: nervio 4"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "beam_thick_2 - 0.1 + step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 11",
+     "es": "Parte de: nervio 11"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_12",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_ribs_part_11"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "step_5"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 12",
+     "es": "Parte de: nervio 12"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_ribs_part_10",
+    "b": "add_ribs_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: rib 2",
+     "es": "Unión: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_ribs_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 13",
+     "es": "Parte de: nervio 13"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_part_14",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_ribs_part_13"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "step_5"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib 14",
+     "es": "Parte de: nervio 14"
+    }
+   }
+  },
+  {
+   "id": "add_ribs_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_ribs_join_2",
+    "b": "add_ribs_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "add_snap_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_ribs_2",
+    "if_false": "add_ribs_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_teeth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Snap 3",
+     "es": "Broche 3"
+    }
+   }
+  },
+  {
+   "id": "hook_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "jaw_length_2 - 1.6"
+      },
+      {
+       "expr": "base_z"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "base_z"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 2.4"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 2.4"
+      },
+      {
+       "expr": "step_10"
+      }
+     ],
+     [
+      {
+       "expr": "jaw_length_2 - 1.6"
+      },
+      {
+       "expr": "step_10"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook 2",
+     "es": "Contorno: gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_width_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook 2",
+     "es": "Sin colocar: gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_width_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook 2",
+     "es": "Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "add_snap_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_snap_3",
+    "b": "hook_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: snap 2",
+     "es": "Unión: broche 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank_2",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "clip_width_4"
+    },
+    "h": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge 2",
+     "es": "Sin colocar: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "jaw_length_2 - 2.4 - 0.8"
+    },
+    "z": {
+     "expr": "upper_under - 0.1 + step_11 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "add_snap_4",
+   "type": "union",
+   "inputs": {
+    "a": "add_snap_join_2",
+    "b": "ridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap 4",
+     "es": "Broche 4"
+    }
+   }
+  },
+  {
+   "id": "wide_clip_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_snap_3",
+    "if_false": "add_snap_4"
+   },
+   "params": {
+    "when": {
+     "expr": "rise < 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wide Clip",
+     "es": "Parte de: Pinza Ancha"
+    }
+   }
+  },
+  {
+   "id": "wide_clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "wide_clip_part",
+    "if_false": "add_snap_3"
+   },
+   "params": {
+    "when": {
+     "expr": "catch == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wide Clip",
+     "es": "Pinza Ancha"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip",
+  "wide_clip": "wide_clip"
+ }
+}

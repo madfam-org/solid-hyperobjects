@@ -1,0 +1,1113 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Door Strike Plate"
+ },
+ "parameters": {
+  "plate_w": {
+   "default": 28.58
+  },
+  "plate_h": {
+   "default": 57.15
+  },
+  "plate_t": {
+   "default": 3.0
+  },
+  "bolt_bore_d": {
+   "default": 25.4
+  },
+  "latch_bore_w": {
+   "default": 16.0
+  },
+  "screw_d": {
+   "default": 4.2
+  },
+  "screw_head_d": {
+   "default": 8.4
+  },
+  "corner_r": {
+   "default": 3.2
+  },
+  "box_screw_d": {
+   "default": 4.8
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w_2",
+   "expr": "max(20, min(plate_w, 60))"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(40, min(plate_h, 130))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1.6, min(plate_t, 8))"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(1, min(corner_r, min(plate_w_2, plate_h_2) / 4))"
+  },
+  {
+   "id": "mouth_len",
+   "expr": "plate_w_2 * 0.7"
+  },
+  {
+   "id": "latch_bore_w_2",
+   "expr": "max(8, latch_bore_w)"
+  },
+  {
+   "id": "step",
+   "expr": "plate_t_2 + 1"
+  },
+  {
+   "id": "step_2",
+   "expr": "plate_w_2 / 2"
+  },
+  {
+   "id": "lip_h",
+   "expr": "min(plate_t_2 * 1.6, 5)"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_t_2 + lip_h"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 8))"
+  },
+  {
+   "id": "screw_head_d_2",
+   "expr": "max(screw_d_2 + 2, screw_head_d)"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_h_2 / 2"
+  },
+  {
+   "id": "off",
+   "expr": "step_4 - max(screw_head_d_2 / 2 + 1.5, corner_r_2 + 2)"
+  },
+  {
+   "id": "csk_depth",
+   "expr": "min(plate_t_2 * 0.6, (screw_head_d_2 - screw_d_2) / 2 + 0.4)"
+  },
+  {
+   "id": "step_5",
+   "expr": "plate_t_2 - csk_depth"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + (csk_depth + 0.01)"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 - step_5"
+  },
+  {
+   "id": "bolt_bore_d_2",
+   "expr": "max(10, min(bolt_bore_d, min(plate_w_2, plate_h_2) - 6))"
+  },
+  {
+   "id": "t",
+   "expr": "plate_t_2 + 2"
+  },
+  {
+   "id": "pocket_depth",
+   "expr": "t * 0.7"
+  },
+  {
+   "id": "box_screw_d_2",
+   "expr": "max(3, min(box_screw_d, 8))"
+  },
+  {
+   "id": "step_8",
+   "expr": "box_screw_d_2 / 2"
+  },
+  {
+   "id": "ox",
+   "expr": "step_2 - (step_8 + 2.5)"
+  },
+  {
+   "id": "oy",
+   "expr": "step_4 - (step_8 + 3.5)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_h_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "p",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "p_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "mouth_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "mouth_len + plate_w_2"
+    },
+    "width": {
+     "expr": "latch_bore_w_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: mouth",
+     "es": "Contorno: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "mouth_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 - mouth_len / 2 + 0.5"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "latch_strike_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "p_2",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Full-Lip Latch Strike",
+     "es": "Corte: Cerradero de Labio"
+    }
+   }
+  },
+  {
+   "id": "rib_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_h"
+    },
+    "d": {
+     "expr": "latch_bore_w_2 + 6"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-plate_w_2 / 2 + lip_h / 2"
+    },
+    "z": {
+     "expr": "step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "round_cut_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lip_h"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: round cut",
+     "es": "Contorno: corte redondo"
+    }
+   }
+  },
+  {
+   "id": "round_cut_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "round_cut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_w_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round cut",
+     "es": "Sin colocar: corte redondo"
+    }
+   }
+  },
+  {
+   "id": "round_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "round_cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-plate_w_2 / 2 + lip_h - plate_w_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Round cut",
+     "es": "Corte redondo"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rib",
+    "b": "round_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_h_2"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib 2",
+     "es": "Sin colocar: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib",
+     "es": "Parte de: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib_3",
+   "type": "intersect",
+   "inputs": {
+    "a": "rib_2",
+    "b": "rib_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 3",
+     "es": "Nervio 3"
+    }
+   }
+  },
+  {
+   "id": "latch_strike_join",
+   "type": "union",
+   "inputs": {
+    "a": "latch_strike_cut",
+    "b": "rib_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Full-Lip Latch Strike",
+     "es": "Unión: Cerradero de Labio"
+    }
+   }
+  },
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shank",
+     "es": "Contorno: caña"
+    }
+   }
+  },
+  {
+   "id": "shank_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shank",
+     "es": "Sin colocar: caña"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "off"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank",
+     "es": "Caña"
+    }
+   }
+  },
+  {
+   "id": "latch_strike_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "latch_strike_join",
+    "b": "shank"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Full-Lip Latch Strike 2",
+     "es": "Corte: Cerradero de Labio 2"
+    }
+   }
+  },
+  {
+   "id": "csk_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: countersink",
+     "es": "Contorno: avellanado"
+    }
+   }
+  },
+  {
+   "id": "csk_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_head_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: countersink 2",
+     "es": "Contorno: avellanado 2"
+    }
+   }
+  },
+  {
+   "id": "csk_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "csk_outline",
+    "upper": "csk_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: countersink 3",
+     "es": "Contorno: avellanado 3"
+    }
+   }
+  },
+  {
+   "id": "csk_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "csk_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: countersink",
+     "es": "Sin colocar: avellanado"
+    }
+   }
+  },
+  {
+   "id": "csk",
+   "type": "translate",
+   "inputs": {
+    "shape": "csk_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "off"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Countersink",
+     "es": "Avellanado"
+    }
+   }
+  },
+  {
+   "id": "latch_strike_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "latch_strike_cut_2",
+    "b": "csk"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Full-Lip Latch Strike 3",
+     "es": "Corte: Cerradero de Labio 3"
+    }
+   }
+  },
+  {
+   "id": "shank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "max(screw_head_d_2 / 2 + 1.5, corner_r_2 + 2) - step_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank 2",
+     "es": "Caña 2"
+    }
+   }
+  },
+  {
+   "id": "latch_strike_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "latch_strike_cut_3",
+    "b": "shank_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Full-Lip Latch Strike 4",
+     "es": "Corte: Cerradero de Labio 4"
+    }
+   }
+  },
+  {
+   "id": "csk_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "csk_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "max(screw_head_d_2 / 2 + 1.5, corner_r_2 + 2) - step_4"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Countersink 2",
+     "es": "Avellanado 2"
+    }
+   }
+  },
+  {
+   "id": "latch_strike",
+   "type": "cut",
+   "inputs": {
+    "a": "latch_strike_cut_4",
+    "b": "csk_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Full-Lip Latch Strike",
+     "es": "Cerradero de Labio"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_bore_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "deadbolt_strike_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "p_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Deadbolt Strike",
+     "es": "Corte: Cerradero de Cerrojo"
+    }
+   }
+  },
+  {
+   "id": "deadbolt_strike_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "deadbolt_strike_cut",
+    "b": "shank"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Deadbolt Strike 2",
+     "es": "Corte: Cerradero de Cerrojo 2"
+    }
+   }
+  },
+  {
+   "id": "deadbolt_strike_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "deadbolt_strike_cut_2",
+    "b": "csk"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Deadbolt Strike 3",
+     "es": "Corte: Cerradero de Cerrojo 3"
+    }
+   }
+  },
+  {
+   "id": "deadbolt_strike_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "deadbolt_strike_cut_3",
+    "b": "shank_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Deadbolt Strike 4",
+     "es": "Corte: Cerradero de Cerrojo 4"
+    }
+   }
+  },
+  {
+   "id": "deadbolt_strike",
+   "type": "cut",
+   "inputs": {
+    "a": "deadbolt_strike_cut_4",
+    "b": "csk_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Deadbolt Strike",
+     "es": "Cerradero de Cerrojo"
+    }
+   }
+  },
+  {
+   "id": "p_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_h_2"
+    },
+    "h": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "p_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "p_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "bolt_bore_d_2 + plate_w_2"
+    },
+    "width": {
+     "expr": "bolt_bore_d_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pocket_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 - bolt_bore_d_2 * 0.55 + 0.5"
+    },
+    "z": {
+     "expr": "t - pocket_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "box_strike_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "p_4",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Box Strike / Reinforcer",
+     "es": "Corte: Cerradero de Caja"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "t + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "box_strike_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "box_strike_cut",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Box Strike / Reinforcer 2",
+     "es": "Corte: Cerradero de Caja 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "step_8 + 3.5 - step_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "box_strike_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "box_strike_cut_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Box Strike / Reinforcer 3",
+     "es": "Corte: Cerradero de Caja 3"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8 + 2.5 - step_2"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "box_strike_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "box_strike_cut_3",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Box Strike / Reinforcer 4",
+     "es": "Corte: Cerradero de Caja 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8 + 2.5 - step_2"
+    },
+    "y": {
+     "expr": "step_8 + 3.5 - step_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "box_strike",
+   "type": "cut",
+   "inputs": {
+    "a": "box_strike_cut_4",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Box Strike / Reinforcer",
+     "es": "Cerradero de Caja"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "latch_strike": "latch_strike",
+  "deadbolt_strike": "deadbolt_strike",
+  "box_strike": "box_strike"
+ }
+}

@@ -1,0 +1,1137 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Drainage Plant Pot & Saucer"
+ },
+ "parameters": {
+  "pot_dia": {
+   "default": 120.0
+  },
+  "pot_h": {
+   "default": 110.0
+  },
+  "taper": {
+   "default": 12.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "floor": {
+   "default": 4.0
+  },
+  "rim_lip": {
+   "default": true
+  },
+  "foot_ring": {
+   "default": true
+  },
+  "drain_dia": {
+   "default": 10.0
+  },
+  "drain_ring": {
+   "default": 6
+  },
+  "saucer_h": {
+   "default": 22.0
+  },
+  "hang_lugs": {
+   "default": 3
+  },
+  "lug_hole": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "pot_dia_2",
+   "expr": "max(40, min(pot_dia, 400))"
+  },
+  {
+   "id": "rim_r_in",
+   "expr": "pot_dia_2 / 2"
+  },
+  {
+   "id": "taper_2",
+   "expr": "max(0, min(taper, rim_r_in - 8))"
+  },
+  {
+   "id": "base_r_in",
+   "expr": "max(6, rim_r_in - taper_2)"
+  },
+  {
+   "id": "base_r_out",
+   "expr": "base_r_in + wall_2"
+  },
+  {
+   "id": "rim_r_out",
+   "expr": "rim_r_in + wall_2"
+  },
+  {
+   "id": "pot_h_2",
+   "expr": "max(30, min(pot_h, 400))"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(2.5, min(floor, 12))"
+  },
+  {
+   "id": "fr_in",
+   "expr": "max(3, base_r_out - max(4, wall_2 * 1.5))"
+  },
+  {
+   "id": "drain_dia_2",
+   "expr": "max(3, min(drain_dia, 24))"
+  },
+  {
+   "id": "dr",
+   "expr": "drain_dia_2 / 2"
+  },
+  {
+   "id": "ring_r",
+   "expr": "max(dr + 3, base_r_in * 0.55)"
+  },
+  {
+   "id": "drain_ring_2",
+   "expr": "max(0, min(drain_ring, 12))"
+  },
+  {
+   "id": "tray_base",
+   "expr": "base_r_out + 6"
+  },
+  {
+   "id": "saucer_h_2",
+   "expr": "max(8, min(saucer_h, 60))"
+  },
+  {
+   "id": "tray_rim",
+   "expr": "tray_base + saucer_h_2 * 0.25"
+  },
+  {
+   "id": "ridge_r",
+   "expr": "tray_base * 0.7"
+  },
+  {
+   "id": "lug_t",
+   "expr": "max(4, wall_2 * 1.4)"
+  },
+  {
+   "id": "lug_hole_2",
+   "expr": "max(3, min(lug_hole, 14))"
+  },
+  {
+   "id": "lug_w",
+   "expr": "max(10, lug_hole_2 * 2.4)"
+  },
+  {
+   "id": "hang_lugs_2",
+   "expr": "max(2, min(hang_lugs, 6))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "frustum_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rim_r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "frustum_outline",
+    "upper": "frustum_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "pot_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "frustum",
+   "type": "loft",
+   "inputs": {
+    "profile": "frustum_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend",
+     "es": "Transición"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rim_r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "frustum_outline_4",
+    "upper": "frustum_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "pot_h_2 - floor_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 6",
+     "es": "Contorno: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "frustum_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "frustum_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend",
+     "es": "Sin colocar: transición"
+    }
+   }
+  },
+  {
+   "id": "frustum_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "frustum_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pot_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "frustum",
+    "b": "frustum_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Drainage Pot",
+     "es": "Corte: Maceta con Drenaje"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": -4
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "pot_join",
+   "type": "union",
+   "inputs": {
+    "a": "pot_cut",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Drainage Pot",
+     "es": "Unión: Maceta con Drenaje"
+    }
+   }
+  },
+  {
+   "id": "pot_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "pot_join",
+    "if_false": "pot_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "foot_ring"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drainage Pot",
+     "es": "Parte de: Maceta con Drenaje"
+    }
+   }
+  },
+  {
+   "id": "lip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "min(wall_2 * 0.9, 2.6)"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lip",
+     "es": "Contorno: labio"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "revolve",
+   "inputs": {
+    "profile": "lip_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "rim_r_out"
+    },
+    "z": {
+     "expr": "pot_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "pot_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pot_part",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Drainage Pot 2",
+     "es": "Unión: Maceta con Drenaje 2"
+    }
+   }
+  },
+  {
+   "id": "pot_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "pot_join_2",
+    "if_false": "pot_part"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_lip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drainage Pot 2",
+     "es": "Parte de: Maceta con Drenaje 2"
+    }
+   }
+  },
+  {
+   "id": "center_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "dr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: centre",
+     "es": "Contorno: centro"
+    }
+   }
+  },
+  {
+   "id": "center_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "center_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: centre",
+     "es": "Sin colocar: centro"
+    }
+   }
+  },
+  {
+   "id": "center",
+   "type": "translate",
+   "inputs": {
+    "shape": "center_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Centre",
+     "es": "Centro"
+    }
+   }
+  },
+  {
+   "id": "pot_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pot_part_2",
+    "b": "center"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Drainage Pot 2",
+     "es": "Corte: Maceta con Drenaje 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "center_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "holes_part"
+   },
+   "params": {
+    "count": {
+     "expr": "drain_ring_2"
+    },
+    "angle": {
+     "expr": "360 / (drain_ring_2 == 0 ? 1 : drain_ring_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "pot_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "pot_cut_2",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Drainage Pot 3",
+     "es": "Corte: Maceta con Drenaje 3"
+    }
+   }
+  },
+  {
+   "id": "pot",
+   "type": "select",
+   "inputs": {
+    "if_true": "pot_cut_3",
+    "if_false": "pot_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "drain_ring_2 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Drainage Pot",
+     "es": "Maceta con Drenaje"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tray_base + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 7",
+     "es": "Contorno: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tray_rim + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 8",
+     "es": "Contorno: bloque 8"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_9",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "frustum_outline_7",
+    "upper": "frustum_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "saucer_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 9",
+     "es": "Contorno: bloque 9"
+    }
+   }
+  },
+  {
+   "id": "frustum_3",
+   "type": "loft",
+   "inputs": {
+    "profile": "frustum_outline_9"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend 2",
+     "es": "Transición 2"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tray_base"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 10",
+     "es": "Contorno: bloque 10"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_11",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tray_rim"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 11",
+     "es": "Contorno: bloque 11"
+    }
+   }
+  },
+  {
+   "id": "frustum_outline_12",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "frustum_outline_10",
+    "upper": "frustum_outline_11"
+   },
+   "params": {
+    "height": {
+     "expr": "saucer_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 12",
+     "es": "Contorno: bloque 12"
+    }
+   }
+  },
+  {
+   "id": "frustum_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "frustum_outline_12"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend 2",
+     "es": "Sin colocar: transición 2"
+    }
+   }
+  },
+  {
+   "id": "frustum_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "frustum_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "saucer_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "frustum_3",
+    "b": "frustum_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Drip Saucer",
+     "es": "Corte: Plato de Goteo"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ridge_r + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ridge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "min(4, saucer_h_2 * 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge",
+     "es": "Parte de: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ridge_r - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 2",
+     "es": "Contorno: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ridge_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "min(4, saucer_h_2 * 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ridge 2",
+     "es": "Parte de: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ridge_part",
+    "b": "ridge_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "saucer",
+   "type": "union",
+   "inputs": {
+    "a": "saucer_cut",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Drip Saucer",
+     "es": "Plato de Goteo"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lug_t"
+    },
+    "d": {
+     "expr": "lug_w"
+    },
+    "h": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanging Pot",
+     "es": "Sin colocar: Maceta Colgante"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hanging_pot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "rim_r_out - 0.5"
+    },
+    "z": {
+     "expr": "9 + (pot_h_2 - 6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanging Pot",
+     "es": "Parte de: Maceta Colgante"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "hanging_pot_part"
+   },
+   "params": {
+    "count": {
+     "expr": "hang_lugs_2"
+    },
+    "angle": {
+     "expr": "360 / hang_lugs_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanging Pot 2",
+     "es": "Parte de: Maceta Colgante 2"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_join",
+   "type": "union",
+   "inputs": {
+    "a": "pot",
+    "b": "hanging_pot_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hanging Pot",
+     "es": "Unión: Maceta Colgante"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lug_hole_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Hanging Pot",
+     "es": "Contorno: Maceta Colgante"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hanging_pot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lug_t + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanging Pot 2",
+     "es": "Sin colocar: Maceta Colgante 2"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hanging_pot_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanging Pot 3",
+     "es": "Sin colocar: Maceta Colgante 3"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hanging_pot_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "rim_r_out - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanging Pot 3",
+     "es": "Parte de: Maceta Colgante 3"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "hanging_pot_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "hang_lugs_2"
+    },
+    "angle": {
+     "expr": "360 / hang_lugs_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanging Pot 4",
+     "es": "Sin colocar: Maceta Colgante 4"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hanging_pot_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "pot_h_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanging Pot 4",
+     "es": "Parte de: Maceta Colgante 4"
+    }
+   }
+  },
+  {
+   "id": "hanging_pot",
+   "type": "cut",
+   "inputs": {
+    "a": "hanging_pot_join",
+    "b": "hanging_pot_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Hanging Pot",
+     "es": "Maceta Colgante"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pot": "pot",
+  "saucer": "saucer",
+  "hanging_pot": "hanging_pot"
+ }
+}

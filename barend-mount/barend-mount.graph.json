@@ -1,0 +1,1152 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Motorcycle Bar-End / Mirror Mount"
+ },
+ "parameters": {
+  "bar_od": {
+   "default": 22.2
+  },
+  "bar_id": {
+   "default": 16.0
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "clamp_w": {
+   "default": 20.0
+  },
+  "bolt_d": {
+   "default": 5.2
+  },
+  "acc_bolt_d": {
+   "default": 8.4
+  },
+  "plate_len": {
+   "default": 40.0
+  },
+  "plate_wid": {
+   "default": 32.0
+  },
+  "clearance": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 12))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "bar_od_2",
+   "expr": "max(15, min(bar_od, 45))"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "bar_od_2 / 2 + clearance_2"
+  },
+  {
+   "id": "BODY_R",
+   "expr": "BORE_R + wall_2"
+  },
+  {
+   "id": "clamp_w_2",
+   "expr": "max(10, min(clamp_w, 50))"
+  },
+  {
+   "id": "top_z",
+   "expr": "BODY_R + 6"
+  },
+  {
+   "id": "step",
+   "expr": "BODY_R + 1"
+  },
+  {
+   "id": "step_2",
+   "expr": "-BODY_R - 1 + step / 2"
+  },
+  {
+   "id": "bolt_d_2",
+   "expr": "max(2.5, min(bolt_d, 8))"
+  },
+  {
+   "id": "bolt_z",
+   "expr": "-BORE_R - wall_2 * 0.4"
+  },
+  {
+   "id": "acc_bolt_d_2",
+   "expr": "max(3, min(acc_bolt_d, 12))"
+  },
+  {
+   "id": "depth",
+   "expr": "top_z - BORE_R - 1"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(3, depth)"
+  },
+  {
+   "id": "step_3",
+   "expr": "top_z - depth_2"
+  },
+  {
+   "id": "shoulder_r",
+   "expr": "bar_od_2 / 2 + 1.5"
+  },
+  {
+   "id": "shoulder_h",
+   "expr": "max(4, wall_2 * 0.8)"
+  },
+  {
+   "id": "bar_id_2",
+   "expr": "max(8, min(bar_id, bar_od_2 - 3))"
+  },
+  {
+   "id": "plug_r",
+   "expr": "bar_id_2 / 2 - clearance_2"
+  },
+  {
+   "id": "plug_r_2",
+   "expr": "max(3, plug_r)"
+  },
+  {
+   "id": "insert_len",
+   "expr": "max(12, bar_id_2 * 0.9)"
+  },
+  {
+   "id": "step_4",
+   "expr": "max(clamp_w_2, 22)"
+  },
+  {
+   "id": "top_z_2",
+   "expr": "BODY_R + 5"
+  },
+  {
+   "id": "plate_len_2",
+   "expr": "max(20, min(plate_len, 90))"
+  },
+  {
+   "id": "plate_wid_2",
+   "expr": "max(20, min(plate_wid, 90))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BODY_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-clamp_w_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "clamp_w_2"
+    },
+    "d": {
+     "expr": "2 * BODY_R"
+    },
+    "h": {
+     "expr": "top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clamp block",
+     "es": "Unión: bloque de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "clamp_block_join"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp block",
+     "es": "Parte de: bloque de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_w_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-clamp_w_2 / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp block",
+     "es": "Corte: bloque de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "clamp_w_2 + 2"
+    },
+    "d": {
+     "expr": "max(1.6, wall_2 * 0.35)"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_cut",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp block 2",
+     "es": "Corte: bloque de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(BODY_R + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "BODY_R + 2"
+    },
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "clamp_block",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_cut_2",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp block",
+     "es": "Bloque de abrazadera"
+    }
+   }
+  },
+  {
+   "id": "acc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "acc_bolt_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "acc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "acc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "acc",
+   "type": "translate",
+   "inputs": {
+    "shape": "acc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bar_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block",
+    "b": "acc"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar Clamp",
+     "es": "Abrazadera de Manillar"
+    }
+   }
+  },
+  {
+   "id": "shoulder_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shoulder_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shoulder",
+     "es": "Contorno: hombro"
+    }
+   }
+  },
+  {
+   "id": "shoulder",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shoulder_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shoulder_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shoulder",
+     "es": "Hombro"
+    }
+   }
+  },
+  {
+   "id": "insert_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plug_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: insert",
+     "es": "Contorno: inserto"
+    }
+   }
+  },
+  {
+   "id": "insert_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "insert_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "insert_len + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: insert",
+     "es": "Sin colocar: inserto"
+    }
+   }
+  },
+  {
+   "id": "insert",
+   "type": "translate",
+   "inputs": {
+    "shape": "insert_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shoulder_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Insert",
+     "es": "Inserto"
+    }
+   }
+  },
+  {
+   "id": "bar_end_plug_join",
+   "type": "union",
+   "inputs": {
+    "a": "shoulder",
+    "b": "insert"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bar-End Plug",
+     "es": "Unión: Tapón de Extremo"
+    }
+   }
+  },
+  {
+   "id": "bar_end_plug_part",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "bar_end_plug_join"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(1.5, plug_r_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bar-End Plug",
+     "es": "Parte de: Tapón de Extremo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "acc_bolt_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "shoulder_h + insert_len + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bar_end_plug",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_end_plug_part",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar-End Plug",
+     "es": "Tapón de Extremo"
+    }
+   }
+  },
+  {
+   "id": "hub_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BODY_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub 2",
+     "es": "Contorno: cubo 2"
+    }
+   }
+  },
+  {
+   "id": "hub_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub 2",
+     "es": "Sin colocar: cubo 2"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "boss_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_4"
+    },
+    "d": {
+     "expr": "2 * BODY_R"
+    },
+    "h": {
+     "expr": "top_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss 2",
+     "es": "Sin colocar: resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "hub_2",
+    "b": "boss_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clamp block 2",
+     "es": "Unión: bloque de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "clamp_block_join_2"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp block 2",
+     "es": "Parte de: bloque de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_4 / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_part_2",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp block 3",
+     "es": "Corte: bloque de abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "slit_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_4 + 2"
+    },
+    "d": {
+     "expr": "max(1.6, wall_2 * 0.35)"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit 2",
+     "es": "Sin colocar: hendidura 2"
+    }
+   }
+  },
+  {
+   "id": "slit_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit 2",
+     "es": "Hendidura 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_cut_3",
+    "b": "slit_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp block 4",
+     "es": "Corte: bloque de abrazadera 4"
+    }
+   }
+  },
+  {
+   "id": "clamp_block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_block_cut_4",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp block 2",
+     "es": "Bloque de abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_len_2"
+    },
+    "d": {
+     "expr": "plate_wid_2"
+    },
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z_2 - 1 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, plate_wid_2 * 0.15)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "phone_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_block_2",
+    "b": "plate_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Phone / Cam Clamp",
+     "es": "Unión: Abrazadera Teléfono / Cámara"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": 3,
+    "d": {
+     "expr": "plate_wid_2"
+    },
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-plate_len_2 / 2 + 2"
+    },
+    "z": {
+     "expr": "top_z_2 + 3 - 1 + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "phone_clamp_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "phone_clamp_join",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Phone / Cam Clamp 2",
+     "es": "Unión: Abrazadera Teléfono / Cámara 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "max(plate_len_2 * 0.5, acc_bolt_d_2 + 4)"
+    },
+    "width": {
+     "expr": "acc_bolt_d_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z_2 - 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "phone_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "phone_clamp_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Phone / Cam Clamp",
+     "es": "Abrazadera Teléfono / Cámara"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bar_clamp": "bar_clamp",
+  "bar_end_plug": "bar_end_plug",
+  "phone_clamp": "phone_clamp"
+ }
+}

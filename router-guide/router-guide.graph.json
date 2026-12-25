@@ -1,0 +1,784 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Router Template Guide"
+ },
+ "parameters": {
+  "barrel": {
+   "default": "1/2",
+   "map": {
+    "5/16": 0,
+    "3/8": 1,
+    "7/16": 2,
+    "1/2": 3,
+    "5/8": 4,
+    "3/4": 5
+   }
+  },
+  "barrel_len": {
+   "default": 8.0
+  },
+  "bit_clear": {
+   "default": 0.4
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "plate_dia": {
+   "default": 90.0
+  },
+  "bolt_circle": {
+   "default": 60.0
+  },
+  "bolt_dia": {
+   "default": 4.5
+  },
+  "hole_count": {
+   "default": 3
+  },
+  "offset": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "barrel_len_2",
+   "expr": "max(3, min(barrel_len, 40))"
+  },
+  {
+   "id": "bit_clear_2",
+   "expr": "max(0, min(bit_clear, 3))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1, min(wall, 4))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "bore_d",
+   "expr": "max(2, 7.94 - step + bit_clear_2)"
+  },
+  {
+   "id": "bore_d_2",
+   "expr": "max(2, 9.53 - step + bit_clear_2)"
+  },
+  {
+   "id": "bore_d_3",
+   "expr": "max(2, 11.11 - step + bit_clear_2)"
+  },
+  {
+   "id": "bore_d_4",
+   "expr": "max(2, 12.7 - step + bit_clear_2)"
+  },
+  {
+   "id": "bore_d_5",
+   "expr": "max(2, 15.88 - step + bit_clear_2)"
+  },
+  {
+   "id": "bore_d_6",
+   "expr": "max(2, 19.05 - step + bit_clear_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "barrel == 3 ? bore_d_4 / 2 : (barrel == 4 ? bore_d_5 / 2 : bore_d_6 / 2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "barrel == 2 ? bore_d_3 / 2 : step_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "barrel == 1 ? bore_d_2 / 2 : step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "barrel == 0 ? bore_d / 2 : step_4"
+  },
+  {
+   "id": "total",
+   "expr": "5 + barrel_len_2"
+  },
+  {
+   "id": "plate_dia_2",
+   "expr": "max(46.93, min(plate_dia, 200))"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2, min(bolt_dia, 10))"
+  },
+  {
+   "id": "bolt_circle_2",
+   "expr": "max(40.93, min(bolt_circle, plate_dia_2 - 8))"
+  },
+  {
+   "id": "hole_count_2",
+   "expr": "max(2, min(hole_count, 8))"
+  },
+  {
+   "id": "offset_2",
+   "expr": "max(0.5, min(offset, 20))"
+  },
+  {
+   "id": "outer_r",
+   "expr": "4.12 + offset_2"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "4.915 + offset_2"
+  },
+  {
+   "id": "outer_r_3",
+   "expr": "5.705 + offset_2"
+  },
+  {
+   "id": "outer_r_4",
+   "expr": "6.5 + offset_2"
+  },
+  {
+   "id": "outer_r_5",
+   "expr": "8.09 + offset_2"
+  },
+  {
+   "id": "outer_r_6",
+   "expr": "9.675 + offset_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "barrel == 1 ? outer_r_2 : (barrel == 2 ? outer_r_3 : (barrel == 3 ? outer_r_4 : (barrel == 4 ? outer_r_5 : outer_r_6)))"
+  },
+  {
+   "id": "step_7",
+   "expr": "barrel == 0 ? outer_r : step_6"
+  },
+  {
+   "id": "height",
+   "expr": "min(barrel_len_2, 10)"
+  },
+  {
+   "id": "step_8",
+   "expr": "height + 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "barrel == 2 ? outer_r_3 + 1 : (barrel == 3 ? outer_r_4 + 1 : (barrel == 4 ? outer_r_5 + 1 : outer_r_6 + 1))"
+  },
+  {
+   "id": "step_10",
+   "expr": "barrel == 1 ? outer_r_2 + 1 : step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "barrel == 0 ? outer_r + 1 : step_10"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(1, offset_2 * 0.4)"
+  },
+  {
+   "id": "step_12",
+   "expr": "barrel == 2 ? (outer_r_3 + 1) / 2 : (barrel == 3 ? (outer_r_4 + 1) / 2 : (barrel == 4 ? (outer_r_5 + 1) / 2 : (outer_r_6 + 1) / 2))"
+  },
+  {
+   "id": "step_13",
+   "expr": "barrel == 1 ? (outer_r_2 + 1) / 2 : step_12"
+  },
+  {
+   "id": "step_14",
+   "expr": "barrel == 0 ? (outer_r + 1) / 2 : step_13"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "guide_bushing_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 17.465
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Guide Bushing",
+     "es": "Contorno: Casquillo Guía"
+    }
+   }
+  },
+  {
+   "id": "guide_bushing_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "guide_bushing_outline"
+   },
+   "params": {
+    "height": 3.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Guide Bushing",
+     "es": "Parte de: Casquillo Guía"
+    }
+   }
+  },
+  {
+   "id": "lip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 15.08
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lip",
+     "es": "Contorno: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lip_outline"
+   },
+   "params": {
+    "height": -1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "guide_bushing_join",
+   "type": "union",
+   "inputs": {
+    "a": "guide_bushing_part",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Guide Bushing",
+     "es": "Unión: Casquillo Guía"
+    }
+   }
+  },
+  {
+   "id": "barrel_body_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barrel == 0 ? 3.97 : (barrel == 1 ? 4.765 : (barrel == 2 ? 5.555 : (barrel == 3 ? 6.35 : (barrel == 4 ? 7.94 : 9.525))))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel body",
+     "es": "Contorno: cuerpo de barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_body",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_body_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(barrel_len_2 + 1.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel body",
+     "es": "Cuerpo de barril"
+    }
+   }
+  },
+  {
+   "id": "guide_bushing_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "guide_bushing_join",
+    "b": "barrel_body"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Guide Bushing 2",
+     "es": "Unión: Casquillo Guía 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(total + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": 4.8
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "guide_bushing",
+   "type": "cut",
+   "inputs": {
+    "a": "guide_bushing_join_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Guide Bushing",
+     "es": "Casquillo Guía"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plate_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Baseplate Adapter",
+     "es": "Contorno: Adaptador de Base"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "baseplate_adapter_outline"
+   },
+   "params": {
+    "height": 5.8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baseplate Adapter",
+     "es": "Parte de: Adaptador de Base"
+    }
+   }
+  },
+  {
+   "id": "recess_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 17.765
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: recess",
+     "es": "Contorno: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "recess_outline"
+   },
+   "params": {
+    "height": -3.8099999999999996
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": 5.805
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "baseplate_adapter_part",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baseplate Adapter",
+     "es": "Corte: Adaptador de Base"
+    }
+   }
+  },
+  {
+   "id": "centre_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 15.08
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: centre",
+     "es": "Contorno: centro"
+    }
+   }
+  },
+  {
+   "id": "centre_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "centre_outline"
+   },
+   "params": {
+    "height": 7.8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: centre",
+     "es": "Sin colocar: centro"
+    }
+   }
+  },
+  {
+   "id": "centre",
+   "type": "translate",
+   "inputs": {
+    "shape": "centre_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Centre",
+     "es": "Centro"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "baseplate_adapter_cut",
+    "b": "centre"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Baseplate Adapter 2",
+     "es": "Corte: Adaptador de Base 2"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Baseplate Adapter 2",
+     "es": "Contorno: Adaptador de Base 2"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "baseplate_adapter_outline_2"
+   },
+   "params": {
+    "height": 6.8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Baseplate Adapter",
+     "es": "Sin colocar: Adaptador de Base"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "baseplate_adapter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bolt_circle_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baseplate Adapter 2",
+     "es": "Parte de: Adaptador de Base 2"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "baseplate_adapter_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "hole_count_2"
+    },
+    "angle": {
+     "expr": "360 / hole_count_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Baseplate Adapter 2",
+     "es": "Sin colocar: Adaptador de Base 2"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "baseplate_adapter_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Baseplate Adapter 3",
+     "es": "Parte de: Adaptador de Base 3"
+    }
+   }
+  },
+  {
+   "id": "baseplate_adapter",
+   "type": "cut",
+   "inputs": {
+    "a": "baseplate_adapter_cut_2",
+    "b": "baseplate_adapter_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Baseplate Adapter",
+     "es": "Adaptador de Base"
+    }
+   }
+  },
+  {
+   "id": "offset_collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Offset Collar",
+     "es": "Contorno: Collar de Desplazamiento"
+    }
+   }
+  },
+  {
+   "id": "offset_collar_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "offset_collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Offset Collar",
+     "es": "Parte de: Collar de Desplazamiento"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barrel == 0 ? 4.12 : (barrel == 1 ? 4.915 : (barrel == 2 ? 5.705 : (barrel == 3 ? 6.5 : (barrel == 4 ? 8.09 : 9.675))))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "offset_collar_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "offset_collar_part",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Offset Collar",
+     "es": "Corte: Collar de Desplazamiento"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_11"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_14"
+    },
+    "z": {
+     "expr": "step_8 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "offset_collar",
+   "type": "cut",
+   "inputs": {
+    "a": "offset_collar_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Offset Collar",
+     "es": "Collar de Desplazamiento"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "guide_bushing": "guide_bushing",
+  "baseplate_adapter": "baseplate_adapter",
+  "offset_collar": "offset_collar"
+ }
+}

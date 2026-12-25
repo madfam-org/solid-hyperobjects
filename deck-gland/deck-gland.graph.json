@@ -1,0 +1,988 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Deck Cable Gland"
+ },
+ "parameters": {
+  "cable_dia": {
+   "default": 8.0
+  },
+  "boss_h": {
+   "default": 10.0
+  },
+  "seal_step": {
+   "default": 2.0
+  },
+  "cable_count": {
+   "default": 3
+  },
+  "plate_t": {
+   "default": 5.0
+  },
+  "margin": {
+   "default": 8.0
+  },
+  "bolt_dia": {
+   "default": 4.0
+  },
+  "bolt_dx": {
+   "default": 46.0
+  },
+  "bolt_dy": {
+   "default": 46.0
+  }
+ },
+ "derived": [
+  {
+   "id": "margin_2",
+   "expr": "max(4, min(margin, 30))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * margin_2"
+  },
+  {
+   "id": "bolt_dx_2",
+   "expr": "max(20, min(bolt_dx, 160))"
+  },
+  {
+   "id": "w",
+   "expr": "bolt_dx_2 + step"
+  },
+  {
+   "id": "bolt_dy_2",
+   "expr": "max(20, min(bolt_dy, 160))"
+  },
+  {
+   "id": "d",
+   "expr": "bolt_dy_2 + step"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(3, min(plate_t, 12))"
+  },
+  {
+   "id": "cable_dia_2",
+   "expr": "max(3, min(cable_dia, 30))"
+  },
+  {
+   "id": "step_2",
+   "expr": "cable_dia_2 / 2"
+  },
+  {
+   "id": "boss_or",
+   "expr": "step_2 + max(3, cable_dia_2 * 0.4)"
+  },
+  {
+   "id": "boss_h_2",
+   "expr": "max(4, min(boss_h, 30))"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_t_2 + boss_h_2"
+  },
+  {
+   "id": "seal_step_2",
+   "expr": "max(0.5, min(seal_step, min(boss_h_2, plate_t_2) - 1))"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2.5, min(bolt_dia, 10))"
+  },
+  {
+   "id": "step_4",
+   "expr": "-bolt_dy_2 / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "bolt_dy_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "d + 4"
+  },
+  {
+   "id": "big",
+   "expr": "step_3 + 4"
+  },
+  {
+   "id": "cable_count_2",
+   "expr": "max(2, min(cable_count, 6))"
+  },
+  {
+   "id": "pitch",
+   "expr": "boss_or * 2 + 6"
+  },
+  {
+   "id": "row_w",
+   "expr": "pitch * (cable_count_2 - 1)"
+  },
+  {
+   "id": "w_2",
+   "expr": "row_w + 2 * (boss_or + margin_2)"
+  },
+  {
+   "id": "x0",
+   "expr": "-row_w / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "step - w_2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 / 2"
+  },
+  {
+   "id": "dx",
+   "expr": "w_2 - step"
+  },
+  {
+   "id": "step_9",
+   "expr": "dx / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base plate",
+     "es": "Sin colocar: placa de base"
+    }
+   }
+  },
+  {
+   "id": "base_plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base plate",
+     "es": "Placa de base"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "cbore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2 + max(1.5, cable_dia_2 * 0.25)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: counterbore",
+     "es": "Contorno: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cbore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seal_step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: counterbore",
+     "es": "Sin colocar: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore",
+   "type": "translate",
+   "inputs": {
+    "shape": "cbore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 - seal_step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Counterbore",
+     "es": "Caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "cut",
+   "inputs": {
+    "a": "boss_2",
+    "b": "cbore"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "union",
+   "inputs": {
+    "a": "base_plate",
+    "b": "boss_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-bolt_dx_2 / 2"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-bolt_dx_2 / 2"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bolt_dx_2 / 2"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bolt_dx_2 / 2"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "gland_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_4",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Gland Plate",
+     "es": "Placa de Buje Simple"
+    }
+   }
+  },
+  {
+   "id": "keep_pos_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w + 4"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "big"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "keep_pos",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_pos_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 / 2"
+    },
+    "z": {
+     "expr": "big / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "half_pos_blank",
+   "type": "intersect",
+   "inputs": {
+    "a": "gland_plate",
+    "b": "keep_pos"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: half",
+     "es": "Sin colocar: mitad"
+    }
+   }
+  },
+  {
+   "id": "half_pos",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_pos_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "margin_2 * 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Half",
+     "es": "Mitad"
+    }
+   }
+  },
+  {
+   "id": "keep_neg",
+   "type": "translate",
+   "inputs": {
+    "shape": "keep_pos"
+   },
+   "params": {
+    "y": {
+     "expr": "-step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "half_neg_blank",
+   "type": "intersect",
+   "inputs": {
+    "a": "gland_plate",
+    "b": "keep_neg"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: half 2",
+     "es": "Sin colocar: mitad 2"
+    }
+   }
+  },
+  {
+   "id": "half_neg",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_neg_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-margin_2 * 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Half 2",
+     "es": "Mitad 2"
+    }
+   }
+  },
+  {
+   "id": "split_gland",
+   "type": "union",
+   "inputs": {
+    "a": "half_pos",
+    "b": "half_neg"
+   },
+   "meta": {
+    "label": {
+     "en": "Split Gland",
+     "es": "Buje Partido"
+    }
+   }
+  },
+  {
+   "id": "base_plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_2"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base plate 2",
+     "es": "Sin colocar: placa de base 2"
+    }
+   }
+  },
+  {
+   "id": "base_plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base plate 2",
+     "es": "Placa de base 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_part",
+    "b": "plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate",
+     "es": "Corte: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cbore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_3 - seal_step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 3",
+     "es": "Parte de: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_cut",
+    "b": "plate_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate 2",
+     "es": "Corte: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_cut_2"
+   },
+   "params": {
+    "count": {
+     "expr": "cable_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 4",
+     "es": "Parte de: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_plate_2",
+    "b": "plate_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plate",
+     "es": "Unión: placa"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_join",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_5",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "plate_7",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_6",
+    "b": "hole_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 7",
+     "es": "Placa 7"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_9"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "multi_gland",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_7",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Multi-Cable Gland",
+     "es": "Buje Multicable"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "gland_plate": "gland_plate",
+  "split_gland": "split_gland",
+  "multi_gland": "multi_gland"
+ }
+}

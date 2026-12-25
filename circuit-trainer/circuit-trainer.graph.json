@@ -1,0 +1,864 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Circuit / Breadboard Trainer"
+ },
+ "parameters": {
+  "pitch": {
+   "default": 2.54
+  },
+  "scale": {
+   "default": 4.0
+  },
+  "hole_dia": {
+   "default": 1.0
+  },
+  "bb_cols": {
+   "default": 10
+  },
+  "bb_rows": {
+   "default": 6
+  },
+  "bb_thick": {
+   "default": 3.0
+  },
+  "gutter": {
+   "default": true
+  },
+  "comp_pitches": {
+   "default": 4
+  },
+  "comp_len": {
+   "default": 12.0
+  },
+  "comp_dia": {
+   "default": 5.0
+  },
+  "leg_len": {
+   "default": 6.0
+  },
+  "bus_holes": {
+   "default": 12
+  }
+ },
+ "derived": [
+  {
+   "id": "scale_2",
+   "expr": "max(1, min(scale, 10))"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(1.5, min(pitch, 6))"
+  },
+  {
+   "id": "P",
+   "expr": "pitch_2 * scale_2"
+  },
+  {
+   "id": "step",
+   "expr": "2 * P"
+  },
+  {
+   "id": "bb_cols_2",
+   "expr": "max(2, min(bb_cols, 30))"
+  },
+  {
+   "id": "w",
+   "expr": "(bb_cols_2 - 1) * P + step"
+  },
+  {
+   "id": "bb_rows_2",
+   "expr": "max(2, min(bb_rows, 30))"
+  },
+  {
+   "id": "d",
+   "expr": "(bb_rows_2 - 1) * P + step"
+  },
+  {
+   "id": "bb_thick_2",
+   "expr": "max(2, min(bb_thick, 10))"
+  },
+  {
+   "id": "thick",
+   "expr": "bb_thick_2 * scale_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * scale_2"
+  },
+  {
+   "id": "gd_depth",
+   "expr": "min(thick * 0.5, 3 * scale_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "thick - gd_depth + (gd_depth + 0.1) / 2"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(0.5, min(hole_dia, pitch_2 - 0.5))"
+  },
+  {
+   "id": "HOLE_R",
+   "expr": "hole_dia_2 * scale_2 / 2"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - bb_cols_2) * P / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - bb_rows_2) * P / 2"
+  },
+  {
+   "id": "comp_dia_2",
+   "expr": "max(2, min(comp_dia, 20))"
+  },
+  {
+   "id": "body_r",
+   "expr": "comp_dia_2 * scale_2 / 2"
+  },
+  {
+   "id": "comp_len_2",
+   "expr": "max(4, min(comp_len, 60))"
+  },
+  {
+   "id": "body_len",
+   "expr": "comp_len_2 * scale_2"
+  },
+  {
+   "id": "leg_len_2",
+   "expr": "max(2, min(leg_len, 20))"
+  },
+  {
+   "id": "leg",
+   "expr": "leg_len_2 * scale_2"
+  },
+  {
+   "id": "body_z",
+   "expr": "leg + body_r"
+  },
+  {
+   "id": "LEG_R",
+   "expr": "max(0.6, HOLE_R - 0.15 * scale_2)"
+  },
+  {
+   "id": "comp_pitches_2",
+   "expr": "max(1, min(comp_pitches, 20))"
+  },
+  {
+   "id": "span",
+   "expr": "comp_pitches_2 * P"
+  },
+  {
+   "id": "step_4",
+   "expr": "span / 2 + LEG_R"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 * 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "-step_4"
+  },
+  {
+   "id": "bus_holes_2",
+   "expr": "max(2, min(bus_holes, 40))"
+  },
+  {
+   "id": "length",
+   "expr": "(bus_holes_2 - 1) * P + step"
+  },
+  {
+   "id": "width",
+   "expr": "P * 1.8"
+  },
+  {
+   "id": "step_7",
+   "expr": "thick - min(thick * 0.35, step_2) + (min(thick * 0.35, step_2) + 0.1) / 2"
+  },
+  {
+   "id": "x0_2",
+   "expr": "(1 - bus_holes_2) * P / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(P * 0.5, step_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w + 2"
+    },
+    "d": {
+     "expr": "P"
+    },
+    "h": {
+     "expr": "gd_depth + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "slab_3",
+   "type": "cut",
+   "inputs": {
+    "a": "slab_2",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 3",
+     "es": "Losa 3"
+    }
+   }
+  },
+  {
+   "id": "breadboard_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "slab_3",
+    "if_false": "slab_2"
+   },
+   "params": {
+    "when": {
+     "expr": "gutter && bb_rows_2 >= 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Breadboard Base",
+     "es": "Parte de: Base Protoboard"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "HOLE_R"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part"
+   },
+   "params": {
+    "count": {
+     "expr": "bb_rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "P"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "bb_cols_2"
+    },
+    "dx": {
+     "expr": "P"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "breadboard",
+   "type": "cut",
+   "inputs": {
+    "a": "breadboard_part",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Breadboard Base",
+     "es": "Base Protoboard"
+    }
+   }
+  },
+  {
+   "id": "comp_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "comp_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "comp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_len / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "comp",
+   "type": "translate",
+   "inputs": {
+    "shape": "comp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(body_len / 2)"
+    },
+    "z": {
+     "expr": "body_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "LEG_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "body_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "result_body",
+   "type": "union",
+   "inputs": {
+    "a": "comp",
+    "b": "rib"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "peg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "LEG_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "peg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_z + 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-span / 2"
+    },
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "result_body_2",
+   "type": "union",
+   "inputs": {
+    "a": "result_body",
+    "b": "peg"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "peg_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "span / 2"
+    },
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Peg 2",
+     "es": "Clavija 2"
+    }
+   }
+  },
+  {
+   "id": "component_holder",
+   "type": "union",
+   "inputs": {
+    "a": "result_body_2",
+    "b": "peg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Component Holder",
+     "es": "Soporte de Componente"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(width * 0.3, step_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length + 2"
+    },
+    "d": {
+     "expr": "P * 0.5"
+    },
+    "h": {
+     "expr": "min(thick * 0.35, step_2) + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "bar_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_2",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "HOLE_R"
+    },
+    "x": {
+     "expr": "x0_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "bus_holes_2"
+    },
+    "dx": {
+     "expr": "P"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "bus_strip",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_3",
+    "b": "holes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Power Bus Strip",
+     "es": "Tira de Riel"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "breadboard": "breadboard",
+  "component_holder": "component_holder",
+  "bus_strip": "bus_strip"
+ }
+}

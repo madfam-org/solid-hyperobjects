@@ -1,0 +1,890 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pipette / Tip Stand"
+ },
+ "parameters": {
+  "pipette_slots": {
+   "default": 6
+  },
+  "body_diameter": {
+   "default": 22
+  },
+  "tip_cols": {
+   "default": 8
+  },
+  "tip_rows": {
+   "default": 6
+  },
+  "tip_hole": {
+   "default": 6.5
+  }
+ },
+ "derived": [
+  {
+   "id": "cradle_r",
+   "expr": "body_diameter / 2 + 0.6"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, pipette_slots)"
+  },
+  {
+   "id": "ring_r",
+   "expr": "cradle_r + max(8, n * 1.5)"
+  },
+  {
+   "id": "base_r",
+   "expr": "ring_r + cradle_r + 6"
+  },
+  {
+   "id": "cols",
+   "expr": "max(2, tip_cols)"
+  },
+  {
+   "id": "width",
+   "expr": "(cols - 1) * 9 + 14"
+  },
+  {
+   "id": "rows",
+   "expr": "max(2, tip_rows)"
+  },
+  {
+   "id": "depth",
+   "expr": "(rows - 1) * 9 + 14"
+  },
+  {
+   "id": "hole_d",
+   "expr": "max(3, tip_hole)"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - cols) * 9 / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rows) * 9 / 2"
+  },
+  {
+   "id": "plate_w",
+   "expr": "body_diameter + 16"
+  },
+  {
+   "id": "cradle_r_2",
+   "expr": "body_diameter / 2 + 0.8"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "cradle_r"
+    },
+    "h": 10.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pipette Carousel",
+     "es": "Sin colocar: Carrusel de Pipetas"
+    }
+   }
+  },
+  {
+   "id": "carousel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette Carousel",
+     "es": "Parte de: Carrusel de Pipetas"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "carousel_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pipette Carousel 2",
+     "es": "Sin colocar: Carrusel de Pipetas 2"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank_2"
+   },
+   "params": {
+    "z": 8.75
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette Carousel 2",
+     "es": "Parte de: Carrusel de Pipetas 2"
+    }
+   }
+  },
+  {
+   "id": "carousel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "carousel_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pipette Carousel",
+     "es": "Corte: Carrusel de Pipetas"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_r"
+    },
+    "d": {
+     "expr": "cradle_r * 0.8"
+    },
+    "h": 10.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pipette Carousel 3",
+     "es": "Sin colocar: Carrusel de Pipetas 3"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(ring_r + base_r) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette Carousel 3",
+     "es": "Parte de: Carrusel de Pipetas 3"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank_4",
+   "type": "repeat",
+   "inputs": {
+    "shape": "carousel_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "atan2(ring_r * sin(i * 360 / n * 0.017453292519943295), ring_r * cos(i * 360 / n * 0.017453292519943295)) * 57.29577951308232"
+    },
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pipette Carousel 4",
+     "es": "Sin colocar: Carrusel de Pipetas 4"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank_4"
+   },
+   "params": {
+    "z": 8.75
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette Carousel 4",
+     "es": "Parte de: Carrusel de Pipetas 4"
+    }
+   }
+  },
+  {
+   "id": "carousel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "carousel_cut",
+    "b": "carousel_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pipette Carousel 2",
+     "es": "Corte: Carrusel de Pipetas 2"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_r * 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "carousel",
+   "type": "union",
+   "inputs": {
+    "a": "carousel_cut_2",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Pipette Carousel",
+     "es": "Carrusel de Pipetas"
+    }
+   }
+  },
+  {
+   "id": "tray_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tray",
+     "es": "Sin colocar: bandeja"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank"
+   },
+   "params": {
+    "z": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width - 4.8"
+    },
+    "d": {
+     "expr": "depth - 4.8"
+    },
+    "h": 9.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": 7.2
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "tray_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 2",
+     "es": "Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tip_rack_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hole_d / 2"
+    },
+    "h": 9.6
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette-Tip Rack",
+     "es": "Parte de: Gradilla de Puntas"
+    }
+   }
+  },
+  {
+   "id": "tip_rack_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tip_rack_part"
+   },
+   "params": {
+    "count": {
+     "expr": "rows"
+    },
+    "dx": 0,
+    "dy": 9,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pipette-Tip Rack",
+     "es": "Sin colocar: Gradilla de Puntas"
+    }
+   }
+  },
+  {
+   "id": "tip_rack_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_rack_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette-Tip Rack 2",
+     "es": "Parte de: Gradilla de Puntas 2"
+    }
+   }
+  },
+  {
+   "id": "tip_rack_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tip_rack_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "cols"
+    },
+    "dx": 9,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pipette-Tip Rack 3",
+     "es": "Parte de: Gradilla de Puntas 3"
+    }
+   }
+  },
+  {
+   "id": "tip_rack",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_2",
+    "b": "tip_rack_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Pipette-Tip Rack",
+     "es": "Gradilla de Puntas"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": 5,
+    "h": 70
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": 35
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "key_c_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 4.5,
+    "h": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: key",
+     "es": "Sin colocar: llave"
+    }
+   }
+  },
+  {
+   "id": "key_c_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "key_c_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: key 2",
+     "es": "Sin colocar: llave 2"
+    }
+   }
+  },
+  {
+   "id": "key_c",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_c_blank_2"
+   },
+   "params": {
+    "z": -57.4
+   },
+   "meta": {
+    "label": {
+     "en": "Key",
+     "es": "Llave"
+    }
+   }
+  },
+  {
+   "id": "plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "key_c"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate",
+     "es": "Corte: placa"
+    }
+   }
+  },
+  {
+   "id": "key_slot_blank",
+   "type": "box",
+   "params": {
+    "w": 5,
+    "d": 7,
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: key slot",
+     "es": "Sin colocar: ranura de llave"
+    }
+   }
+  },
+  {
+   "id": "key_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_slot_blank"
+   },
+   "params": {
+    "z": -53.2
+   },
+   "meta": {
+    "label": {
+     "en": "Key slot",
+     "es": "Ranura de llave"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_cut",
+    "b": "key_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": 20,
+    "h": {
+     "expr": "cradle_r_2 * 2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": 12.5,
+    "z": 21
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "arm"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "fillet_safe_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "cradle_r_2"
+    },
+    "h": 24
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "y": -12.5,
+    "z": -21
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cradle_r_2 * 1.2"
+    },
+    "d": 24,
+    "h": {
+     "expr": "cradle_r_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": 12.5,
+    "z": {
+     "expr": "21 - cradle_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "wall_hook",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_4",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Pipette Hook",
+     "es": "Colgador de Pared"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "carousel": "carousel",
+  "tip_rack": "tip_rack",
+  "wall_hook": "wall_hook"
+ }
+}

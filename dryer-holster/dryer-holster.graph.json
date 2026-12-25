@@ -1,0 +1,1274 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hair Dryer / Tool Holster"
+ },
+ "parameters": {
+  "barrel_d": {
+   "default": 62.0
+  },
+  "handle_d": {
+   "default": 45.0
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "plate_h": {
+   "default": 70.0
+  },
+  "depth": {
+   "default": 60.0
+  },
+  "screw_d": {
+   "default": 4.2
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 10))"
+  },
+  {
+   "id": "barrel_d_2",
+   "expr": "max(35, min(barrel_d, 95))"
+  },
+  {
+   "id": "block_w",
+   "expr": "barrel_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "plate_th",
+   "expr": "max(5, wall_2)"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(40, min(plate_h, 120))"
+  },
+  {
+   "id": "step",
+   "expr": "plate_h_2 / 2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(35, min(depth, 90))"
+  },
+  {
+   "id": "arm_y",
+   "expr": "min(depth_2, barrel_d_2 + wall_2)"
+  },
+  {
+   "id": "cradle_z",
+   "expr": "plate_h_2 * 0.5"
+  },
+  {
+   "id": "cradle_h",
+   "expr": "min(cradle_z, barrel_d_2)"
+  },
+  {
+   "id": "front",
+   "expr": "plate_th / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "cradle_h / 2"
+  },
+  {
+   "id": "chan_cy",
+   "expr": "cradle_z + barrel_d_2 * 0.1"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 8))"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_h_2 * 0.9"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_h_2 * 0.1"
+  },
+  {
+   "id": "handle_d_2",
+   "expr": "max(25, min(handle_d, 65))"
+  },
+  {
+   "id": "tube_or",
+   "expr": "handle_d_2 / 2 + wall_2"
+  },
+  {
+   "id": "plate_w",
+   "expr": "tube_or * 2"
+  },
+  {
+   "id": "stand_off",
+   "expr": "min(depth_2, tube_or + wall_2)"
+  },
+  {
+   "id": "tube_len",
+   "expr": "plate_h_2 * 0.6"
+  },
+  {
+   "id": "tube_z0",
+   "expr": "plate_h_2 * 0.18"
+  },
+  {
+   "id": "step_5",
+   "expr": "front + stand_off - tube_or"
+  },
+  {
+   "id": "floor",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(handle_d_2, 40)"
+  },
+  {
+   "id": "horn_r",
+   "expr": "max(4, wall_2 * 1.2)"
+  },
+  {
+   "id": "reach",
+   "expr": "min(depth_2, tube_len)"
+  },
+  {
+   "id": "arm_len",
+   "expr": "front + reach + horn_r"
+  },
+  {
+   "id": "arm_y0",
+   "expr": "-horn_r"
+  },
+  {
+   "id": "hook_z",
+   "expr": "plate_h_2 * 0.38"
+  },
+  {
+   "id": "up",
+   "expr": "plate_h_2 * 0.28"
+  },
+  {
+   "id": "lip_y",
+   "expr": "front + reach - horn_r"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w"
+    },
+    "d": {
+     "expr": "plate_th"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.4, block_w / 5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w"
+    },
+    "d": {
+     "expr": "arm_y"
+    },
+    "h": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front + arm_y / 2"
+    },
+    "z": {
+     "expr": "cradle_z - step_2 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "block"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: fillet",
+     "es": "Unión: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_join"
+   },
+   "params": {
+    "edges": ">Y and |Z",
+    "radius": {
+     "expr": "min(wall_2, block_w / 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barrel_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_y + plate_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - (-front - arm_y)"
+    },
+    "z": {
+     "expr": "chan_cy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "barrel_cradle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Barrel Cradle",
+     "es": "Corte: Cuna de Barril"
+    }
+   }
+  },
+  {
+   "id": "top_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "barrel_d_2 * 0.9"
+    },
+    "d": {
+     "expr": "arm_y + 2"
+    },
+    "h": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top slot",
+     "es": "Sin colocar: ranura de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front - 1 + (arm_y + 2) / 2"
+    },
+    "z": {
+     "expr": "chan_cy + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top slot",
+     "es": "Ranura de parte superior"
+    }
+   }
+  },
+  {
+   "id": "barrel_cradle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "barrel_cradle_cut",
+    "b": "top_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Barrel Cradle 2",
+     "es": "Corte: Cuna de Barril 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_th * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(wall_2 * 2 - block_w) / 2"
+    },
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(wall_2 * 2 - block_w) / 2"
+    },
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "union",
+   "inputs": {
+    "a": "hole",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(block_w - wall_2 * 2) / 2"
+    },
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "union",
+   "inputs": {
+    "a": "cutter",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(block_w - wall_2 * 2) / 2"
+    },
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_2",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "barrel_cradle",
+   "type": "cut",
+   "inputs": {
+    "a": "barrel_cradle_cut_2",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel Cradle",
+     "es": "Cuna de Barril"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_th"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, plate_w / 5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 2.2"
+    },
+    "d": {
+     "expr": "stand_off"
+    },
+    "h": {
+     "expr": "tube_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front + stand_off / 2"
+    },
+    "z": {
+     "expr": "tube_z0 + tube_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "handle_holster_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Handle Holster",
+     "es": "Unión: Funda de Mango"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tube_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tube_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tube",
+     "es": "Sin colocar: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "tube_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "handle_holster_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "handle_holster_join",
+    "b": "tube"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Handle Holster 2",
+     "es": "Unión: Funda de Mango 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "handle_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tube_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "tube_z0 + floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "handle_holster_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "handle_holster_join_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Handle Holster",
+     "es": "Corte: Funda de Mango"
+    }
+   }
+  },
+  {
+   "id": "cord_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(handle_d_2 * 0.5, 18)"
+    },
+    "d": {
+     "expr": "plate_th + stand_off + 4"
+    },
+    "h": {
+     "expr": "floor * 1.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cord",
+     "es": "Sin colocar: cordón"
+    }
+   }
+  },
+  {
+   "id": "cord",
+   "type": "translate",
+   "inputs": {
+    "shape": "cord_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(plate_th + stand_off) / 2 - 1"
+    },
+    "z": {
+     "expr": "tube_z0 + floor * 0.3 + floor * 1.4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cord",
+     "es": "Cordón"
+    }
+   }
+  },
+  {
+   "id": "handle_holster_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "handle_holster_cut",
+    "b": "cord"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Handle Holster 2",
+     "es": "Corte: Funda de Mango 2"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "union",
+   "inputs": {
+    "a": "hole_5",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "handle_holster",
+   "type": "cut",
+   "inputs": {
+    "a": "handle_holster_cut_2",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Handle Holster",
+     "es": "Funda de Mango"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_th"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, plate_w_2 / 5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "horn_r"
+    },
+    "h": {
+     "expr": "arm_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cord Hook",
+     "es": "Sin colocar: Gancho de Cable"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cord_hook_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "arm_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cord Hook 2",
+     "es": "Sin colocar: Gancho de Cable 2"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cord_hook_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cord Hook 3",
+     "es": "Sin colocar: Gancho de Cable 3"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cord_hook_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cord Hook 4",
+     "es": "Sin colocar: Gancho de Cable 4"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cord_hook_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "arm_y0"
+    },
+    "z": {
+     "expr": "hook_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cord Hook",
+     "es": "Parte de: Gancho de Cable"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe_4",
+    "b": "cord_hook_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cord Hook",
+     "es": "Unión: Gancho de Cable"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_blank_5",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "horn_r"
+    },
+    "h": {
+     "expr": "up + 2 * horn_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cord Hook 5",
+     "es": "Sin colocar: Gancho de Cable 5"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cord_hook_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "lip_y"
+    },
+    "z": {
+     "expr": "hook_z - horn_r + (up + 2 * horn_r) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cord Hook 2",
+     "es": "Parte de: Gancho de Cable 2"
+    }
+   }
+  },
+  {
+   "id": "cord_hook_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cord_hook_join",
+    "b": "cord_hook_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cord Hook 2",
+     "es": "Unión: Gancho de Cable 2"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "plate_h_2 * 0.88"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_th"
+    },
+    "z": {
+     "expr": "plate_h_2 * 0.12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "cutter_5",
+   "type": "union",
+   "inputs": {
+    "a": "hole_7",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cord_hook",
+   "type": "cut",
+   "inputs": {
+    "a": "cord_hook_join_2",
+    "b": "cutter_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cord Hook",
+     "es": "Gancho de Cable"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "barrel_cradle": "barrel_cradle",
+  "handle_holster": "handle_holster",
+  "cord_hook": "cord_hook"
+ }
+}

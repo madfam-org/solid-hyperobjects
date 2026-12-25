@@ -1,0 +1,779 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Push Stick / Push Block"
+ },
+ "parameters": {
+  "length": {
+   "default": 260.0
+  },
+  "body_h": {
+   "default": 90.0
+  },
+  "thick": {
+   "default": 18.0
+  },
+  "block_w": {
+   "default": 80.0
+  },
+  "heel": {
+   "default": 12.0
+  },
+  "grip_dia": {
+   "default": 32.0
+  }
+ },
+ "derived": [
+  {
+   "id": "x0",
+   "expr": "-length / 2"
+  },
+  {
+   "id": "heel_x",
+   "expr": "x0 + 22"
+  },
+  {
+   "id": "x1",
+   "expr": "length / 2"
+  },
+  {
+   "id": "span",
+   "expr": "length * 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "grip_hole_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "x0"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "heel_x"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "heel_x"
+      },
+      {
+       "expr": "heel"
+      }
+     ],
+     [
+      {
+       "expr": "x1 - 40"
+      },
+      {
+       "expr": "heel"
+      }
+     ],
+     [
+      {
+       "expr": "x1"
+      },
+      {
+       "expr": "heel + 8"
+      }
+     ],
+     [
+      {
+       "expr": "x1"
+      },
+      {
+       "expr": "body_h - 20"
+      }
+     ],
+     [
+      {
+       "expr": "x1 - 60"
+      },
+      {
+       "expr": "body_h"
+      }
+     ],
+     [
+      {
+       "expr": "x0 + 30"
+      },
+      {
+       "expr": "body_h"
+      }
+     ],
+     [
+      {
+       "expr": "x0"
+      },
+      {
+       "expr": "body_h - 30"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip hole",
+     "es": "Contorno: agujero de agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grip_hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: grip hole",
+     "es": "Sin colocar: agujero de agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "grip_hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: grip hole",
+     "es": "Parte de: agujero de agarre"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "grip_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 55"
+    },
+    "y": 1,
+    "z": {
+     "expr": "body_h - 42"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "grip_hole",
+   "type": "cut",
+   "inputs": {
+    "a": "grip_hole_part",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip hole",
+     "es": "Agujero de agarre"
+    }
+   }
+  },
+  {
+   "id": "push_stick",
+   "type": "fillet",
+   "inputs": {
+    "shape": "grip_hole"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(thick * 0.3, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Push Stick",
+     "es": "Empujador"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length * 0.55"
+    },
+    "d": {
+     "expr": "block_w"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "thick"
+    },
+    "d": {
+     "expr": "block_w"
+    },
+    "h": {
+     "expr": "heel"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-length * 0.55 / 2 + thick / 2"
+    },
+    "z": {
+     "expr": "heel / 2 - heel"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_join",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip hole",
+     "es": "Unión: agujero de agarre"
+    }
+   }
+  },
+  {
+   "id": "handle_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length * 0.45"
+    },
+    "d": {
+     "expr": "block_w * 0.32"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: handle",
+     "es": "Sin colocar: mango"
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "type": "translate",
+   "inputs": {
+    "shape": "handle_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle",
+     "es": "Mango"
+    }
+   }
+  },
+  {
+   "id": "handle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "handle"
+   },
+   "params": {
+    "z": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle 2",
+     "es": "Mango 2"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "grip_hole_join",
+    "b": "handle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip hole 2",
+     "es": "Unión: agujero de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "grip_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "block_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "thick + body_h * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_2",
+   "type": "cut",
+   "inputs": {
+    "a": "grip_hole_join_2",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip hole 2",
+     "es": "Agujero de agarre 2"
+    }
+   }
+  },
+  {
+   "id": "push_block",
+   "type": "fillet",
+   "inputs": {
+    "shape": "grip_hole_2"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Push Block",
+     "es": "Bloque Empujador"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "span"
+    },
+    "d": {
+     "expr": "block_w"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "lip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "thick / 2 - span / 2"
+    },
+    "z": {
+     "expr": "heel / 2 - heel"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip hole 3",
+     "es": "Unión: agujero de agarre 3"
+    }
+   }
+  },
+  {
+   "id": "lip_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "span / 2 - thick / 2"
+    },
+    "z": {
+     "expr": "heel / 2 - heel"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 3",
+     "es": "Labio 3"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "grip_hole_join_3",
+    "b": "lip_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip hole 4",
+     "es": "Unión: agujero de agarre 4"
+    }
+   }
+  },
+  {
+   "id": "col_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "thick * 1.6"
+    },
+    "d": {
+     "expr": "block_w * 0.5"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "col",
+   "type": "translate",
+   "inputs": {
+    "shape": "col_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "col_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "col"
+   },
+   "params": {
+    "z": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Column 2",
+     "es": "Columna 2"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "grip_hole_join_4",
+    "b": "col_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: grip hole 5",
+     "es": "Unión: agujero de agarre 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "grip_dia * 0.8 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "block_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "thick + body_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "grip_hole_3",
+   "type": "cut",
+   "inputs": {
+    "a": "grip_hole_join_5",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip hole 3",
+     "es": "Agujero de agarre 3"
+    }
+   }
+  },
+  {
+   "id": "gripper",
+   "type": "fillet",
+   "inputs": {
+    "shape": "grip_hole_3"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(thick * 0.25, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Straddle Gripper",
+     "es": "Empujador Central"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "push_stick": "push_stick",
+  "push_block": "push_block",
+  "gripper": "gripper"
+ }
+}

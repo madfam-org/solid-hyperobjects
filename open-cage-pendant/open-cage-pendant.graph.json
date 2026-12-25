@@ -1,0 +1,209 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Open cage pendant"
+ },
+ "parameters": {
+  "size": {
+   "default": 22
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 22"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "9 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "7 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "z": {
+     "expr": "20 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Open cage pendant",
+     "es": "Parte de: Dije de jaula abierta"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring",
+    "b": "model_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Open cage pendant",
+     "es": "Unión: Dije de jaula abierta"
+    }
+   }
+  },
+  {
+   "id": "model_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.4 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Open cage pendant",
+     "es": "Contorno: Dije de jaula abierta"
+    }
+   }
+  },
+  {
+   "id": "model_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "model_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "22 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Open cage pendant 2",
+     "es": "Parte de: Dije de jaula abierta 2"
+    }
+   }
+  },
+  {
+   "id": "model_part_3",
+   "type": "repeat",
+   "inputs": {
+    "shape": "model_part_2"
+   },
+   "params": {
+    "count": 4,
+    "x": {
+     "expr": "8 * cos(i * 3.141592653589793 / 2) * S"
+    },
+    "y": {
+     "expr": "8 * sin(i * 3.141592653589793 / 2) * S"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Open cage pendant 3",
+     "es": "Parte de: Dije de jaula abierta 3"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "model_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Open cage pendant",
+     "es": "Dije de jaula abierta"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

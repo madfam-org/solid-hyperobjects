@@ -1,0 +1,2079 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Keep Case"
+ },
+ "parameters": {
+  "case_width": {
+   "default": 150
+  },
+  "case_height": {
+   "default": 210
+  },
+  "case_thickness": {
+   "default": 16
+  },
+  "wall": {
+   "default": 1.2
+  },
+  "corner_radius": {
+   "default": 2
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "open_angle": {
+   "default": 0
+  },
+  "hinge_web": {
+   "default": 0.5
+  },
+  "retention": {
+   "default": "disc_hub",
+   "map": {
+    "disc_hub": 0,
+    "cartridge_pocket": 1,
+    "card_slots": 2,
+    "mixed": 3
+   }
+  },
+  "media_width": {
+   "default": 75
+  },
+  "media_height": {
+   "default": 85
+  },
+  "media_depth": {
+   "default": 8
+  },
+  "card_count": {
+   "default": 1
+  },
+  "disc_diameter": {
+   "default": 120
+  },
+  "hub_diameter": {
+   "default": 14.5
+  },
+  "hub_height": {
+   "default": 4
+  },
+  "multi_disc": {
+   "default": false
+  },
+  "insert_angle": {
+   "default": 0
+  },
+  "booklet_clips": {
+   "default": true
+  },
+  "sleeve_lip": {
+   "default": 2
+  },
+  "sleeve_recess": {
+   "default": 0.2
+  }
+ },
+ "derived": [
+  {
+   "id": "R",
+   "expr": "(case_thickness - wall) / 2"
+  },
+  {
+   "id": "SPINE",
+   "expr": "R + hinge_web / 2"
+  },
+  {
+   "id": "PANEL_WIDTH",
+   "expr": "case_width - SPINE"
+  },
+  {
+   "id": "step",
+   "expr": "PANEL_WIDTH - 2 * wall"
+  },
+  {
+   "id": "PANEL_CX",
+   "expr": "SPINE / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "3.141592653589793 * R"
+  },
+  {
+   "id": "beta",
+   "expr": "3.141592653589793 - open_angle * 0.017453292519943295"
+  },
+  {
+   "id": "r",
+   "expr": "step_2 / (beta == 0 ? 1 : beta)"
+  },
+  {
+   "id": "extra",
+   "expr": "0.2 / r"
+  },
+  {
+   "id": "step_3",
+   "expr": "beta + extra"
+  },
+  {
+   "id": "step_4",
+   "expr": "-extra"
+  },
+  {
+   "id": "mid",
+   "expr": "(step_4 + step_3) / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "r + hinge_web / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 * sin(mid)"
+  },
+  {
+   "id": "AXIS_X",
+   "expr": "-case_width / 2 + SPINE"
+  },
+  {
+   "id": "step_7",
+   "expr": "AXIS_X - step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_5 * cos(mid)"
+  },
+  {
+   "id": "step_9",
+   "expr": "wall / 2 + r"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 - step_8"
+  },
+  {
+   "id": "step_11",
+   "expr": "AXIS_X - step_5 * sin(step_3)"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_9 - step_5 * cos(step_3)"
+  },
+  {
+   "id": "step_13",
+   "expr": "r - hinge_web / 2"
+  },
+  {
+   "id": "step_14",
+   "expr": "AXIS_X - step_13 * sin(step_3)"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_9 - step_13 * cos(step_3)"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_13 * sin(mid)"
+  },
+  {
+   "id": "step_17",
+   "expr": "AXIS_X - step_16"
+  },
+  {
+   "id": "step_18",
+   "expr": "step_13 * cos(mid)"
+  },
+  {
+   "id": "step_19",
+   "expr": "step_9 - step_18"
+  },
+  {
+   "id": "step_20",
+   "expr": "AXIS_X - step_13 * sin(step_4)"
+  },
+  {
+   "id": "step_21",
+   "expr": "step_9 - step_13 * cos(step_4)"
+  },
+  {
+   "id": "step_22",
+   "expr": "AXIS_X - step_5 * sin(step_4)"
+  },
+  {
+   "id": "step_23",
+   "expr": "step_9 - step_5 * cos(step_4)"
+  },
+  {
+   "id": "step_24",
+   "expr": "abs(beta) < 0.00000001"
+  },
+  {
+   "id": "step_25",
+   "expr": "step_24 ? AXIS_X - step_2 : AXIS_X - r * sin(beta)"
+  },
+  {
+   "id": "step_26",
+   "expr": "step_25 - AXIS_X"
+  },
+  {
+   "id": "step_27",
+   "expr": "AXIS_X + step_26"
+  },
+  {
+   "id": "step_28",
+   "expr": "case_thickness - wall / 2 + ((step_24 ? wall / 2 : wall / 2 + r * (1 - cos(beta))) - (case_thickness - wall / 2))"
+  },
+  {
+   "id": "z",
+   "expr": "wall + 1"
+  },
+  {
+   "id": "z_2",
+   "expr": "multi_disc ? case_thickness * 0.45 : z"
+  },
+  {
+   "id": "r_2",
+   "expr": "hub_diameter / 2"
+  },
+  {
+   "id": "step_29",
+   "expr": "r_2 / 2 + 1"
+  },
+  {
+   "id": "y",
+   "expr": "retention == 3 ? case_height * 0.28 : 0"
+  },
+  {
+   "id": "n",
+   "expr": "retention == 2 ? card_count : 1"
+  },
+  {
+   "id": "step_30",
+   "expr": "AXIS_X + (AXIS_X - step_2 - AXIS_X)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "case_box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "PANEL_WIDTH"
+    },
+    "d": {
+     "expr": "case_height"
+    },
+    "h": {
+     "expr": "case_thickness * 0.48"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: case box",
+     "es": "Sin colocar: caja de estuche"
+    }
+   }
+  },
+  {
+   "id": "case_box_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "case_thickness * 0.48 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case box",
+     "es": "Parte de: caja de estuche"
+    }
+   }
+  },
+  {
+   "id": "case_box",
+   "type": "fillet",
+   "inputs": {
+    "shape": "case_box_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Case box",
+     "es": "Caja de estuche"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "case_height - 2 * wall"
+    },
+    "h": {
+     "expr": "case_thickness * 0.48 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall + (case_thickness * 0.48 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "case_pan",
+   "type": "cut",
+   "inputs": {
+    "a": "case_box",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Case pan",
+     "es": "Bandeja de estuche"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_pan"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "case_height - 2 * wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "sleeve_recess + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "PANEL_WIDTH - 2 * (wall + sleeve_lip)"
+    },
+    "d": {
+     "expr": "case_height - 2 * (wall + sleeve_lip)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "sleeve_recess + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "shell_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "base_2",
+    "if_false": "base"
+   },
+   "params": {
+    "when": {
+     "expr": "sleeve_recess > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Connected shell",
+     "es": "Parte de: Carcasa continua"
+    }
+   }
+  },
+  {
+   "id": "flexure_web_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2 + 0.4"
+    },
+    "d": {
+     "expr": "case_height - 2 * wall"
+    },
+    "h": {
+     "expr": "hinge_web"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flexure web",
+     "es": "Parte de: alma de flexión"
+    }
+   }
+  },
+  {
+   "id": "flexure_web_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "via": [
+       {
+        "expr": "step_7"
+       },
+       {
+        "expr": "step_10"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_11"
+       },
+       {
+        "expr": "step_12"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_14"
+       },
+       {
+        "expr": "step_15"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_17"
+       },
+       {
+        "expr": "step_19"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_20"
+       },
+       {
+        "expr": "step_21"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_22"
+       },
+       {
+        "expr": "step_23"
+       }
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flexure web",
+     "es": "Contorno: alma de flexión"
+    }
+   }
+  },
+  {
+   "id": "flexure_web_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flexure_web_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "case_height - 2 * wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flexure web 2",
+     "es": "Parte de: alma de flexión 2"
+    }
+   }
+  },
+  {
+   "id": "flexure_web_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "flexure_web_part",
+    "if_false": "flexure_web_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_24"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flexure web",
+     "es": "Sin colocar: alma de flexión"
+    }
+   }
+  },
+  {
+   "id": "flexure_web",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexure_web_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24 ? AXIS_X - step_2 / 2 : 0"
+    },
+    "y": {
+     "expr": "step_24 ? 0 : (case_height - 2 * wall) / 2"
+    },
+    "z": {
+     "expr": "step_24 ? wall / 2 : 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flexure web",
+     "es": "Alma de flexión"
+    }
+   }
+  },
+  {
+   "id": "shell_join",
+   "type": "union",
+   "inputs": {
+    "a": "shell_part",
+    "b": "flexure_web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Connected shell",
+     "es": "Unión: Carcasa continua"
+    }
+   }
+  },
+  {
+   "id": "case_box_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "case_thickness * 0.52 + case_thickness * 0.48 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case box 2",
+     "es": "Parte de: caja de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "case_box_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "case_box_part_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Case box 2",
+     "es": "Caja de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_2"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "case_height - 2 * wall"
+    },
+    "h": {
+     "expr": "case_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "z": {
+     "expr": "case_thickness - wall - case_thickness / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "lid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "lid",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "z": {
+     "expr": "case_thickness - sleeve_recess"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "lid_3",
+   "type": "cut",
+   "inputs": {
+    "a": "lid_2",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "lid_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "lid_3",
+    "if_false": "lid_2"
+   },
+   "params": {
+    "when": {
+     "expr": "sleeve_recess > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: lid",
+     "es": "Parte de: tapa"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": 4,
+    "d": 8,
+    "h": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 - PANEL_WIDTH / 2"
+    },
+    "y": {
+     "expr": "-case_height * 0.28"
+    },
+    "z": {
+     "expr": "case_thickness - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 - PANEL_WIDTH / 2"
+    },
+    "y": {
+     "expr": "case_height * 0.28"
+    },
+    "z": {
+     "expr": "case_thickness - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "case_booklet_tabs_join",
+   "type": "union",
+   "inputs": {
+    "a": "tab",
+    "b": "tab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: case tab",
+     "es": "Unión: pestaña de estuche"
+    }
+   }
+  },
+  {
+   "id": "tab_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_WIDTH / 2 - 2"
+    },
+    "y": {
+     "expr": "-case_height * 0.28"
+    },
+    "z": {
+     "expr": "case_thickness - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 3",
+     "es": "Pestaña 3"
+    }
+   }
+  },
+  {
+   "id": "case_booklet_tabs_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "case_booklet_tabs_join",
+    "b": "tab_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: case tab 2",
+     "es": "Unión: pestaña de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "tab_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_WIDTH / 2 - 2"
+    },
+    "y": {
+     "expr": "case_height * 0.28"
+    },
+    "z": {
+     "expr": "case_thickness - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 4",
+     "es": "Pestaña 4"
+    }
+   }
+  },
+  {
+   "id": "case_booklet_tabs",
+   "type": "union",
+   "inputs": {
+    "a": "case_booklet_tabs_join_2",
+    "b": "tab_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Case tab",
+     "es": "Pestaña de estuche"
+    }
+   }
+  },
+  {
+   "id": "tabs",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_booklet_tabs"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 5",
+     "es": "Pestaña 5"
+    }
+   }
+  },
+  {
+   "id": "lid_4",
+   "type": "union",
+   "inputs": {
+    "a": "lid_part",
+    "b": "tabs"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid 4",
+     "es": "Tapa 4"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "lid_4",
+    "if_false": "lid_part"
+   },
+   "params": {
+    "when": {
+     "expr": "booklet_clips"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flexure lid",
+     "es": "Sin colocar: tapa de flexión"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexure_lid_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-AXIS_X"
+    },
+    "z": {
+     "expr": "wall / 2 - case_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flexure lid 2",
+     "es": "Sin colocar: tapa de flexión 2"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "flexure_lid_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "-open_angle"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flexure lid 3",
+     "es": "Sin colocar: tapa de flexión 3"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexure_lid_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_27"
+    },
+    "z": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flexure lid",
+     "es": "Tapa de flexión"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "union",
+   "inputs": {
+    "a": "shell_join",
+    "b": "flexure_lid"
+   },
+   "meta": {
+    "label": {
+     "en": "Connected shell",
+     "es": "Carcasa continua"
+    }
+   }
+  },
+  {
+   "id": "case_box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "PANEL_WIDTH - 2 * (wall + clearance)"
+    },
+    "d": {
+     "expr": "case_height - 2 * (wall + clearance)"
+    },
+    "h": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: case box 2",
+     "es": "Sin colocar: caja de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "case_box_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z_2 + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case box 3",
+     "es": "Parte de: caja de estuche 3"
+    }
+   }
+  },
+  {
+   "id": "case_box_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "case_box_part_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Case box 3",
+     "es": "Caja de estuche 3"
+    }
+   }
+  },
+  {
+   "id": "tool_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(disc_diameter + 2 * clearance) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tool_outline"
+   },
+   "params": {
+    "height": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z_2 + 0.78"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "cut",
+   "inputs": {
+    "a": "case_box_3",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: case disc hub",
+     "es": "Contorno: cubo de disco de estuche"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "case_disc_hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: case disc hub",
+     "es": "Sin colocar: cubo de disco de estuche"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_disc_hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_2 + 0.54"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case disc hub",
+     "es": "Parte de: cubo de disco de estuche"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r_2 + 1"
+    },
+    "d": 0.7,
+    "h": {
+     "expr": "hub_height + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "tool_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_29"
+    },
+    "z": {
+     "expr": "z_2 + 0.54 + 0.6 + (hub_height + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "tool_3"
+   },
+   "params": {
+    "count": 8,
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case disc hub 2",
+     "es": "Parte de: cubo de disco de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub",
+   "type": "cut",
+   "inputs": {
+    "a": "case_disc_hub_part",
+    "b": "case_disc_hub_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Case disc hub",
+     "es": "Cubo de disco de estuche"
+    }
+   }
+  },
+  {
+   "id": "tray_2",
+   "type": "union",
+   "inputs": {
+    "a": "tray",
+    "b": "case_disc_hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 2",
+     "es": "Bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tool_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_29"
+    },
+    "z": {
+     "expr": "0.6 + (hub_height + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_part_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "tool_4"
+   },
+   "params": {
+    "count": 8,
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case disc hub 3",
+     "es": "Parte de: cubo de disco de estuche 3"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_2",
+   "type": "cut",
+   "inputs": {
+    "a": "case_disc_hub_blank",
+    "b": "case_disc_hub_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Case disc hub 2",
+     "es": "Cubo de disco de estuche 2"
+    }
+   }
+  },
+  {
+   "id": "back_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "case_disc_hub_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back",
+     "es": "Sin colocar: respaldo"
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back",
+     "es": "Respaldo"
+    }
+   }
+  },
+  {
+   "id": "tray_3",
+   "type": "union",
+   "inputs": {
+    "a": "tray_2",
+    "b": "back"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 3",
+     "es": "Bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "case_tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_3",
+    "if_false": "tray_2"
+   },
+   "params": {
+    "when": {
+     "expr": "multi_disc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Case tray",
+     "es": "Bandeja de estuche"
+    }
+   }
+  },
+  {
+   "id": "tray_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_tray"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 4",
+     "es": "Bandeja 4"
+    }
+   }
+  },
+  {
+   "id": "insert_part_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_4"
+   },
+   "params": {
+    "x": {
+     "expr": "-AXIS_X"
+    },
+    "z": {
+     "expr": "-z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: insert",
+     "es": "Sin colocar: inserto"
+    }
+   }
+  },
+  {
+   "id": "insert_part_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "insert_part_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "-insert_angle"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: insert 2",
+     "es": "Sin colocar: inserto 2"
+    }
+   }
+  },
+  {
+   "id": "insert_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "insert_part_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "AXIS_X"
+    },
+    "z": {
+     "expr": "z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Insert",
+     "es": "Inserto"
+    }
+   }
+  },
+  {
+   "id": "case_box_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case box 4",
+     "es": "Parte de: caja de estuche 4"
+    }
+   }
+  },
+  {
+   "id": "case_box_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "case_box_part_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Case box 4",
+     "es": "Caja de estuche 4"
+    }
+   }
+  },
+  {
+   "id": "tray_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_box_4"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 5",
+     "es": "Bandeja 5"
+    }
+   }
+  },
+  {
+   "id": "tray_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "media_width + 2 * (1 + clearance)"
+    },
+    "d": {
+     "expr": "media_height + 2 * (1 + clearance)"
+    },
+    "h": {
+     "expr": "media_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tray",
+     "es": "Sin colocar: bandeja"
+    }
+   }
+  },
+  {
+   "id": "tray_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "z + 1 + media_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray",
+     "es": "Parte de: bandeja"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "media_width + 2 * clearance"
+    },
+    "d": {
+     "expr": "media_height + 2 * clearance"
+    },
+    "h": {
+     "expr": "media_depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tray 2",
+     "es": "Sin colocar: bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tray_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "z + 1 + media_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 2",
+     "es": "Parte de: bandeja 2"
+    }
+   }
+  },
+  {
+   "id": "tray_blank_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_part",
+    "b": "tray_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tray 3",
+     "es": "Sin colocar: bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "tray_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tray_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-((n - 1) / 2) * (media_width + 4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 3",
+     "es": "Parte de: bandeja 3"
+    }
+   }
+  },
+  {
+   "id": "tray_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tray_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "media_width + 4"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tray 4",
+     "es": "Parte de: bandeja 4"
+    }
+   }
+  },
+  {
+   "id": "tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "tray_5",
+    "b": "tray_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: tray",
+     "es": "Unión: bandeja"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_disc_hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case disc hub 4",
+     "es": "Parte de: cubo de disco de estuche 4"
+    }
+   }
+  },
+  {
+   "id": "tool_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_29"
+    },
+    "z": {
+     "expr": "z + 1 + 0.6 + (hub_height + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_part_5",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "tool_5"
+   },
+   "params": {
+    "count": 8,
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: case disc hub 5",
+     "es": "Parte de: cubo de disco de estuche 5"
+    }
+   }
+  },
+  {
+   "id": "case_disc_hub_3",
+   "type": "cut",
+   "inputs": {
+    "a": "case_disc_hub_part_4",
+    "b": "case_disc_hub_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Case disc hub 3",
+     "es": "Cubo de disco de estuche 3"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_disc_hub_3"
+   },
+   "params": {
+    "x": {
+     "expr": "PANEL_CX"
+    },
+    "y": {
+     "expr": "-case_height * 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "tray_6",
+   "type": "union",
+   "inputs": {
+    "a": "tray_join",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Tray 6",
+     "es": "Bandeja 6"
+    }
+   }
+  },
+  {
+   "id": "insert_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_6",
+    "if_false": "tray_join"
+   },
+   "params": {
+    "when": {
+     "expr": "retention == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Insert 2",
+     "es": "Inserto 2"
+    }
+   }
+  },
+  {
+   "id": "insert",
+   "type": "select",
+   "inputs": {
+    "if_true": "insert_part",
+    "if_false": "insert_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "retention == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Retention insert",
+     "es": "Inserto de retención"
+    }
+   }
+  },
+  {
+   "id": "envelope_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "case_width"
+    },
+    "d": {
+     "expr": "case_height"
+    },
+    "h": {
+     "expr": "case_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Closed envelope",
+     "es": "Sin colocar: Envolvente cerrada"
+    }
+   }
+  },
+  {
+   "id": "envelope",
+   "type": "translate",
+   "inputs": {
+    "shape": "envelope_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "case_thickness / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Closed envelope",
+     "es": "Envolvente cerrada"
+    }
+   }
+  },
+  {
+   "id": "flexure_web_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexure_web_part"
+   },
+   "params": {
+    "x": {
+     "expr": "AXIS_X - step_2 / 2"
+    },
+    "z": {
+     "expr": "wall / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flexure web 2",
+     "es": "Alma de flexión 2"
+    }
+   }
+  },
+  {
+   "id": "flat_shell_join",
+   "type": "union",
+   "inputs": {
+    "a": "shell_part",
+    "b": "flexure_web_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Flat shell",
+     "es": "Unión: Carcasa plana"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "flexure_lid_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flexure lid 4",
+     "es": "Sin colocar: tapa de flexión 4"
+    }
+   }
+  },
+  {
+   "id": "flexure_lid_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexure_lid_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_30"
+    },
+    "z": {
+     "expr": "case_thickness - wall / 2 + (wall / 2 - (case_thickness - wall / 2))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flexure lid 2",
+     "es": "Tapa de flexión 2"
+    }
+   }
+  },
+  {
+   "id": "flat_shell",
+   "type": "union",
+   "inputs": {
+    "a": "flat_shell_join",
+    "b": "flexure_lid_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Flat shell",
+     "es": "Carcasa plana"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "shell": "shell",
+  "insert": "insert",
+  "envelope": "envelope",
+  "flat_shell": "flat_shell"
+ }
+}

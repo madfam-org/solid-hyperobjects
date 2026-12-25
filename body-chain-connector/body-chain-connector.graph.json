@@ -1,0 +1,360 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Body chain connector"
+ },
+ "parameters": {
+  "size": {
+   "default": 24
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 24"
+  },
+  {
+   "id": "step",
+   "expr": "3 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "14 * S"
+    },
+    "d": {
+     "expr": "14 * S"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "1.5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "4 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "cyl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Body chain connector",
+     "es": "Corte: Conector de cadena corporal"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "3 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "eye",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "x": {
+     "expr": "(-9) * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye",
+     "es": "Ojal"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "model_cut",
+    "b": "eye"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Body chain connector",
+     "es": "Unión: Conector de cadena corporal"
+    }
+   }
+  },
+  {
+   "id": "eye_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "x": {
+     "expr": "9 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye 2",
+     "es": "Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "model_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "eye_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Body chain connector 2",
+     "es": "Unión: Conector de cadena corporal 2"
+    }
+   }
+  },
+  {
+   "id": "eye_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "y": {
+     "expr": "(-9) * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye 3",
+     "es": "Ojal 3"
+    }
+   }
+  },
+  {
+   "id": "model_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "model_join_2",
+    "b": "eye_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Body chain connector 3",
+     "es": "Unión: Conector de cadena corporal 3"
+    }
+   }
+  },
+  {
+   "id": "eye_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "y": {
+     "expr": "9 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye 4",
+     "es": "Ojal 4"
+    }
+   }
+  },
+  {
+   "id": "model_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "model_join_3",
+    "b": "eye_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Body chain connector 4",
+     "es": "Unión: Conector de cadena corporal 4"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_join_4"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 19.200000000000003 && size <= 28.799999999999997) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body chain connector",
+     "es": "Conector de cadena corporal"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

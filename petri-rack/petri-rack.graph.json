@@ -1,0 +1,820 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Petri / Sample Storage Rack"
+ },
+ "parameters": {
+  "orientation": {
+   "default": "vertical",
+   "map": {
+    "vertical": 0,
+    "stacked": 1
+   }
+  },
+  "dish_dia": {
+   "default": 90.0
+  },
+  "dish_h": {
+   "default": 15.0
+  },
+  "stacks": {
+   "default": 6
+  },
+  "slot_gap": {
+   "default": 4.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 1.5
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.5, min(clearance, 4))"
+  },
+  {
+   "id": "dish_dia_2",
+   "expr": "max(30, min(dish_dia, 150))"
+  },
+  {
+   "id": "DISH_R",
+   "expr": "dish_dia_2 / 2"
+  },
+  {
+   "id": "inner_r",
+   "expr": "DISH_R + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "inner_r + wall_2"
+  },
+  {
+   "id": "dish_h_2",
+   "expr": "max(6, min(dish_h, 40))"
+  },
+  {
+   "id": "stacks_2",
+   "expr": "max(1, min(stacks, 20))"
+  },
+  {
+   "id": "height",
+   "expr": "min(stacks_2 * dish_h_2 + wall_2, 300)"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "win_h",
+   "expr": "height - step"
+  },
+  {
+   "id": "slot_gap_2",
+   "expr": "max(2.5, min(slot_gap, 20))"
+  },
+  {
+   "id": "pitch",
+   "expr": "slot_gap_2 + wall_2"
+  },
+  {
+   "id": "base_l",
+   "expr": "stacks_2 * pitch + wall_2"
+  },
+  {
+   "id": "base_d",
+   "expr": "dish_dia_2 * 0.7"
+  },
+  {
+   "id": "hold_h",
+   "expr": "min(dish_dia_2 * 0.45, 55)"
+  },
+  {
+   "id": "y",
+   "expr": "wall_2 / 2 - base_d / 2"
+  },
+  {
+   "id": "x0",
+   "expr": "-((stacks_2 - 1) * pitch) / 2"
+  },
+  {
+   "id": "y_2",
+   "expr": "base_d / 2 - wall_2 / 2"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "dish_dia_2 + wall_2 + 2"
+  },
+  {
+   "id": "base_l_2",
+   "expr": "stacks_2 * pitch_2 + wall_2"
+  },
+  {
+   "id": "base_d_2",
+   "expr": "dish_dia_2 + step"
+  },
+  {
+   "id": "x0_2",
+   "expr": "-((stacks_2 - 1) * pitch_2) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "stack_holder_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Stack Holder",
+     "es": "Contorno: Soporte de Pila"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stack_holder_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Holder",
+     "es": "Parte de: Soporte de Pila"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_holder_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stack Holder",
+     "es": "Corte: Soporte de Pila"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step + 4"
+    },
+    "d": {
+     "expr": "outer_r * 0.9"
+    },
+    "h": {
+     "expr": "win_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stack Holder",
+     "es": "Sin colocar: Soporte de Pila"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "stack_holder_blank"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -7.105427357601002e-15
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stack Holder 2",
+     "es": "Sin colocar: Soporte de Pila 2"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "stack_holder_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stack Holder 3",
+     "es": "Sin colocar: Soporte de Pila 3"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_part_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "stack_holder_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 60
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Holder 2",
+     "es": "Parte de: Soporte de Pila 2"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "stack_holder_part_2"
+   },
+   "params": {
+    "count": 3,
+    "angle": 120
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Stack Holder 4",
+     "es": "Sin colocar: Soporte de Pila 4"
+    }
+   }
+  },
+  {
+   "id": "stack_holder_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "stack_holder_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + win_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Holder 3",
+     "es": "Parte de: Soporte de Pila 3"
+    }
+   }
+  },
+  {
+   "id": "stack_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_holder_cut",
+    "b": "stack_holder_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Stack Holder",
+     "es": "Soporte de Pila"
+    }
+   }
+  },
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_l"
+    },
+    "d": {
+     "expr": "base_d"
+    },
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_l"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "hold_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "4 + hold_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "comb",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Comb",
+     "es": "Peine"
+    }
+   }
+  },
+  {
+   "id": "comb_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_gap_2 + clearance_2"
+    },
+    "d": {
+     "expr": "wall_2 + 2"
+    },
+    "h": {
+     "expr": "hold_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: comb",
+     "es": "Sin colocar: peine"
+    }
+   }
+  },
+  {
+   "id": "comb_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "comb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "4 + hold_h * 0.35 + hold_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: comb",
+     "es": "Parte de: peine"
+    }
+   }
+  },
+  {
+   "id": "comb_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "comb_part"
+   },
+   "params": {
+    "count": {
+     "expr": "stacks_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: comb 2",
+     "es": "Parte de: peine 2"
+    }
+   }
+  },
+  {
+   "id": "comb_2",
+   "type": "cut",
+   "inputs": {
+    "a": "comb",
+    "b": "comb_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Comb 2",
+     "es": "Peine 2"
+    }
+   }
+  },
+  {
+   "id": "build_edge_rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "slab",
+    "b": "comb_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: edge rack",
+     "es": "Unión: estante de borde"
+    }
+   }
+  },
+  {
+   "id": "comb_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Comb 3",
+     "es": "Peine 3"
+    }
+   }
+  },
+  {
+   "id": "comb_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "comb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y_2"
+    },
+    "z": {
+     "expr": "4 + hold_h * 0.35 + hold_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: comb 3",
+     "es": "Parte de: peine 3"
+    }
+   }
+  },
+  {
+   "id": "comb_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "comb_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "stacks_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: comb 4",
+     "es": "Parte de: peine 4"
+    }
+   }
+  },
+  {
+   "id": "comb_4",
+   "type": "cut",
+   "inputs": {
+    "a": "comb_3",
+    "b": "comb_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Comb 4",
+     "es": "Peine 4"
+    }
+   }
+  },
+  {
+   "id": "build_edge_rack",
+   "type": "union",
+   "inputs": {
+    "a": "build_edge_rack_join",
+    "b": "comb_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge rack",
+     "es": "Estante de borde"
+    }
+   }
+  },
+  {
+   "id": "edge_rack",
+   "type": "select",
+   "inputs": {
+    "if_true": "stack_holder",
+    "if_false": "build_edge_rack"
+   },
+   "params": {
+    "when": {
+     "expr": "orientation == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Rack",
+     "es": "Gradilla de Canto"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_l_2"
+    },
+    "d": {
+     "expr": "base_d_2"
+    },
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 3",
+     "es": "Sin colocar: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_3"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 3",
+     "es": "Losa 3"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Drying Rack",
+     "es": "Contorno: Gradilla de Secado"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "drying_rack_outline"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drying Rack",
+     "es": "Parte de: Gradilla de Secado"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Drying Rack 2",
+     "es": "Contorno: Gradilla de Secado 2"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "drying_rack_outline_2"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drying Rack 2",
+     "es": "Parte de: Gradilla de Secado 2"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "drying_rack_part",
+    "b": "drying_rack_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Drying Rack",
+     "es": "Sin colocar: Gradilla de Secado"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "drying_rack_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0_2"
+    },
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drying Rack 3",
+     "es": "Parte de: Gradilla de Secado 3"
+    }
+   }
+  },
+  {
+   "id": "drying_rack_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "drying_rack_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "stacks_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drying Rack 4",
+     "es": "Parte de: Gradilla de Secado 4"
+    }
+   }
+  },
+  {
+   "id": "drying_rack",
+   "type": "union",
+   "inputs": {
+    "a": "slab_3",
+    "b": "drying_rack_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Drying Rack",
+     "es": "Gradilla de Secado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "edge_rack": "edge_rack",
+  "stack_holder": "stack_holder",
+  "drying_rack": "drying_rack"
+ }
+}

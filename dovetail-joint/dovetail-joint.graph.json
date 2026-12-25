@@ -1,0 +1,656 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Dovetail / Slide Joint"
+ },
+ "parameters": {
+  "joint_type": {
+   "default": "straight_slide",
+   "map": {
+    "straight_slide": 0,
+    "locking": 1
+   }
+  },
+  "dt_width": {
+   "default": 20.0
+  },
+  "dt_depth": {
+   "default": 8.0
+  },
+  "angle": {
+   "default": 15.0
+  },
+  "length": {
+   "default": 40.0
+  },
+  "clearance": {
+   "default": 0.2
+  },
+  "plate_thick": {
+   "default": 4.0
+  },
+  "block_extra": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "block_extra_2",
+   "expr": "max(3, block_extra)"
+  },
+  {
+   "id": "dt_width_2",
+   "expr": "max(6, dt_width)"
+  },
+  {
+   "id": "plate_w",
+   "expr": "dt_width_2 + 2 * block_extra_2"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(8, length)"
+  },
+  {
+   "id": "plate_thick_2",
+   "expr": "max(1.5, plate_thick)"
+  },
+  {
+   "id": "angle_2",
+   "expr": "max(0, min(angle, 40))"
+  },
+  {
+   "id": "dt_depth_2",
+   "expr": "max(2, dt_depth)"
+  },
+  {
+   "id": "inset",
+   "expr": "dt_depth_2 * tan(angle_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "inset_2",
+   "expr": "(dt_width_2 - 1) / 2"
+  },
+  {
+   "id": "neck_w",
+   "expr": "dt_width_2 - 2 * (2 * inset >= dt_width_2 - 1 ? inset_2 : inset)"
+  },
+  {
+   "id": "neck",
+   "expr": "neck_w / 2"
+  },
+  {
+   "id": "step",
+   "expr": "-neck"
+  },
+  {
+   "id": "flare",
+   "expr": "dt_width_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "neck_w * 0.28"
+  },
+  {
+   "id": "det_r",
+   "expr": "min(step_2, dt_depth_2 * 0.35)"
+  },
+  {
+   "id": "step_3",
+   "expr": "neck_w * 0.5"
+  },
+  {
+   "id": "step_4",
+   "expr": "min(2, step_3)"
+  },
+  {
+   "id": "step_5",
+   "expr": "det_r > 0.6"
+  },
+  {
+   "id": "block_h",
+   "expr": "dt_depth_2 + plate_thick_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "neck_2",
+   "expr": "neck + clearance_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "-neck_2"
+  },
+  {
+   "id": "flare_2",
+   "expr": "flare + clearance_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "neck_w + 2 * clearance_2"
+  },
+  {
+   "id": "stop_len",
+   "expr": "max(2, length_2 * 0.08)"
+  },
+  {
+   "id": "gap",
+   "expr": "plate_w + 10"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "plate_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "rail_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "neck"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "flare"
+      },
+      {
+       "expr": "dt_depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "-flare"
+      },
+      {
+       "expr": "dt_depth_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rail",
+     "es": "Contorno: riel"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rail_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "rail_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail"
+   },
+   "params": {
+    "y": {
+     "expr": "length_2 / 2"
+    },
+    "z": {
+     "expr": "plate_thick_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail 2",
+     "es": "Riel 2"
+    }
+   }
+  },
+  {
+   "id": "bump_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "det_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bump",
+     "es": "Contorno: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bump_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bump",
+     "es": "Sin colocar: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump",
+   "type": "translate",
+   "inputs": {
+    "shape": "bump_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "length_2 * 0.85"
+    },
+    "z": {
+     "expr": "dt_depth_2 * 0.55 + plate_thick_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bump",
+     "es": "Bulto"
+    }
+   }
+  },
+  {
+   "id": "rail_3",
+   "type": "union",
+   "inputs": {
+    "a": "rail_2",
+    "b": "bump"
+   },
+   "meta": {
+    "label": {
+     "en": "Rail 3",
+     "es": "Riel 3"
+    }
+   }
+  },
+  {
+   "id": "male_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "rail_3",
+    "if_false": "rail_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Male Rail",
+     "es": "Parte de: Riel Macho"
+    }
+   }
+  },
+  {
+   "id": "male_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "male_part",
+    "if_false": "rail_2"
+   },
+   "params": {
+    "when": {
+     "expr": "joint_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Male Rail 2",
+     "es": "Parte de: Riel Macho 2"
+    }
+   }
+  },
+  {
+   "id": "male",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "male_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Male Rail",
+     "es": "Riel Macho"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "clearance_2"
+      }
+     ],
+     [
+      {
+       "expr": "neck_2"
+      },
+      {
+       "expr": "clearance_2"
+      }
+     ],
+     [
+      {
+       "expr": "flare_2"
+      },
+      {
+       "expr": "-(dt_depth_2 + clearance_2)"
+      }
+     ],
+     [
+      {
+       "expr": "-flare_2"
+      },
+      {
+       "expr": "-(dt_depth_2 + clearance_2)"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter"
+   },
+   "params": {
+    "y": {
+     "expr": "(length_2 + 2) / 2"
+    },
+    "z": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "stop_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_7"
+    },
+    "d": {
+     "expr": "stop_len"
+    },
+    "h": {
+     "expr": "dt_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stop",
+     "es": "Sin colocar: tope"
+    }
+   }
+  },
+  {
+   "id": "stop",
+   "type": "translate",
+   "inputs": {
+    "shape": "stop_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "length_2 / 2 - stop_len / 2"
+    },
+    "z": {
+     "expr": "(dt_depth_2 + 1) / 2 + (plate_thick_2 - 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stop",
+     "es": "Tope"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "union",
+   "inputs": {
+    "a": "block_2",
+    "b": "stop"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "female",
+   "type": "select",
+   "inputs": {
+    "if_true": "block_3",
+    "if_false": "block_2"
+   },
+   "params": {
+    "when": {
+     "expr": "joint_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female Socket",
+     "es": "Casquillo Hembra"
+    }
+   }
+  },
+  {
+   "id": "male_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "male"
+   },
+   "params": {
+    "x": {
+     "expr": "-gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "female_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "female"
+   },
+   "params": {
+    "x": {
+     "expr": "gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "pair",
+   "type": "union",
+   "inputs": {
+    "a": "male_2",
+    "b": "female_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Matched Pair",
+     "es": "Par Emparejado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "male": "male",
+  "female": "female",
+  "pair": "pair"
+ }
+}

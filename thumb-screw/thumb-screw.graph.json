@@ -1,0 +1,1060 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Knurled Thumb Screw"
+ },
+ "parameters": {
+  "thread_size": {
+   "default": "M6",
+   "map": {
+    "M5": 0,
+    "M6": 1
+   }
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "engage_turns": {
+   "default": 3.5
+  },
+  "head_dia": {
+   "default": 20.0
+  },
+  "head_h": {
+   "default": 6.0
+  },
+  "knurl_teeth": {
+   "default": 24
+  },
+  "shaft_len": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "head_dia_2",
+   "expr": "max(10, min(head_dia, 40))"
+  },
+  {
+   "id": "r",
+   "expr": "head_dia_2 / 2"
+  },
+  {
+   "id": "head_h_2",
+   "expr": "max(3, min(head_h, 14))"
+  },
+  {
+   "id": "knurl_teeth_2",
+   "expr": "max(8, min(knurl_teeth, 48))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 0.8))"
+  },
+  {
+   "id": "shaft_r",
+   "expr": "2.5 - clearance_2"
+  },
+  {
+   "id": "shaft_r_2",
+   "expr": "max(0.8, shaft_r)"
+  },
+  {
+   "id": "shaft_r_3",
+   "expr": "3 - clearance_2"
+  },
+  {
+   "id": "shaft_r_4",
+   "expr": "max(0.8, shaft_r_3)"
+  },
+  {
+   "id": "shaft_len_2",
+   "expr": "max(6, min(shaft_len, 40))"
+  },
+  {
+   "id": "root_r",
+   "expr": "max(0.4, shaft_r_2 - 0.35)"
+  },
+  {
+   "id": "root_r_2",
+   "expr": "max(0.4, shaft_r_4 - 0.35)"
+  },
+  {
+   "id": "crest_r",
+   "expr": "shaft_r_2 + 0.44000000000000006"
+  },
+  {
+   "id": "crest_r_2",
+   "expr": "shaft_r_4 + 0.55"
+  },
+  {
+   "id": "engage_turns_2",
+   "expr": "max(1.5, min(engage_turns, 4.5))"
+  },
+  {
+   "id": "max_turns_shaft",
+   "expr": "max(1.5, engage_turns_2)"
+  },
+  {
+   "id": "half_integer",
+   "expr": "floor(max_turns_shaft) + 0.5"
+  },
+  {
+   "id": "thread_h",
+   "expr": "0.8 * half_integer"
+  },
+  {
+   "id": "thread_h_2",
+   "expr": "max(1.2000000000000002, thread_h)"
+  },
+  {
+   "id": "thread_h_3",
+   "expr": "max(1.5, half_integer)"
+  },
+  {
+   "id": "r_2",
+   "expr": "head_dia_2 * 0.8 / 2"
+  },
+  {
+   "id": "h",
+   "expr": "head_h_2 + 1.5"
+  },
+  {
+   "id": "bore_r",
+   "expr": "2.5 + clearance_2"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "3 + clearance_2"
+  },
+  {
+   "id": "root_r_3",
+   "expr": "bore_r + 0.4"
+  },
+  {
+   "id": "root_r_4",
+   "expr": "bore_r_2 + 0.4"
+  },
+  {
+   "id": "crest_r_3",
+   "expr": "max(0.4, bore_r - 0.44000000000000006)"
+  },
+  {
+   "id": "crest_r_4",
+   "expr": "max(0.4, bore_r_2 - 0.55)"
+  },
+  {
+   "id": "half_integer_2",
+   "expr": "floor(engage_turns_2) + 0.5"
+  },
+  {
+   "id": "thread_h_4",
+   "expr": "0.8 * half_integer_2"
+  },
+  {
+   "id": "thread_h_5",
+   "expr": "max(1.2000000000000002, thread_h_4)"
+  },
+  {
+   "id": "half_integer_3",
+   "expr": "floor(min(engage_turns_2, h - 0.8)) + 0.5"
+  },
+  {
+   "id": "thread_h_6",
+   "expr": "min(half_integer_3, h - 0.6)"
+  },
+  {
+   "id": "thread_h_7",
+   "expr": "max(1.5, thread_h_6)"
+  },
+  {
+   "id": "step",
+   "expr": "thread_size == 0 ? thread_h_5 : thread_h_7"
+  },
+  {
+   "id": "wing_w",
+   "expr": "max(5, head_dia_2 * 0.28)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "radius": {
+     "expr": "min(1, head_h_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "flute_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.9,
+    "d": 2.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flute",
+     "es": "Contorno: estría"
+    }
+   }
+  },
+  {
+   "id": "flute_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flute_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flute",
+     "es": "Sin colocar: estría"
+    }
+   }
+  },
+  {
+   "id": "flute_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "flute_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flute",
+     "es": "Parte de: estría"
+    }
+   }
+  },
+  {
+   "id": "flute_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "flute_part"
+   },
+   "params": {
+    "count": {
+     "expr": "knurl_teeth_2"
+    },
+    "angle": {
+     "expr": "360 / knurl_teeth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flute 2",
+     "es": "Sin colocar: estría 2"
+    }
+   }
+  },
+  {
+   "id": "flute",
+   "type": "translate",
+   "inputs": {
+    "shape": "flute_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Flute",
+     "es": "Estría"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "flute"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "core_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_size == 0 ? shaft_r_2 : shaft_r_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: core",
+     "es": "Contorno: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "extrude",
+   "inputs": {
+    "profile": "core_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shaft_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "thread_size == 0 ? root_r : root_r_2"
+      },
+      {
+       "expr": "thread_size == 0 ? -0.256 : -0.32"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? crest_r : crest_r_2"
+      },
+      {
+       "expr": "thread_size == 0 ? -0.11200000000000002 : -0.14"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? crest_r : crest_r_2"
+      },
+      {
+       "expr": "thread_size == 0 ? 0.11200000000000002 : 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? root_r : root_r_2"
+      },
+      {
+       "expr": "thread_size == 0 ? 0.256 : 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "thread_size == 0 ? 0.8 : 1"
+    },
+    "height": {
+     "expr": "thread_size == 0 ? thread_h_2 : thread_h_3"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "male_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "thread_size == 0 ? 0.4 : 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Male thread",
+     "es": "Rosca macho"
+    }
+   }
+  },
+  {
+   "id": "core_2",
+   "type": "union",
+   "inputs": {
+    "a": "core",
+    "b": "male_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 2",
+     "es": "Núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_size == 0 ? crest_r + 0.5 : crest_r_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_size == 0 ? shaft_r_2 - 0.4 : shaft_r_4 - 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip 2",
+     "es": "Contorno: punta 2"
+    }
+   }
+  },
+  {
+   "id": "tip_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tip_outline",
+    "upper": "tip_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "shaft_len_2 + (-1.2) - shaft_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip 3",
+     "es": "Contorno: punta 3"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "tip_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shaft_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "core_3",
+   "type": "cut",
+   "inputs": {
+    "a": "core_2",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 3",
+     "es": "Núcleo 3"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_3"
+   },
+   "params": {
+    "z": {
+     "expr": "head_h_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "thumb_screw",
+   "type": "union",
+   "inputs": {
+    "a": "disc_3",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Thumb Screw",
+     "es": "Tornillo de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "disc_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc_4"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "radius": {
+     "expr": "min(1, h * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 5",
+     "es": "Disco 5"
+    }
+   }
+  },
+  {
+   "id": "flute_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.9,
+    "d": 2.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flute 2",
+     "es": "Contorno: estría 2"
+    }
+   }
+  },
+  {
+   "id": "flute_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flute_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flute 3",
+     "es": "Sin colocar: estría 3"
+    }
+   }
+  },
+  {
+   "id": "flute_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flute_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flute 2",
+     "es": "Parte de: estría 2"
+    }
+   }
+  },
+  {
+   "id": "flute_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "flute_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "knurl_teeth_2"
+    },
+    "angle": {
+     "expr": "360 / knurl_teeth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flute 4",
+     "es": "Sin colocar: estría 4"
+    }
+   }
+  },
+  {
+   "id": "flute_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flute_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Flute 2",
+     "es": "Estría 2"
+    }
+   }
+  },
+  {
+   "id": "disc_6",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_5",
+    "b": "flute_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 6",
+     "es": "Disco 6"
+    }
+   }
+  },
+  {
+   "id": "thru_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_size == 0 ? bore_r : bore_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "thru_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru",
+   "type": "translate",
+   "inputs": {
+    "shape": "thru_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "thumb_nut_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_6",
+    "b": "thru"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Thumb Nut",
+     "es": "Corte: Tuerca de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "rib_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "thread_size == 0 ? root_r_3 : root_r_4"
+      },
+      {
+       "expr": "thread_size == 0 ? -0.256 : -0.32"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? crest_r_3 : crest_r_4"
+      },
+      {
+       "expr": "thread_size == 0 ? -0.11200000000000002 : -0.14"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? crest_r_3 : crest_r_4"
+      },
+      {
+       "expr": "thread_size == 0 ? 0.11200000000000002 : 0.14"
+      }
+     ],
+     [
+      {
+       "expr": "thread_size == 0 ? root_r_3 : root_r_4"
+      },
+      {
+       "expr": "thread_size == 0 ? 0.256 : 0.32"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 2",
+     "es": "Contorno: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline_2"
+   },
+   "params": {
+    "pitch": {
+     "expr": "thread_size == 0 ? 0.8 : 1"
+    },
+    "height": {
+     "expr": "step"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_2"
+   },
+   "params": {
+    "z": {
+     "expr": "thread_size == 0 ? 0.4 : 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "rib_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "z": 0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 3",
+     "es": "Nervio 3"
+    }
+   }
+  },
+  {
+   "id": "thumb_nut",
+   "type": "union",
+   "inputs": {
+    "a": "thumb_nut_cut",
+    "b": "rib_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Thumb Nut",
+     "es": "Tuerca de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_dia_2"
+    },
+    "d": {
+     "expr": "wing_w"
+    },
+    "h": {
+     "expr": "head_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "head_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wing_w * 0.45, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_size == 0 ? 5.5 : 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "union",
+   "inputs": {
+    "a": "slab_2",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "wing_screw",
+   "type": "union",
+   "inputs": {
+    "a": "head",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Wing Screw",
+     "es": "Tornillo de Alas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "thumb_screw": "thumb_screw",
+  "thumb_nut": "thumb_nut",
+  "wing_screw": "wing_screw"
+ }
+}

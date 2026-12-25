@@ -1,0 +1,734 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Funnel"
+ },
+ "parameters": {
+  "top_dia": {
+   "default": 90
+  },
+  "total_h": {
+   "default": 85
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "spout_dia": {
+   "default": 12
+  },
+  "spout_len": {
+   "default": 30
+  },
+  "vent": {
+   "default": false
+  },
+  "nesting_rim": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 4))"
+  },
+  {
+   "id": "top_dia_2",
+   "expr": "max(30, min(top_dia, 250))"
+  },
+  {
+   "id": "spout_dia_2",
+   "expr": "max(2 * wall_2 + 2, min(spout_dia, top_dia_2 * 0.6))"
+  },
+  {
+   "id": "r_spt_out",
+   "expr": "spout_dia_2 / 2"
+  },
+  {
+   "id": "spout_len_2",
+   "expr": "max(8, min(spout_len, 160))"
+  },
+  {
+   "id": "r_top_out",
+   "expr": "top_dia_2 / 2"
+  },
+  {
+   "id": "total_h_2",
+   "expr": "min(total_h, 300)"
+  },
+  {
+   "id": "r_top_in",
+   "expr": "r_top_out - wall_2"
+  },
+  {
+   "id": "r_spt_in",
+   "expr": "r_spt_out - wall_2"
+  },
+  {
+   "id": "r_spt_in_2",
+   "expr": "max(0.8, r_spt_in)"
+  },
+  {
+   "id": "rim_h",
+   "expr": "min(4, wall_2 * 2)"
+  },
+  {
+   "id": "vent_out",
+   "expr": "max(3, wall_2 + 2)"
+  },
+  {
+   "id": "step",
+   "expr": "vent_out / 2"
+  },
+  {
+   "id": "vent_in",
+   "expr": "max(1, vent_out - wall_2)"
+  },
+  {
+   "id": "off",
+   "expr": "r_spt_out + step - 0.4"
+  },
+  {
+   "id": "spout_dia_3",
+   "expr": "min(spout_dia, 14)"
+  },
+  {
+   "id": "spout_dia_4",
+   "expr": "max(2 * wall_2 + 2, spout_dia_3)"
+  },
+  {
+   "id": "r_spt_out_2",
+   "expr": "spout_dia_4 / 2"
+  },
+  {
+   "id": "spout_len_3",
+   "expr": "max(spout_len, 70)"
+  },
+  {
+   "id": "spout_len_4",
+   "expr": "max(8, min(spout_len_3, 160))"
+  },
+  {
+   "id": "total_h_3",
+   "expr": "max(total_h, spout_len_3 + 45)"
+  },
+  {
+   "id": "total_h_4",
+   "expr": "min(total_h_3, 300)"
+  },
+  {
+   "id": "r_spt_in_3",
+   "expr": "r_spt_out_2 - wall_2"
+  },
+  {
+   "id": "r_spt_in_4",
+   "expr": "max(0.8, r_spt_in_3)"
+  },
+  {
+   "id": "off_2",
+   "expr": "r_spt_out_2 + step - 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "solid_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "r_spt_out"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "r_spt_out"
+      },
+      {
+       "expr": "spout_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "r_top_out"
+      },
+      {
+       "expr": "total_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "r_top_in"
+      },
+      {
+       "expr": "total_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "r_spt_in_2"
+      },
+      {
+       "expr": "spout_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "r_spt_in_2"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "revolve",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body",
+     "es": "Cuerpo redondo"
+    }
+   }
+  },
+  {
+   "id": "rim_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_top_out + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim",
+     "es": "Contorno: borde"
+    }
+   }
+  },
+  {
+   "id": "rim_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rim_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim",
+     "es": "Parte de: borde"
+    }
+   }
+  },
+  {
+   "id": "rim_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_top_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim 2",
+     "es": "Contorno: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "rim_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim 2",
+     "es": "Parte de: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "rim_part",
+    "b": "rim_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rim",
+     "es": "Sin colocar: borde"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h_2 - rim_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "add_nesting_rim",
+   "type": "union",
+   "inputs": {
+    "a": "solid",
+    "b": "rim"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim 2",
+     "es": "Borde 2"
+    }
+   }
+  },
+  {
+   "id": "add_vent",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid",
+    "if_false": "add_nesting_rim"
+   },
+   "params": {
+    "when": {
+     "expr": "!nesting_rim"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent",
+     "es": "Respiradero"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_len_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube",
+     "es": "Parte de: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "vent_in / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube 2",
+     "es": "Contorno: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_len_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube 2",
+     "es": "Parte de: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_part",
+    "b": "tube_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tube",
+     "es": "Sin colocar: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "add_vent_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_vent",
+    "b": "tube"
+   },
+   "meta": {
+    "label": {
+     "en": "Vent 2",
+     "es": "Respiradero 2"
+    }
+   }
+  },
+  {
+   "id": "funnel",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_vent",
+    "if_false": "add_vent_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!vent"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Funnel",
+     "es": "Embudo"
+    }
+   }
+  },
+  {
+   "id": "solid_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "r_spt_out_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "r_spt_out_2"
+      },
+      {
+       "expr": "spout_len_4"
+      }
+     ],
+     [
+      {
+       "expr": "r_top_out"
+      },
+      {
+       "expr": "total_h_4"
+      }
+     ],
+     [
+      {
+       "expr": "r_top_in"
+      },
+      {
+       "expr": "total_h_4"
+      }
+     ],
+     [
+      {
+       "expr": "r_spt_in_4"
+      },
+      {
+       "expr": "spout_len_4"
+      }
+     ],
+     [
+      {
+       "expr": "r_spt_in_4"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "solid_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body 2",
+     "es": "Cuerpo redondo 2"
+    }
+   }
+  },
+  {
+   "id": "rim_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h_4 - rim_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim 3",
+     "es": "Borde 3"
+    }
+   }
+  },
+  {
+   "id": "add_nesting_rim_2",
+   "type": "union",
+   "inputs": {
+    "a": "solid_2",
+    "b": "rim_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim 4",
+     "es": "Borde 4"
+    }
+   }
+  },
+  {
+   "id": "add_vent_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_2",
+    "if_false": "add_nesting_rim_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!nesting_rim"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent 3",
+     "es": "Respiradero 3"
+    }
+   }
+  },
+  {
+   "id": "tube_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube 3",
+     "es": "Contorno: tubo 3"
+    }
+   }
+  },
+  {
+   "id": "tube_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_len_4 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube 3",
+     "es": "Parte de: tubo 3"
+    }
+   }
+  },
+  {
+   "id": "tube_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "vent_in / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube 4",
+     "es": "Contorno: tubo 4"
+    }
+   }
+  },
+  {
+   "id": "tube_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_len_4 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube 4",
+     "es": "Parte de: tubo 4"
+    }
+   }
+  },
+  {
+   "id": "tube_blank_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_part_3",
+    "b": "tube_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tube 2",
+     "es": "Sin colocar: tubo 2"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "add_vent_4",
+   "type": "union",
+   "inputs": {
+    "a": "add_vent_3",
+    "b": "tube_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Vent 4",
+     "es": "Respiradero 4"
+    }
+   }
+  },
+  {
+   "id": "long_neck",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_vent_3",
+    "if_false": "add_vent_4"
+   },
+   "params": {
+    "when": {
+     "expr": "!vent"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Long Neck",
+     "es": "Cuello Largo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "funnel": "funnel",
+  "long_neck": "long_neck"
+ }
+}

@@ -1,0 +1,723 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Gauge Pod"
+ },
+ "parameters": {
+  "gauge_dia": {
+   "default": "52mm",
+   "map": {
+    "52mm": 0,
+    "60mm": 1
+   }
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "face_ring": {
+   "default": 4.0
+  },
+  "back_depth": {
+   "default": 34.0
+  },
+  "vent_tab_w": {
+   "default": 18.0
+  },
+  "vent_tab_len": {
+   "default": 26.0
+  },
+  "rake_deg": {
+   "default": 22.0
+  },
+  "pillar_h": {
+   "default": 70.0
+  },
+  "base_pad": {
+   "default": 10.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, wall)"
+  },
+  {
+   "id": "outer_r",
+   "expr": "26.25 + wall_2"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "30.25 + wall_2"
+  },
+  {
+   "id": "back_depth_2",
+   "expr": "max(18, back_depth)"
+  },
+  {
+   "id": "back_depth_3",
+   "expr": "max(19.2, back_depth)"
+  },
+  {
+   "id": "lip_h",
+   "expr": "min(3, back_depth_2 * 0.15)"
+  },
+  {
+   "id": "lip_h_2",
+   "expr": "min(3, back_depth_3 * 0.15)"
+  },
+  {
+   "id": "face_ring_2",
+   "expr": "max(1.5, min(face_ring, 24.25))"
+  },
+  {
+   "id": "lip_r",
+   "expr": "max(1, 26.25 - face_ring_2)"
+  },
+  {
+   "id": "face_ring_3",
+   "expr": "max(1.5, min(face_ring, 28.25))"
+  },
+  {
+   "id": "lip_r_2",
+   "expr": "max(1, 30.25 - face_ring_3)"
+  },
+  {
+   "id": "base_x",
+   "expr": "wall_2 * 0.5 - outer_r"
+  },
+  {
+   "id": "base_x_2",
+   "expr": "wall_2 * 0.5 - outer_r_2"
+  },
+  {
+   "id": "step",
+   "expr": "gauge_dia == 0 ? back_depth_2 * 0.35 : back_depth_3 * 0.35"
+  },
+  {
+   "id": "base_x_3",
+   "expr": "outer_r - wall_2 * 0.5"
+  },
+  {
+   "id": "base_x_4",
+   "expr": "outer_r_2 - wall_2 * 0.5"
+  },
+  {
+   "id": "spine_w",
+   "expr": "outer_r * 1.4"
+  },
+  {
+   "id": "spine_w_2",
+   "expr": "outer_r_2 * 1.4"
+  },
+  {
+   "id": "rake",
+   "expr": "max(0, min(rake_deg, 45))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "gauge_dia == 0 ? outer_r : outer_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gauge_dia == 0 ? back_depth_2 : back_depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "gauge_dia == 0 ? 26.25 : 30.25"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gauge_dia == 0 ? back_depth_2 : back_depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup",
+     "es": "Copa"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "gauge_dia == 0 ? 26.25 : 30.25"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer lip ring",
+     "es": "Contorno: anillo exterior de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_outer_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lip_ring_outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gauge_dia == 0 ? lip_h : lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer lip ring",
+     "es": "Sin colocar: anillo exterior de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_ring_outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "gauge_dia == 0 ? back_depth_2 - lip_h : back_depth_3 - lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer lip ring",
+     "es": "Anillo exterior de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "gauge_dia == 0 ? lip_r : lip_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner lip ring",
+     "es": "Contorno: anillo interior de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lip_ring_inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gauge_dia == 0 ? lip_h + 1 : lip_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner lip ring",
+     "es": "Sin colocar: anillo interior de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_ring_inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_ring_inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "gauge_dia == 0 ? back_depth_2 - lip_h - 0.5 : back_depth_3 - lip_h_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inner lip ring",
+     "es": "Anillo interior de labio"
+    }
+   }
+  },
+  {
+   "id": "cup_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "lip_ring_outer",
+    "b": "lip_ring_inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cup",
+     "es": "Corte: copa"
+    }
+   }
+  },
+  {
+   "id": "cup_2",
+   "type": "union",
+   "inputs": {
+    "a": "cup",
+    "b": "cup_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 2",
+     "es": "Copa 2"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(2, wall_2 * 0.8)"
+    },
+    "d": {
+     "expr": "vent_tab_len"
+    },
+    "h": {
+     "expr": "vent_tab_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gauge_dia == 0 ? base_x : base_x_2"
+    },
+    "y": {
+     "expr": "gauge_dia == 0 ? -outer_r + 1 + vent_tab_len / 2 : -outer_r_2 + 1 + vent_tab_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "barb_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 1.2"
+    },
+    "d": 4,
+    "h": {
+     "expr": "vent_tab_w * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb",
+     "es": "Sin colocar: arpón"
+    }
+   }
+  },
+  {
+   "id": "barb",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gauge_dia == 0 ? base_x + -wall_2 * 0.6 : base_x_2 + -wall_2 * 0.6"
+    },
+    "y": {
+     "expr": "gauge_dia == 0 ? -outer_r + 1 + 1 : -outer_r_2 + 1 + 1"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb",
+     "es": "Arpón"
+    }
+   }
+  },
+  {
+   "id": "vent_pod_join",
+   "type": "union",
+   "inputs": {
+    "a": "tab",
+    "b": "barb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Vent Pod",
+     "es": "Unión: Soporte de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "vent_pod_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cup_2",
+    "b": "vent_pod_join"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Vent Pod 2",
+     "es": "Unión: Soporte de Rejilla 2"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gauge_dia == 0 ? base_x_3 : base_x_4"
+    },
+    "y": {
+     "expr": "gauge_dia == 0 ? -outer_r + 1 + vent_tab_len / 2 : -outer_r_2 + 1 + vent_tab_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "barb_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gauge_dia == 0 ? base_x_3 + wall_2 * 0.6 : base_x_4 + wall_2 * 0.6"
+    },
+    "y": {
+     "expr": "gauge_dia == 0 ? -outer_r + 1 + 1 : -outer_r_2 + 1 + 1"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb 2",
+     "es": "Arpón 2"
+    }
+   }
+  },
+  {
+   "id": "vent_pod_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "tab_2",
+    "b": "barb_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Vent Pod 3",
+     "es": "Unión: Soporte de Rejilla 3"
+    }
+   }
+  },
+  {
+   "id": "vent_pod",
+   "type": "union",
+   "inputs": {
+    "a": "vent_pod_join_2",
+    "b": "vent_pod_join_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Vent Pod",
+     "es": "Soporte de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "gauge_dia == 0 ? spine_w : spine_w_2"
+    },
+    "d": {
+     "expr": "wall_2 * 4"
+    },
+    "h": {
+     "expr": "pillar_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "pillar_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "spine_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spine"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spine 2",
+     "es": "Lomo 2"
+    }
+   }
+  },
+  {
+   "id": "cup_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cup_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "-rake"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cup",
+     "es": "Sin colocar: copa"
+    }
+   }
+  },
+  {
+   "id": "cup_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cup_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wall_2 * 2"
+    },
+    "z": {
+     "expr": "pillar_h - 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 3",
+     "es": "Copa 3"
+    }
+   }
+  },
+  {
+   "id": "pillar_pod",
+   "type": "union",
+   "inputs": {
+    "a": "spine_2",
+    "b": "cup_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Pillar Pod",
+     "es": "Soporte de Pilar"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "gauge_dia == 0 ? outer_r + max(4, base_pad) : outer_r_2 + max(4, base_pad)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "surface_pod",
+   "type": "union",
+   "inputs": {
+    "a": "flange_2",
+    "b": "cup_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Surface Pod",
+     "es": "Soporte de Superficie"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "vent_pod": "vent_pod",
+  "pillar_pod": "pillar_pod",
+  "surface_pod": "surface_pod"
+ }
+}

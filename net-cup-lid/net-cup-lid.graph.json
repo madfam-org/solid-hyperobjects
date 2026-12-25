@@ -1,0 +1,896 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hydroponic Net Cup Lid"
+ },
+ "parameters": {
+  "hole_dia": {
+   "default": 50.0
+  },
+  "lip_seat": {
+   "default": 3.0
+  },
+  "lid_thick": {
+   "default": 4.0
+  },
+  "lid_dia": {
+   "default": 120.0
+  },
+  "skirt_h": {
+   "default": 12.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "cols": {
+   "default": 3
+  },
+  "rows": {
+   "default": 2
+  }
+ },
+ "derived": [
+  {
+   "id": "lid_dia_2",
+   "expr": "max(60, min(lid_dia, 300))"
+  },
+  {
+   "id": "r_out",
+   "expr": "lid_dia_2 / 2"
+  },
+  {
+   "id": "lid_thick_2",
+   "expr": "max(2, min(lid_thick, 10))"
+  },
+  {
+   "id": "skirt_h_2",
+   "expr": "max(4, min(skirt_h, 40))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 8))"
+  },
+  {
+   "id": "lip_seat_2",
+   "expr": "max(1.5, min(lip_seat, 10))"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(20, min(hole_dia, 110))"
+  },
+  {
+   "id": "thru_r",
+   "expr": "hole_dia_2 / 2"
+  },
+  {
+   "id": "seat_r",
+   "expr": "thru_r + lip_seat_2"
+  },
+  {
+   "id": "seat_depth",
+   "expr": "min(lid_thick_2 * 0.5, 2.5)"
+  },
+  {
+   "id": "margin",
+   "expr": "seat_r + 12"
+  },
+  {
+   "id": "pitch",
+   "expr": "hole_dia_2 + lip_seat_2 * 2 + 18"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 6))"
+  },
+  {
+   "id": "slab_x",
+   "expr": "(cols_2 - 1) * pitch + 2 * margin"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 6))"
+  },
+  {
+   "id": "slab_y",
+   "expr": "(rows_2 - 1) * pitch + 2 * margin"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - cols_2) * pitch / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rows_2) * pitch / 2"
+  },
+  {
+   "id": "collar_or",
+   "expr": "thru_r + wall_2"
+  },
+  {
+   "id": "flange_or",
+   "expr": "collar_or + lip_seat_2 + 2"
+  },
+  {
+   "id": "flange_h",
+   "expr": "max(2.5, lid_thick_2)"
+  },
+  {
+   "id": "seat_depth_2",
+   "expr": "min(flange_h * 0.6, 2.5)"
+  },
+  {
+   "id": "total",
+   "expr": "skirt_h_2 + flange_h"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lid_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lid",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lid_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "skirt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: skirt",
+     "es": "Contorno: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "skirt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "skirt_h_2 + lid_thick_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: skirt",
+     "es": "Parte de: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: skirt 2",
+     "es": "Contorno: faldón 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "skirt_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "skirt_h_2 + lid_thick_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: skirt 2",
+     "es": "Parte de: faldón 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "skirt_part",
+    "b": "skirt_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: skirt",
+     "es": "Sin colocar: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-skirt_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "single_lid_join",
+   "type": "union",
+   "inputs": {
+    "a": "lid",
+    "b": "skirt"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Single-Hole Bucket Lid",
+     "es": "Unión: Tapa de Cubeta de Un Orificio"
+    }
+   }
+  },
+  {
+   "id": "single_lid_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "single_lid_join"
+   },
+   "params": {
+    "edges": "(>Z) and (%CIRCLE)",
+    "radius": {
+     "expr": "min(1.5, lid_thick_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single-Hole Bucket Lid",
+     "es": "Parte de: Tapa de Cubeta de Un Orificio"
+    }
+   }
+  },
+  {
+   "id": "seat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "seat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat",
+     "es": "Contorno: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: seat",
+     "es": "Sin colocar: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "type": "translate",
+   "inputs": {
+    "shape": "seat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_thick_2 - seat_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Seat",
+     "es": "Asiento"
+    }
+   }
+  },
+  {
+   "id": "single_lid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lid_part",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single-Hole Bucket Lid",
+     "es": "Corte: Tapa de Cubeta de Un Orificio"
+    }
+   }
+  },
+  {
+   "id": "thru_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thru_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "thru_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lid_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "thru",
+   "type": "translate",
+   "inputs": {
+    "shape": "thru_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "single_lid",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lid_cut",
+    "b": "thru"
+   },
+   "meta": {
+    "label": {
+     "en": "Single-Hole Bucket Lid",
+     "es": "Tapa de Cubeta de Un Orificio"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slab_x"
+    },
+    "d": {
+     "expr": "slab_y"
+    },
+    "h": {
+     "expr": "lid_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Multi-Hole Raft",
+     "es": "Sin colocar: Balsa de Varios Orificios"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "multi_lid_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft",
+     "es": "Parte de: Balsa de Varios Orificios"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "multi_lid_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft 2",
+     "es": "Parte de: Balsa de Varios Orificios 2"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "seat_blank"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Multi-Hole Raft 2",
+     "es": "Sin colocar: Balsa de Varios Orificios 2"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "multi_lid_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "lid_thick_2 - seat_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft 3",
+     "es": "Parte de: Balsa de Varios Orificios 3"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "multi_lid_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft 4",
+     "es": "Parte de: Balsa de Varios Orificios 4"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_lid_part_2",
+    "b": "multi_lid_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Multi-Hole Raft",
+     "es": "Corte: Balsa de Varios Orificios"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_blank_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "thru_blank"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Multi-Hole Raft 3",
+     "es": "Sin colocar: Balsa de Varios Orificios 3"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "multi_lid_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft 5",
+     "es": "Parte de: Balsa de Varios Orificios 5"
+    }
+   }
+  },
+  {
+   "id": "multi_lid_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "multi_lid_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Multi-Hole Raft 6",
+     "es": "Parte de: Balsa de Varios Orificios 6"
+    }
+   }
+  },
+  {
+   "id": "multi_lid",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_lid_cut",
+    "b": "multi_lid_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Multi-Hole Raft",
+     "es": "Balsa de Varios Orificios"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "skirt_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "skirt_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "hole_collar_join",
+   "type": "union",
+   "inputs": {
+    "a": "tube",
+    "b": "flange"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Retrofit Hole Collar",
+     "es": "Unión: Collarín de Adaptación"
+    }
+   }
+  },
+  {
+   "id": "hole_collar_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "hole_collar_join"
+   },
+   "params": {
+    "edges": "(>Z) and (%CIRCLE)",
+    "radius": {
+     "expr": "min(1.5, flange_h * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Retrofit Hole Collar",
+     "es": "Parte de: Collarín de Adaptación"
+    }
+   }
+  },
+  {
+   "id": "seat_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "seat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat 2",
+     "es": "Contorno: asiento 2"
+    }
+   }
+  },
+  {
+   "id": "seat_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: seat 2",
+     "es": "Sin colocar: asiento 2"
+    }
+   }
+  },
+  {
+   "id": "seat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "seat_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "total - seat_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Seat 2",
+     "es": "Asiento 2"
+    }
+   }
+  },
+  {
+   "id": "hole_collar_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "hole_collar_part",
+    "b": "seat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Retrofit Hole Collar",
+     "es": "Corte: Collarín de Adaptación"
+    }
+   }
+  },
+  {
+   "id": "thru_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thru_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "thru_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "thru_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "thru_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "thru_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hole_collar",
+   "type": "cut",
+   "inputs": {
+    "a": "hole_collar_cut",
+    "b": "thru_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Retrofit Hole Collar",
+     "es": "Collarín de Adaptación"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "single_lid": "single_lid",
+  "multi_lid": "multi_lid",
+  "hole_collar": "hole_collar"
+ }
+}

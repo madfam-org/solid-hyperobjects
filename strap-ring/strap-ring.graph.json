@@ -1,0 +1,605 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Strap Ring"
+ },
+ "parameters": {
+  "webbing_w": {
+   "default": 25.0
+  },
+  "opening": {
+   "default": 18.0
+  },
+  "wire_t": {
+   "default": 4.0
+  },
+  "wire_h": {
+   "default": 4.5
+  },
+  "round_r": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "wire_t_2",
+   "expr": "max(2, min(wire_t, 12))"
+  },
+  {
+   "id": "webbing_w_2",
+   "expr": "max(10, min(webbing_w, 75))"
+  },
+  {
+   "id": "opening_2",
+   "expr": "max(6, opening)"
+  },
+  {
+   "id": "bore",
+   "expr": "max(webbing_w_2, opening_2)"
+  },
+  {
+   "id": "wire_h_2",
+   "expr": "max(2, min(wire_h, 14))"
+  },
+  {
+   "id": "step",
+   "expr": "wire_h_2 + 4"
+  },
+  {
+   "id": "round_r_2",
+   "expr": "max(0.2, min(round_r, min(wire_t_2, wire_h_2) * 0.45))"
+  },
+  {
+   "id": "outer_w",
+   "expr": "webbing_w_2 + 2 * wire_t_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "opening_2 + 2 * wire_t_2"
+  },
+  {
+   "id": "rr",
+   "expr": "max(0.2, wire_t_2 * 0.9)"
+  },
+  {
+   "id": "rr_2",
+   "expr": "max(0.2, min(wire_t_2 * 0.5, min(webbing_w_2, opening_2) / 2 - 0.15))"
+  },
+  {
+   "id": "half_a",
+   "expr": "atan2(webbing_w_2 / 2, opening_2)"
+  },
+  {
+   "id": "grow_x",
+   "expr": "wire_t_2 / max(0.2, sin(half_a))"
+  },
+  {
+   "id": "grow_y",
+   "expr": "wire_t_2 / max(0.2, cos(half_a)) + wire_t_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore / 2 + wire_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wire_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "o_ring",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "round_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "O-Ring",
+     "es": "Argolla redonda"
+    }
+   }
+  },
+  {
+   "id": "prism_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism",
+     "es": "Contorno: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wire_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism",
+     "es": "Prisma"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "prism"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "webbing_w_2"
+    },
+    "d": {
+     "expr": "opening_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 2",
+     "es": "Contorno: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism",
+     "es": "Sin colocar: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 2",
+     "es": "Prisma 2"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "prism_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: ring",
+     "es": "Corte: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring_cut"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "round_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "rect_ring",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "edges": "%LINE",
+    "radius": {
+     "expr": "round_r_2 * 0.6"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rectangular Ring",
+     "es": "Argolla rectangular"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-(webbing_w_2 + 2 * grow_x) / 2"
+      },
+      {
+       "expr": "-(opening_2 + grow_y) / 2"
+      }
+     ],
+     [
+      {
+       "expr": "(webbing_w_2 + 2 * grow_x) / 2"
+      },
+      {
+       "expr": "-(opening_2 + grow_y) / 2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "(opening_2 + grow_y) / 2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 3",
+     "es": "Contorno: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "wire_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 3",
+     "es": "Prisma 3"
+    }
+   }
+  },
+  {
+   "id": "outer_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "prism_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wire_t_2 * 1.2, webbing_w_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-webbing_w_2 / 2"
+      },
+      {
+       "expr": "-opening_2 / 2"
+      }
+     ],
+     [
+      {
+       "expr": "webbing_w_2 / 2"
+      },
+      {
+       "expr": "-opening_2 / 2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "opening_2 / 2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 4",
+     "es": "Contorno: prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 2",
+     "es": "Sin colocar: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_2"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 4",
+     "es": "Prisma 4"
+    }
+   }
+  },
+  {
+   "id": "inner_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "prism_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wire_t_2 * 0.6, webbing_w_2 * 0.15)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 4",
+     "es": "Cuerpo redondeado 4"
+    }
+   }
+  },
+  {
+   "id": "ring_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_3",
+    "b": "inner_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: ring 2",
+     "es": "Corte: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring_cut_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "round_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "triangle_ring",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring_3"
+   },
+   "params": {
+    "edges": "%LINE",
+    "radius": {
+     "expr": "round_r_2 * 0.6"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Triangle Ring",
+     "es": "Argolla triangular"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "o_ring": "o_ring",
+  "rect_ring": "rect_ring",
+  "triangle_ring": "triangle_ring"
+ }
+}

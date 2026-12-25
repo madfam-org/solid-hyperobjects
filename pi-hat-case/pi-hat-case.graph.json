@@ -1,0 +1,1128 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pi HAT Case"
+ },
+ "parameters": {
+  "stack": {
+   "default": 16.0
+  },
+  "standoff_h": {
+   "default": 4.0
+  },
+  "boss_d": {
+   "default": 6.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "floor": {
+   "default": 2.4
+  },
+  "corner_r": {
+   "default": 3.0
+  },
+  "screen_w": {
+   "default": 56.0
+  },
+  "screen_h": {
+   "default": 35.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "outer_w",
+   "expr": "87 + 2 * wall_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "58 + 2 * wall_2"
+  },
+  {
+   "id": "standoff_h_2",
+   "expr": "max(2, min(standoff_h, 20))"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1.6, min(floor, 6))"
+  },
+  {
+   "id": "base_h",
+   "expr": "floor_2 + standoff_h_2 + 4"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(0, min(corner_r, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "corner_r_2 > 0.05"
+  },
+  {
+   "id": "ir",
+   "expr": "max(0, corner_r_2 - wall_2)"
+  },
+  {
+   "id": "boss_d_2",
+   "expr": "max(5.25, min(boss_d, 10))"
+  },
+  {
+   "id": "step_2",
+   "expr": "boss_d_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "standoff_h_2 + 1"
+  },
+  {
+   "id": "stack_2",
+   "expr": "max(4, min(stack, 60))"
+  },
+  {
+   "id": "lid_h",
+   "expr": "stack_2 + floor_2"
+  },
+  {
+   "id": "lid_h_2",
+   "expr": "max(6, stack_2 * 0.5) + floor_2"
+  },
+  {
+   "id": "sw",
+   "expr": "max(10, min(screen_w, 83))"
+  },
+  {
+   "id": "sh",
+   "expr": "max(8, min(screen_h, 54))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "rounded_block",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_2",
+    "if_false": "wp"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded block",
+     "es": "Bloque redondeado"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": 87,
+    "d": 58,
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "ir"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "shell_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "cavity_2",
+    "if_false": "cavity"
+   },
+   "params": {
+    "when": {
+     "expr": "ir > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: shell",
+     "es": "Parte de: cáscara"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_block",
+    "b": "shell_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "pillars_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "x": -29,
+    "y": -24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pillar",
+     "es": "Contorno: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillars_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pillars_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "standoff_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pillar",
+     "es": "Parte de: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillars_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "x": 29,
+    "y": -24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pillar 2",
+     "es": "Contorno: pilar 2"
+    }
+   }
+  },
+  {
+   "id": "pillars_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pillars_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "standoff_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pillar 2",
+     "es": "Parte de: pilar 2"
+    }
+   }
+  },
+  {
+   "id": "pillars_join",
+   "type": "union",
+   "inputs": {
+    "a": "pillars_part",
+    "b": "pillars_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pillar",
+     "es": "Unión: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillars_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "x": 29,
+    "y": 24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pillar 3",
+     "es": "Contorno: pilar 3"
+    }
+   }
+  },
+  {
+   "id": "pillars_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pillars_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "standoff_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pillar 3",
+     "es": "Parte de: pilar 3"
+    }
+   }
+  },
+  {
+   "id": "pillars_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pillars_join",
+    "b": "pillars_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pillar 2",
+     "es": "Unión: pilar 2"
+    }
+   }
+  },
+  {
+   "id": "pillars_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "x": -29,
+    "y": 24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pillar 4",
+     "es": "Contorno: pilar 4"
+    }
+   }
+  },
+  {
+   "id": "pillars_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pillars_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "standoff_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pillar 4",
+     "es": "Parte de: pilar 4"
+    }
+   }
+  },
+  {
+   "id": "pillars_blank",
+   "type": "union",
+   "inputs": {
+    "a": "pillars_join_2",
+    "b": "pillars_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pillar",
+     "es": "Sin colocar: pilar"
+    }
+   }
+  },
+  {
+   "id": "pillars",
+   "type": "translate",
+   "inputs": {
+    "shape": "pillars_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pillar",
+     "es": "Pilar"
+    }
+   }
+  },
+  {
+   "id": "base_join",
+   "type": "union",
+   "inputs": {
+    "a": "shell",
+    "b": "pillars"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base",
+     "es": "Unión: Base"
+    }
+   }
+  },
+  {
+   "id": "bores_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.225,
+    "x": -29,
+    "y": -24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore",
+     "es": "Parte de: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.225,
+    "x": 29,
+    "y": -24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bores_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 2",
+     "es": "Parte de: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bores_join",
+   "type": "union",
+   "inputs": {
+    "a": "bores_part",
+    "b": "bores_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore",
+     "es": "Unión: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.225,
+    "x": 29,
+    "y": 24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bores_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 3",
+     "es": "Parte de: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bores_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bores_join",
+    "b": "bores_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 2",
+     "es": "Unión: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bores_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.225,
+    "x": -29,
+    "y": 24.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 4",
+     "es": "Contorno: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bores_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bores_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 4",
+     "es": "Parte de: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bores_blank",
+   "type": "union",
+   "inputs": {
+    "a": "bores_join_2",
+    "b": "bores_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bores",
+   "type": "translate",
+   "inputs": {
+    "shape": "bores_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "base_join",
+    "b": "bores"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Base",
+     "es": "Corte: Base"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": 40,
+    "d": {
+     "expr": "wall_2 + 4"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-outer_d / 2"
+    },
+    "z": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "cut",
+   "inputs": {
+    "a": "base_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "lid_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_block_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_4",
+    "if_false": "wp_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded block 2",
+     "es": "Bloque redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_2",
+   "type": "box",
+   "params": {
+    "w": 86.5,
+    "d": 57.5,
+    "h": {
+     "expr": "lid_h - floor_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.5 + (lid_h - floor_2 + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 3",
+     "es": "Cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "hat_lid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_block_2",
+    "b": "cavity_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: HAT Lid",
+     "es": "Corte: Tapa HAT"
+    }
+   }
+  },
+  {
+   "id": "vents_blank",
+   "type": "box",
+   "params": {
+    "w": 2.5,
+    "d": 34.8,
+    "h": {
+     "expr": "floor_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vent",
+     "es": "Sin colocar: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vents_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "vents_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-outer_w / 2 + outer_w / 7"
+    },
+    "z": {
+     "expr": "lid_h + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: vent",
+     "es": "Parte de: respiradero"
+    }
+   }
+  },
+  {
+   "id": "vents",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "vents_part"
+   },
+   "params": {
+    "count": 6,
+    "dx": {
+     "expr": "outer_w / 7"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Vent",
+     "es": "Respiradero"
+    }
+   }
+  },
+  {
+   "id": "hat_lid",
+   "type": "cut",
+   "inputs": {
+    "a": "hat_lid_cut",
+    "b": "vents"
+   },
+   "meta": {
+    "label": {
+     "en": "HAT Lid",
+     "es": "Tapa HAT"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "lid_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "wp_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "wp_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "rounded_block_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_6",
+    "if_false": "wp_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded block 3",
+     "es": "Bloque redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_3",
+   "type": "box",
+   "params": {
+    "w": 86.5,
+    "d": 57.5,
+    "h": {
+     "expr": "lid_h_2 - floor_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 3",
+     "es": "Sin colocar: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.5 + (lid_h_2 - floor_2 + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 4",
+     "es": "Cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "screen_bezel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_block_3",
+    "b": "cavity_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Screen Bezel",
+     "es": "Corte: Bisel"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sw"
+    },
+    "d": {
+     "expr": "sh"
+    },
+    "h": {
+     "expr": "floor_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "lid_h_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "screen_bezel",
+   "type": "cut",
+   "inputs": {
+    "a": "screen_bezel_cut",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Screen Bezel",
+     "es": "Bisel"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "base": "base",
+  "hat_lid": "hat_lid",
+  "screen_bezel": "screen_bezel"
+ }
+}

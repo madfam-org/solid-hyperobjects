@@ -1,0 +1,1785 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Self-Watering Planter"
+ },
+ "parameters": {
+  "shape": {
+   "default": "round",
+   "map": {
+    "round": 0,
+    "square": 1
+   }
+  },
+  "pot_dia": {
+   "default": 120.0
+  },
+  "height": {
+   "default": 130.0
+  },
+  "reservoir_h": {
+   "default": 35.0
+  },
+  "wick_count": {
+   "default": 4
+  },
+  "wick_dia": {
+   "default": 16.0
+  },
+  "drainage": {
+   "default": true
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pot_dia_2",
+   "expr": "max(40, min(pot_dia, 400))"
+  },
+  {
+   "id": "outer_r",
+   "expr": "pot_dia_2 / 2"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(50, min(height, 500))"
+  },
+  {
+   "id": "corner_r",
+   "expr": "pot_dia_2 * 0.1"
+  },
+  {
+   "id": "rr",
+   "expr": "max(0, corner_r)"
+  },
+  {
+   "id": "is_round",
+   "expr": "shape != 1"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "inner_w",
+   "expr": "pot_dia_2 - step"
+  },
+  {
+   "id": "floor_th",
+   "expr": "max(2.5, wall_2)"
+  },
+  {
+   "id": "reservoir_h_2",
+   "expr": "max(10, min(reservoir_h, height_2 - 20))"
+  },
+  {
+   "id": "step_2",
+   "expr": "floor_th + reservoir_h_2"
+  },
+  {
+   "id": "false_top",
+   "expr": "step_2 + floor_th"
+  },
+  {
+   "id": "soil_h",
+   "expr": "height_2 - false_top + 1"
+  },
+  {
+   "id": "rr_2",
+   "expr": "max(0, corner_r - wall_2)"
+  },
+  {
+   "id": "wick_dia_2",
+   "expr": "max(4, min(wick_dia, pot_dia_2 * 0.25, 40))"
+  },
+  {
+   "id": "inner_r",
+   "expr": "outer_r - wall_2"
+  },
+  {
+   "id": "rad",
+   "expr": "inner_r * 0.55"
+  },
+  {
+   "id": "wick_count_2",
+   "expr": "max(1, min(wick_count, 8))"
+  },
+  {
+   "id": "of_z",
+   "expr": "step_2 - max(4, wick_dia_2 * 0.4)"
+  },
+  {
+   "id": "saucer_w",
+   "expr": "pot_dia_2 + step + 8"
+  },
+  {
+   "id": "s_h",
+   "expr": "max(14, reservoir_h_2 * 0.35)"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "saucer_w * 0.08"
+  },
+  {
+   "id": "rr_3",
+   "expr": "max(0, corner_r_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "saucer_w - step"
+  },
+  {
+   "id": "cav_h",
+   "expr": "s_h - floor_th + 1"
+  },
+  {
+   "id": "ins_w",
+   "expr": "inner_w - 4"
+  },
+  {
+   "id": "ins_h",
+   "expr": "height_2 - false_top + reservoir_h_2 * 0.6"
+  },
+  {
+   "id": "ins_h_2",
+   "expr": "max(40, ins_h)"
+  },
+  {
+   "id": "step_4",
+   "expr": "ins_h_2 / 2"
+  },
+  {
+   "id": "corner_r_3",
+   "expr": "ins_w * 0.1"
+  },
+  {
+   "id": "rr_4",
+   "expr": "max(0, corner_r_3)"
+  },
+  {
+   "id": "step_5",
+   "expr": "ins_w - step"
+  },
+  {
+   "id": "step_6",
+   "expr": "ins_h_2 - floor_th"
+  },
+  {
+   "id": "cav_h_2",
+   "expr": "step_6 + 1"
+  },
+  {
+   "id": "step_7",
+   "expr": "cav_h_2 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + floor_th"
+  },
+  {
+   "id": "step_9",
+   "expr": "is_round ? floor_th : step_8"
+  },
+  {
+   "id": "skirt_ro",
+   "expr": "ins_w / 2 - 1"
+  },
+  {
+   "id": "leg_h",
+   "expr": "max(12, reservoir_h_2 * 0.6)"
+  },
+  {
+   "id": "step_10",
+   "expr": "-leg_h"
+  },
+  {
+   "id": "skirt_ri",
+   "expr": "skirt_ro - wall_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pot_dia_2"
+    },
+    "d": {
+     "expr": "pot_dia_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp",
+    "if_false": "wp_3"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "c_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "c",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "soil_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "c_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_w"
+    },
+    "h": {
+     "expr": "soil_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "c_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "soil_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "c_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "c_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "c_3",
+    "if_false": "c_2"
+   },
+   "params": {
+    "when": {
+     "expr": "rr_2 > 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cavity",
+     "es": "Parte de: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "c",
+    "if_false": "cavity_part"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "false_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "planter_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Planter",
+     "es": "Corte: Maceta"
+    }
+   }
+  },
+  {
+   "id": "c_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inner_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "c_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "reservoir_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "c_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_w"
+    },
+    "h": {
+     "expr": "reservoir_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "c_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "c_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "reservoir_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "c_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "c_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "cavity_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "c_6",
+    "if_false": "c_5"
+   },
+   "params": {
+    "when": {
+     "expr": "rr_2 > 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cavity 2",
+     "es": "Parte de: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "c_4",
+    "if_false": "cavity_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "planter_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "planter_cut",
+    "b": "cavity_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Planter 2",
+     "es": "Corte: Maceta 2"
+    }
+   }
+  },
+  {
+   "id": "planter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wick_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Planter",
+     "es": "Contorno: Maceta"
+    }
+   }
+  },
+  {
+   "id": "planter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "planter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Planter",
+     "es": "Sin colocar: Maceta"
+    }
+   }
+  },
+  {
+   "id": "planter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "planter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "rad"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Planter",
+     "es": "Parte de: Maceta"
+    }
+   }
+  },
+  {
+   "id": "planter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "planter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "wick_count_2"
+    },
+    "angle": {
+     "expr": "360 / wick_count_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Planter 2",
+     "es": "Sin colocar: Maceta 2"
+    }
+   }
+  },
+  {
+   "id": "planter_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "planter_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Planter 2",
+     "es": "Parte de: Maceta 2"
+    }
+   }
+  },
+  {
+   "id": "planter_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "planter_cut_2",
+    "b": "planter_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Planter 3",
+     "es": "Corte: Maceta 3"
+    }
+   }
+  },
+  {
+   "id": "fill",
+   "type": "translate",
+   "inputs": {
+    "shape": "planter_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fill",
+     "es": "Relleno"
+    }
+   }
+  },
+  {
+   "id": "planter_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "planter_cut_3",
+    "b": "fill"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Planter 4",
+     "es": "Corte: Maceta 4"
+    }
+   }
+  },
+  {
+   "id": "of_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 3,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "of_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "of_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "of",
+   "type": "translate",
+   "inputs": {
+    "shape": "of_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "inner_r - 1"
+    },
+    "z": {
+     "expr": "of_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "planter_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "planter_cut_4",
+    "b": "of"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Planter 5",
+     "es": "Corte: Maceta 5"
+    }
+   }
+  },
+  {
+   "id": "planter_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "planter_cut_5",
+    "if_false": "planter_cut_4"
+   },
+   "params": {
+    "when": {
+     "expr": "drainage"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Planter 3",
+     "es": "Parte de: Maceta 3"
+    }
+   }
+  },
+  {
+   "id": "planter",
+   "type": "fillet",
+   "inputs": {
+    "shape": "planter_part_3"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 1.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Planter",
+     "es": "Maceta"
+    }
+   }
+  },
+  {
+   "id": "wp_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "saucer_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wp_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "s_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "saucer_w"
+    },
+    "d": {
+     "expr": "saucer_w"
+    },
+    "h": {
+     "expr": "s_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "wp_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "s_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "wp_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr_3"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 4",
+     "es": "Cuerpo redondeado 4"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_4",
+    "if_false": "wp_6"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "cav_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cavity",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cav_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cav_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cav_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 3",
+     "es": "Sin colocar: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cav",
+   "type": "translate",
+   "inputs": {
+    "shape": "cav_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 3",
+     "es": "Cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cav_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3"
+    },
+    "d": {
+     "expr": "step_3"
+    },
+    "h": {
+     "expr": "cav_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 4",
+     "es": "Sin colocar: cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "cav_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cav_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "cav_h / 2 + floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 4",
+     "es": "Cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "cav_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cav_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "max(0, corner_r_2 - wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 5",
+     "es": "Cavidad 5"
+    }
+   }
+  },
+  {
+   "id": "saucer_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "cav",
+    "if_false": "cav_3"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Saucer",
+     "es": "Parte de: Plato"
+    }
+   }
+  },
+  {
+   "id": "saucer_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "saucer_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Saucer",
+     "es": "Corte: Plato"
+    }
+   }
+  },
+  {
+   "id": "saucer",
+   "type": "fillet",
+   "inputs": {
+    "shape": "saucer_cut"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Saucer",
+     "es": "Plato"
+    }
+   }
+  },
+  {
+   "id": "wp_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ins_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 6",
+     "es": "Contorno: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "wp_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wp_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "ins_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 7",
+     "es": "Bloque 7"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ins_w"
+    },
+    "d": {
+     "expr": "ins_w"
+    },
+    "h": {
+     "expr": "ins_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "wp_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "wp_9",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_8"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "rr_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 5",
+     "es": "Cuerpo redondeado 5"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_7",
+    "if_false": "wp_9"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 8",
+     "es": "Bloque 8"
+    }
+   }
+  },
+  {
+   "id": "cav_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cavity 2",
+     "es": "Contorno: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cav_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cav_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cav_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cavity 3",
+     "es": "Parte de: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "cav_part_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "cav_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cavity 4",
+     "es": "Parte de: cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "cav_blank_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "cav_part",
+    "if_false": "cav_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 5",
+     "es": "Sin colocar: cavidad 5"
+    }
+   }
+  },
+  {
+   "id": "cav_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cav_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 6",
+     "es": "Cavidad 6"
+    }
+   }
+  },
+  {
+   "id": "insert_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_3",
+    "b": "cav_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inner Pot",
+     "es": "Corte: Maceta Interior"
+    }
+   }
+  },
+  {
+   "id": "skirt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "skirt_ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: skirt",
+     "es": "Contorno: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "skirt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: skirt",
+     "es": "Parte de: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "skirt_ri"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: skirt 2",
+     "es": "Contorno: faldón 2"
+    }
+   }
+  },
+  {
+   "id": "skirt_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "skirt_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: skirt 2",
+     "es": "Parte de: faldón 2"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "cut",
+   "inputs": {
+    "a": "skirt_part",
+    "b": "skirt_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "so_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * skirt_ro"
+    },
+    "d": {
+     "expr": "2 * skirt_ro"
+    },
+    "h": {
+     "expr": "leg_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 7",
+     "es": "Sin colocar: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "so",
+   "type": "translate",
+   "inputs": {
+    "shape": "so_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "leg_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "si_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * skirt_ri"
+    },
+    "d": {
+     "expr": "2 * skirt_ri"
+    },
+    "h": {
+     "expr": "leg_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 8",
+     "es": "Sin colocar: bloque 8"
+    }
+   }
+  },
+  {
+   "id": "si",
+   "type": "translate",
+   "inputs": {
+    "shape": "si_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(leg_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "skirt_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "so",
+    "b": "si"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: skirt",
+     "es": "Sin colocar: faldón"
+    }
+   }
+  },
+  {
+   "id": "skirt_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "skirt_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt 2",
+     "es": "Faldón 2"
+    }
+   }
+  },
+  {
+   "id": "insert_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "skirt",
+    "if_false": "skirt_2"
+   },
+   "params": {
+    "when": {
+     "expr": "is_round"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inner Pot",
+     "es": "Parte de: Maceta Interior"
+    }
+   }
+  },
+  {
+   "id": "insert_join",
+   "type": "union",
+   "inputs": {
+    "a": "insert_cut",
+    "b": "insert_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inner Pot",
+     "es": "Unión: Maceta Interior"
+    }
+   }
+  },
+  {
+   "id": "insert_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 3"
+    },
+    "d": {
+     "expr": "wall_2 * 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inner Pot",
+     "es": "Contorno: Maceta Interior"
+    }
+   }
+  },
+  {
+   "id": "insert_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "insert_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "leg_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inner Pot 2",
+     "es": "Parte de: Maceta Interior 2"
+    }
+   }
+  },
+  {
+   "id": "insert_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "insert_part_2"
+   },
+   "params": {
+    "count": 4,
+    "x": {
+     "expr": "cos(90 * i * 0.017453292519943295) * skirt_ro"
+    },
+    "y": {
+     "expr": "sin(90 * i * 0.017453292519943295) * skirt_ro"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inner Pot",
+     "es": "Sin colocar: Maceta Interior"
+    }
+   }
+  },
+  {
+   "id": "insert_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "insert_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inner Pot 3",
+     "es": "Parte de: Maceta Interior 3"
+    }
+   }
+  },
+  {
+   "id": "insert_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "insert_join",
+    "b": "insert_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inner Pot 2",
+     "es": "Corte: Maceta Interior 2"
+    }
+   }
+  },
+  {
+   "id": "insert_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wick_dia_2 / 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inner Pot 2",
+     "es": "Contorno: Maceta Interior 2"
+    }
+   }
+  },
+  {
+   "id": "insert_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "insert_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inner Pot 4",
+     "es": "Parte de: Maceta Interior 4"
+    }
+   }
+  },
+  {
+   "id": "insert_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "insert_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "wick_count_2"
+    },
+    "x": {
+     "expr": "rad * cos(360 / wick_count_2 * i * 0.017453292519943295) * (ins_w / pot_dia_2)"
+    },
+    "y": {
+     "expr": "rad * sin(360 / wick_count_2 * i * 0.017453292519943295) * (ins_w / pot_dia_2)"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inner Pot 2",
+     "es": "Sin colocar: Maceta Interior 2"
+    }
+   }
+  },
+  {
+   "id": "insert_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "insert_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inner Pot 5",
+     "es": "Parte de: Maceta Interior 5"
+    }
+   }
+  },
+  {
+   "id": "insert",
+   "type": "cut",
+   "inputs": {
+    "a": "insert_cut_2",
+    "b": "insert_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Inner Pot",
+     "es": "Maceta Interior"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "planter": "planter",
+  "saucer": "saucer",
+  "insert": "insert"
+ }
+}

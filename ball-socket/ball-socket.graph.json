@@ -1,0 +1,1662 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Ball-Socket / Articulated Arm"
+ },
+ "parameters": {
+  "end_type": {
+   "default": "ball",
+   "map": {
+    "ball": 0,
+    "socket": 1,
+    "1/4-20": 2,
+    "flat_mount": 3
+   }
+  },
+  "ball_dia": {
+   "default": 16.0
+  },
+  "socket_grip": {
+   "default": 0.85
+  },
+  "socket_clear": {
+   "default": 0.3
+  },
+  "stem_len": {
+   "default": 30.0
+  },
+  "stem_dia": {
+   "default": 9.0
+  },
+  "base_dia": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "base_dia_2",
+   "expr": "max(ball_dia + 2, base_dia)"
+  },
+  {
+   "id": "plate_w",
+   "expr": "base_dia_2 * 1.6"
+  },
+  {
+   "id": "t",
+   "expr": "max(4, base_dia_2 * 0.22)"
+  },
+  {
+   "id": "step",
+   "expr": "t / 2"
+  },
+  {
+   "id": "hole_off",
+   "expr": "plate_w / 2 - max(5, base_dia_2 * 0.22)"
+  },
+  {
+   "id": "t_2",
+   "expr": "max(4, base_dia_2 * 0.28)"
+  },
+  {
+   "id": "stem_dia_2",
+   "expr": "max(3, min(stem_dia, ball_dia - 1))"
+  },
+  {
+   "id": "step_2",
+   "expr": "stem_dia_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "end_type == 3 ? t : t_2"
+  },
+  {
+   "id": "ball_r",
+   "expr": "max(2, ball_dia / 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "ball_r * 0.55"
+  },
+  {
+   "id": "neck_h",
+   "expr": "max(3, ball_r * 0.4)"
+  },
+  {
+   "id": "wall",
+   "expr": "max(2, ball_r * 0.35)"
+  },
+  {
+   "id": "socket_clear_2",
+   "expr": "max(0.1, min(socket_clear, 1))"
+  },
+  {
+   "id": "socket_r",
+   "expr": "ball_r + socket_clear_2"
+  },
+  {
+   "id": "cz",
+   "expr": "step_3 + neck_h + wall + socket_r"
+  },
+  {
+   "id": "big",
+   "expr": "socket_r + wall + 10"
+  },
+  {
+   "id": "step_5",
+   "expr": "2 * big"
+  },
+  {
+   "id": "socket_grip_2",
+   "expr": "max(0.55, min(socket_grip, 0.95))"
+  },
+  {
+   "id": "opening_r",
+   "expr": "max(1, ball_dia * socket_grip_2 / 2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "socket_r * socket_r - opening_r * opening_r"
+  },
+  {
+   "id": "step_7",
+   "expr": "max(0, step_6)"
+  },
+  {
+   "id": "d",
+   "expr": "sqrt(step_7)"
+  },
+  {
+   "id": "step_8",
+   "expr": "d + big"
+  },
+  {
+   "id": "cut_center_z",
+   "expr": "cz + step_8"
+  },
+  {
+   "id": "step_9",
+   "expr": "d + wall"
+  },
+  {
+   "id": "step_10",
+   "expr": "cz + step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "socket_r + wall / 2"
+  },
+  {
+   "id": "dome_z",
+   "expr": "cz - step_11"
+  },
+  {
+   "id": "cz_2",
+   "expr": "wall + socket_r"
+  },
+  {
+   "id": "cut_center_z_2",
+   "expr": "cz_2 - step_8"
+  },
+  {
+   "id": "step_12",
+   "expr": "cz_2 - step_9"
+  },
+  {
+   "id": "dome_z_2",
+   "expr": "cz_2 + step_11"
+  },
+  {
+   "id": "cup_top",
+   "expr": "2 * wall + 2 * socket_r"
+  },
+  {
+   "id": "top",
+   "expr": "cup_top + stem_len"
+  },
+  {
+   "id": "cz_3",
+   "expr": "top + wall + socket_r"
+  },
+  {
+   "id": "cut_center_z_3",
+   "expr": "cz_3 + step_8"
+  },
+  {
+   "id": "step_13",
+   "expr": "cz_3 + step_9"
+  },
+  {
+   "id": "dome_z_3",
+   "expr": "cz_3 - step_11"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "base_dia_2"
+    },
+    "h": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.1,
+    "h": {
+     "expr": "t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "max(5, base_dia_2 * 0.22) - plate_w / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hole_off"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "base_plate_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "base_dia_2 / 2"
+    },
+    "h": {
+     "expr": "t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base plate",
+     "es": "Sin colocar: placa de base"
+    }
+   }
+  },
+  {
+   "id": "base_plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base plate",
+     "es": "Placa de base"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.75,
+    "h": {
+     "expr": "t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "cut",
+   "inputs": {
+    "a": "base_plate",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "ball_stud_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "base",
+    "if_false": "base_plate"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ball Stud",
+     "es": "Parte de: Perno Esférico"
+    }
+   }
+  },
+  {
+   "id": "ball_stud_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_3",
+    "if_false": "ball_stud_part"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ball Stud 2",
+     "es": "Parte de: Perno Esférico 2"
+    }
+   }
+  },
+  {
+   "id": "stem_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "stem_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stem",
+     "es": "Sin colocar: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + stem_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "ball_blank",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "ball_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ball",
+     "es": "Sin colocar: bola"
+    }
+   }
+  },
+  {
+   "id": "ball",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + stem_len + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball",
+     "es": "Bola"
+    }
+   }
+  },
+  {
+   "id": "rod_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 0.6,
+    "h": {
+     "expr": "2 * ball_r + 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod",
+     "es": "Sin colocar: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + stem_len + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod",
+     "es": "Varilla"
+    }
+   }
+  },
+  {
+   "id": "make_ball",
+   "type": "union",
+   "inputs": {
+    "a": "ball",
+    "b": "rod"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 2",
+     "es": "Bola 2"
+    }
+   }
+  },
+  {
+   "id": "ball_on_stem",
+   "type": "union",
+   "inputs": {
+    "a": "stem",
+    "b": "make_ball"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball stem",
+     "es": "Vástago de bola"
+    }
+   }
+  },
+  {
+   "id": "ball_stud",
+   "type": "union",
+   "inputs": {
+    "a": "ball_stud_part_2",
+    "b": "ball_on_stem"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball Stud",
+     "es": "Perno Esférico"
+    }
+   }
+  },
+  {
+   "id": "socket_cup_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_3",
+    "if_false": "base_plate"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Socket Cup",
+     "es": "Parte de: Copa de Rótula"
+    }
+   }
+  },
+  {
+   "id": "neck_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step_2 + 1"
+    },
+    "h": {
+     "expr": "neck_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck",
+     "es": "Sin colocar: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + neck_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "socket_cup_join",
+   "type": "union",
+   "inputs": {
+    "a": "socket_cup_part",
+    "b": "neck"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Socket Cup",
+     "es": "Unión: Copa de Rótula"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "socket_r + wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer sphere",
+     "es": "Sin colocar: esfera exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "socket_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner sphere",
+     "es": "Sin colocar: esfera interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup",
+     "es": "Copa"
+    }
+   }
+  },
+  {
+   "id": "mouth_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth cut",
+     "es": "Sin colocar: corte de boca"
+    }
+   }
+  },
+  {
+   "id": "mouth_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cut_center_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth cut",
+     "es": "Corte de boca"
+    }
+   }
+  },
+  {
+   "id": "cup_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cup",
+    "b": "mouth_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 2",
+     "es": "Copa 2"
+    }
+   }
+  },
+  {
+   "id": "throat_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "opening_r"
+    },
+    "h": {
+     "expr": "2 * (wall + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: throat",
+     "es": "Sin colocar: garganta"
+    }
+   }
+  },
+  {
+   "id": "throat",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Throat",
+     "es": "Garganta"
+    }
+   }
+  },
+  {
+   "id": "cup_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_2",
+    "b": "throat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 3",
+     "es": "Copa 3"
+    }
+   }
+  },
+  {
+   "id": "pole_rod_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 0.5,
+    "h": {
+     "expr": "wall + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pole rod",
+     "es": "Sin colocar: varilla de poste"
+    }
+   }
+  },
+  {
+   "id": "pole_rod",
+   "type": "translate",
+   "inputs": {
+    "shape": "pole_rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "dome_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pole rod",
+     "es": "Varilla de poste"
+    }
+   }
+  },
+  {
+   "id": "cup_4",
+   "type": "union",
+   "inputs": {
+    "a": "cup_3",
+    "b": "pole_rod"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 4",
+     "es": "Copa 4"
+    }
+   }
+  },
+  {
+   "id": "socket_cup",
+   "type": "union",
+   "inputs": {
+    "a": "socket_cup_join",
+    "b": "cup_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Socket Cup",
+     "es": "Copa de Rótula"
+    }
+   }
+  },
+  {
+   "id": "ball_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 3",
+     "es": "Bola 3"
+    }
+   }
+  },
+  {
+   "id": "rod_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 2",
+     "es": "Varilla 2"
+    }
+   }
+  },
+  {
+   "id": "make_ball_2",
+   "type": "union",
+   "inputs": {
+    "a": "ball_2",
+    "b": "rod_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 4",
+     "es": "Bola 4"
+    }
+   }
+  },
+  {
+   "id": "stem_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ball_r + stem_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem 2",
+     "es": "Vástago 2"
+    }
+   }
+  },
+  {
+   "id": "double_ball_join",
+   "type": "union",
+   "inputs": {
+    "a": "make_ball_2",
+    "b": "stem_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Double Ball Link",
+     "es": "Unión: Enlace de Doble Bola"
+    }
+   }
+  },
+  {
+   "id": "ball_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ball_r + stem_len + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 5",
+     "es": "Bola 5"
+    }
+   }
+  },
+  {
+   "id": "rod_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ball_r + stem_len + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 3",
+     "es": "Varilla 3"
+    }
+   }
+  },
+  {
+   "id": "make_ball_3",
+   "type": "union",
+   "inputs": {
+    "a": "ball_3",
+    "b": "rod_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 6",
+     "es": "Bola 6"
+    }
+   }
+  },
+  {
+   "id": "double_ball",
+   "type": "union",
+   "inputs": {
+    "a": "double_ball_join",
+    "b": "make_ball_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Double Ball Link",
+     "es": "Enlace de Doble Bola"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "cup_5",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 5",
+     "es": "Copa 5"
+    }
+   }
+  },
+  {
+   "id": "mouth_cut_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cut_center_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth cut 2",
+     "es": "Corte de boca 2"
+    }
+   }
+  },
+  {
+   "id": "cup_6",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_5",
+    "b": "mouth_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 6",
+     "es": "Copa 6"
+    }
+   }
+  },
+  {
+   "id": "throat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Throat 2",
+     "es": "Garganta 2"
+    }
+   }
+  },
+  {
+   "id": "cup_7",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_6",
+    "b": "throat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 7",
+     "es": "Copa 7"
+    }
+   }
+  },
+  {
+   "id": "pole_rod_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pole_rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "dome_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pole rod 2",
+     "es": "Varilla de poste 2"
+    }
+   }
+  },
+  {
+   "id": "cup_8",
+   "type": "union",
+   "inputs": {
+    "a": "cup_7",
+    "b": "pole_rod_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 8",
+     "es": "Copa 8"
+    }
+   }
+  },
+  {
+   "id": "stem_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cup_top + stem_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem 3",
+     "es": "Vástago 3"
+    }
+   }
+  },
+  {
+   "id": "arm_segment_join",
+   "type": "union",
+   "inputs": {
+    "a": "cup_8",
+    "b": "stem_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Arm Segment",
+     "es": "Unión: Segmento de Brazo"
+    }
+   }
+  },
+  {
+   "id": "outer_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "inner_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cz_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "cup_9",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_3",
+    "b": "inner_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 9",
+     "es": "Copa 9"
+    }
+   }
+  },
+  {
+   "id": "mouth_cut_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cut_center_z_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth cut 3",
+     "es": "Corte de boca 3"
+    }
+   }
+  },
+  {
+   "id": "cup_10",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_9",
+    "b": "mouth_cut_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 10",
+     "es": "Copa 10"
+    }
+   }
+  },
+  {
+   "id": "throat_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Throat 3",
+     "es": "Garganta 3"
+    }
+   }
+  },
+  {
+   "id": "cup_11",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_10",
+    "b": "throat_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 11",
+     "es": "Copa 11"
+    }
+   }
+  },
+  {
+   "id": "pole_rod_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pole_rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "dome_z_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pole rod 3",
+     "es": "Varilla de poste 3"
+    }
+   }
+  },
+  {
+   "id": "cup_12",
+   "type": "union",
+   "inputs": {
+    "a": "cup_11",
+    "b": "pole_rod_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 12",
+     "es": "Copa 12"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_dia_2"
+    },
+    "d": {
+     "expr": "base_dia_2 * 0.6"
+    },
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": 2.1,
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "top + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "end_feature",
+   "type": "cut",
+   "inputs": {
+    "a": "tab",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "End",
+     "es": "Extremo"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step_2 + 2"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top + 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": 2.75,
+    "h": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "top + 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "end_feature_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "End 2",
+     "es": "Extremo 2"
+    }
+   }
+  },
+  {
+   "id": "ball_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 7",
+     "es": "Bola 7"
+    }
+   }
+  },
+  {
+   "id": "rod_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 4",
+     "es": "Varilla 4"
+    }
+   }
+  },
+  {
+   "id": "make_ball_4",
+   "type": "union",
+   "inputs": {
+    "a": "ball_4",
+    "b": "rod_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 8",
+     "es": "Bola 8"
+    }
+   }
+  },
+  {
+   "id": "arm_segment_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "end_feature_2",
+    "if_false": "make_ball_4"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Arm Segment",
+     "es": "Parte de: Segmento de Brazo"
+    }
+   }
+  },
+  {
+   "id": "arm_segment_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "end_feature",
+    "if_false": "arm_segment_part"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Arm Segment 2",
+     "es": "Parte de: Segmento de Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "arm_segment_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "cup_12",
+    "if_false": "arm_segment_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "end_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Arm Segment 3",
+     "es": "Parte de: Segmento de Brazo 3"
+    }
+   }
+  },
+  {
+   "id": "arm_segment",
+   "type": "union",
+   "inputs": {
+    "a": "arm_segment_join",
+    "b": "arm_segment_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Arm Segment",
+     "es": "Segmento de Brazo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ball_stud": "ball_stud",
+  "socket_cup": "socket_cup",
+  "double_ball": "double_ball",
+  "arm_segment": "arm_segment"
+ }
+}

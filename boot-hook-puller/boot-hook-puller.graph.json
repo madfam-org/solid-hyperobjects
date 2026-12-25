@@ -1,0 +1,809 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Boot Hook Puller"
+ },
+ "parameters": {
+  "blade_len": {
+   "default": 160.0
+  },
+  "blade_w": {
+   "default": 20.0
+  },
+  "blade_t": {
+   "default": 5.0
+  },
+  "handle_len": {
+   "default": 95.0
+  },
+  "handle_dia": {
+   "default": 22.0
+  },
+  "overlap_f": {
+   "default": 0.55
+  },
+  "hook_r": {
+   "default": 11.0
+  },
+  "hook_d": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "blade_w_2",
+   "expr": "max(10, min(blade_w, 45))"
+  },
+  {
+   "id": "blade_t_2",
+   "expr": "max(3, min(blade_t, 12))"
+  },
+  {
+   "id": "blade_len_2",
+   "expr": "max(70, min(blade_len, 400))"
+  },
+  {
+   "id": "handle_dia_2",
+   "expr": "max(12, min(handle_dia, 40))"
+  },
+  {
+   "id": "handle_len_2",
+   "expr": "max(50, min(handle_len, 180))"
+  },
+  {
+   "id": "overlap_f_2",
+   "expr": "max(0.25, min(overlap_f, 0.9))"
+  },
+  {
+   "id": "root_over",
+   "expr": "handle_dia_2 * overlap_f_2"
+  },
+  {
+   "id": "hook_d_2",
+   "expr": "max(2.4, hook_d)"
+  },
+  {
+   "id": "hook_d_3",
+   "expr": "max(2, hook_d_2)"
+  },
+  {
+   "id": "step",
+   "expr": "hook_d_3 / 2"
+  },
+  {
+   "id": "hook_r_2",
+   "expr": "min(hook_r, 30)"
+  },
+  {
+   "id": "centre_r",
+   "expr": "hook_r_2 + step"
+  },
+  {
+   "id": "big",
+   "expr": "centre_r + hook_d_3 + 8"
+  },
+  {
+   "id": "step_2",
+   "expr": "big * 2"
+  },
+  {
+   "id": "gap",
+   "expr": "handle_dia_2 + max(6, handle_dia_2 * 0.4)"
+  },
+  {
+   "id": "hook_d_4",
+   "expr": "min(hook_d_3 * 1.45, blade_t_2 * 1.6, 14)"
+  },
+  {
+   "id": "hook_d_5",
+   "expr": "blade_t_2 - 0.4"
+  },
+  {
+   "id": "step_3",
+   "expr": "abs(hook_d_4 - blade_t_2) < 0.35 ? hook_d_5 : hook_d_4"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_3 * 2.2"
+  },
+  {
+   "id": "step_6",
+   "expr": "max(hook_r_2 * 1.7, step_5)"
+  },
+  {
+   "id": "centre_r_2",
+   "expr": "step_6 + step_4"
+  },
+  {
+   "id": "step_7",
+   "expr": "centre_r_2 + step_3"
+  },
+  {
+   "id": "big_2",
+   "expr": "step_7 + 8"
+  },
+  {
+   "id": "step_8",
+   "expr": "big_2 * 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "-big_2"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_3 * 1.6"
+  },
+  {
+   "id": "step_11",
+   "expr": "-step_3"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 * 1.4"
+  },
+  {
+   "id": "step_13",
+   "expr": "-centre_r_2"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_3 * 0.9"
+  },
+  {
+   "id": "step_15",
+   "expr": "blade_len_2 - step_14"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blade_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "blade_w_2"
+    },
+    "d": {
+     "expr": "blade_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blade",
+     "es": "Contorno: hoja"
+    }
+   }
+  },
+  {
+   "id": "blade_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blade_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "blade_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade",
+     "es": "Parte de: hoja"
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blade_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(blade_t_2 / 2.5, blade_w_2 / 4, 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade",
+     "es": "Hoja"
+    }
+   }
+  },
+  {
+   "id": "handle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "handle_dia_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: handle",
+     "es": "Contorno: mango"
+    }
+   }
+  },
+  {
+   "id": "handle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "handle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "handle_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: handle",
+     "es": "Sin colocar: mango"
+    }
+   }
+  },
+  {
+   "id": "handle_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "handle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-handle_len_2 / 2"
+    },
+    "z": {
+     "expr": "root_over * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: handle",
+     "es": "Parte de: mango"
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "type": "fillet",
+   "inputs": {
+    "shape": "handle_part"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "min(handle_dia_2 * 0.2, 3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle",
+     "es": "Mango"
+    }
+   }
+  },
+  {
+   "id": "puller_join",
+   "type": "union",
+   "inputs": {
+    "a": "blade",
+    "b": "handle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boot Puller",
+     "es": "Unión: Tirabotas"
+    }
+   }
+  },
+  {
+   "id": "torus",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "centre_r"
+    },
+    "minor": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Torus",
+     "es": "Toro"
+    }
+   }
+  },
+  {
+   "id": "torus_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "torus"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Torus 2",
+     "es": "Toro 2"
+    }
+   }
+  },
+  {
+   "id": "cut_x_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-big"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "quarter_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "torus_2",
+    "b": "cut_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: quarter",
+     "es": "Corte: cuarto"
+    }
+   }
+  },
+  {
+   "id": "cut_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_x_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-big"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 2",
+     "es": "Corte 2"
+    }
+   }
+  },
+  {
+   "id": "quarter",
+   "type": "cut",
+   "inputs": {
+    "a": "quarter_cut",
+    "b": "cut_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Quarter",
+     "es": "Cuarto"
+    }
+   }
+  },
+  {
+   "id": "stub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub",
+     "es": "Contorno: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hook_d_3 * 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub",
+     "es": "Sin colocar: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "centre_r"
+    },
+    "z": {
+     "expr": "-hook_d_3 * 1.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "quarter",
+    "b": "stub"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook"
+   },
+   "params": {
+    "x": {
+     "expr": "-centre_r"
+    },
+    "z": {
+     "expr": "blade_len_2 - hook_d_3 * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook 2",
+     "es": "Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "puller",
+   "type": "union",
+   "inputs": {
+    "a": "puller_join",
+    "b": "hook_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Boot Puller",
+     "es": "Tirabotas"
+    }
+   }
+  },
+  {
+   "id": "puller_pair_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "puller"
+   },
+   "params": {
+    "y": {
+     "expr": "-gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Puller Pair",
+     "es": "Parte de: Par de tirabotas"
+    }
+   }
+  },
+  {
+   "id": "puller_pair_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "puller"
+   },
+   "params": {
+    "y": {
+     "expr": "gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Puller Pair 2",
+     "es": "Parte de: Par de tirabotas 2"
+    }
+   }
+  },
+  {
+   "id": "puller_pair",
+   "type": "union",
+   "inputs": {
+    "a": "puller_pair_part",
+    "b": "puller_pair_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Puller Pair",
+     "es": "Par de tirabotas"
+    }
+   }
+  },
+  {
+   "id": "torus_3",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "centre_r_2"
+    },
+    "minor": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Torus 3",
+     "es": "Toro 3"
+    }
+   }
+  },
+  {
+   "id": "torus_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "torus_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Torus 4",
+     "es": "Toro 4"
+    }
+   }
+  },
+  {
+   "id": "cut_x_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "step_8"
+    },
+    "h": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut 2",
+     "es": "Sin colocar: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_x_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_x_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 3",
+     "es": "Corte 3"
+    }
+   }
+  },
+  {
+   "id": "quarter_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "torus_4",
+    "b": "cut_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: quarter 2",
+     "es": "Corte: cuarto 2"
+    }
+   }
+  },
+  {
+   "id": "cut_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_x_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut 4",
+     "es": "Corte 4"
+    }
+   }
+  },
+  {
+   "id": "quarter_2",
+   "type": "cut",
+   "inputs": {
+    "a": "quarter_cut_2",
+    "b": "cut_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Quarter 2",
+     "es": "Cuarto 2"
+    }
+   }
+  },
+  {
+   "id": "stub_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub 2",
+     "es": "Contorno: muñón 2"
+    }
+   }
+  },
+  {
+   "id": "stub_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub 2",
+     "es": "Sin colocar: muñón 2"
+    }
+   }
+  },
+  {
+   "id": "stub_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "centre_r_2"
+    },
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub 2",
+     "es": "Muñón 2"
+    }
+   }
+  },
+  {
+   "id": "hook_3",
+   "type": "union",
+   "inputs": {
+    "a": "quarter_2",
+    "b": "stub_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook 3",
+     "es": "Gancho 3"
+    }
+   }
+  },
+  {
+   "id": "hook_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_13"
+    },
+    "z": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook 4",
+     "es": "Gancho 4"
+    }
+   }
+  },
+  {
+   "id": "wide_hook",
+   "type": "union",
+   "inputs": {
+    "a": "puller_join",
+    "b": "hook_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Wide-Throat Puller",
+     "es": "Tirabotas de garganta ancha"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "puller": "puller",
+  "puller_pair": "puller_pair",
+  "wide_hook": "wide_hook"
+ }
+}

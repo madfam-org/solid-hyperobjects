@@ -1,0 +1,716 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Seam Conduit Clip"
+ },
+ "parameters": {
+  "bundle_dia": {
+   "default": 5.0
+  },
+  "mouth_frac": {
+   "default": 0.62
+  },
+  "wall": {
+   "default": 1.4
+  },
+  "clip_len": {
+   "default": 9.0
+  },
+  "tab_w": {
+   "default": 7.0
+  },
+  "tab_t": {
+   "default": 1.6
+  },
+  "hole_dia": {
+   "default": 1.6
+  },
+  "run_count": {
+   "default": 4
+  },
+  "run_pitch": {
+   "default": 45.0
+  }
+ },
+ "derived": [
+  {
+   "id": "tab_w_2",
+   "expr": "min(tab_w, 20)"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(0.8, min(wall, 3.5))"
+  },
+  {
+   "id": "bundle_dia_2",
+   "expr": "max(2, min(bundle_dia, 16))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bundle_dia_2 / 2 + 0.25"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "plate_w",
+   "expr": "2 * outer_r + 2 * tab_w_2"
+  },
+  {
+   "id": "clip_len_2",
+   "expr": "max(4, min(clip_len, 30))"
+  },
+  {
+   "id": "tab_t_2",
+   "expr": "max(1, min(tab_t, 4))"
+  },
+  {
+   "id": "corner_r",
+   "expr": "min(tab_w_2 / 3, clip_len_2 / 3, 2)"
+  },
+  {
+   "id": "step",
+   "expr": "clip_len_2 / 2"
+  },
+  {
+   "id": "mouth_frac_2",
+   "expr": "max(0.35, min(mouth_frac, 0.9))"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "max(1.2, bundle_dia_2 * mouth_frac_2)"
+  },
+  {
+   "id": "slit_h",
+   "expr": "outer_r + wall_2 + 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "-clip_len_2 / 2"
+  },
+  {
+   "id": "overlap",
+   "expr": "min(tab_t_2 * 0.5, 0.6)"
+  },
+  {
+   "id": "chan_z",
+   "expr": "tab_t_2 + outer_r - overlap"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(1, min(hole_dia, 2.5))"
+  },
+  {
+   "id": "sew_x",
+   "expr": "outer_r + tab_w_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "outer_r + chan_z"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_w / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + (step - (-clip_len_2 + step + step_2))"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 + step_3"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + 1"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 * 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "-step_8"
+  },
+  {
+   "id": "step_11",
+   "expr": "-step_4 + step_4"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 / 2"
+  },
+  {
+   "id": "run_count_2",
+   "expr": "max(2, min(run_count, 8))"
+  },
+  {
+   "id": "run_pitch_2",
+   "expr": "min(run_pitch, 140)"
+  },
+  {
+   "id": "span",
+   "expr": "run_pitch_2 * (run_count_2 - 1)"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_4 + max(4, plate_w * 0.15)"
+  },
+  {
+   "id": "off",
+   "expr": "step_13 + step_4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tab_plate_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "clip_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tab plate",
+     "es": "Contorno: placa de pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_plate_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tab_plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tab_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tab plate",
+     "es": "Parte de: placa de pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_plate",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tab_plate_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab plate",
+     "es": "Placa de pestaña"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_len_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "clip_len_2 + 6"
+    },
+    "h": {
+     "expr": "slit_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bore_r * 0.25 + slit_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "chan_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "tab_plate",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sew-On C-Clip",
+     "es": "Unión: Grapa en C de coser"
+    }
+   }
+  },
+  {
+   "id": "clip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    },
+    "x": {
+     "expr": "sew_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-On C-Clip",
+     "es": "Contorno: Grapa en C de coser"
+    }
+   }
+  },
+  {
+   "id": "clip_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-On C-Clip",
+     "es": "Parte de: Grapa en C de coser"
+    }
+   }
+  },
+  {
+   "id": "clip_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    },
+    "x": {
+     "expr": "-sew_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-On C-Clip 2",
+     "es": "Contorno: Grapa en C de coser 2"
+    }
+   }
+  },
+  {
+   "id": "clip_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clip_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-On C-Clip 2",
+     "es": "Parte de: Grapa en C de coser 2"
+    }
+   }
+  },
+  {
+   "id": "clip_blank",
+   "type": "union",
+   "inputs": {
+    "a": "clip_part",
+    "b": "clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Sew-On C-Clip",
+     "es": "Sin colocar: Grapa en C de coser"
+    }
+   }
+  },
+  {
+   "id": "clip_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Sew-On C-Clip 2",
+     "es": "Sin colocar: Grapa en C de coser 2"
+    }
+   }
+  },
+  {
+   "id": "clip_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "clip_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Sew-On C-Clip 3",
+     "es": "Sin colocar: Grapa en C de coser 3"
+    }
+   }
+  },
+  {
+   "id": "clip_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_12"
+    },
+    "y": {
+     "expr": "(-clip_len_2 + step + step_2 + step) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-On C-Clip 3",
+     "es": "Parte de: Grapa en C de coser 3"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "cut",
+   "inputs": {
+    "a": "clip_join",
+    "b": "clip_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Sew-On C-Clip",
+     "es": "Grapa en C de coser"
+    }
+   }
+  },
+  {
+   "id": "cut_sew_holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip"
+   },
+   "params": {
+    "y": {
+     "expr": "-span / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut hole",
+     "es": "Agujero de corte"
+    }
+   }
+  },
+  {
+   "id": "clip_run",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cut_sew_holes"
+   },
+   "params": {
+    "count": {
+     "expr": "run_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "run_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Harness Run",
+     "es": "Tramo de arnés"
+    }
+   }
+  },
+  {
+   "id": "channel_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "chan_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "cut_sew_holes_join",
+   "type": "union",
+   "inputs": {
+    "a": "tab_plate",
+    "b": "channel_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cut hole",
+     "es": "Unión: agujero de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_sew_holes_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_sew_holes_join",
+    "b": "clip_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut hole 2",
+     "es": "Agujero de corte 2"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_sew_holes_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Open + Closed Pair",
+     "es": "Parte de: Par abierta y cerrada"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "clip",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Open + Closed Pair",
+     "es": "Par abierta y cerrada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip",
+  "clip_run": "clip_run",
+  "set": "set"
+ }
+}

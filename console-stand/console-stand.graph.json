@@ -1,0 +1,670 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Console Stand"
+ },
+ "parameters": {
+  "body_width": {
+   "default": 110
+  },
+  "body_depth": {
+   "default": 70
+  },
+  "body_height": {
+   "default": 65
+  },
+  "stand_kind": {
+   "default": "cradle",
+   "map": {
+    "cradle": 0,
+    "vertical_clip": 1,
+    "base_disc": 2
+   }
+  },
+  "wall": {
+   "default": 2
+  },
+  "base_height": {
+   "default": 13
+  },
+  "corner_radius": {
+   "default": 2.8
+  },
+  "seat_width": {
+   "default": 71.5
+  },
+  "seat_depth": {
+   "default": 52.5
+  },
+  "tilt_angle": {
+   "default": 65
+  },
+  "mount_hole_diameter": {
+   "default": 4
+  },
+  "cable_slot_width": {
+   "default": 12
+  }
+ },
+ "derived": [
+  {
+   "id": "rear",
+   "expr": "seat_depth / 2"
+  },
+  {
+   "id": "run",
+   "expr": "(body_height - base_height + 0.2) / tan(tilt_angle * 0.017453292519943295)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "support_disc_outline",
+   "type": "profile_ellipse",
+   "params": {
+    "rx": {
+     "expr": "body_width / 2"
+    },
+    "ry": {
+     "expr": "body_depth / 2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: support disc",
+     "es": "Contorno: disco de apoyo"
+    }
+   }
+  },
+  {
+   "id": "support_disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "support_disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support disc",
+     "es": "Disco de apoyo"
+    }
+   }
+  },
+  {
+   "id": "recess_outline",
+   "type": "profile_ellipse",
+   "params": {
+    "rx": {
+     "expr": "seat_width / 2"
+    },
+    "ry": {
+     "expr": "rear"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: recess",
+     "es": "Contorno: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "recess_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_height - base_height + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "stand_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "support_disc",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stand",
+     "es": "Corte: Soporte"
+    }
+   }
+  },
+  {
+   "id": "support_box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_width"
+    },
+    "d": {
+     "expr": "body_depth"
+    },
+    "h": {
+     "expr": "base_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: support box",
+     "es": "Sin colocar: caja de apoyo"
+    }
+   }
+  },
+  {
+   "id": "support_box_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: support box",
+     "es": "Parte de: caja de apoyo"
+    }
+   }
+  },
+  {
+   "id": "support_box",
+   "type": "fillet",
+   "inputs": {
+    "shape": "support_box_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(corner_radius, body_depth / 3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support box",
+     "es": "Caja de apoyo"
+    }
+   }
+  },
+  {
+   "id": "support_box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall"
+    },
+    "d": {
+     "expr": "seat_depth"
+    },
+    "h": {
+     "expr": "body_height - base_height + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: support box 2",
+     "es": "Sin colocar: caja de apoyo 2"
+    }
+   }
+  },
+  {
+   "id": "support_box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-(seat_width / 2 + wall / 2)"
+    },
+    "z": {
+     "expr": "base_height - 0.2 + (body_height - base_height + 0.2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support box 2",
+     "es": "Caja de apoyo 2"
+    }
+   }
+  },
+  {
+   "id": "stand_join",
+   "type": "union",
+   "inputs": {
+    "a": "support_box",
+    "b": "support_box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stand",
+     "es": "Unión: Soporte"
+    }
+   }
+  },
+  {
+   "id": "support_box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "seat_width / 2 + wall / 2"
+    },
+    "z": {
+     "expr": "base_height - 0.2 + (body_height - base_height + 0.2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support box 3",
+     "es": "Caja de apoyo 3"
+    }
+   }
+  },
+  {
+   "id": "stand_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "stand_join",
+    "b": "support_box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stand 2",
+     "es": "Unión: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "back_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "rear - run"
+      },
+      {
+       "expr": "base_height - 0.2"
+      }
+     ],
+     [
+      {
+       "expr": "rear - run - wall"
+      },
+      {
+       "expr": "base_height - 0.2"
+      }
+     ],
+     [
+      {
+       "expr": "rear - wall"
+      },
+      {
+       "expr": "body_height"
+      }
+     ],
+     [
+      {
+       "expr": "rear"
+      },
+      {
+       "expr": "body_height"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: back",
+     "es": "Contorno: respaldo"
+    }
+   }
+  },
+  {
+   "id": "back_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "back_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back",
+     "es": "Sin colocar: respaldo"
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-seat_width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back",
+     "es": "Respaldo"
+    }
+   }
+  },
+  {
+   "id": "stand_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "support_box",
+    "b": "back"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stand 3",
+     "es": "Unión: Soporte 3"
+    }
+   }
+  },
+  {
+   "id": "stand_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "stand_join_2",
+    "if_false": "stand_join_3"
+   },
+   "params": {
+    "when": {
+     "expr": "stand_kind == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stand",
+     "es": "Parte de: Soporte"
+    }
+   }
+  },
+  {
+   "id": "support_box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "stand_kind == 1 ? seat_width + 2 * wall : seat_width"
+    },
+    "d": {
+     "expr": "wall"
+    },
+    "h": {
+     "expr": "stand_kind == 1 ? body_height * 0.25 : body_height * 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: support box 3",
+     "es": "Sin colocar: caja de apoyo 3"
+    }
+   }
+  },
+  {
+   "id": "support_box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_box_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "stand_kind == 1 ? -seat_depth / 2 + wall / 2 : -body_depth / 2 + wall / 2"
+    },
+    "z": {
+     "expr": "stand_kind == 1 ? base_height - 0.2 + body_height * 0.25 / 2 : base_height - 0.2 + body_height * 0.2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support box 4",
+     "es": "Caja de apoyo 4"
+    }
+   }
+  },
+  {
+   "id": "stand_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "stand_part",
+    "b": "support_box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stand 4",
+     "es": "Unión: Soporte 4"
+    }
+   }
+  },
+  {
+   "id": "stand_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "stand_cut",
+    "if_false": "stand_join_4"
+   },
+   "params": {
+    "when": {
+     "expr": "stand_kind == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stand 2",
+     "es": "Parte de: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_hole_diameter / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "stand_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "stand_part_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stand 2",
+     "es": "Corte: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "support_box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cable_slot_width"
+    },
+    "d": {
+     "expr": "body_depth / 2 + 1"
+    },
+    "h": {
+     "expr": "base_height + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: support box 4",
+     "es": "Sin colocar: caja de apoyo 4"
+    }
+   }
+  },
+  {
+   "id": "support_box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_box_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "body_depth / 4 + 0.5"
+    },
+    "z": {
+     "expr": "-0.5 + (base_height + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support box 5",
+     "es": "Caja de apoyo 5"
+    }
+   }
+  },
+  {
+   "id": "stand",
+   "type": "cut",
+   "inputs": {
+    "a": "stand_cut_2",
+    "b": "support_box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Stand",
+     "es": "Soporte"
+    }
+   }
+  },
+  {
+   "id": "envelope_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_width"
+    },
+    "d": {
+     "expr": "body_depth"
+    },
+    "h": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Body envelope",
+     "es": "Sin colocar: Envolvente"
+    }
+   }
+  },
+  {
+   "id": "envelope",
+   "type": "translate",
+   "inputs": {
+    "shape": "envelope_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body envelope",
+     "es": "Envolvente"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stand": "stand",
+  "envelope": "envelope"
+ }
+}

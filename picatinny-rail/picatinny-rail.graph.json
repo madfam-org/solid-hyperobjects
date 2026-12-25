@@ -1,0 +1,1128 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Picatinny / M-LOK Accessory Rail"
+ },
+ "parameters": {
+  "standard": {
+   "default": "picatinny",
+   "map": {
+    "picatinny": 0,
+    "mlok": 1
+   }
+  },
+  "slots": {
+   "default": 5
+  },
+  "base_th": {
+   "default": 4.0
+  },
+  "extra_w": {
+   "default": 0.0
+  },
+  "bolt_dia": {
+   "default": 5.2
+  },
+  "bolt_count": {
+   "default": 2
+  }
+ },
+ "derived": [
+  {
+   "id": "extra_w_2",
+   "expr": "max(0, min(extra_w, 40))"
+  },
+  {
+   "id": "width",
+   "expr": "21.2 + 2 * extra_w_2"
+  },
+  {
+   "id": "slots_2",
+   "expr": "max(1, min(slots, 40))"
+  },
+  {
+   "id": "rail_length",
+   "expr": "max(40, slots_2 * 40)"
+  },
+  {
+   "id": "base_th_2",
+   "expr": "max(2, min(base_th, 20))"
+  },
+  {
+   "id": "th",
+   "expr": "max(base_th_2, 6)"
+  },
+  {
+   "id": "step",
+   "expr": "th + 2"
+  },
+  {
+   "id": "span",
+   "expr": "(slots_2 - 1) * 40"
+  },
+  {
+   "id": "y0",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(0, min(bolt_dia, 10))"
+  },
+  {
+   "id": "r",
+   "expr": "bolt_dia_2 / 2"
+  },
+  {
+   "id": "span_2",
+   "expr": "rail_length - 2 * max(6, bolt_dia_2 * 1.6)"
+  },
+  {
+   "id": "span_3",
+   "expr": "max(0, span_2)"
+  },
+  {
+   "id": "bolt_count_2",
+   "expr": "max(0, min(bolt_count, 12))"
+  },
+  {
+   "id": "step_2",
+   "expr": "span_3 / (bolt_count_2 - 1 == 0 ? 1 : bolt_count_2 - 1)"
+  },
+  {
+   "id": "step_3",
+   "expr": "-span_3 / 2 + step_2"
+  },
+  {
+   "id": "rail_length_2",
+   "expr": "slots_2 * 10 + 4"
+  },
+  {
+   "id": "length",
+   "expr": "standard == 1 ? rail_length : rail_length_2"
+  },
+  {
+   "id": "span_4",
+   "expr": "(slots_2 - 1) * 10"
+  },
+  {
+   "id": "y0_2",
+   "expr": "-span_4 / 2"
+  },
+  {
+   "id": "top_z",
+   "expr": "base_th_2 + 4.45"
+  },
+  {
+   "id": "rail_length_3",
+   "expr": "max(40, max(2, min(slots_2, 6)) * 40)"
+  },
+  {
+   "id": "rail_length_4",
+   "expr": "max(2, min(slots_2, 6)) * 10 + 4"
+  },
+  {
+   "id": "length_2",
+   "expr": "standard == 1 ? rail_length_3 : rail_length_4"
+  },
+  {
+   "id": "span_5",
+   "expr": "length_2 - 2 * max(6, bolt_dia_2 * 1.6)"
+  },
+  {
+   "id": "span_6",
+   "expr": "max(0, span_5)"
+  },
+  {
+   "id": "step_4",
+   "expr": "-span_6 / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "span_6 / (bolt_count_2 - 1 == 0 ? 1 : bolt_count_2 - 1)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "drill_base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "rail_length"
+    },
+    "h": {
+     "expr": "th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drill base",
+     "es": "Sin colocar: base de perforación"
+    }
+   }
+  },
+  {
+   "id": "drill_base_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "drill_base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill base",
+     "es": "Parte de: base de perforación"
+    }
+   }
+  },
+  {
+   "id": "mlok_slot_field_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": 32,
+    "width": 7,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "mlok_slot_field_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "mlok_slot_field_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "mlok_slot_field_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "mlok_slot_field_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slot",
+     "es": "Parte de: ranura"
+    }
+   }
+  },
+  {
+   "id": "mlok_slot_field",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "mlok_slot_field_part"
+   },
+   "params": {
+    "count": {
+     "expr": "slots_2"
+    },
+    "dx": 0,
+    "dy": 40,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "drill_base",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_base_part",
+    "b": "mlok_slot_field"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill base",
+     "es": "Base de perforación"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "y": {
+     "expr": "-span_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 2",
+     "es": "Parte de: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_part",
+    "b": "cutter_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "drill_base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_base",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill base 2",
+     "es": "Base de perforación 2"
+    }
+   }
+  },
+  {
+   "id": "build_mlok_strip",
+   "type": "fillet",
+   "inputs": {
+    "shape": "drill_base_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Strip",
+     "es": "Tira"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "length"
+    },
+    "h": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut groove",
+     "es": "Sin colocar: surco de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_recoil_grooves_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut groove",
+     "es": "Parte de: surco de corte"
+    }
+   }
+  },
+  {
+   "id": "rail_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.6,
+      0
+     ],
+     [
+      -10.6,
+      3.15
+     ],
+     [
+      -10.6,
+      4.45
+     ],
+     [
+      -7.85,
+      4.45
+     ],
+     [
+      7.85,
+      4.45
+     ],
+     [
+      10.6,
+      4.45
+     ],
+     [
+      10.6,
+      3.15
+     ],
+     [
+      10.6,
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rail",
+     "es": "Contorno: riel"
+    }
+   }
+  },
+  {
+   "id": "rail_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rail_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail",
+     "es": "Sin colocar: riel"
+    }
+   }
+  },
+  {
+   "id": "rail_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rail_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail 2",
+     "es": "Sin colocar: riel 2"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "length / 2"
+    },
+    "z": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_join",
+   "type": "union",
+   "inputs": {
+    "a": "cut_recoil_grooves_part",
+    "b": "rail"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cut groove",
+     "es": "Unión: surco de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_blank_2",
+   "type": "box",
+   "params": {
+    "w": 25.2,
+    "d": 5.35,
+    "h": 4.3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut groove 2",
+     "es": "Sin colocar: surco de corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_recoil_grooves_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y0_2"
+    },
+    "z": {
+     "expr": "2.15 + (top_z - 3.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut groove 2",
+     "es": "Parte de: surco de corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cut_recoil_grooves_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "slots_2"
+    },
+    "dx": 0,
+    "dy": 10,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut groove 3",
+     "es": "Parte de: surco de corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_recoil_grooves_join",
+    "b": "cut_recoil_grooves_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut groove",
+     "es": "Surco de corte"
+    }
+   }
+  },
+  {
+   "id": "rail_section",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_mlok_strip",
+    "if_false": "cut_recoil_grooves"
+   },
+   "params": {
+    "when": {
+     "expr": "standard == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Section",
+     "es": "Sección de Riel"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 3",
+     "es": "Parte de: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": {
+     "expr": "bolt_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 4",
+     "es": "Parte de: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_part_3",
+    "if_false": "cutter_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_count_2 == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "drill_base_3",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_base",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill base 3",
+     "es": "Base de perforación 3"
+    }
+   }
+  },
+  {
+   "id": "mlok_strip_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_base",
+    "if_false": "drill_base_3"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_dia_2 <= 0.05 || bolt_count_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: M-LOK Slot Strip",
+     "es": "Parte de: Tira de Ranura M-LOK"
+    }
+   }
+  },
+  {
+   "id": "mlok_strip",
+   "type": "fillet",
+   "inputs": {
+    "shape": "mlok_strip_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "M-LOK Slot Strip",
+     "es": "Tira de Ranura M-LOK"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut groove 3",
+     "es": "Sin colocar: surco de corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_recoil_grooves_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "base_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut groove 4",
+     "es": "Parte de: surco de corte 4"
+    }
+   }
+  },
+  {
+   "id": "rail_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.6,
+      0
+     ],
+     [
+      -10.6,
+      3.15
+     ],
+     [
+      -10.6,
+      4.45
+     ],
+     [
+      -7.85,
+      4.45
+     ],
+     [
+      7.85,
+      4.45
+     ],
+     [
+      10.6,
+      4.45
+     ],
+     [
+      10.6,
+      3.15
+     ],
+     [
+      10.6,
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rail 2",
+     "es": "Contorno: riel 2"
+    }
+   }
+  },
+  {
+   "id": "rail_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rail_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail 3",
+     "es": "Sin colocar: riel 3"
+    }
+   }
+  },
+  {
+   "id": "rail_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rail_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail 4",
+     "es": "Sin colocar: riel 4"
+    }
+   }
+  },
+  {
+   "id": "rail_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "length_2 / 2"
+    },
+    "z": {
+     "expr": "base_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail 2",
+     "es": "Riel 2"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cut_recoil_grooves_part_4",
+    "b": "rail_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cut groove 2",
+     "es": "Unión: surco de corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_recoil_grooves_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_recoil_grooves_join_2",
+    "b": "cut_recoil_grooves_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut groove 2",
+     "es": "Surco de corte 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 4",
+     "es": "Contorno: cortador 4"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "base_th_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 5",
+     "es": "Parte de: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 5",
+     "es": "Contorno: cortador 5"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "base_th_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 6",
+     "es": "Parte de: cortador 6"
+    }
+   }
+  },
+  {
+   "id": "cutter_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cutter_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "bolt_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_5"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter 7",
+     "es": "Parte de: cortador 7"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_part_5",
+    "if_false": "cutter_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_count_2 == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "drill_base_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_recoil_grooves_2",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill base 4",
+     "es": "Base de perforación 4"
+    }
+   }
+  },
+  {
+   "id": "rail_adapter",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_recoil_grooves_2",
+    "if_false": "drill_base_4"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_dia_2 <= 0.05 || bolt_count_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Adapter",
+     "es": "Adaptador de Riel"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rail_section": "rail_section",
+  "mlok_strip": "mlok_strip",
+  "rail_adapter": "rail_adapter"
+ }
+}

@@ -1,0 +1,431 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cuvette Adapter Sleeve"
+ },
+ "parameters": {
+  "cuvette_size": {
+   "default": 10.0
+  },
+  "holder_size": {
+   "default": 12.5
+  },
+  "sleeve_h": {
+   "default": 45.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "floor_th": {
+   "default": 2.0
+  },
+  "riser": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer",
+   "expr": "max(holder_size, cuvette_size + 1.5)"
+  },
+  {
+   "id": "h",
+   "expr": "max(sleeve_h * 0.5, riser + floor_th + 5)"
+  },
+  {
+   "id": "inner",
+   "expr": "cuvette_size + 2 * clearance"
+  },
+  {
+   "id": "pocket_depth",
+   "expr": "h - floor_th"
+  },
+  {
+   "id": "bore_r",
+   "expr": "inner / 2"
+  },
+  {
+   "id": "base",
+   "expr": "floor_th + riser"
+  },
+  {
+   "id": "h_2",
+   "expr": "base + max(12, sleeve_h * 0.45)"
+  },
+  {
+   "id": "slot_r",
+   "expr": "inner * 0.42"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "square_prism_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer"
+    },
+    "d": {
+     "expr": "outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: square prism",
+     "es": "Contorno: prisma cuadrado"
+    }
+   }
+  },
+  {
+   "id": "square_prism",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_prism_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Square prism",
+     "es": "Prisma cuadrado"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "square_prism"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 0.8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "square_prism_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "inner"
+    },
+    "d": {
+     "expr": "inner"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: square prism 2",
+     "es": "Contorno: prisma cuadrado 2"
+    }
+   }
+  },
+  {
+   "id": "square_prism_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_prism_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "pocket_depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: square prism",
+     "es": "Sin colocar: prisma cuadrado"
+    }
+   }
+  },
+  {
+   "id": "square_prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "square_prism_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Square prism 2",
+     "es": "Prisma cuadrado 2"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "square_prism_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Square Drop Sleeve",
+     "es": "Manguito Cuadrado"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_th + h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "round_adapter",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Round-to-Square Adapter",
+     "es": "Adaptador Redondo a Cuadrado"
+    }
+   }
+  },
+  {
+   "id": "square_prism_outline_3",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer"
+    },
+    "d": {
+     "expr": "outer"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: square prism 3",
+     "es": "Contorno: prisma cuadrado 3"
+    }
+   }
+  },
+  {
+   "id": "square_prism_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_prism_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Square prism 3",
+     "es": "Prisma cuadrado 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "square_prism_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 0.8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "square_prism_outline_4",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "inner"
+    },
+    "d": {
+     "expr": "inner"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: square prism 4",
+     "es": "Contorno: prisma cuadrado 4"
+    }
+   }
+  },
+  {
+   "id": "square_prism_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_prism_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: square prism 2",
+     "es": "Sin colocar: prisma cuadrado 2"
+    }
+   }
+  },
+  {
+   "id": "square_prism_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "square_prism_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "base"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Square prism 4",
+     "es": "Prisma cuadrado 4"
+    }
+   }
+  },
+  {
+   "id": "riser_sleeve_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "square_prism_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Height Riser Sleeve",
+     "es": "Corte: Manguito Elevador"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "slot_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "outer"
+    },
+    "z": {
+     "expr": "base + (h_2 - base) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "riser_sleeve",
+   "type": "cut",
+   "inputs": {
+    "a": "riser_sleeve_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Height Riser Sleeve",
+     "es": "Manguito Elevador"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "sleeve": "sleeve",
+  "round_adapter": "round_adapter",
+  "riser_sleeve": "riser_sleeve"
+ }
+}

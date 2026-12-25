@@ -1,0 +1,1011 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hook & Eye"
+ },
+ "parameters": {
+  "columns": {
+   "default": 3
+  },
+  "rows": {
+   "default": 2
+  },
+  "size_mm": {
+   "default": 7.0
+  },
+  "plate_t": {
+   "default": 1.6
+  },
+  "wire_d": {
+   "default": 1.6
+  },
+  "gap": {
+   "default": 0.35
+  }
+ },
+ "derived": [
+  {
+   "id": "size_mm_2",
+   "expr": "max(4, min(size_mm, 20))"
+  },
+  {
+   "id": "col_pitch",
+   "expr": "size_mm_2 * 2.2"
+  },
+  {
+   "id": "plate_pad",
+   "expr": "size_mm_2 * 1.1"
+  },
+  {
+   "id": "row_pitch",
+   "expr": "size_mm_2 * 2.4"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 4))"
+  },
+  {
+   "id": "h",
+   "expr": "(rows_2 - 1) * row_pitch + 2 * plate_pad"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1, min(plate_t, 3))"
+  },
+  {
+   "id": "r",
+   "expr": "col_pitch * 0.18"
+  },
+  {
+   "id": "wire_d_2",
+   "expr": "max(1, min(wire_d, 4))"
+  },
+  {
+   "id": "er",
+   "expr": "max(0.6, wire_d_2 * 0.5)"
+  },
+  {
+   "id": "ey",
+   "expr": "-h / 2 + er + 1"
+  },
+  {
+   "id": "step",
+   "expr": "wire_d_2 / 2"
+  },
+  {
+   "id": "r_curl",
+   "expr": "size_mm_2 * 0.5"
+  },
+  {
+   "id": "post_h",
+   "expr": "plate_t_2 + r_curl"
+  },
+  {
+   "id": "y0",
+   "expr": "(rows_2 - 1) * row_pitch / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "r_curl * 3"
+  },
+  {
+   "id": "step_3",
+   "expr": "-row_pitch"
+  },
+  {
+   "id": "gap_2",
+   "expr": "max(0.15, min(gap, 0.8))"
+  },
+  {
+   "id": "height",
+   "expr": "wire_d_2 * 1.6 + gap_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_t_2 + height"
+  },
+  {
+   "id": "span",
+   "expr": "size_mm_2 * 0.9"
+  },
+  {
+   "id": "step_5",
+   "expr": "span / 2"
+  },
+  {
+   "id": "columns_2",
+   "expr": "max(1, min(columns, 6))"
+  },
+  {
+   "id": "w",
+   "expr": "(columns_2 - 1) * col_pitch + 2 * plate_pad"
+  },
+  {
+   "id": "step_6",
+   "expr": "min(w, h)"
+  },
+  {
+   "id": "r_2",
+   "expr": "step_6 * 0.18"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - columns_2) * col_pitch / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "col_pitch"
+    },
+    "d": {
+     "expr": "h"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "p",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "p_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "er"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-col_pitch / 4"
+    },
+    "y": {
+     "expr": "ey"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "cut",
+   "inputs": {
+    "a": "p_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "col_pitch / 4"
+    },
+    "y": {
+     "expr": "ey"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Hook",
+     "es": "Contorno: Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hook",
+     "es": "Sin colocar: Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y0"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook",
+     "es": "Parte de: Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank_2",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "r_curl"
+    },
+    "minor": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hook 2",
+     "es": "Sin colocar: Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hook_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hook 3",
+     "es": "Sin colocar: Gancho 3"
+    }
+   }
+  },
+  {
+   "id": "hook_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook 2",
+     "es": "Parte de: Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "hook_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hook 4",
+     "es": "Sin colocar: Gancho 4"
+    }
+   }
+  },
+  {
+   "id": "hook_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2 / 2 + y0"
+    },
+    "z": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook 3",
+     "es": "Parte de: Gancho 3"
+    }
+   }
+  },
+  {
+   "id": "hook_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "hook_part_2",
+    "b": "hook_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Hook",
+     "es": "Corte: Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "hook_part",
+    "b": "hook_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hook",
+     "es": "Unión: Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "hook_join"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_3"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook 4",
+     "es": "Parte de: Gancho 4"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hook_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "eye_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Eye",
+     "es": "Contorno: Ojal"
+    }
+   }
+  },
+  {
+   "id": "eye_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eye_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Eye",
+     "es": "Sin colocar: Ojal"
+    }
+   }
+  },
+  {
+   "id": "eye_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eye",
+     "es": "Parte de: Ojal"
+    }
+   }
+  },
+  {
+   "id": "eye_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eye 2",
+     "es": "Parte de: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "eye_join",
+   "type": "union",
+   "inputs": {
+    "a": "eye_part",
+    "b": "eye_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Eye",
+     "es": "Unión: Ojal"
+    }
+   }
+  },
+  {
+   "id": "eye_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Eye 2",
+     "es": "Contorno: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "eye_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eye_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "span * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Eye 2",
+     "es": "Sin colocar: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "eye_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-span"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eye 3",
+     "es": "Parte de: Ojal 3"
+    }
+   }
+  },
+  {
+   "id": "eye_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "eye_join",
+    "b": "eye_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Eye 2",
+     "es": "Unión: Ojal 2"
+    }
+   }
+  },
+  {
+   "id": "eye_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "eye_join_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_3"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eye 4",
+     "es": "Parte de: Ojal 4"
+    }
+   }
+  },
+  {
+   "id": "eye",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "eye_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Eye",
+     "es": "Ojal"
+    }
+   }
+  },
+  {
+   "id": "p_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "h"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "p_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "p_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-w / 4"
+    },
+    "y": {
+     "expr": "ey"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "p_4",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "w / 4"
+    },
+    "y": {
+     "expr": "ey"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 - step_5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tape Eye Plate",
+     "es": "Parte de: Placa de ojales de cinta"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + step_5"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": -0.4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tape Eye Plate 2",
+     "es": "Parte de: Placa de ojales de cinta 2"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_join",
+   "type": "union",
+   "inputs": {
+    "a": "tape_eye_plate_part",
+    "b": "tape_eye_plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tape Eye Plate",
+     "es": "Unión: Placa de ojales de cinta"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "eye_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-span + x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tape Eye Plate 3",
+     "es": "Parte de: Placa de ojales de cinta 3"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tape_eye_plate_join",
+    "b": "tape_eye_plate_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tape Eye Plate 2",
+     "es": "Unión: Placa de ojales de cinta 2"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tape_eye_plate_join_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_3"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tape Eye Plate 4",
+     "es": "Parte de: Placa de ojales de cinta 4"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tape_eye_plate_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "columns_2"
+    },
+    "dx": {
+     "expr": "col_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tape Eye Plate 5",
+     "es": "Parte de: Placa de ojales de cinta 5"
+    }
+   }
+  },
+  {
+   "id": "tape_eye_plate",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "tape_eye_plate_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Tape Eye Plate",
+     "es": "Placa de ojales de cinta"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "hook": "hook",
+  "eye": "eye",
+  "tape_hook_plate": "hook",
+  "tape_eye_plate": "tape_eye_plate"
+ }
+}

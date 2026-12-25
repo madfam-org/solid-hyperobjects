@@ -1,0 +1,1138 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Microphone Clip & Thread Adapter"
+ },
+ "parameters": {
+  "mic_dia": {
+   "default": 50
+  },
+  "grip_wrap": {
+   "default": 250
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "stem_len": {
+   "default": 26
+  },
+  "extra_turns": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "mic_dia_2",
+   "expr": "max(20, min(mic_dia, 70))"
+  },
+  {
+   "id": "r_in",
+   "expr": "mic_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_in + wall_2"
+  },
+  {
+   "id": "clip_h",
+   "expr": "max(18, mic_dia_2 * 0.5)"
+  },
+  {
+   "id": "grip_wrap_2",
+   "expr": "max(180, min(grip_wrap, 300))"
+  },
+  {
+   "id": "step",
+   "expr": "(grip_wrap_2 - 360) / 2"
+  },
+  {
+   "id": "a0",
+   "expr": "step * 0.017453292519943295"
+  },
+  {
+   "id": "step_2",
+   "expr": "r_out + 5"
+  },
+  {
+   "id": "open_deg",
+   "expr": "360 - grip_wrap_2"
+  },
+  {
+   "id": "am",
+   "expr": "(step + open_deg / 2) * 0.017453292519943295"
+  },
+  {
+   "id": "a1",
+   "expr": "(step + open_deg) * 0.017453292519943295"
+  },
+  {
+   "id": "thr_major",
+   "expr": "15.88 + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "thr_major + 2 * wall_2"
+  },
+  {
+   "id": "sx",
+   "expr": "-r_out + outer_d * 0.25"
+  },
+  {
+   "id": "stem_len_2",
+   "expr": "max(14, min(stem_len, 50))"
+  },
+  {
+   "id": "body_h",
+   "expr": "stem_len_2 + (wall_2 + 1)"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.6"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.4, bore_r - 0.517)"
+  },
+  {
+   "id": "extra_turns_2",
+   "expr": "max(0, min(extra_turns, 2))"
+  },
+  {
+   "id": "turns",
+   "expr": "min(3, 2 + extra_turns_2)"
+  },
+  {
+   "id": "thread_h",
+   "expr": "0.94 * turns"
+  },
+  {
+   "id": "shaft_r",
+   "expr": "(9.53 - 2 * clearance_2) / 2 - 0.47624999999999995"
+  },
+  {
+   "id": "shaft_r_2",
+   "expr": "max(1.5, shaft_r)"
+  },
+  {
+   "id": "root_r_2",
+   "expr": "max(0.4, shaft_r_2 - 0.4)"
+  },
+  {
+   "id": "crest_r_2",
+   "expr": "shaft_r_2 + 0.873125"
+  },
+  {
+   "id": "gap",
+   "expr": "max(10, mic_dia_2 * 0.28)"
+  },
+  {
+   "id": "inner_wall",
+   "expr": "max(2, wall_2 - 0.5)"
+  },
+  {
+   "id": "outer_in",
+   "expr": "r_in + inner_wall + gap"
+  },
+  {
+   "id": "outer_out",
+   "expr": "outer_in + wall_2"
+  },
+  {
+   "id": "ring_h",
+   "expr": "max(14, mic_dia_2 * 0.35)"
+  },
+  {
+   "id": "post_t",
+   "expr": "max(1.6, wall_2 * 0.5)"
+  },
+  {
+   "id": "step_3",
+   "expr": "ring_h * 0.5"
+  },
+  {
+   "id": "sx_2",
+   "expr": "outer_d * 0.3 - outer_out"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "pie_cutter_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step_2 * cos(a0)"
+       },
+       {
+        "expr": "step_2 * sin(a0)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_2 * cos(am)"
+       },
+       {
+        "expr": "step_2 * sin(am)"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_2 * cos(a1)"
+       },
+       {
+        "expr": "step_2 * sin(a1)"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "pie_cutter",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pie_cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "pie_cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "pedestal_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_d"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "clip_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pedestal",
+     "es": "Sin colocar: pedestal"
+    }
+   }
+  },
+  {
+   "id": "pedestal",
+   "type": "translate",
+   "inputs": {
+    "shape": "pedestal_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "z": {
+     "expr": "clip_h * 0.5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pedestal",
+     "es": "Pedestal"
+    }
+   }
+  },
+  {
+   "id": "mic_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_2",
+    "b": "pedestal"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mic Clip",
+     "es": "Unión: Pinza de Micrófono"
+    }
+   }
+  },
+  {
+   "id": "sock_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sock_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: socket",
+     "es": "Parte de: casquillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stem_len_2 + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "sock_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "sock_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: socket",
+     "es": "Corte: casquillo"
+    }
+   }
+  },
+  {
+   "id": "female_thread_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      -0.3008
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.1316
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.1316
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      0.3008
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: female thread",
+     "es": "Contorno: rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "female_thread_blank",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "female_thread_outline"
+   },
+   "params": {
+    "pitch": 0.94,
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: female thread",
+     "es": "Sin colocar: rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread_blank"
+   },
+   "params": {
+    "z": 0.47
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "sock_blank",
+   "type": "union",
+   "inputs": {
+    "a": "sock_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "z": {
+     "expr": "-body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "mic_clip",
+   "type": "union",
+   "inputs": {
+    "a": "mic_clip_join",
+    "b": "sock"
+   },
+   "meta": {
+    "label": {
+     "en": "Mic Clip",
+     "es": "Pinza de Micrófono"
+    }
+   }
+  },
+  {
+   "id": "core_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_r_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: core",
+     "es": "Contorno: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "core_outline"
+   },
+   "params": {
+    "height": 9.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core",
+     "es": "Sin colocar: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank"
+   },
+   "params": {
+    "z": -1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "male_thread_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r_2"
+      },
+      -0.508
+     ],
+     [
+      {
+       "expr": "crest_r_2"
+      },
+      -0.22225
+     ],
+     [
+      {
+       "expr": "crest_r_2"
+      },
+      0.22225
+     ],
+     [
+      {
+       "expr": "root_r_2"
+      },
+      0.508
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: male thread",
+     "es": "Contorno: rosca macho"
+    }
+   }
+  },
+  {
+   "id": "male_thread_blank",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "male_thread_outline"
+   },
+   "params": {
+    "pitch": 1.5875,
+    "height": 4.762499999999999,
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: male thread",
+     "es": "Sin colocar: rosca macho"
+    }
+   }
+  },
+  {
+   "id": "male_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "male_thread_blank"
+   },
+   "params": {
+    "z": 0.79375
+   },
+   "meta": {
+    "label": {
+     "en": "Male thread",
+     "es": "Rosca macho"
+    }
+   }
+  },
+  {
+   "id": "core_2",
+   "type": "union",
+   "inputs": {
+    "a": "core",
+    "b": "male_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 2",
+     "es": "Núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "stud",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_2"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stud",
+     "es": "Espárrago"
+    }
+   }
+  },
+  {
+   "id": "thread_adapter",
+   "type": "union",
+   "inputs": {
+    "a": "sock_blank",
+    "b": "stud"
+   },
+   "meta": {
+    "label": {
+     "en": "Thread Adapter",
+     "es": "Adaptador de Rosca"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: outer block",
+     "es": "Parte de: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: outer block 2",
+     "es": "Parte de: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_part",
+    "b": "outer_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in + inner_wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: inner block",
+     "es": "Parte de: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block 2",
+     "es": "Contorno: bloque interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: inner block 2",
+     "es": "Parte de: bloque interior 2"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "cut",
+   "inputs": {
+    "a": "inner_part",
+    "b": "inner_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_join",
+   "type": "union",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shock Mount Ring",
+     "es": "Unión: Anillo Antivibración"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * outer_out"
+    },
+    "d": {
+     "expr": "post_t"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Shock Mount Ring",
+     "es": "Sin colocar: Anillo Antivibración"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shock_mount_ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Shock Mount Ring 2",
+     "es": "Sin colocar: Anillo Antivibración 2"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "shock_mount_ring_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Shock Mount Ring",
+     "es": "Parte de: Anillo Antivibración"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_blank_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "shock_mount_ring_part"
+   },
+   "params": {
+    "count": 4,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Shock Mount Ring 3",
+     "es": "Sin colocar: Anillo Antivibración 3"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shock_mount_ring_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_h * 0.25"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Shock Mount Ring 2",
+     "es": "Parte de: Anillo Antivibración 2"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "shock_mount_ring_join",
+    "b": "shock_mount_ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shock Mount Ring 2",
+     "es": "Unión: Anillo Antivibración 2"
+    }
+   }
+  },
+  {
+   "id": "pedestal_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_d"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "step_3 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pedestal 2",
+     "es": "Sin colocar: pedestal 2"
+    }
+   }
+  },
+  {
+   "id": "pedestal_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pedestal_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "sx_2"
+    },
+    "z": {
+     "expr": "(step_3 + 2) / 2 + (-2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pedestal 2",
+     "es": "Pedestal 2"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "shock_mount_ring_join_2",
+    "b": "pedestal_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shock Mount Ring 3",
+     "es": "Unión: Anillo Antivibración 3"
+    }
+   }
+  },
+  {
+   "id": "sock_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx_2"
+    },
+    "z": {
+     "expr": "-body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 2",
+     "es": "Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "shock_mount_ring",
+   "type": "union",
+   "inputs": {
+    "a": "shock_mount_ring_join_3",
+    "b": "sock_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Shock Mount Ring",
+     "es": "Anillo Antivibración"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "mic_clip": "mic_clip",
+  "thread_adapter": "thread_adapter",
+  "shock_mount_ring": "shock_mount_ring"
+ }
+}

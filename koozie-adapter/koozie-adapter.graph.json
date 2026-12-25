@@ -1,0 +1,337 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bottle / Can Koozie Adapter"
+ },
+ "parameters": {
+  "inner_dia": {
+   "default": 66
+  },
+  "outer_dia": {
+   "default": 90
+  },
+  "height": {
+   "default": 95
+  },
+  "taper": {
+   "default": 6.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "fit_clear": {
+   "default": 0.5
+  },
+  "base": {
+   "default": true
+  },
+  "base_th": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, wall)"
+  },
+  {
+   "id": "fit_clear_2",
+   "expr": "max(0, min(fit_clear, wall_2 - 0.5))"
+  },
+  {
+   "id": "out_r",
+   "expr": "(outer_dia - fit_clear_2) / 2"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(20, height)"
+  },
+  {
+   "id": "inner_dia_2",
+   "expr": "max(30, inner_dia)"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(inner_dia_2 + fit_clear_2) / 2"
+  },
+  {
+   "id": "max_taper",
+   "expr": "max(0, outer_dia - inner_dia_2 - 1)"
+  },
+  {
+   "id": "taper_2",
+   "expr": "max(0, min(taper, max_taper))"
+  },
+  {
+   "id": "r_top",
+   "expr": "max(bore_r + wall_2, out_r - taper_2 / 2)"
+  },
+  {
+   "id": "step",
+   "expr": "r_top - out_r"
+  },
+  {
+   "id": "step_2",
+   "expr": "abs(step)"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 < 0.05"
+  },
+  {
+   "id": "base_th_2",
+   "expr": "max(1, base_th)"
+  },
+  {
+   "id": "bore_h",
+   "expr": "base ? height_2 - base_th_2 + 2 : height_2 + 2"
+  },
+  {
+   "id": "bore_z",
+   "expr": "base ? base_th_2 : -1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 3",
+     "es": "Contorno: bloque exterior 3"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_4",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "outer_outline_2",
+    "upper": "outer_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 4",
+     "es": "Contorno: bloque exterior 4"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "outer_outline_4"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend",
+     "es": "Transición"
+    }
+   }
+  },
+  {
+   "id": "tube_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "outer",
+    "if_false": "outer_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: tube",
+     "es": "Parte de: tubo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bore_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tube"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.3, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Sleeve",
+     "es": "Funda"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "adapter",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tube_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.3, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stepping Adapter",
+     "es": "Adaptador Escalonado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "sleeve": "sleeve",
+  "adapter": "adapter"
+ }
+}

@@ -1,0 +1,933 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Label / Tape Dispenser"
+ },
+ "parameters": {
+  "core_dia": {
+   "default": 25.4
+  },
+  "roll_w": {
+   "default": 25.0
+  },
+  "roll_od": {
+   "default": 75.0
+  },
+  "clearance": {
+   "default": 0.8
+  },
+  "base_len": {
+   "default": 90.0
+  },
+  "blade_ramp": {
+   "default": 30.0
+  },
+  "teeth": {
+   "default": 9
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "wall": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "core_dia_2",
+   "expr": "max(10, min(core_dia, 120))"
+  },
+  {
+   "id": "roll_od_2",
+   "expr": "max(core_dia_2 + 8, min(roll_od, 200))"
+  },
+  {
+   "id": "base_len_2",
+   "expr": "max(roll_od_2 * 0.7, min(base_len, 260))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 12))"
+  },
+  {
+   "id": "roll_w_2",
+   "expr": "max(6, min(roll_w, 120))"
+  },
+  {
+   "id": "inner_gap",
+   "expr": "roll_w_2 + 2"
+  },
+  {
+   "id": "base_w",
+   "expr": "inner_gap + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "wall_len",
+   "expr": "roll_od_2 + 2 * wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.2, min(clearance, 3))"
+  },
+  {
+   "id": "spindle_dia",
+   "expr": "max(4, core_dia_2 - clearance_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "spindle_dia / 2"
+  },
+  {
+   "id": "axis_z",
+   "expr": "roll_od_2 / 2 + wall_2"
+  },
+  {
+   "id": "upright_h",
+   "expr": "axis_z + step_2 + wall_2"
+  },
+  {
+   "id": "axis_x",
+   "expr": "-base_len_2 / 2 + max(axis_z, base_len_2 * 0.35)"
+  },
+  {
+   "id": "uy",
+   "expr": "inner_gap / 2 + step"
+  },
+  {
+   "id": "step_3",
+   "expr": "upright_h / 2"
+  },
+  {
+   "id": "blade_ramp_2",
+   "expr": "max(12, min(blade_ramp, 80))"
+  },
+  {
+   "id": "ramp_x0",
+   "expr": "base_len_2 / 2 - blade_ramp_2"
+  },
+  {
+   "id": "ramp_h",
+   "expr": "axis_z * 0.55"
+  },
+  {
+   "id": "lip_x",
+   "expr": "base_len_2 / 2 - wall_2 * 0.8"
+  },
+  {
+   "id": "teeth_2",
+   "expr": "max(3, min(teeth, 30))"
+  },
+  {
+   "id": "pitch",
+   "expr": "base_w / teeth_2"
+  },
+  {
+   "id": "notch_depth",
+   "expr": "min(ramp_h * 0.45, pitch * 0.7)"
+  },
+  {
+   "id": "step_4",
+   "expr": "notch_depth * 1.6"
+  },
+  {
+   "id": "lip_top",
+   "expr": "wall_2 + ramp_h"
+  },
+  {
+   "id": "spindle_len",
+   "expr": "roll_w_2 + 8"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 8))"
+  },
+  {
+   "id": "inset",
+   "expr": "max(screw_dia_2 + 5, 10)"
+  },
+  {
+   "id": "dz",
+   "expr": "step_3 - inset"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_3 - dz"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_3 + dz"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_len_2"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "base_plate",
+   "type": "fillet",
+   "inputs": {
+    "shape": "box"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.2, base_w / 6, base_len_2 / 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base plate",
+     "es": "Placa de base"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_len"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "upright_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "axis_x"
+    },
+    "y": {
+     "expr": "-uy"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "roll_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_plate",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Free-Spin Roll Holder",
+     "es": "Unión: Soporte Giratorio"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "axis_x"
+    },
+    "y": {
+     "expr": "uy"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "roll_holder_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "roll_holder_join",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Free-Spin Roll Holder 2",
+     "es": "Unión: Soporte Giratorio 2"
+    }
+   }
+  },
+  {
+   "id": "spindle_along_y_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: spindle",
+     "es": "Contorno: husillo"
+    }
+   }
+  },
+  {
+   "id": "spindle_along_y_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spindle_along_y_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spindle",
+     "es": "Sin colocar: husillo"
+    }
+   }
+  },
+  {
+   "id": "spindle_along_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "spindle_along_y_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "axis_x"
+    },
+    "y": {
+     "expr": "-(-base_w / 2)"
+    },
+    "z": {
+     "expr": "axis_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spindle",
+     "es": "Husillo"
+    }
+   }
+  },
+  {
+   "id": "roll_holder",
+   "type": "union",
+   "inputs": {
+    "a": "roll_holder_join_2",
+    "b": "spindle_along_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Free-Spin Roll Holder",
+     "es": "Soporte Giratorio"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "blade_ramp_2"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "ramp_x0 + blade_ramp_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 1.6"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "ramp_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "lip_x"
+    },
+    "z": {
+     "expr": "ramp_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp_join",
+   "type": "union",
+   "inputs": {
+    "a": "box_4",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ramp",
+     "es": "Unión: rampa"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 3"
+    },
+    "d": {
+     "expr": "step_4"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ramp",
+     "es": "Sin colocar: rampa"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "tear_ramp_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ramp 2",
+     "es": "Sin colocar: rampa 2"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tear_ramp_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "lip_x"
+    },
+    "y": {
+     "expr": "-base_w / 2"
+    },
+    "z": {
+     "expr": "lip_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ramp",
+     "es": "Parte de: rampa"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "tear_ramp_part"
+   },
+   "params": {
+    "count": {
+     "expr": "teeth_2 + 1"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ramp 2",
+     "es": "Parte de: rampa 2"
+    }
+   }
+  },
+  {
+   "id": "tear_ramp",
+   "type": "cut",
+   "inputs": {
+    "a": "tear_ramp_join",
+    "b": "tear_ramp_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ramp",
+     "es": "Rampa"
+    }
+   }
+  },
+  {
+   "id": "desk_dispenser",
+   "type": "union",
+   "inputs": {
+    "a": "roll_holder",
+    "b": "tear_ramp"
+   },
+   "meta": {
+    "label": {
+     "en": "Desk Tear Dispenser",
+     "es": "Dispensador de Escritorio"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "upright_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(wall_2, base_w / 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "spindle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: spindle 2",
+     "es": "Contorno: husillo 2"
+    }
+   }
+  },
+  {
+   "id": "spindle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spindle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "spindle_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spindle 2",
+     "es": "Sin colocar: husillo 2"
+    }
+   }
+  },
+  {
+   "id": "spindle",
+   "type": "translate",
+   "inputs": {
+    "shape": "spindle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "wall_2 - 0.02"
+    },
+    "z": {
+     "expr": "axis_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spindle 2",
+     "es": "Husillo 2"
+    }
+   }
+  },
+  {
+   "id": "wall_spindle_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "spindle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall Spindle Bracket",
+     "es": "Unión: Soporte de Eje de Pared"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2 + 3"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "wall_2 - 0.02 + spindle_len - wall_2"
+    },
+    "z": {
+     "expr": "axis_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "edges": "",
+    "distance": {
+     "expr": "min(2, spindle_dia * 0.15)"
+    },
+    "faces": ">X",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "wall_spindle_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "wall_spindle_join",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall Spindle Bracket 2",
+     "es": "Unión: Soporte de Eje de Pared 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": -2,
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "wall_spindle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_spindle_join_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall Spindle Bracket",
+     "es": "Corte: Soporte de Eje de Pared"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": -2,
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "wall_spindle",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_spindle_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Spindle Bracket",
+     "es": "Soporte de Eje de Pared"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "roll_holder": "roll_holder",
+  "desk_dispenser": "desk_dispenser",
+  "wall_spindle": "wall_spindle"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pendant slider"
+ },
+ "parameters": {
+  "size": {
+   "default": 20
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 20"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "20 * S"
+    },
+    "d": {
+     "expr": "12 * S"
+    },
+    "h": {
+     "expr": "5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "2.5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.8 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "9 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(-6) * S"
+    },
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "cyl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pendant slider",
+     "es": "Corte: Corredera para dije"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "6 * S"
+    },
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "cut",
+   "inputs": {
+    "a": "model_cut",
+    "b": "cyl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Pendant slider",
+     "es": "Corredera para dije"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

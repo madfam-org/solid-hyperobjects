@@ -1,0 +1,767 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Living-Hinge Panel"
+ },
+ "parameters": {
+  "hinge_type": {
+   "default": "thin_web",
+   "map": {
+    "thin_web": 0,
+    "segmented": 1,
+    "coiled": 2
+   }
+  },
+  "panel_w": {
+   "default": 60
+  },
+  "panel_len": {
+   "default": 40
+  },
+  "panel_thick": {
+   "default": 3.0
+  },
+  "web_thick": {
+   "default": 0.5
+  },
+  "hinge_len": {
+   "default": 8.0
+  },
+  "seg_count": {
+   "default": 6
+  },
+  "seg_gap": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "hinge_len_2",
+   "expr": "max(1, hinge_len)"
+  },
+  {
+   "id": "r",
+   "expr": "hinge_len_2 / 2"
+  },
+  {
+   "id": "seg_gap_2",
+   "expr": "max(0.4, seg_gap)"
+  },
+  {
+   "id": "margin",
+   "expr": "max(2, panel_w * 0.08)"
+  },
+  {
+   "id": "slot_len",
+   "expr": "max(1, panel_w - 2 * margin)"
+  },
+  {
+   "id": "seg_count_2",
+   "expr": "max(1, seg_count)"
+  },
+  {
+   "id": "span",
+   "expr": "hinge_len_2 - seg_gap_2"
+  },
+  {
+   "id": "step",
+   "expr": "span / (seg_count_2 - 1 == 0 ? 1 : seg_count_2 - 1)"
+  },
+  {
+   "id": "start",
+   "expr": "(seg_gap_2 - hinge_len_2) / 2"
+  },
+  {
+   "id": "web_thick_2",
+   "expr": "max(0.2, min(web_thick, panel_thick - 0.2))"
+  },
+  {
+   "id": "step_2",
+   "expr": "web_thick_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flat_panel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "panel_len"
+    },
+    "d": {
+     "expr": "panel_w"
+    },
+    "h": {
+     "expr": "panel_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat panel",
+     "es": "Sin colocar: panel plano"
+    }
+   }
+  },
+  {
+   "id": "flat_panel",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_panel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-panel_len - r + panel_len / 2"
+    },
+    "z": {
+     "expr": "panel_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flat panel",
+     "es": "Panel plano"
+    }
+   }
+  },
+  {
+   "id": "flat_panel_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_panel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r + panel_len / 2"
+    },
+    "z": {
+     "expr": "panel_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flat panel 2",
+     "es": "Panel plano 2"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge_join",
+   "type": "union",
+   "inputs": {
+    "a": "flat_panel",
+    "b": "flat_panel_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Segmented Hinge",
+     "es": "Unión: Bisagra Segmentada"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hinge_len_2"
+    },
+    "d": {
+     "expr": "panel_w"
+    },
+    "h": {
+     "expr": "panel_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "panel_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "seg_gap_2"
+    },
+    "d": {
+     "expr": "slot_len"
+    },
+    "h": {
+     "expr": "panel_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Segmented Hinge",
+     "es": "Parte de: Bisagra Segmentada"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "segmented_hinge_part"
+   },
+   "params": {
+    "count": {
+     "expr": "seg_count_2"
+    },
+    "x": {
+     "expr": "i * (seg_count_2 > 1 ? step : 0)"
+    },
+    "y": {
+     "expr": "i % 2 == 0 ? margin * 0.5 : -margin * 0.5"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Segmented Hinge",
+     "es": "Sin colocar: Bisagra Segmentada"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "segmented_hinge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "seg_count_2 > 1 ? start : 0"
+    },
+    "z": {
+     "expr": "panel_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Segmented Hinge 2",
+     "es": "Parte de: Bisagra Segmentada 2"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "segmented_hinge_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Segmented Hinge",
+     "es": "Corte: Bisagra Segmentada"
+    }
+   }
+  },
+  {
+   "id": "segmented_hinge",
+   "type": "union",
+   "inputs": {
+    "a": "segmented_hinge_join",
+    "b": "segmented_hinge_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Segmented Hinge",
+     "es": "Bisagra Segmentada"
+    }
+   }
+  },
+  {
+   "id": "thin_web_zone_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hinge_len_2"
+    },
+    "d": {
+     "expr": "panel_w"
+    },
+    "h": {
+     "expr": "web_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: thin web",
+     "es": "Sin colocar: alma delgada"
+    }
+   }
+  },
+  {
+   "id": "thin_web_zone",
+   "type": "translate",
+   "inputs": {
+    "shape": "thin_web_zone_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-hinge_len_2 / 2 + r"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Thin web",
+     "es": "Alma delgada"
+    }
+   }
+  },
+  {
+   "id": "build_web_hinge",
+   "type": "union",
+   "inputs": {
+    "a": "segmented_hinge_join",
+    "b": "thin_web_zone"
+   },
+   "meta": {
+    "label": {
+     "en": "Web hinge",
+     "es": "Bisagra de alma"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "panel_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(-panel_w / 2)"
+    },
+    "z": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.5, r - web_thick_2)"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "panel_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - -panel_w / 2"
+    },
+    "z": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "arch",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "trim_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hinge_len_2 + 2"
+    },
+    "d": {
+     "expr": "panel_w + 2"
+    },
+    "h": {
+     "expr": "web_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trim",
+     "es": "Sin colocar: recorte"
+    }
+   }
+  },
+  {
+   "id": "trim",
+   "type": "translate",
+   "inputs": {
+    "shape": "trim_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trim",
+     "es": "Recorte"
+    }
+   }
+  },
+  {
+   "id": "arch_2",
+   "type": "cut",
+   "inputs": {
+    "a": "arch",
+    "b": "trim"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "build_coiled_hinge",
+   "type": "union",
+   "inputs": {
+    "a": "build_web_hinge",
+    "b": "arch_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hinge",
+     "es": "Bisagra"
+    }
+   }
+  },
+  {
+   "id": "web_hinge_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_coiled_hinge",
+    "if_false": "build_web_hinge"
+   },
+   "params": {
+    "when": {
+     "expr": "hinge_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Web Hinge",
+     "es": "Parte de: Bisagra de Membrana"
+    }
+   }
+  },
+  {
+   "id": "web_hinge",
+   "type": "select",
+   "inputs": {
+    "if_true": "segmented_hinge",
+    "if_false": "web_hinge_part"
+   },
+   "params": {
+    "when": {
+     "expr": "hinge_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web Hinge",
+     "es": "Bisagra de Membrana"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_panel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "panel_len / 2 + r"
+    },
+    "z": {
+     "expr": "panel_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "b_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "b"
+   },
+   "params": {
+    "x": {
+     "expr": "-r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "b_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "box_corner_join",
+   "type": "union",
+   "inputs": {
+    "a": "flat_panel_2",
+    "b": "b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Box Corner",
+     "es": "Unión: Esquina de Caja"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "thin_web_zone_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "box_corner_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "box_corner_join",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Box Corner 2",
+     "es": "Unión: Esquina de Caja 2"
+    }
+   }
+  },
+  {
+   "id": "web_up_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "web_thick_2"
+    },
+    "d": {
+     "expr": "panel_w"
+    },
+    "h": {
+     "expr": "hinge_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web_up",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_up_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r - step_2"
+    },
+    "z": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web 2",
+     "es": "Alma 2"
+    }
+   }
+  },
+  {
+   "id": "box_corner",
+   "type": "union",
+   "inputs": {
+    "a": "box_corner_join_2",
+    "b": "web_up"
+   },
+   "meta": {
+    "label": {
+     "en": "Box Corner",
+     "es": "Esquina de Caja"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "web_hinge": "web_hinge",
+  "segmented_hinge": "segmented_hinge",
+  "box_corner": "box_corner"
+ }
+}

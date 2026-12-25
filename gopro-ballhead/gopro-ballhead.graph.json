@@ -1,0 +1,1250 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "GoPro Ball-Head Mount"
+ },
+ "parameters": {
+  "ball_d": {
+   "default": 12.0
+  },
+  "stem_d": {
+   "default": 6.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "grip_clear": {
+   "default": 0.4
+  },
+  "finger_thick": {
+   "default": 3.0
+  },
+  "finger_gap": {
+   "default": 3.2
+  },
+  "knuckle_d": {
+   "default": 15.0
+  },
+  "bolt_hole_d": {
+   "default": 5.0
+  },
+  "reach": {
+   "default": 10.0
+  },
+  "quarter20_d": {
+   "default": 5.5
+  },
+  "quarter20_depth": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "knuckle_d_2",
+   "expr": "max(9, min(knuckle_d, 26))"
+  },
+  {
+   "id": "ball_d_2",
+   "expr": "max(8, min(ball_d, 24))"
+  },
+  {
+   "id": "puck_d",
+   "expr": "max(knuckle_d_2 * 1.5, ball_d_2 + 8)"
+  },
+  {
+   "id": "stem_d_2",
+   "expr": "max(3, min(stem_d, ball_d_2 - 2))"
+  },
+  {
+   "id": "r",
+   "expr": "ball_d_2 / 2"
+  },
+  {
+   "id": "stem_h",
+   "expr": "max(4, r * 0.9)"
+  },
+  {
+   "id": "z_top",
+   "expr": "r * 0.9871170143402452"
+  },
+  {
+   "id": "flat_r",
+   "expr": "r * 0.16"
+  },
+  {
+   "id": "knuckle_r",
+   "expr": "max(1, knuckle_d_2 / 2)"
+  },
+  {
+   "id": "finger_thick_2",
+   "expr": "max(2, min(finger_thick, 6))"
+  },
+  {
+   "id": "shaft_w",
+   "expr": "knuckle_d_2 * 0.92"
+  },
+  {
+   "id": "reach_2",
+   "expr": "max(6, min(reach, 30))"
+  },
+  {
+   "id": "shaft_h",
+   "expr": "reach_2 + 4"
+  },
+  {
+   "id": "bolt_hole_d_2",
+   "expr": "max(3, min(bolt_hole_d, 8))"
+  },
+  {
+   "id": "bolt_r",
+   "expr": "min(max(0.5, bolt_hole_d_2 / 2), knuckle_r - 1.2)"
+  },
+  {
+   "id": "finger_gap_2",
+   "expr": "max(2.2, min(finger_gap, 8))"
+  },
+  {
+   "id": "pitch",
+   "expr": "finger_thick_2 + finger_gap_2"
+  },
+  {
+   "id": "x0",
+   "expr": "-pitch"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 8))"
+  },
+  {
+   "id": "cup_od",
+   "expr": "ball_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "cup_od / 2"
+  },
+  {
+   "id": "cup_h",
+   "expr": "ball_d_2 * 0.85 + 3"
+  },
+  {
+   "id": "grip_clear_2",
+   "expr": "max(0.1, min(grip_clear, 0.8))"
+  },
+  {
+   "id": "cav_r",
+   "expr": "r + grip_clear_2"
+  },
+  {
+   "id": "z_top_2",
+   "expr": "cav_r * 0.9871170143402452"
+  },
+  {
+   "id": "flat_r_2",
+   "expr": "cav_r * 0.16"
+  },
+  {
+   "id": "quarter20_d_2",
+   "expr": "max(3, min(quarter20_d, 9))"
+  },
+  {
+   "id": "puck_d_2",
+   "expr": "max(ball_d_2 + 12, quarter20_d_2 + 2 * wall_2 + 6)"
+  },
+  {
+   "id": "quarter20_depth_2",
+   "expr": "max(4, min(quarter20_depth, 14))"
+  },
+  {
+   "id": "puck_h",
+   "expr": "max(6, quarter20_depth_2 + 2.5)"
+  },
+  {
+   "id": "q_r",
+   "expr": "max(0.5, quarter20_d_2 / 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "puck_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "puck_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "puck",
+   "type": "extrude",
+   "inputs": {
+    "profile": "puck_outline"
+   },
+   "params": {
+    "height": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "puck_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "puck"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "stem_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stem_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stem",
+     "es": "Contorno: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stem_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stem_h + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stem",
+     "es": "Sin colocar: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": 4.99
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "ball_on_puck_join",
+   "type": "union",
+   "inputs": {
+    "a": "puck_2",
+    "b": "stem"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ball disc",
+     "es": "Unión: disco de bola"
+    }
+   }
+  },
+  {
+   "id": "trunc_ball_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       0,
+       {
+        "expr": "-z_top"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "flat_r"
+       },
+       {
+        "expr": "-z_top"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "r"
+       },
+       0
+      ],
+      "to": [
+       {
+        "expr": "flat_r"
+       },
+       {
+        "expr": "z_top"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "z_top"
+       }
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ball",
+     "es": "Contorno: bola"
+    }
+   }
+  },
+  {
+   "id": "trunc_ball",
+   "type": "revolve",
+   "inputs": {
+    "profile": "trunc_ball_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball",
+     "es": "Bola"
+    }
+   }
+  },
+  {
+   "id": "ball",
+   "type": "translate",
+   "inputs": {
+    "shape": "trunc_ball"
+   },
+   "params": {
+    "z": {
+     "expr": "5 + stem_h + r * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 2",
+     "es": "Bola 2"
+    }
+   }
+  },
+  {
+   "id": "ball_on_puck",
+   "type": "union",
+   "inputs": {
+    "a": "ball_on_puck_join",
+    "b": "ball"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball disc",
+     "es": "Disco de bola"
+    }
+   }
+  },
+  {
+   "id": "knuckle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knuckle_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: knuckle",
+     "es": "Contorno: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knuckle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: knuckle",
+     "es": "Sin colocar: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle",
+   "type": "translate",
+   "inputs": {
+    "shape": "knuckle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(finger_thick_2 / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle",
+     "es": "Nudillo"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_thick_2"
+    },
+    "d": {
+     "expr": "shaft_w"
+    },
+    "h": {
+     "expr": "shaft_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-shaft_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-finger_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "finger_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "finger_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 3",
+     "es": "Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "finger_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + pitch"
+    },
+    "z": {
+     "expr": "reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 4",
+     "es": "Dedo 4"
+    }
+   }
+  },
+  {
+   "id": "bank",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank",
+     "es": "Banco"
+    }
+   }
+  },
+  {
+   "id": "finger_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 2 * pitch"
+    },
+    "z": {
+     "expr": "reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 5",
+     "es": "Dedo 5"
+    }
+   }
+  },
+  {
+   "id": "bank_2",
+   "type": "union",
+   "inputs": {
+    "a": "bank",
+    "b": "finger_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 2",
+     "es": "Banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 3",
+     "es": "Banco 3"
+    }
+   }
+  },
+  {
+   "id": "ball_stud",
+   "type": "union",
+   "inputs": {
+    "a": "ball_on_puck",
+    "b": "bank_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball Stud",
+     "es": "Vástago de Bola"
+    }
+   }
+  },
+  {
+   "id": "puck_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "puck_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "puck_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cup_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "puck_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "puck_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "trunc_ball_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       0,
+       {
+        "expr": "-z_top_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "flat_r_2"
+       },
+       {
+        "expr": "-z_top_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "cav_r"
+       },
+       0
+      ],
+      "to": [
+       {
+        "expr": "flat_r_2"
+       },
+       {
+        "expr": "z_top_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "z_top_2"
+       }
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ball 2",
+     "es": "Contorno: bola 2"
+    }
+   }
+  },
+  {
+   "id": "trunc_ball_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "trunc_ball_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 3",
+     "es": "Bola 3"
+    }
+   }
+  },
+  {
+   "id": "cav",
+   "type": "translate",
+   "inputs": {
+    "shape": "trunc_ball_2"
+   },
+   "params": {
+    "z": {
+     "expr": "cup_h - ball_d_2 * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "type": "cut",
+   "inputs": {
+    "a": "puck_4",
+    "b": "cav"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup",
+     "es": "Copa"
+    }
+   }
+  },
+  {
+   "id": "mouth_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ball_d_2 * 0.42"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: mouth",
+     "es": "Contorno: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "mouth_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cup_h - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "cup_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cup",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 2",
+     "es": "Copa 2"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": 1.6,
+    "d": {
+     "expr": "cup_od + 2"
+    },
+    "h": {
+     "expr": "ball_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - wall_2 * 0.5"
+    },
+    "z": {
+     "expr": "cup_h - ball_d_2 * 0.5 + r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "cup_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_2",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 3",
+     "es": "Copa 3"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.6,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(step + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step + 1)"
+    },
+    "z": {
+     "expr": "cup_h - 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "cup_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cup_3",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 4",
+     "es": "Copa 4"
+    }
+   }
+  },
+  {
+   "id": "bank_4",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 4",
+     "es": "Banco 4"
+    }
+   }
+  },
+  {
+   "id": "bank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bank_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 5",
+     "es": "Banco 5"
+    }
+   }
+  },
+  {
+   "id": "socket_clamp",
+   "type": "union",
+   "inputs": {
+    "a": "cup_4",
+    "b": "bank_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Socket Clamp",
+     "es": "Mordaza de Casquillo"
+    }
+   }
+  },
+  {
+   "id": "puck_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "puck_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 3",
+     "es": "Contorno: disco 3"
+    }
+   }
+  },
+  {
+   "id": "puck_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "puck_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "puck_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 5",
+     "es": "Disco 5"
+    }
+   }
+  },
+  {
+   "id": "puck_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "puck_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 6",
+     "es": "Disco 6"
+    }
+   }
+  },
+  {
+   "id": "stem_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "puck_h - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem 2",
+     "es": "Vástago 2"
+    }
+   }
+  },
+  {
+   "id": "ball_on_puck_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "puck_6",
+    "b": "stem_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: ball disc 2",
+     "es": "Unión: disco de bola 2"
+    }
+   }
+  },
+  {
+   "id": "ball_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "trunc_ball"
+   },
+   "params": {
+    "z": {
+     "expr": "puck_h + stem_h + r * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ball 4",
+     "es": "Bola 4"
+    }
+   }
+  },
+  {
+   "id": "ball_on_puck_2",
+   "type": "union",
+   "inputs": {
+    "a": "ball_on_puck_join_2",
+    "b": "ball_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball disc 2",
+     "es": "Disco de bola 2"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "q_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "quarter20_depth_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "ball_to_quarter",
+   "type": "cut",
+   "inputs": {
+    "a": "ball_on_puck_2",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball → 1/4-20",
+     "es": "Bola → 1/4-20"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ball_stud": "ball_stud",
+  "socket_clamp": "socket_clamp",
+  "ball_to_quarter": "ball_to_quarter"
+ }
+}

@@ -1,0 +1,1052 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Locker Latch"
+ },
+ "parameters": {
+  "door_gap": {
+   "default": 4.0
+  },
+  "catch_hook": {
+   "default": 3.0
+  },
+  "body_w": {
+   "default": 36.0
+  },
+  "body_h": {
+   "default": 22.0
+  },
+  "base_t": {
+   "default": 6.0
+  },
+  "screw_dia": {
+   "default": 4.0
+  },
+  "hub_dia": {
+   "default": 8.0
+  },
+  "cam_reach": {
+   "default": 16.0
+  },
+  "spring_t": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "body_w_2",
+   "expr": "max(20, min(body_w, 80))"
+  },
+  {
+   "id": "body_h_2",
+   "expr": "max(14, min(body_h, 50))"
+  },
+  {
+   "id": "base_t_2",
+   "expr": "max(3, min(base_t, 12))"
+  },
+  {
+   "id": "step",
+   "expr": "base_t_2 / 2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 8))"
+  },
+  {
+   "id": "sx",
+   "expr": "body_w_2 / 2 - max(screw_dia_2, 5)"
+  },
+  {
+   "id": "hub_dia_2",
+   "expr": "max(4, min(hub_dia, 16))"
+  },
+  {
+   "id": "hub_or",
+   "expr": "hub_dia_2 / 2 + 3.5"
+  },
+  {
+   "id": "hub_top",
+   "expr": "base_t_2 + body_h_2 * 0.5"
+  },
+  {
+   "id": "cam_reach_2",
+   "expr": "max(8, min(cam_reach, 40))"
+  },
+  {
+   "id": "spring_t_2",
+   "expr": "max(1.6, min(spring_t, 5))"
+  },
+  {
+   "id": "catch_hook_2",
+   "expr": "max(1.5, min(catch_hook, 8))"
+  },
+  {
+   "id": "step_2",
+   "expr": "catch_hook_2 + spring_t_2"
+  },
+  {
+   "id": "door_gap_2",
+   "expr": "max(1, min(door_gap, 12))"
+  },
+  {
+   "id": "beam_len",
+   "expr": "body_w_2 - base_t_2 - door_gap_2"
+  },
+  {
+   "id": "beam_z",
+   "expr": "base_t_2 + body_h_2 * 0.45"
+  },
+  {
+   "id": "hook_x",
+   "expr": "-body_w_2 / 2 + base_t_2 + beam_len"
+  },
+  {
+   "id": "h",
+   "expr": "max(10, body_h_2 * 0.55)"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_w_2 * 0.5"
+  },
+  {
+   "id": "slot_z0",
+   "expr": "base_t_2 + catch_hook_2"
+  },
+  {
+   "id": "slot_x",
+   "expr": "step_3 - spring_t_2 * 1.5"
+  },
+  {
+   "id": "ramp_top",
+   "expr": "step_2 + door_gap_2 * 0.6 * (1 - slot_x / step_3)"
+  },
+  {
+   "id": "step_4",
+   "expr": "base_t_2 + ramp_top"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + 1"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - slot_z0"
+  },
+  {
+   "id": "slot_h",
+   "expr": "max(0.5, step_6)"
+  },
+  {
+   "id": "step_7",
+   "expr": "slot_h / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + slot_z0"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w_2"
+    },
+    "d": {
+     "expr": "body_h_2"
+    },
+    "h": {
+     "expr": "base_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "max(screw_dia_2, 5) - body_w_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "base",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: base",
+     "es": "Corte: base"
+    }
+   }
+  },
+  {
+   "id": "csk_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: countersink",
+     "es": "Contorno: avellanado"
+    }
+   }
+  },
+  {
+   "id": "csk_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "csk_outline"
+   },
+   "params": {
+    "height": 1.4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: countersink",
+     "es": "Sin colocar: avellanado"
+    }
+   }
+  },
+  {
+   "id": "csk",
+   "type": "translate",
+   "inputs": {
+    "shape": "csk_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "max(screw_dia_2, 5) - body_w_2 / 2"
+    },
+    "z": {
+     "expr": "base_t_2 - 1.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Countersink",
+     "es": "Avellanado"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base_cut",
+    "b": "csk"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "base_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: base 2",
+     "es": "Corte: base 2"
+    }
+   }
+  },
+  {
+   "id": "csk_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "csk_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "z": {
+     "expr": "base_t_2 - 1.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Countersink 2",
+     "es": "Avellanado 2"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "cut",
+   "inputs": {
+    "a": "base_cut_2",
+    "b": "csk_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hub_or"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "hub_dia_2"
+    },
+    "d": {
+     "expr": "hub_dia_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_top + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "cut",
+   "inputs": {
+    "a": "hub",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "cam_latch_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_3",
+    "b": "hub_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Quarter-Turn Cam",
+     "es": "Unión: Leva de Cuarto de Vuelta"
+    }
+   }
+  },
+  {
+   "id": "cam_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cam_reach_2"
+    },
+    "d": {
+     "expr": "hub_or * 1.4"
+    },
+    "h": {
+     "expr": "spring_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cam",
+     "es": "Sin colocar: leva"
+    }
+   }
+  },
+  {
+   "id": "cam",
+   "type": "translate",
+   "inputs": {
+    "shape": "cam_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cam_reach_2 / 2"
+    },
+    "z": {
+     "expr": "hub_top - spring_t_2 + spring_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cam",
+     "es": "Leva"
+    }
+   }
+  },
+  {
+   "id": "cam_latch_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cam_latch_join",
+    "b": "cam"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Quarter-Turn Cam 2",
+     "es": "Unión: Leva de Cuarto de Vuelta 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spring_t_2 * 1.5"
+    },
+    "d": {
+     "expr": "hub_or * 1.4"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cam_reach_2 - spring_t_2"
+    },
+    "z": {
+     "expr": "hub_top - spring_t_2 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "cam_latch",
+   "type": "union",
+   "inputs": {
+    "a": "cam_latch_join_2",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Quarter-Turn Cam",
+     "es": "Leva de Cuarto de Vuelta"
+    }
+   }
+  },
+  {
+   "id": "anchor_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_t_2"
+    },
+    "d": {
+     "expr": "body_h_2"
+    },
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: anchor",
+     "es": "Sin colocar: ancla"
+    }
+   }
+  },
+  {
+   "id": "anchor",
+   "type": "translate",
+   "inputs": {
+    "shape": "anchor_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_w_2 / 2 + step"
+    },
+    "z": {
+     "expr": "body_h_2 / 2 + base_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Anchor",
+     "es": "Ancla"
+    }
+   }
+  },
+  {
+   "id": "spring_latch_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_3",
+    "b": "anchor"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Snap Spring Latch",
+     "es": "Unión: Pestillo de Resorte"
+    }
+   }
+  },
+  {
+   "id": "beam_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "beam_len"
+    },
+    "d": {
+     "expr": "body_h_2 * 0.6"
+    },
+    "h": {
+     "expr": "spring_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: beam",
+     "es": "Sin colocar: viga"
+    }
+   }
+  },
+  {
+   "id": "beam",
+   "type": "translate",
+   "inputs": {
+    "shape": "beam_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_w_2 / 2 + base_t_2 + beam_len / 2"
+    },
+    "z": {
+     "expr": "spring_t_2 / 2 + beam_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Beam",
+     "es": "Viga"
+    }
+   }
+  },
+  {
+   "id": "spring_latch_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "spring_latch_join",
+    "b": "beam"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Snap Spring Latch 2",
+     "es": "Unión: Pestillo de Resorte 2"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "body_h_2 * 0.6"
+    },
+    "h": {
+     "expr": "catch_hook_2 + spring_t_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hook_x"
+    },
+    "z": {
+     "expr": "(catch_hook_2 + spring_t_2 * 2) / 2 + beam_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "hook"
+   },
+   "params": {
+    "edges": ">X and >Z",
+    "distance": {
+     "expr": "min(catch_hook_2, spring_t_2 * 1.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Hook 2",
+     "es": "Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "spring_latch",
+   "type": "union",
+   "inputs": {
+    "a": "spring_latch_join_2",
+    "b": "hook_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap Spring Latch",
+     "es": "Pestillo de Resorte"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w_2"
+    },
+    "d": {
+     "expr": "h"
+    },
+    "h": {
+     "expr": "base_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base 4",
+     "es": "Base 4"
+    }
+   }
+  },
+  {
+   "id": "base_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "base_4",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: base 3",
+     "es": "Corte: base 3"
+    }
+   }
+  },
+  {
+   "id": "base_5",
+   "type": "cut",
+   "inputs": {
+    "a": "base_cut_3",
+    "b": "csk"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 5",
+     "es": "Base 5"
+    }
+   }
+  },
+  {
+   "id": "base_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "base_5",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: base 4",
+     "es": "Corte: base 4"
+    }
+   }
+  },
+  {
+   "id": "base_6",
+   "type": "cut",
+   "inputs": {
+    "a": "base_cut_4",
+    "b": "csk_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 6",
+     "es": "Base 6"
+    }
+   }
+  },
+  {
+   "id": "ramp_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_2 + door_gap_2 * 0.6"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ramp",
+     "es": "Contorno: rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ramp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ramp",
+     "es": "Sin colocar: rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp",
+   "type": "translate",
+   "inputs": {
+    "shape": "ramp_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "h / 2"
+    },
+    "z": {
+     "expr": "base_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ramp",
+     "es": "Rampa"
+    }
+   }
+  },
+  {
+   "id": "push_latch_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_6",
+    "b": "ramp"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Push Catch",
+     "es": "Unión: Cierre de Empuje"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spring_t_2"
+    },
+    "d": {
+     "expr": "h * 0.7"
+    },
+    "h": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "push_latch",
+   "type": "cut",
+   "inputs": {
+    "a": "push_latch_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Push Catch",
+     "es": "Cierre de Empuje"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cam_latch": "cam_latch",
+  "spring_latch": "spring_latch",
+  "push_latch": "push_latch"
+ }
+}

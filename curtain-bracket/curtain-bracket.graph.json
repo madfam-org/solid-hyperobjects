@@ -1,0 +1,997 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Curtain / Blind Bracket"
+ },
+ "parameters": {
+  "rod_dia": {
+   "default": 19.0
+  },
+  "cradle_style": {
+   "default": "open",
+   "map": {
+    "open": 0,
+    "closed": 1
+   }
+  },
+  "cradle_wall": {
+   "default": 4.0
+  },
+  "projection": {
+   "default": 70.0
+  },
+  "arm_w": {
+   "default": 14.0
+  },
+  "arm_thick": {
+   "default": 10.0
+  },
+  "plate_w": {
+   "default": 32.0
+  },
+  "plate_thick": {
+   "default": 6.0
+  },
+  "hole_spacing": {
+   "default": 40.0
+  },
+  "screw_dia": {
+   "default": 4.5
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_thick_2",
+   "expr": "max(3, plate_thick)"
+  },
+  {
+   "id": "cradle_wall_2",
+   "expr": "max(2, cradle_wall)"
+  },
+  {
+   "id": "rod_dia_2",
+   "expr": "max(6, rod_dia)"
+  },
+  {
+   "id": "r_rod",
+   "expr": "rod_dia_2 / 2"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_rod + cradle_wall_2"
+  },
+  {
+   "id": "height",
+   "expr": "max(2 * r_out + 16, hole_spacing + 2 * (screw_dia + 6))"
+  },
+  {
+   "id": "z_center",
+   "expr": "height / 2"
+  },
+  {
+   "id": "r",
+   "expr": "screw_dia / 2"
+  },
+  {
+   "id": "half",
+   "expr": "hole_spacing / 2"
+  },
+  {
+   "id": "arm_thick_2",
+   "expr": "max(4, arm_thick)"
+  },
+  {
+   "id": "length",
+   "expr": "max(r_out + arm_thick_2, projection - r_rod * 0.4)"
+  },
+  {
+   "id": "y_cradle",
+   "expr": "-projection"
+  },
+  {
+   "id": "gap_w",
+   "expr": "rod_dia_2 * 0.85"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(2 * r_out + 24, hole_spacing + 2 * (screw_dia + 8))"
+  },
+  {
+   "id": "z_center_2",
+   "expr": "height_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick_2"
+    },
+    "z": {
+     "expr": "z_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_thick_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "z_center - half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "z_center + half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_w"
+    },
+    "d": {
+     "expr": "length + 2"
+    },
+    "h": {
+     "expr": "arm_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-length / 2 + 1"
+    },
+    "z": {
+     "expr": "z_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "arm"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(arm_thick_2 / 3, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall Bracket",
+     "es": "Unión: Soporte de Pared"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_rod"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-arm_w / 2"
+    },
+    "y": {
+     "expr": "y_cradle"
+    },
+    "z": {
+     "expr": "z_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_w + 2"
+    },
+    "d": {
+     "expr": "gap_w"
+    },
+    "h": {
+     "expr": "r_out * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_cradle"
+    },
+    "z": {
+     "expr": "z_center + r_rod * 0.35 + r_out * 2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "select",
+   "inputs": {
+    "if_true": "ring_2",
+    "if_false": "ring"
+   },
+   "params": {
+    "when": {
+     "expr": "cradle_style != 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "bracket",
+   "type": "union",
+   "inputs": {
+    "a": "bracket_join",
+    "b": "cradle"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Bracket",
+     "es": "Soporte de Pared"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cradle_wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_w / 2"
+    },
+    "y": {
+     "expr": "y_cradle"
+    },
+    "z": {
+     "expr": "z_center"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "union",
+   "inputs": {
+    "a": "cradle",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "end_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "bracket_join",
+    "b": "ring_3"
+   },
+   "meta": {
+    "label": {
+     "en": "End Bracket",
+     "es": "Soporte de Extremo"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(plate_w, arm_w * 2 + 8)"
+    },
+    "d": {
+     "expr": "plate_thick_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_thick_2"
+    },
+    "z": {
+     "expr": "z_center_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "z_center_2 - half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "plate_7",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_6",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 7",
+     "es": "Placa 7"
+    }
+   }
+  },
+  {
+   "id": "bore_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "z_center_2 + half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "plate_8",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_7",
+    "b": "bore_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 8",
+     "es": "Placa 8"
+    }
+   }
+  },
+  {
+   "id": "arm_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-length / 2 + 1"
+    },
+    "z": {
+     "expr": "z_center_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 3",
+     "es": "Brazo 3"
+    }
+   }
+  },
+  {
+   "id": "arm_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "arm_3"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(arm_thick_2 / 3, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 4",
+     "es": "Brazo 4"
+    }
+   }
+  },
+  {
+   "id": "arm_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_4"
+   },
+   "params": {
+    "x": {
+     "expr": "-(arm_w * 0.6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 5",
+     "es": "Brazo 5"
+    }
+   }
+  },
+  {
+   "id": "center_support_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_8",
+    "b": "arm_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Center Support",
+     "es": "Unión: Soporte Central"
+    }
+   }
+  },
+  {
+   "id": "arm_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_4"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_w * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 6",
+     "es": "Brazo 6"
+    }
+   }
+  },
+  {
+   "id": "center_support_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "center_support_join",
+    "b": "arm_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Center Support 2",
+     "es": "Unión: Soporte Central 2"
+    }
+   }
+  },
+  {
+   "id": "ring_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-arm_w / 2"
+    },
+    "y": {
+     "expr": "y_cradle"
+    },
+    "z": {
+     "expr": "z_center_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 4",
+     "es": "Anillo 4"
+    }
+   }
+  },
+  {
+   "id": "mouth_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_cradle"
+    },
+    "z": {
+     "expr": "z_center_2 + r_rod * 0.35 + r_out * 2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth 2",
+     "es": "Boca 2"
+    }
+   }
+  },
+  {
+   "id": "ring_5",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_4",
+    "b": "mouth_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 5",
+     "es": "Anillo 5"
+    }
+   }
+  },
+  {
+   "id": "center_support_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "center_support_join_2",
+    "b": "ring_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Center Support 3",
+     "es": "Unión: Soporte Central 3"
+    }
+   }
+  },
+  {
+   "id": "saddle2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_5"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_w * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Saddle",
+     "es": "Silleta"
+    }
+   }
+  },
+  {
+   "id": "center_support_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "center_support_join_3",
+    "b": "saddle2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Center Support 4",
+     "es": "Unión: Soporte Central 4"
+    }
+   }
+  },
+  {
+   "id": "saddle3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_5"
+   },
+   "params": {
+    "x": {
+     "expr": "-arm_w * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Saddle 2",
+     "es": "Silleta 2"
+    }
+   }
+  },
+  {
+   "id": "center_support",
+   "type": "union",
+   "inputs": {
+    "a": "center_support_join_4",
+    "b": "saddle3"
+   },
+   "meta": {
+    "label": {
+     "en": "Center Support",
+     "es": "Soporte Central"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bracket": "bracket",
+  "end_bracket": "end_bracket",
+  "center_support": "center_support"
+ }
+}

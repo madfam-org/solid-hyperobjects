@@ -1,0 +1,2147 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Index Pin"
+ },
+ "parameters": {
+  "pin_d": {
+   "default": 10.0
+  },
+  "fit": {
+   "default": 0.2
+  },
+  "engage_l": {
+   "default": 30.0
+  },
+  "tip_chamfer": {
+   "default": 1.0
+  },
+  "collar_d": {
+   "default": 18.0
+  },
+  "collar_t": {
+   "default": 4.0
+  },
+  "grip_d": {
+   "default": 26.0
+  },
+  "grip_h": {
+   "default": 22.0
+  },
+  "lanyard": {
+   "default": false
+  },
+  "lanyard_d": {
+   "default": 3.0
+  },
+  "handle_l": {
+   "default": 60.0
+  },
+  "handle_d": {
+   "default": 12.0
+  },
+  "handle_rise": {
+   "default": 16.0
+  },
+  "clip_hole": {
+   "default": false
+  },
+  "clip_d": {
+   "default": 2.0
+  },
+  "clip_offset": {
+   "default": 6.0
+  },
+  "thread_d": {
+   "default": 0.0
+  },
+  "thread_l": {
+   "default": 20.0
+  },
+  "barrel_af": {
+   "default": 0.0
+  },
+  "barrel_flats": {
+   "default": "6",
+   "map": {
+    "6": 0,
+    "2": 1
+   }
+  },
+  "barrel_d": {
+   "default": 0.0
+  },
+  "barrel_l": {
+   "default": 0.0
+  },
+  "chamber_d": {
+   "default": 0.0
+  },
+  "chamber_l": {
+   "default": 0.0
+  },
+  "shoulder_d": {
+   "default": 0.0
+  },
+  "spring_solid": {
+   "default": 10.0
+  },
+  "stem_d": {
+   "default": 6.0
+  },
+  "stem_l": {
+   "default": 5.0
+  },
+  "rest": {
+   "default": false
+  },
+  "rest_pin_d": {
+   "default": 4.0
+  },
+  "rest_r": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "CHAMFER",
+   "expr": "max(tip_chamfer, 0)"
+  },
+  {
+   "id": "RP",
+   "expr": "max(1, (pin_d - fit) / 2)"
+  },
+  {
+   "id": "step",
+   "expr": "RP - CHAMFER"
+  },
+  {
+   "id": "RC",
+   "expr": "collar_d / 2"
+  },
+  {
+   "id": "rg",
+   "expr": "grip_d / 2"
+  },
+  {
+   "id": "rn",
+   "expr": "0.55 * rg"
+  },
+  {
+   "id": "rn_2",
+   "expr": "max(RP, rn)"
+  },
+  {
+   "id": "step_2",
+   "expr": "abs(rn_2 - RC) < 0.05 ? rn_2 - 0.5 : rn_2"
+  },
+  {
+   "id": "neck_h",
+   "expr": "0.3 * grip_h"
+  },
+  {
+   "id": "step_3",
+   "expr": "rg - step_2"
+  },
+  {
+   "id": "flare",
+   "expr": "min(step_3, neck_h)"
+  },
+  {
+   "id": "step_4",
+   "expr": "collar_t + neck_h + flare"
+  },
+  {
+   "id": "top",
+   "expr": "collar_t + grip_h"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + top"
+  },
+  {
+   "id": "head_mid",
+   "expr": "step_5 / 2"
+  },
+  {
+   "id": "z",
+   "expr": "-engage_l + clip_offset"
+  },
+  {
+   "id": "rh",
+   "expr": "handle_d / 2"
+  },
+  {
+   "id": "rs",
+   "expr": "max(1.5, min(max(RP, 3), rh - 1))"
+  },
+  {
+   "id": "axis_z",
+   "expr": "collar_t + handle_rise"
+  },
+  {
+   "id": "THREAD",
+   "expr": "thread_d ? thread_d : pin_d + 6"
+  },
+  {
+   "id": "SHOULDER",
+   "expr": "shoulder_d ? shoulder_d : collar_d"
+  },
+  {
+   "id": "CHAMBER",
+   "expr": "chamber_d ? chamber_d : SHOULDER + 1"
+  },
+  {
+   "id": "REST_WALL",
+   "expr": "rest_pin_d / 2 + 1.4"
+  },
+  {
+   "id": "ROOM",
+   "expr": "rest ? max(CHAMBER + 4 * REST_WALL, 2 * (rest_r + REST_WALL)) : 0"
+  },
+  {
+   "id": "step_6",
+   "expr": "max(CHAMBER + 5, THREAD + 4, ROOM)"
+  },
+  {
+   "id": "step_7",
+   "expr": "barrel_d ? barrel_d / 1.1 : step_6"
+  },
+  {
+   "id": "FLATS",
+   "expr": "barrel_af ? barrel_af : step_7"
+  },
+  {
+   "id": "step_8",
+   "expr": "1.1 * FLATS"
+  },
+  {
+   "id": "BARREL",
+   "expr": "barrel_d ? barrel_d : step_8"
+  },
+  {
+   "id": "step_9",
+   "expr": "BARREL / 2"
+  },
+  {
+   "id": "DEPTH",
+   "expr": "chamber_l ? chamber_l : collar_t + spring_solid + engage_l + 2"
+  },
+  {
+   "id": "HEIGHT",
+   "expr": "barrel_l ? barrel_l : DEPTH + 3"
+  },
+  {
+   "id": "FLOOR",
+   "expr": "HEIGHT - DEPTH"
+  },
+  {
+   "id": "step_10",
+   "expr": "2 * BARREL"
+  },
+  {
+   "id": "step_11",
+   "expr": "FLATS + BARREL"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 / 2"
+  },
+  {
+   "id": "BARREL_FLATS",
+   "expr": "round(barrel_flats == 0 ? 6 : 2)"
+  },
+  {
+   "id": "n",
+   "expr": "BARREL_FLATS == 2 ? 2 : 6"
+  },
+  {
+   "id": "step_13",
+   "expr": "CHAMBER + BARREL"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 / 4"
+  },
+  {
+   "id": "REST_AT",
+   "expr": "rest_r ? rest_r : step_14"
+  },
+  {
+   "id": "step_15",
+   "expr": "-REST_AT"
+  },
+  {
+   "id": "step_16",
+   "expr": "SHOULDER / 2"
+  },
+  {
+   "id": "step_17",
+   "expr": "FLOOR + collar_t"
+  },
+  {
+   "id": "SCREW_L",
+   "expr": "1.5 * stem_d"
+  },
+  {
+   "id": "KNOB_Z",
+   "expr": "HEIGHT + stem_l"
+  },
+  {
+   "id": "step_18",
+   "expr": "KNOB_Z + SCREW_L"
+  },
+  {
+   "id": "TAP",
+   "expr": "0.85 * stem_d"
+  },
+  {
+   "id": "flare_2",
+   "expr": "min(rg - rn, neck_h)"
+  },
+  {
+   "id": "end",
+   "expr": "SCREW_L + 1"
+  },
+  {
+   "id": "step_19",
+   "expr": "KNOB_Z + end"
+  },
+  {
+   "id": "step_20",
+   "expr": "REST_AT + rest_pin_d / 2"
+  },
+  {
+   "id": "step_21",
+   "expr": "step_20 + 2"
+  },
+  {
+   "id": "rd",
+   "expr": "max(step_21, rn + 1)"
+  },
+  {
+   "id": "disc",
+   "expr": "rest_pin_d + 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "revolve_z_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-engage_l + CHAMFER"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "collar_t + neck_h"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "top"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "top"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body",
+     "es": "Sin colocar: cuerpo redondo"
+    }
+   }
+  },
+  {
+   "id": "revolve_z",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lanyard_d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross hole",
+     "es": "Contorno: agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * rg + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross hole",
+     "es": "Sin colocar: agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "cross_hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(2 * rg + 2) / 2"
+    },
+    "z": {
+     "expr": "head_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole",
+     "es": "Agujero de cruz"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_z",
+    "b": "cross_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "with_clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "pin",
+    "if_false": "revolve_z"
+   },
+   "params": {
+    "when": {
+     "expr": "lanyard"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "clip_d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross hole 2",
+     "es": "Contorno: agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * RP + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross hole 2",
+     "es": "Sin colocar: agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "cross_hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-(2 * RP + 2) / 2"
+    },
+    "z": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross hole 2",
+     "es": "Agujero de cruz 2"
+    }
+   }
+  },
+  {
+   "id": "with_clip_2",
+   "type": "cut",
+   "inputs": {
+    "a": "with_clip",
+    "b": "cross_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 2",
+     "es": "Clip 2"
+    }
+   }
+  },
+  {
+   "id": "build_pull_pin",
+   "type": "select",
+   "inputs": {
+    "if_true": "with_clip",
+    "if_false": "with_clip_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!clip_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 2",
+     "es": "Pasador 2"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "collar_t + neck_h"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "top"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "top"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 2",
+     "es": "Sin colocar: cuerpo redondo 2"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "pin_2",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_z_2",
+    "b": "cross_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 3",
+     "es": "Pasador 3"
+    }
+   }
+  },
+  {
+   "id": "with_clip_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "pin_2",
+    "if_false": "revolve_z_2"
+   },
+   "params": {
+    "when": {
+     "expr": "lanyard"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 3",
+     "es": "Clip 3"
+    }
+   }
+  },
+  {
+   "id": "with_clip_4",
+   "type": "cut",
+   "inputs": {
+    "a": "with_clip_3",
+    "b": "cross_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 4",
+     "es": "Clip 4"
+    }
+   }
+  },
+  {
+   "id": "build_pull_pin_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "with_clip_3",
+    "if_false": "with_clip_4"
+   },
+   "params": {
+    "when": {
+     "expr": "!clip_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 4",
+     "es": "Pasador 4"
+    }
+   }
+  },
+  {
+   "id": "pull_pin",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pull_pin",
+    "if_false": "build_pull_pin_2"
+   },
+   "params": {
+    "when": {
+     "expr": "CHAMFER > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knob Pin",
+     "es": "Perno de Perilla"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-engage_l + CHAMFER"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "rs"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "rs"
+      },
+      {
+       "expr": "axis_z"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "axis_z"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_3",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_3"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 3",
+     "es": "Sin colocar: cuerpo redondo 3"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "bar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rh"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar",
+     "es": "Contorno: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "handle_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-handle_l / 2"
+    },
+    "z": {
+     "expr": "axis_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "with_clip_5",
+   "type": "union",
+   "inputs": {
+    "a": "revolve_z_3",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 5",
+     "es": "Clip 5"
+    }
+   }
+  },
+  {
+   "id": "with_clip_6",
+   "type": "cut",
+   "inputs": {
+    "a": "with_clip_5",
+    "b": "cross_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 6",
+     "es": "Clip 6"
+    }
+   }
+  },
+  {
+   "id": "build_tee_pin",
+   "type": "select",
+   "inputs": {
+    "if_true": "with_clip_5",
+    "if_false": "with_clip_6"
+   },
+   "params": {
+    "when": {
+     "expr": "!clip_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tee pin",
+     "es": "Pasador de te"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "RC"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "rs"
+      },
+      {
+       "expr": "collar_t"
+      }
+     ],
+     [
+      {
+       "expr": "rs"
+      },
+      {
+       "expr": "axis_z"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "axis_z"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_4",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_4"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 4",
+     "es": "Sin colocar: cuerpo redondo 4"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "with_clip_7",
+   "type": "union",
+   "inputs": {
+    "a": "revolve_z_4",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 7",
+     "es": "Clip 7"
+    }
+   }
+  },
+  {
+   "id": "with_clip_8",
+   "type": "cut",
+   "inputs": {
+    "a": "with_clip_7",
+    "b": "cross_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 8",
+     "es": "Clip 8"
+    }
+   }
+  },
+  {
+   "id": "build_tee_pin_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "with_clip_7",
+    "if_false": "with_clip_8"
+   },
+   "params": {
+    "when": {
+     "expr": "!clip_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tee pin 2",
+     "es": "Pasador de te 2"
+    }
+   }
+  },
+  {
+   "id": "tee_pin",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_tee_pin",
+    "if_false": "build_tee_pin_2"
+   },
+   "params": {
+    "when": {
+     "expr": "CHAMFER > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "T-Handle Pin",
+     "es": "Perno de Mango en T"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_5",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "pin_d / 2"
+      },
+      {
+       "expr": "-thread_l"
+      }
+     ],
+     [
+      {
+       "expr": "THREAD / 2"
+      },
+      {
+       "expr": "-thread_l"
+      }
+     ],
+     [
+      {
+       "expr": "THREAD / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_9"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_9"
+      },
+      {
+       "expr": "HEIGHT"
+      }
+     ],
+     [
+      {
+       "expr": "CHAMBER / 2"
+      },
+      {
+       "expr": "HEIGHT"
+      }
+     ],
+     [
+      {
+       "expr": "CHAMBER / 2"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ],
+     [
+      {
+       "expr": "pin_d / 2"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_5",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_5"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 5",
+     "es": "Sin colocar: cuerpo redondo 5"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_5"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "beyond_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "BARREL"
+    },
+    "d": {
+     "expr": "step_10"
+    },
+    "h": {
+     "expr": "HEIGHT + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "beyond",
+   "type": "translate",
+   "inputs": {
+    "shape": "beyond_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_12"
+    },
+    "z": {
+     "expr": "HEIGHT / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "plunger_body_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "beyond"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plunger Body",
+     "es": "Parte de: Cuerpo del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "plunger_body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_z_5",
+    "b": "plunger_body_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Plunger Body",
+     "es": "Corte: Cuerpo del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(rest_pin_d + 0.4) / 2"
+    },
+    "y": {
+     "expr": "REST_AT"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rest_holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "HEIGHT + 1 - (HEIGHT - engage_l - 1.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(rest_pin_d + 0.4) / 2"
+    },
+    "y": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rest_holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "HEIGHT + 1 - (HEIGHT - engage_l - 1.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "rest_holes_part",
+    "b": "rest_holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "rest_holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "rest_holes_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "HEIGHT - engage_l - 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plunger_body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plunger_body_cut",
+    "b": "rest_holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Plunger Body 2",
+     "es": "Corte: Cuerpo del Perno de Resorte 2"
+    }
+   }
+  },
+  {
+   "id": "plunger_body",
+   "type": "select",
+   "inputs": {
+    "if_true": "plunger_body_cut_2",
+    "if_false": "plunger_body_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "rest"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger Body",
+     "es": "Cuerpo del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-thread_l - engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "-thread_l - engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-thread_l - engage_l + CHAMFER"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ],
+     [
+      {
+       "expr": "step_16"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ],
+     [
+      {
+       "expr": "step_16"
+      },
+      {
+       "expr": "step_17"
+      }
+     ],
+     [
+      {
+       "expr": "stem_d / 2"
+      },
+      {
+       "expr": "step_17"
+      }
+     ],
+     [
+      {
+       "expr": "stem_d / 2"
+      },
+      {
+       "expr": "step_18"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_18"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plunger Pin",
+     "es": "Contorno: Perno del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin_part",
+   "type": "revolve",
+   "inputs": {
+    "profile": "plunger_pin_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plunger Pin",
+     "es": "Parte de: Perno del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "-thread_l - engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "-thread_l - engage_l"
+      }
+     ],
+     [
+      {
+       "expr": "RP"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ],
+     [
+      {
+       "expr": "step_16"
+      },
+      {
+       "expr": "FLOOR"
+      }
+     ],
+     [
+      {
+       "expr": "step_16"
+      },
+      {
+       "expr": "step_17"
+      }
+     ],
+     [
+      {
+       "expr": "stem_d / 2"
+      },
+      {
+       "expr": "step_17"
+      }
+     ],
+     [
+      {
+       "expr": "stem_d / 2"
+      },
+      {
+       "expr": "step_18"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_18"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plunger Pin 2",
+     "es": "Contorno: Perno del Perno de Resorte 2"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin_part_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "plunger_pin_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plunger Pin 2",
+     "es": "Parte de: Perno del Perno de Resorte 2"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "plunger_pin_part",
+    "if_false": "plunger_pin_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "CHAMFER > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Plunger Pin",
+     "es": "Sin colocar: Perno del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "plunger_pin",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plunger_pin_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger Pin",
+     "es": "Perno del Perno de Resorte"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_6",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "TAP / 2"
+      },
+      {
+       "expr": "KNOB_Z"
+      }
+     ],
+     [
+      {
+       "expr": "rn"
+      },
+      {
+       "expr": "KNOB_Z"
+      }
+     ],
+     [
+      {
+       "expr": "rn"
+      },
+      {
+       "expr": "KNOB_Z + neck_h"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "KNOB_Z + (neck_h + flare_2)"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "KNOB_Z + grip_h"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "KNOB_Z + grip_h"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_19"
+      }
+     ],
+     [
+      {
+       "expr": "TAP / 2"
+      },
+      {
+       "expr": "step_19"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 6",
+     "es": "Contorno: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_6",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_6"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 6",
+     "es": "Sin colocar: cuerpo redondo 6"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_6"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_outline_7",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "TAP / 2"
+      },
+      {
+       "expr": "KNOB_Z"
+      }
+     ],
+     [
+      {
+       "expr": "rd"
+      },
+      {
+       "expr": "KNOB_Z"
+      }
+     ],
+     [
+      {
+       "expr": "rd"
+      },
+      {
+       "expr": "KNOB_Z + disc"
+      }
+     ],
+     [
+      {
+       "expr": "rn"
+      },
+      {
+       "expr": "KNOB_Z + disc"
+      }
+     ],
+     [
+      {
+       "expr": "rn"
+      },
+      {
+       "expr": "KNOB_Z + (disc + neck_h)"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "KNOB_Z + (disc + neck_h + flare_2)"
+      }
+     ],
+     [
+      {
+       "expr": "rg"
+      },
+      {
+       "expr": "KNOB_Z + (disc + grip_h)"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "KNOB_Z + (disc + grip_h)"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_19"
+      }
+     ],
+     [
+      {
+       "expr": "TAP / 2"
+      },
+      {
+       "expr": "step_19"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 7",
+     "es": "Contorno: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_blank_7",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_z_outline_7"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round body 7",
+     "es": "Sin colocar: cuerpo redondo 7"
+    }
+   }
+  },
+  {
+   "id": "revolve_z_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "revolve_z_blank_7"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rest_pin_d / 2"
+    },
+    "y": {
+     "expr": "REST_AT"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rest_holes_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "KNOB_Z + rest_pin_d - (KNOB_Z - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rest_pin_d / 2"
+    },
+    "y": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rest_holes_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "KNOB_Z + rest_pin_d - (KNOB_Z - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 4",
+     "es": "Parte de: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "rest_holes_part_3",
+    "b": "rest_holes_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "rest_holes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rest_holes_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "KNOB_Z - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "build_plunger_knob",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_z_7",
+    "b": "rest_holes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger knob",
+     "es": "Perilla de émbolo"
+    }
+   }
+  },
+  {
+   "id": "plunger_knob",
+   "type": "select",
+   "inputs": {
+    "if_true": "revolve_z_6",
+    "if_false": "build_plunger_knob"
+   },
+   "params": {
+    "when": {
+     "expr": "!rest"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plunger Knob",
+     "es": "Perilla del Perno de Resorte"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pull_pin": "pull_pin",
+  "tee_pin": "tee_pin",
+  "plunger_body": "plunger_body",
+  "plunger_pin": "plunger_pin",
+  "plunger_knob": "plunger_knob"
+ }
+}

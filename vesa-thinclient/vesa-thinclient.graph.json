@@ -1,0 +1,1316 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "VESA Thin-Client Mount"
+ },
+ "parameters": {
+  "vesa_sq": {
+   "default": 100.0
+  },
+  "plate_t": {
+   "default": 5.0
+  },
+  "bolt_d": {
+   "default": 4.5
+  },
+  "dev_w": {
+   "default": 120.0
+  },
+  "dev_h": {
+   "default": 120.0
+  },
+  "dev_t": {
+   "default": 30.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "lip": {
+   "default": 10.0
+  },
+  "corner_r": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "vesa_sq_2",
+   "expr": "max(75, min(vesa_sq, 100))"
+  },
+  {
+   "id": "size",
+   "expr": "vesa_sq_2 + 24"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(3, min(plate_t, 10))"
+  },
+  {
+   "id": "step",
+   "expr": "plate_t_2 / 2"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(2, min(corner_r, 12))"
+  },
+  {
+   "id": "bolt_d_2",
+   "expr": "max(3.5, min(bolt_d, 7))"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + step"
+  },
+  {
+   "id": "step_3",
+   "expr": "size / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + step_3 + (step_3 + step_3) + (step_2 - (-step + step))"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + 1"
+  },
+  {
+   "id": "h",
+   "expr": "vesa_sq_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "-h"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_5"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_2 + step_8"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_5 * 2"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_2 - step_5"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "step_12",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "dev_w_2",
+   "expr": "max(50, min(dev_w, 220))"
+  },
+  {
+   "id": "cav_w",
+   "expr": "dev_w_2 + 1"
+  },
+  {
+   "id": "outer_w",
+   "expr": "cav_w + step_12"
+  },
+  {
+   "id": "dev_h_2",
+   "expr": "max(50, min(dev_h, 220))"
+  },
+  {
+   "id": "cav_h",
+   "expr": "dev_h_2 + 1"
+  },
+  {
+   "id": "outer_h",
+   "expr": "cav_h + step_12"
+  },
+  {
+   "id": "dev_t_2",
+   "expr": "max(10, min(dev_t, 90))"
+  },
+  {
+   "id": "cage_z",
+   "expr": "dev_t_2 + wall_2"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(5, min(lip, 30))"
+  },
+  {
+   "id": "shelf_w",
+   "expr": "min(dev_w_2 + step_12, size)"
+  },
+  {
+   "id": "ov",
+   "expr": "max(2, wall_2)"
+  },
+  {
+   "id": "shelf_depth",
+   "expr": "dev_t_2 + lip_2"
+  },
+  {
+   "id": "y_bot",
+   "expr": "-size / 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "step_14",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "arm_len",
+   "expr": "min(dev_h_2, size - 4)"
+  },
+  {
+   "id": "br_rise",
+   "expr": "min(cage_z, size * 0.7)"
+  },
+  {
+   "id": "x_max",
+   "expr": "step_3 - step_13 - 1"
+  },
+  {
+   "id": "x_dev",
+   "expr": "min(dev_w_2 / 2 + step_13, x_max)"
+  },
+  {
+   "id": "x",
+   "expr": "-x_dev"
+  },
+  {
+   "id": "step_15",
+   "expr": "x - (wall_2 - lip_2) / 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "x_dev - (lip_2 - wall_2) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "size"
+    },
+    "d": {
+     "expr": "size"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank block",
+     "es": "Sin colocar: bloque en bruto"
+    }
+   }
+  },
+  {
+   "id": "blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "blank_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blank"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Strap Cage",
+     "es": "Sin colocar: Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_cage_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strap Cage",
+     "es": "Parte de: Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_cage_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "h"
+    },
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strap Cage 2",
+     "es": "Parte de: Jaula con Correas 2"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_join",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_part",
+    "b": "strap_cage_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Strap Cage",
+     "es": "Unión: Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_cage_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "h"
+    },
+    "y": {
+     "expr": "h"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strap Cage 3",
+     "es": "Parte de: Jaula con Correas 3"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_join",
+    "b": "strap_cage_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Strap Cage 2",
+     "es": "Unión: Jaula con Correas 2"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_cage_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "y": {
+     "expr": "h"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strap Cage 4",
+     "es": "Parte de: Jaula con Correas 4"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_join_2",
+    "b": "strap_cage_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Strap Cage 3",
+     "es": "Unión: Jaula con Correas 3"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_2",
+    "b": "strap_cage_join_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap Cage",
+     "es": "Corte: Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": 40,
+    "width": 12,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Strap Cage",
+     "es": "Contorno: Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "strap_cage_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Strap Cage 2",
+     "es": "Sin colocar: Jaula con Correas 2"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_cage_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strap Cage 5",
+     "es": "Parte de: Jaula con Correas 5"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cage_cut",
+    "b": "strap_cage_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap Cage 2",
+     "es": "Corte: Jaula con Correas 2"
+    }
+   }
+  },
+  {
+   "id": "blank_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_h"
+    },
+    "h": {
+     "expr": "cage_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank block 2",
+     "es": "Sin colocar: bloque en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "cage_z / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "blank_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blank_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "cage",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cage",
+     "es": "Jaula"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_cut_2",
+    "b": "cage"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Strap Cage 4",
+     "es": "Unión: Jaula con Correas 4"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_w"
+    },
+    "d": {
+     "expr": "cav_h"
+    },
+    "h": {
+     "expr": "cage_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 + 1 + cage_z / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cage_join_4",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap Cage 3",
+     "es": "Corte: Jaula con Correas 3"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_w - 2 * (wall_2 * 0.5)"
+    },
+    "d": {
+     "expr": "cav_h - 2 * (wall_2 * 0.5)"
+    },
+    "h": {
+     "expr": "lip_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 + cage_z - lip_2 + (lip_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "strap_cage_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cage_cut_3",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap Cage 4",
+     "es": "Corte: Jaula con Correas 4"
+    }
+   }
+  },
+  {
+   "id": "win_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cav_w * 0.6"
+    },
+    "d": {
+     "expr": "cage_z * 0.6"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "win_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "win_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - -outer_h / 2"
+    },
+    "z": {
+     "expr": "plate_t_2 + cage_z * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "strap_cage",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cage_cut_4",
+    "b": "win"
+   },
+   "meta": {
+    "label": {
+     "en": "Strap Cage",
+     "es": "Jaula con Correas"
+    }
+   }
+  },
+  {
+   "id": "shelf_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "shelf_w"
+    },
+    "d": {
+     "expr": "wall_2 + ov"
+    },
+    "h": {
+     "expr": "shelf_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shelf",
+     "es": "Sin colocar: repisa"
+    }
+   }
+  },
+  {
+   "id": "shelf",
+   "type": "translate",
+   "inputs": {
+    "shape": "shelf_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_bot + (wall_2 + ov) / 2 - ov"
+    },
+    "z": {
+     "expr": "plate_t_2 - 0.01 + shelf_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf",
+     "es": "Repisa"
+    }
+   }
+  },
+  {
+   "id": "tray_shelf_join",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_cut_2",
+    "b": "shelf"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Tray",
+     "es": "Unión: Bandeja en L"
+    }
+   }
+  },
+  {
+   "id": "curb_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "shelf_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "curb",
+   "type": "translate",
+   "inputs": {
+    "shape": "curb_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_bot + step_13"
+    },
+    "z": {
+     "expr": "plate_t_2 + shelf_depth - lip_2 + lip_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "tray_shelf_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tray_shelf_join",
+    "b": "curb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Tray 2",
+     "es": "Unión: Bandeja en L 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.6,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-shelf_w * 0.3"
+    },
+    "y": {
+     "expr": "1 - y_bot"
+    },
+    "z": {
+     "expr": "plate_t_2 + shelf_depth * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "tray_shelf_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_shelf_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shelf Tray",
+     "es": "Corte: Bandeja en L"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "shelf_w * 0.3"
+    },
+    "y": {
+     "expr": "1 - y_bot"
+    },
+    "z": {
+     "expr": "plate_t_2 + shelf_depth * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "tray_shelf",
+   "type": "cut",
+   "inputs": {
+    "a": "tray_shelf_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf Tray",
+     "es": "Bandeja en L"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "arm_len"
+    },
+    "h": {
+     "expr": "br_rise + ov"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "plate_t_2 - ov + (br_rise + ov) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_join",
+   "type": "union",
+   "inputs": {
+    "a": "strap_cage_cut_2",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracket Pair",
+     "es": "Unión: Par de Soportes"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_2"
+    },
+    "d": {
+     "expr": "arm_len"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15"
+    },
+    "z": {
+     "expr": "plate_t_2 + br_rise - wall_2 + step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bracket_pair_join",
+    "b": "foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracket Pair 2",
+     "es": "Unión: Par de Soportes 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "min(arm_len * 0.5, 30)"
+    },
+    "width": 5,
+    "angle": 0,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(wall_2 + 4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x + step_14"
+    },
+    "z": {
+     "expr": "plate_t_2 + br_rise * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bracket_pair_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bracket Pair",
+     "es": "Corte: Par de Soportes"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_dev"
+    },
+    "z": {
+     "expr": "plate_t_2 - ov + (br_rise + ov) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "bracket_pair_cut",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracket Pair 3",
+     "es": "Unión: Par de Soportes 3"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_16"
+    },
+    "z": {
+     "expr": "plate_t_2 + br_rise - wall_2 + step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "bracket_pair_join_3",
+    "b": "foot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bracket Pair 4",
+     "es": "Unión: Par de Soportes 4"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "min(arm_len * 0.5, 30)"
+    },
+    "width": 5,
+    "angle": 0,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_dev - step_14"
+    },
+    "z": {
+     "expr": "plate_t_2 + br_rise * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair",
+   "type": "cut",
+   "inputs": {
+    "a": "bracket_pair_join_4",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket Pair",
+     "es": "Par de Soportes"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "strap_cage": "strap_cage",
+  "tray_shelf": "tray_shelf",
+  "bracket_pair": "bracket_pair"
+ }
+}

@@ -1,0 +1,2280 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sew-Through Button"
+ },
+ "parameters": {
+  "button_ligne": {
+   "default": 24
+  },
+  "thickness": {
+   "default": 3.0
+  },
+  "hole_count": {
+   "default": 4
+  },
+  "hole_dia": {
+   "default": 1.5
+  },
+  "hole_spacing": {
+   "default": 4.0
+  },
+  "dish_depth": {
+   "default": 0.8
+  },
+  "card_count": {
+   "default": 6
+  }
+ },
+ "derived": [
+  {
+   "id": "button_ligne_2",
+   "expr": "max(12, min(button_ligne, 60))"
+  },
+  {
+   "id": "DIA",
+   "expr": "button_ligne_2 * 0.635"
+  },
+  {
+   "id": "R",
+   "expr": "DIA / 2"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(1, min(thickness, 6))"
+  },
+  {
+   "id": "rim_wall",
+   "expr": "max(0.8, R * 0.14)"
+  },
+  {
+   "id": "dish_r",
+   "expr": "R - rim_wall"
+  },
+  {
+   "id": "small_r",
+   "expr": "max(0.6, dish_r * 0.1)"
+  },
+  {
+   "id": "dish_depth_2",
+   "expr": "max(0, min(dish_depth, 2))"
+  },
+  {
+   "id": "dish_depth_3",
+   "expr": "min(dish_depth_2, thickness_2 * 0.45)"
+  },
+  {
+   "id": "slope",
+   "expr": "dish_depth_3 / dish_r"
+  },
+  {
+   "id": "top_r",
+   "expr": "dish_r * 1.8"
+  },
+  {
+   "id": "step",
+   "expr": "top_r - small_r"
+  },
+  {
+   "id": "cone_h",
+   "expr": "step * slope"
+  },
+  {
+   "id": "step_2",
+   "expr": "small_r * slope"
+  },
+  {
+   "id": "base_z",
+   "expr": "thickness_2 - dish_depth_3 + step_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "base_z + cone_h"
+  },
+  {
+   "id": "step_4",
+   "expr": "thickness_2 + 1 - step_3"
+  },
+  {
+   "id": "overshoot",
+   "expr": "max(0, step_4)"
+  },
+  {
+   "id": "step_5",
+   "expr": "overshoot / (slope == 0 ? 1 : slope)"
+  },
+  {
+   "id": "step_6",
+   "expr": "top_r + step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "cone_h + overshoot"
+  },
+  {
+   "id": "step_8",
+   "expr": "base_z + step_7"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 - base_z"
+  },
+  {
+   "id": "step_10",
+   "expr": "dish_depth_3 > 0.02"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(1, min(hole_dia, 3))"
+  },
+  {
+   "id": "hole_dia_3",
+   "expr": "max(0.6, hole_dia_2)"
+  },
+  {
+   "id": "step_11",
+   "expr": "hole_dia_3 / 2"
+  },
+  {
+   "id": "hole_spacing_2",
+   "expr": "max(2, min(hole_spacing, 12))"
+  },
+  {
+   "id": "h",
+   "expr": "hole_spacing_2 / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "-h"
+  },
+  {
+   "id": "step_13",
+   "expr": "(step_10 ? R : R) - (step_10 ? -R : -R)"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 + step_13"
+  },
+  {
+   "id": "step_15",
+   "expr": "step_14 + ((step_10 ? thickness_2 : thickness_2) - (step_10 ? 0 : 0))"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_15 + 1"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_16 * 2"
+  },
+  {
+   "id": "hole_count_2",
+   "expr": "hole_count <= 3 ? 2 : 4"
+  },
+  {
+   "id": "step_18",
+   "expr": "hole_count_2 == 2"
+  },
+  {
+   "id": "step_19",
+   "expr": "(step_10 ? -R : -R) + (step_10 ? R : R)"
+  },
+  {
+   "id": "step_20",
+   "expr": "step_19 / 2"
+  },
+  {
+   "id": "step_21",
+   "expr": "(step_10 ? thickness_2 : thickness_2) - step_16"
+  },
+  {
+   "id": "gap",
+   "expr": "max(1.5, DIA * 0.18)"
+  },
+  {
+   "id": "pitch",
+   "expr": "DIA + gap"
+  },
+  {
+   "id": "card_count_2",
+   "expr": "max(2, min(card_count, 12))"
+  },
+  {
+   "id": "cols",
+   "expr": "card_count_2 <= 4 ? card_count_2 : ceil(sqrt(card_count_2))"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 4))"
+  },
+  {
+   "id": "step_22",
+   "expr": "(1 - cols_2) * pitch"
+  },
+  {
+   "id": "x0",
+   "expr": "step_22 / 2"
+  },
+  {
+   "id": "rows",
+   "expr": "ceil(card_count_2 / cols_2)"
+  },
+  {
+   "id": "step_23",
+   "expr": "(1 - rows) * pitch"
+  },
+  {
+   "id": "y0",
+   "expr": "step_23 / 2"
+  },
+  {
+   "id": "step_24",
+   "expr": "x0 + pitch"
+  },
+  {
+   "id": "step_25",
+   "expr": "x0 + 2 * pitch"
+  },
+  {
+   "id": "step_26",
+   "expr": "x0 + 3 * pitch"
+  },
+  {
+   "id": "step_27",
+   "expr": "cols_2 == 3"
+  },
+  {
+   "id": "step_28",
+   "expr": "y0 + pitch"
+  },
+  {
+   "id": "step_29",
+   "expr": "y0 + 2 * pitch"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "button_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button",
+     "es": "Contorno: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "button_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button",
+     "es": "Parte de: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "small_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "button_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "button_part",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Sew-Through Button",
+     "es": "Corte: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "button_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "button_cut",
+    "if_false": "button_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 2",
+     "es": "Parte de: Botón de agujeros 2"
+    }
+   }
+  },
+  {
+   "id": "button_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "button_part_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(rim_wall * 0.35, thickness_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 3",
+     "es": "Parte de: Botón de agujeros 3"
+    }
+   }
+  },
+  {
+   "id": "button_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button 2",
+     "es": "Contorno: Botón de agujeros 2"
+    }
+   }
+  },
+  {
+   "id": "button_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 4",
+     "es": "Parte de: Botón de agujeros 4"
+    }
+   }
+  },
+  {
+   "id": "button_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "step_12"
+    },
+    "y": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button 3",
+     "es": "Contorno: Botón de agujeros 3"
+    }
+   }
+  },
+  {
+   "id": "button_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 5",
+     "es": "Parte de: Botón de agujeros 5"
+    }
+   }
+  },
+  {
+   "id": "button_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "h"
+    },
+    "y": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button 4",
+     "es": "Contorno: Botón de agujeros 4"
+    }
+   }
+  },
+  {
+   "id": "button_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 6",
+     "es": "Parte de: Botón de agujeros 6"
+    }
+   }
+  },
+  {
+   "id": "button_join",
+   "type": "union",
+   "inputs": {
+    "a": "button_part_5",
+    "b": "button_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sew-Through Button",
+     "es": "Unión: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "button_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "step_12"
+    },
+    "y": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button 5",
+     "es": "Contorno: Botón de agujeros 5"
+    }
+   }
+  },
+  {
+   "id": "button_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 7",
+     "es": "Parte de: Botón de agujeros 7"
+    }
+   }
+  },
+  {
+   "id": "button_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "button_join",
+    "b": "button_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sew-Through Button 2",
+     "es": "Unión: Botón de agujeros 2"
+    }
+   }
+  },
+  {
+   "id": "button_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "button_part_4",
+    "if_false": "button_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 8",
+     "es": "Parte de: Botón de agujeros 8"
+    }
+   }
+  },
+  {
+   "id": "button_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "h"
+    },
+    "y": {
+     "expr": "step_18 ? 0 : h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sew-Through Button 6",
+     "es": "Contorno: Botón de agujeros 6"
+    }
+   }
+  },
+  {
+   "id": "button_part_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "button_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 9",
+     "es": "Parte de: Botón de agujeros 9"
+    }
+   }
+  },
+  {
+   "id": "button_blank",
+   "type": "union",
+   "inputs": {
+    "a": "button_part_8",
+    "b": "button_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Sew-Through Button",
+     "es": "Sin colocar: Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "button_part_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "button_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_20"
+    },
+    "y": {
+     "expr": "step_20"
+    },
+    "z": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sew-Through Button 10",
+     "es": "Parte de: Botón de agujeros 10"
+    }
+   }
+  },
+  {
+   "id": "button",
+   "type": "cut",
+   "inputs": {
+    "a": "button_part_3",
+    "b": "button_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Sew-Through Button",
+     "es": "Botón de agujeros"
+    }
+   }
+  },
+  {
+   "id": "build_button_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: button",
+     "es": "Contorno: botón"
+    }
+   }
+  },
+  {
+   "id": "build_button_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_button_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: button",
+     "es": "Parte de: botón"
+    }
+   }
+  },
+  {
+   "id": "build_button_blank",
+   "type": "union",
+   "inputs": {
+    "a": "button_part_4",
+    "b": "build_button_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: button",
+     "es": "Sin colocar: botón"
+    }
+   }
+  },
+  {
+   "id": "build_button_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_20"
+    },
+    "y": {
+     "expr": "step_20"
+    },
+    "z": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: button 2",
+     "es": "Parte de: botón 2"
+    }
+   }
+  },
+  {
+   "id": "build_button",
+   "type": "cut",
+   "inputs": {
+    "a": "button_part_3",
+    "b": "build_button_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Button",
+     "es": "Botón"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "batch",
+   "type": "union",
+   "inputs": {
+    "a": "solid",
+    "b": "solid_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "batch_2",
+   "type": "union",
+   "inputs": {
+    "a": "batch",
+    "b": "solid_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "batch_3",
+   "type": "union",
+   "inputs": {
+    "a": "batch_2",
+    "b": "solid_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "card_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_2",
+    "if_false": "batch_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_27"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card",
+     "es": "Parte de: Tarjeta de botones"
+    }
+   }
+  },
+  {
+   "id": "card_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch",
+    "if_false": "card_part"
+   },
+   "params": {
+    "when": {
+     "expr": "cols_2 == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 2",
+     "es": "Parte de: Tarjeta de botones 2"
+    }
+   }
+  },
+  {
+   "id": "solid_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "batch_4",
+   "type": "union",
+   "inputs": {
+    "a": "batch_2",
+    "b": "solid_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "solid_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 10",
+     "es": "Cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "batch_5",
+   "type": "union",
+   "inputs": {
+    "a": "batch_4",
+    "b": "solid_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 11",
+     "es": "Cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "solid_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 12",
+     "es": "Cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "batch_6",
+   "type": "union",
+   "inputs": {
+    "a": "batch_5",
+    "b": "solid_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 13",
+     "es": "Cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "card_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_5",
+    "if_false": "batch_6"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 3",
+     "es": "Parte de: Tarjeta de botones 3"
+    }
+   }
+  },
+  {
+   "id": "solid_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 14",
+     "es": "Cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "batch_7",
+   "type": "union",
+   "inputs": {
+    "a": "batch_6",
+    "b": "solid_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 15",
+     "es": "Cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "solid_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 16",
+     "es": "Cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "batch_8",
+   "type": "union",
+   "inputs": {
+    "a": "batch_7",
+    "b": "solid_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 17",
+     "es": "Cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "solid_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 18",
+     "es": "Cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "batch_9",
+   "type": "union",
+   "inputs": {
+    "a": "batch_8",
+    "b": "solid_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 19",
+     "es": "Cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "card_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_8",
+    "if_false": "batch_9"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 4",
+     "es": "Parte de: Tarjeta de botones 4"
+    }
+   }
+  },
+  {
+   "id": "card_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_7",
+    "if_false": "card_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 5",
+     "es": "Parte de: Tarjeta de botones 5"
+    }
+   }
+  },
+  {
+   "id": "batch_10",
+   "type": "union",
+   "inputs": {
+    "a": "batch_3",
+    "b": "solid_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 20",
+     "es": "Cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "batch_11",
+   "type": "union",
+   "inputs": {
+    "a": "batch_10",
+    "b": "solid_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 21",
+     "es": "Cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "batch_12",
+   "type": "union",
+   "inputs": {
+    "a": "batch_11",
+    "b": "solid_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 22",
+     "es": "Cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "solid_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 23",
+     "es": "Cuerpo 23"
+    }
+   }
+  },
+  {
+   "id": "batch_13",
+   "type": "union",
+   "inputs": {
+    "a": "batch_12",
+    "b": "solid_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 24",
+     "es": "Cuerpo 24"
+    }
+   }
+  },
+  {
+   "id": "batch_14",
+   "type": "union",
+   "inputs": {
+    "a": "batch_13",
+    "b": "solid_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 25",
+     "es": "Cuerpo 25"
+    }
+   }
+  },
+  {
+   "id": "batch_15",
+   "type": "union",
+   "inputs": {
+    "a": "batch_14",
+    "b": "solid_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 26",
+     "es": "Cuerpo 26"
+    }
+   }
+  },
+  {
+   "id": "batch_16",
+   "type": "union",
+   "inputs": {
+    "a": "batch_15",
+    "b": "solid_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 27",
+     "es": "Cuerpo 27"
+    }
+   }
+  },
+  {
+   "id": "solid_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 28",
+     "es": "Cuerpo 28"
+    }
+   }
+  },
+  {
+   "id": "batch_17",
+   "type": "union",
+   "inputs": {
+    "a": "batch_16",
+    "b": "solid_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 29",
+     "es": "Cuerpo 29"
+    }
+   }
+  },
+  {
+   "id": "card_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_16",
+    "if_false": "batch_17"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 6",
+     "es": "Parte de: Tarjeta de botones 6"
+    }
+   }
+  },
+  {
+   "id": "card_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_15",
+    "if_false": "card_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 7",
+     "es": "Parte de: Tarjeta de botones 7"
+    }
+   }
+  },
+  {
+   "id": "card_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_5",
+    "if_false": "card_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_27"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 8",
+     "es": "Parte de: Tarjeta de botones 8"
+    }
+   }
+  },
+  {
+   "id": "card_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_3",
+    "if_false": "card_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "rows == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 9",
+     "es": "Parte de: Tarjeta de botones 9"
+    }
+   }
+  },
+  {
+   "id": "card_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_2",
+    "if_false": "card_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "rows == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 10",
+     "es": "Parte de: Tarjeta de botones 10"
+    }
+   }
+  },
+  {
+   "id": "build_button_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_11"
+    },
+    "x": {
+     "expr": "h"
+    },
+    "y": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: button 2",
+     "es": "Contorno: botón 2"
+    }
+   }
+  },
+  {
+   "id": "build_button_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_button_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: button 3",
+     "es": "Parte de: botón 3"
+    }
+   }
+  },
+  {
+   "id": "build_button_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "button_join_2",
+    "b": "build_button_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: button 2",
+     "es": "Sin colocar: botón 2"
+    }
+   }
+  },
+  {
+   "id": "build_button_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_20"
+    },
+    "y": {
+     "expr": "step_20"
+    },
+    "z": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: button 4",
+     "es": "Parte de: botón 4"
+    }
+   }
+  },
+  {
+   "id": "build_button_2",
+   "type": "cut",
+   "inputs": {
+    "a": "button_part_3",
+    "b": "build_button_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Button 2",
+     "es": "Botón 2"
+    }
+   }
+  },
+  {
+   "id": "solid_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 30",
+     "es": "Cuerpo 30"
+    }
+   }
+  },
+  {
+   "id": "solid_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 31",
+     "es": "Cuerpo 31"
+    }
+   }
+  },
+  {
+   "id": "batch_18",
+   "type": "union",
+   "inputs": {
+    "a": "solid_13",
+    "b": "solid_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 32",
+     "es": "Cuerpo 32"
+    }
+   }
+  },
+  {
+   "id": "solid_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 33",
+     "es": "Cuerpo 33"
+    }
+   }
+  },
+  {
+   "id": "batch_19",
+   "type": "union",
+   "inputs": {
+    "a": "batch_18",
+    "b": "solid_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 34",
+     "es": "Cuerpo 34"
+    }
+   }
+  },
+  {
+   "id": "solid_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 35",
+     "es": "Cuerpo 35"
+    }
+   }
+  },
+  {
+   "id": "batch_20",
+   "type": "union",
+   "inputs": {
+    "a": "batch_19",
+    "b": "solid_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 36",
+     "es": "Cuerpo 36"
+    }
+   }
+  },
+  {
+   "id": "card_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_19",
+    "if_false": "batch_20"
+   },
+   "params": {
+    "when": {
+     "expr": "step_27"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 11",
+     "es": "Parte de: Tarjeta de botones 11"
+    }
+   }
+  },
+  {
+   "id": "card_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_18",
+    "if_false": "card_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "cols_2 == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 12",
+     "es": "Parte de: Tarjeta de botones 12"
+    }
+   }
+  },
+  {
+   "id": "solid_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 37",
+     "es": "Cuerpo 37"
+    }
+   }
+  },
+  {
+   "id": "batch_21",
+   "type": "union",
+   "inputs": {
+    "a": "batch_19",
+    "b": "solid_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 38",
+     "es": "Cuerpo 38"
+    }
+   }
+  },
+  {
+   "id": "solid_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 39",
+     "es": "Cuerpo 39"
+    }
+   }
+  },
+  {
+   "id": "batch_22",
+   "type": "union",
+   "inputs": {
+    "a": "batch_21",
+    "b": "solid_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 40",
+     "es": "Cuerpo 40"
+    }
+   }
+  },
+  {
+   "id": "solid_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 41",
+     "es": "Cuerpo 41"
+    }
+   }
+  },
+  {
+   "id": "batch_23",
+   "type": "union",
+   "inputs": {
+    "a": "batch_22",
+    "b": "solid_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 42",
+     "es": "Cuerpo 42"
+    }
+   }
+  },
+  {
+   "id": "card_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_22",
+    "if_false": "batch_23"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 13",
+     "es": "Parte de: Tarjeta de botones 13"
+    }
+   }
+  },
+  {
+   "id": "solid_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 43",
+     "es": "Cuerpo 43"
+    }
+   }
+  },
+  {
+   "id": "batch_24",
+   "type": "union",
+   "inputs": {
+    "a": "batch_23",
+    "b": "solid_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 44",
+     "es": "Cuerpo 44"
+    }
+   }
+  },
+  {
+   "id": "solid_21",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_24"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 45",
+     "es": "Cuerpo 45"
+    }
+   }
+  },
+  {
+   "id": "batch_25",
+   "type": "union",
+   "inputs": {
+    "a": "batch_24",
+    "b": "solid_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 46",
+     "es": "Cuerpo 46"
+    }
+   }
+  },
+  {
+   "id": "solid_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_25"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 47",
+     "es": "Cuerpo 47"
+    }
+   }
+  },
+  {
+   "id": "batch_26",
+   "type": "union",
+   "inputs": {
+    "a": "batch_25",
+    "b": "solid_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 48",
+     "es": "Cuerpo 48"
+    }
+   }
+  },
+  {
+   "id": "card_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_25",
+    "if_false": "batch_26"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 14",
+     "es": "Parte de: Tarjeta de botones 14"
+    }
+   }
+  },
+  {
+   "id": "card_part_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_24",
+    "if_false": "card_part_14"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 15",
+     "es": "Parte de: Tarjeta de botones 15"
+    }
+   }
+  },
+  {
+   "id": "batch_27",
+   "type": "union",
+   "inputs": {
+    "a": "batch_20",
+    "b": "solid_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 49",
+     "es": "Cuerpo 49"
+    }
+   }
+  },
+  {
+   "id": "batch_28",
+   "type": "union",
+   "inputs": {
+    "a": "batch_27",
+    "b": "solid_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 50",
+     "es": "Cuerpo 50"
+    }
+   }
+  },
+  {
+   "id": "batch_29",
+   "type": "union",
+   "inputs": {
+    "a": "batch_28",
+    "b": "solid_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 51",
+     "es": "Cuerpo 51"
+    }
+   }
+  },
+  {
+   "id": "solid_23",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "step_28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 52",
+     "es": "Cuerpo 52"
+    }
+   }
+  },
+  {
+   "id": "batch_30",
+   "type": "union",
+   "inputs": {
+    "a": "batch_29",
+    "b": "solid_23"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 53",
+     "es": "Cuerpo 53"
+    }
+   }
+  },
+  {
+   "id": "batch_31",
+   "type": "union",
+   "inputs": {
+    "a": "batch_30",
+    "b": "solid_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 54",
+     "es": "Cuerpo 54"
+    }
+   }
+  },
+  {
+   "id": "batch_32",
+   "type": "union",
+   "inputs": {
+    "a": "batch_31",
+    "b": "solid_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 55",
+     "es": "Cuerpo 55"
+    }
+   }
+  },
+  {
+   "id": "batch_33",
+   "type": "union",
+   "inputs": {
+    "a": "batch_32",
+    "b": "solid_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 56",
+     "es": "Cuerpo 56"
+    }
+   }
+  },
+  {
+   "id": "solid_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_button_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_26"
+    },
+    "y": {
+     "expr": "step_29"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 57",
+     "es": "Cuerpo 57"
+    }
+   }
+  },
+  {
+   "id": "batch_34",
+   "type": "union",
+   "inputs": {
+    "a": "batch_33",
+    "b": "solid_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 58",
+     "es": "Cuerpo 58"
+    }
+   }
+  },
+  {
+   "id": "card_part_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_33",
+    "if_false": "batch_34"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 16",
+     "es": "Parte de: Tarjeta de botones 16"
+    }
+   }
+  },
+  {
+   "id": "card_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "batch_32",
+    "if_false": "card_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "card_count_2 <= 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 17",
+     "es": "Parte de: Tarjeta de botones 17"
+    }
+   }
+  },
+  {
+   "id": "card_part_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_15",
+    "if_false": "card_part_17"
+   },
+   "params": {
+    "when": {
+     "expr": "step_27"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 18",
+     "es": "Parte de: Tarjeta de botones 18"
+    }
+   }
+  },
+  {
+   "id": "card_part_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_13",
+    "if_false": "card_part_18"
+   },
+   "params": {
+    "when": {
+     "expr": "rows == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 19",
+     "es": "Parte de: Tarjeta de botones 19"
+    }
+   }
+  },
+  {
+   "id": "card_part_20",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_12",
+    "if_false": "card_part_19"
+   },
+   "params": {
+    "when": {
+     "expr": "rows == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button Card 20",
+     "es": "Parte de: Tarjeta de botones 20"
+    }
+   }
+  },
+  {
+   "id": "card",
+   "type": "select",
+   "inputs": {
+    "if_true": "card_part_10",
+    "if_false": "card_part_20"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Button Card",
+     "es": "Tarjeta de botones"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "button": "button",
+  "card": "card"
+ }
+}

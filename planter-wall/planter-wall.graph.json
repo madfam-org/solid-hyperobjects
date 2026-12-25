@@ -1,0 +1,935 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Planter Wall"
+ },
+ "parameters": {
+  "module_w": {
+   "default": 120.0
+  },
+  "module_h": {
+   "default": 90.0
+  },
+  "pocket_d": {
+   "default": 70.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "peg": {
+   "default": 8.0
+  },
+  "fit": {
+   "default": 0.4
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "drain_dia": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "module_w_2",
+   "expr": "max(60, min(module_w, 300))"
+  },
+  {
+   "id": "pocket_d_2",
+   "expr": "max(40, min(pocket_d, 160))"
+  },
+  {
+   "id": "module_h_2",
+   "expr": "max(50, min(module_h, 200))"
+  },
+  {
+   "id": "step",
+   "expr": "module_h_2 / 2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "hw",
+   "expr": "module_w_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "-hw"
+  },
+  {
+   "id": "drain_dia_2",
+   "expr": "max(3, min(drain_dia, 14))"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "peg_2",
+   "expr": "max(4, min(peg, 20, module_h_2 * 0.2))"
+  },
+  {
+   "id": "step_4",
+   "expr": "peg_2 / 2"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0.1, min(fit, 1))"
+  },
+  {
+   "id": "step_5",
+   "expr": "peg_2 + fit_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "rail_len",
+   "expr": "module_w_2 * 2"
+  },
+  {
+   "id": "plate_h",
+   "expr": "module_h_2 * 0.5"
+  },
+  {
+   "id": "step_7",
+   "expr": "peg_2 + wall_2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 10))"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, round(rail_len / module_w_2) + 1)"
+  },
+  {
+   "id": "span",
+   "expr": "rail_len - 2 * max(10, screw_dia_2 * 2)"
+  },
+  {
+   "id": "step_8",
+   "expr": "span / (n - 1)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "module_w_2"
+    },
+    "d": {
+     "expr": "pocket_d_2"
+    },
+    "h": {
+     "expr": "module_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "pocket_d_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cav_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "module_w_2 - 2 * wall_2"
+    },
+    "d": {
+     "expr": "pocket_d_2 - 2 * wall_2"
+    },
+    "h": {
+     "expr": "module_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cav",
+   "type": "translate",
+   "inputs": {
+    "shape": "cav_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(pocket_d_2 - 2 * wall_2) / 2 + wall_2"
+    },
+    "z": {
+     "expr": "step + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "cav"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pocket Module",
+     "es": "Corte: Módulo de Bolsillo"
+    }
+   }
+  },
+  {
+   "id": "wedge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "pocket_d_2"
+      },
+      {
+       "expr": "module_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "pocket_d_2"
+      },
+      {
+       "expr": "module_h_2 * 0.45"
+      }
+     ],
+     [
+      {
+       "expr": "pocket_d_2 - wall_2 * 2"
+      },
+      {
+       "expr": "module_h_2"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge",
+     "es": "Contorno: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "module_w_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge",
+     "es": "Sin colocar: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge",
+     "es": "Cuña"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_module_cut",
+    "b": "wedge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pocket Module 2",
+     "es": "Corte: Módulo de Bolsillo 2"
+    }
+   }
+  },
+  {
+   "id": "drain_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "drain_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: drain",
+     "es": "Contorno: desagüe"
+    }
+   }
+  },
+  {
+   "id": "drain_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "drain_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drain",
+     "es": "Sin colocar: desagüe"
+    }
+   }
+  },
+  {
+   "id": "drain",
+   "type": "translate",
+   "inputs": {
+    "shape": "drain_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-module_w_2 * 0.22"
+    },
+    "y": {
+     "expr": "pocket_d_2 * 0.5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Drain",
+     "es": "Desagüe"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_module_cut_2",
+    "b": "drain"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pocket Module 3",
+     "es": "Corte: Módulo de Bolsillo 3"
+    }
+   }
+  },
+  {
+   "id": "drain_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "drain_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "module_w_2 * 0.22"
+    },
+    "y": {
+     "expr": "pocket_d_2 * 0.5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Drain 2",
+     "es": "Desagüe 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_module_cut_3",
+    "b": "drain_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pocket Module 4",
+     "es": "Corte: Módulo de Bolsillo 4"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "module_h_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "module_h_2 - peg_2 * 1.6"
+      }
+     ],
+     [
+      {
+       "expr": "-peg_2"
+      },
+      {
+       "expr": "module_h_2 - peg_2 * 0.6"
+      }
+     ],
+     [
+      {
+       "expr": "-peg_2"
+      },
+      {
+       "expr": "module_h_2"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook",
+     "es": "Contorno: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "module_w_2 * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-module_w_2 * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_join",
+   "type": "union",
+   "inputs": {
+    "a": "pocket_module_cut_4",
+    "b": "hook"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pocket Module",
+     "es": "Unión: Módulo de Bolsillo"
+    }
+   }
+  },
+  {
+   "id": "peg_x_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "peg_2"
+    },
+    "d": {
+     "expr": "peg_2 * 2"
+    },
+    "h": {
+     "expr": "peg_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hw + step_4 - 0.01"
+    },
+    "y": {
+     "expr": "pocket_d_2 * 0.35"
+    },
+    "z": {
+     "expr": "step_4 + module_h_2 * 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "pocket_module_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pocket_module_join",
+    "b": "peg_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pocket Module 2",
+     "es": "Unión: Módulo de Bolsillo 2"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "peg_2 * 2 + fit_2"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 + step_5 / 2 - 0.005"
+    },
+    "y": {
+     "expr": "pocket_d_2 * 0.35"
+    },
+    "z": {
+     "expr": "step_5 / 2 + module_h_2 * 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "pocket_module",
+   "type": "cut",
+   "inputs": {
+    "a": "pocket_module_join_2",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket Module",
+     "es": "Módulo de Bolsillo"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "pocket_d_2"
+    },
+    "h": {
+     "expr": "module_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 - step_6 + 0.01"
+    },
+    "y": {
+     "expr": "pocket_d_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "corner_module",
+   "type": "union",
+   "inputs": {
+    "a": "pocket_module_join_2",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Module",
+     "es": "Módulo de Esquina"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rail_len"
+    },
+    "d": {
+     "expr": "step_3"
+    },
+    "h": {
+     "expr": "plate_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3 / 2"
+    },
+    "z": {
+     "expr": "plate_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "ledge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rail_len"
+    },
+    "d": {
+     "expr": "step_7"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ledge",
+     "es": "Sin colocar: repisa"
+    }
+   }
+  },
+  {
+   "id": "ledge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7 / 2"
+    },
+    "z": {
+     "expr": "step_6 + (plate_h - wall_2 - peg_2 * 0.6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge",
+     "es": "Repisa"
+    }
+   }
+  },
+  {
+   "id": "base_rail_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "ledge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base Rail",
+     "es": "Unión: Riel Base"
+    }
+   }
+  },
+  {
+   "id": "upstand_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rail_len"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "peg_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upstand",
+     "es": "Sin colocar: reborde"
+    }
+   }
+  },
+  {
+   "id": "upstand",
+   "type": "translate",
+   "inputs": {
+    "shape": "upstand_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 + (step_7 - wall_2)"
+    },
+    "z": {
+     "expr": "step_4 + (plate_h - wall_2 - peg_2 * 0.6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Upstand",
+     "es": "Reborde"
+    }
+   }
+  },
+  {
+   "id": "base_rail_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_rail_join",
+    "b": "upstand"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base Rail 2",
+     "es": "Unión: Riel Base 2"
+    }
+   }
+  },
+  {
+   "id": "base_rail_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Base Rail",
+     "es": "Contorno: Riel Base"
+    }
+   }
+  },
+  {
+   "id": "base_rail_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_rail_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Base Rail",
+     "es": "Sin colocar: Riel Base"
+    }
+   }
+  },
+  {
+   "id": "base_rail_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_rail_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(2 * max(10, screw_dia_2 * 2) - rail_len) / 2"
+    },
+    "y": -1,
+    "z": {
+     "expr": "plate_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base Rail",
+     "es": "Parte de: Riel Base"
+    }
+   }
+  },
+  {
+   "id": "base_rail_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "base_rail_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "step_8"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base Rail 2",
+     "es": "Parte de: Riel Base 2"
+    }
+   }
+  },
+  {
+   "id": "base_rail",
+   "type": "cut",
+   "inputs": {
+    "a": "base_rail_join_2",
+    "b": "base_rail_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base Rail",
+     "es": "Riel Base"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pocket_module": "pocket_module",
+  "corner_module": "corner_module",
+  "base_rail": "base_rail"
+ }
+}

@@ -1,0 +1,972 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Beaker / Flask Clamp"
+ },
+ "parameters": {
+  "vessel_diameter": {
+   "default": 84
+  },
+  "rod_diameter": {
+   "default": 12
+  },
+  "neck_diameter": {
+   "default": 34
+  },
+  "neck_holes": {
+   "default": 3
+  }
+ },
+ "derived": [
+  {
+   "id": "inner_r",
+   "expr": "vessel_diameter / 2 + 1"
+  },
+  {
+   "id": "outer_r",
+   "expr": "inner_r + 8"
+  },
+  {
+   "id": "arm_len",
+   "expr": "rod_diameter + 26"
+  },
+  {
+   "id": "rod_cx",
+   "expr": "outer_r + arm_len - 4 - (rod_diameter / 2 + 4)"
+  },
+  {
+   "id": "hole_r",
+   "expr": "neck_diameter / 2 + 1.5"
+  },
+  {
+   "id": "pitch",
+   "expr": "2 * hole_r + 14"
+  },
+  {
+   "id": "n",
+   "expr": "max(1, neck_holes)"
+  },
+  {
+   "id": "length",
+   "expr": "n * pitch + 12"
+  },
+  {
+   "id": "width",
+   "expr": "2 * hole_r + 24"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - n) * pitch / 2"
+  },
+  {
+   "id": "lx",
+   "expr": "length / 2 - 5 - 4"
+  },
+  {
+   "id": "ly",
+   "expr": "width / 2 - 5 - 4"
+  },
+  {
+   "id": "boss_r",
+   "expr": "rod_diameter / 2 + 8"
+  },
+  {
+   "id": "boss_y",
+   "expr": "-45 + boss_r + 6"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "inner_r"
+    },
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner cylinder",
+     "es": "Sin colocar: cilindro interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": 24,
+    "d": {
+     "expr": "inner_r * 0.9"
+    },
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-outer_r"
+    },
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_len"
+    },
+    "d": {
+     "expr": "rod_diameter + 12"
+    },
+    "h": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r + arm_len / 2 - 4"
+    },
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "arm"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "union",
+   "inputs": {
+    "a": "ring_2",
+    "b": "fillet_safe"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "rod_bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "rod_diameter / 2 + 0.4"
+    },
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod bore",
+     "es": "Sin colocar: hueco de varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "rod_cx"
+    },
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Rod bore",
+     "es": "Hueco de varilla"
+    }
+   }
+  },
+  {
+   "id": "ring_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_3",
+    "b": "rod_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 4",
+     "es": "Anillo 4"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_len"
+    },
+    "d": 2.4,
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "rod_cx + arm_len / 2"
+    },
+    "z": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "ring_5",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_4",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 5",
+     "es": "Anillo 5"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.2,
+    "h": {
+     "expr": "rod_diameter + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 2",
+     "es": "Sin colocar: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "rod_cx + rod_diameter / 2 + 6"
+    },
+    "z": -7
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "ring_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_5",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Rod-Mounted C-Ring Clamp",
+     "es": "Abrazadera en C para Varilla"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate",
+     "es": "Corte: placa"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": 10,
+    "d": 10,
+    "h": 24
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "lx"
+    },
+    "y": {
+     "expr": "ly"
+    },
+    "z": -12
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_cut",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "post_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "4 - (length / 2 - 5)"
+    },
+    "y": {
+     "expr": "ly"
+    },
+    "z": -12
+   },
+   "meta": {
+    "label": {
+     "en": "Post 2",
+     "es": "Poste 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "post_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "post_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "lx"
+    },
+    "y": {
+     "expr": "4 - (width / 2 - 5)"
+    },
+    "z": -12
+   },
+   "meta": {
+    "label": {
+     "en": "Post 3",
+     "es": "Poste 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "union",
+   "inputs": {
+    "a": "plate_3",
+    "b": "post_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "post_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "4 - (length / 2 - 5)"
+    },
+    "y": {
+     "expr": "4 - (width / 2 - 5)"
+    },
+    "z": -12
+   },
+   "meta": {
+    "label": {
+     "en": "Post 4",
+     "es": "Poste 4"
+    }
+   }
+  },
+  {
+   "id": "neck_holder",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "post_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Inverted-Neck Drying Holder",
+     "es": "Soporte de Secado por Cuello"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": 120,
+    "d": 90,
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": 42
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "boss_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "rod_diameter / 2 + 0.4"
+    },
+    "h": 30
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "boss_y"
+    },
+    "z": 27
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "cut",
+   "inputs": {
+    "a": "base_2",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": 40.800000000000004,
+    "d": 36,
+    "h": 9.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": -33.6,
+    "y": 16.2,
+    "z": -8
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "base_4",
+   "type": "cut",
+   "inputs": {
+    "a": "base_3",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 4",
+     "es": "Base 4"
+    }
+   }
+  },
+  {
+   "id": "pocket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": 33.6,
+    "y": 16.2,
+    "z": -8
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "rod_stand_base",
+   "type": "cut",
+   "inputs": {
+    "a": "base_4",
+    "b": "pocket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Weighted Rod-Stand Base",
+     "es": "Base con Peso para Varilla"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ring_clamp": "ring_clamp",
+  "neck_holder": "neck_holder",
+  "rod_stand_base": "rod_stand_base"
+ }
+}

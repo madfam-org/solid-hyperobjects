@@ -1,0 +1,917 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Fishing Rod Holder"
+ },
+ "parameters": {
+  "rod_dia": {
+   "default": 26
+  },
+  "socket_len": {
+   "default": 70
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "lean": {
+   "default": 15
+  },
+  "plate_w": {
+   "default": 50
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "rail_dia": {
+   "default": 25
+  },
+  "stake_len": {
+   "default": 160
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "rod_dia_2",
+   "expr": "max(10, min(rod_dia, 45))"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(rod_dia_2 + 2 * wall_2 + 6, min(plate_w, 120))"
+  },
+  {
+   "id": "plate_t",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "socket_len_2",
+   "expr": "max(35, min(socket_len, 140))"
+  },
+  {
+   "id": "plate_h",
+   "expr": "socket_len_2 * 0.9 + 2 * wall_2"
+  },
+  {
+   "id": "sock_r",
+   "expr": "rod_dia_2 / 2 + 0.6"
+  },
+  {
+   "id": "sock_ro",
+   "expr": "sock_r + wall_2"
+  },
+  {
+   "id": "lean_2",
+   "expr": "max(0, min(lean, 35))"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 8))"
+  },
+  {
+   "id": "r",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "inset",
+   "expr": "max(10, screw_dia_2 + 5)"
+  },
+  {
+   "id": "rail_dia_2",
+   "expr": "max(12, min(rail_dia, 45))"
+  },
+  {
+   "id": "clamp_r",
+   "expr": "rail_dia_2 / 2 + 0.5"
+  },
+  {
+   "id": "clamp_ro",
+   "expr": "clamp_r + wall_2"
+  },
+  {
+   "id": "clamp_h",
+   "expr": "max(24, rail_dia_2 * 1.1)"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "max(2, clamp_r * 0.8)"
+  },
+  {
+   "id": "stake_len_2",
+   "expr": "max(90, min(stake_len, 300))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wall_plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_t"
+    },
+    "h": {
+     "expr": "plate_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wall plate",
+     "es": "Sin colocar: placa de pared"
+    }
+   }
+  },
+  {
+   "id": "wall_plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "wall_plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-plate_t / 2"
+    },
+    "z": {
+     "expr": "plate_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wall plate",
+     "es": "Placa de pared"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_len_2 - wall_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "rod_socket",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Rod socket",
+     "es": "Casquillo de varilla"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_socket"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "lean_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock"
+   },
+   "params": {
+    "y": {
+     "expr": "sock_ro * 0.6"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 2",
+     "es": "Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "wall_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "wall_plate",
+    "b": "sock_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall Holder",
+     "es": "Unión: Soporte de Pared"
+    }
+   }
+  },
+  {
+   "id": "gusset_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sock_ro * 2"
+    },
+    "d": {
+     "expr": "wall_2 * 2"
+    },
+    "h": {
+     "expr": "plate_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: gusset",
+     "es": "Sin colocar: cartela"
+    }
+   }
+  },
+  {
+   "id": "gusset",
+   "type": "translate",
+   "inputs": {
+    "shape": "gusset_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wall_2"
+    },
+    "z": {
+     "expr": "plate_h * 0.5 / 2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gusset",
+     "es": "Cartela"
+    }
+   }
+  },
+  {
+   "id": "wall_holder_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "wall_holder_join",
+    "b": "gusset"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall Holder 2",
+     "es": "Unión: Soporte de Pared 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "wall_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_holder_join_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall Holder",
+     "es": "Corte: Soporte de Pared"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "plate_h - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "wall_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_holder_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Holder",
+     "es": "Soporte de Pared"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "clamp_ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "clamp_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clamp_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "clamp_ro * 2.5"
+    },
+    "h": {
+     "expr": "clamp_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clamp_ro * 2.5 / 2"
+    },
+    "z": {
+     "expr": "(clamp_h + 2) / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "rail_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Clamp",
+     "es": "Corte: Abrazadera de Tubo"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sock_ro * 1.6"
+    },
+    "d": {
+     "expr": "sock_ro * 2"
+    },
+    "h": {
+     "expr": "clamp_h * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-clamp_ro"
+    },
+    "z": {
+     "expr": "clamp_h * 0.7 / 2 + clamp_h * 0.15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "rail_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "rail_holder_cut",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rail Clamp",
+     "es": "Unión: Abrazadera de Tubo"
+    }
+   }
+  },
+  {
+   "id": "sock_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_socket"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "lean_2 - 90"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 3",
+     "es": "Casquillo 3"
+    }
+   }
+  },
+  {
+   "id": "sock_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-clamp_ro - sock_ro * 0.4"
+    },
+    "z": {
+     "expr": "clamp_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 4",
+     "es": "Casquillo 4"
+    }
+   }
+  },
+  {
+   "id": "rail_holder",
+   "type": "union",
+   "inputs": {
+    "a": "rail_holder_join",
+    "b": "sock_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Clamp",
+     "es": "Abrazadera de Tubo"
+    }
+   }
+  },
+  {
+   "id": "spike_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "spike_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, sock_ro * 0.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "spike_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "spike_outline",
+    "upper": "spike_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-stake_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "spike",
+   "type": "loft",
+   "inputs": {
+    "profile": "spike_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend",
+     "es": "Transición"
+    }
+   }
+  },
+  {
+   "id": "ground_stake_join",
+   "type": "union",
+   "inputs": {
+    "a": "spike",
+    "b": "rod_socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ground Stake",
+     "es": "Unión: Estaca de Tierra"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_ro + wall_2 * 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flange",
+     "es": "Parte de: brida"
+    }
+   }
+  },
+  {
+   "id": "flange_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "sock_ro * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange 2",
+     "es": "Contorno: brida 2"
+    }
+   }
+  },
+  {
+   "id": "flange_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flange 2",
+     "es": "Parte de: brida 2"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "flange_part",
+    "b": "flange_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-wall_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "z": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "ground_stake",
+   "type": "union",
+   "inputs": {
+    "a": "ground_stake_join",
+    "b": "flange_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ground Stake",
+     "es": "Estaca de Tierra"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "wall_holder": "wall_holder",
+  "rail_holder": "rail_holder",
+  "ground_stake": "ground_stake"
+ }
+}

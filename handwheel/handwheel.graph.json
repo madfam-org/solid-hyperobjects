@@ -1,0 +1,1715 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Machine Handwheel / Crank"
+ },
+ "parameters": {
+  "bore_dia": {
+   "default": 10.0
+  },
+  "bore_type": {
+   "default": "round",
+   "map": {
+    "round": 0,
+    "dflat": 1,
+    "keyway": 2,
+    "hex": 3
+   }
+  },
+  "bore_fit": {
+   "default": 0.2
+  },
+  "setscrew": {
+   "default": true
+  },
+  "setscrew_d": {
+   "default": 4.0
+  },
+  "hub_dia": {
+   "default": 26.0
+  },
+  "hub_len": {
+   "default": 22.0
+  },
+  "wheel_dia": {
+   "default": 90.0
+  },
+  "rim_t": {
+   "default": 12.0
+  },
+  "rim_w": {
+   "default": 14.0
+  },
+  "spokes": {
+   "default": 3
+  },
+  "spoke_w": {
+   "default": 10.0
+  },
+  "handle": {
+   "default": true
+  },
+  "handle_off": {
+   "default": 34.0
+  },
+  "handle_dia": {
+   "default": 12.0
+  },
+  "handle_len": {
+   "default": 28.0
+  },
+  "crank_len": {
+   "default": 70.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_r",
+   "expr": "wheel_dia / 2"
+  },
+  {
+   "id": "rim_inner_r",
+   "expr": "outer_r - rim_t"
+  },
+  {
+   "id": "length",
+   "expr": "rim_inner_r + 2"
+  },
+  {
+   "id": "r",
+   "expr": "handle_dia / 2"
+  },
+  {
+   "id": "neck",
+   "expr": "max(1.5, r * 0.55)"
+  },
+  {
+   "id": "off",
+   "expr": "min(handle_off, rim_inner_r - r - 1)"
+  },
+  {
+   "id": "off_2",
+   "expr": "max(off, hub_dia / 2 + r + 1)"
+  },
+  {
+   "id": "af",
+   "expr": "bore_dia + 2 * max(0, bore_fit)"
+  },
+  {
+   "id": "cr",
+   "expr": "af / 1.7320508075688772"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bore_dia / 2 + max(0, bore_fit)"
+  },
+  {
+   "id": "flat_at",
+   "expr": "bore_r * 0.8"
+  },
+  {
+   "id": "slab_len",
+   "expr": "max(0.1, bore_r + 0.5 - flat_at)"
+  },
+  {
+   "id": "key_w",
+   "expr": "max(2, bore_dia * 0.25)"
+  },
+  {
+   "id": "key_depth",
+   "expr": "max(1.5, bore_dia * 0.12)"
+  },
+  {
+   "id": "step",
+   "expr": "bore_r + key_depth"
+  },
+  {
+   "id": "arm_w",
+   "expr": "max(spoke_w, hub_dia * 0.5)"
+  },
+  {
+   "id": "knob_r",
+   "expr": "max(hub_dia / 2, bore_r + 6)"
+  },
+  {
+   "id": "knob_h",
+   "expr": "max(hub_len, 18)"
+  },
+  {
+   "id": "flute_r",
+   "expr": "knob_r * 0.14"
+  },
+  {
+   "id": "flute_n",
+   "expr": "max(8, floor(knob_r * 1.2))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hub_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hub_dia / 2"
+    },
+    "h": {
+     "expr": "hub_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "hub_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "rim_outer_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "h": {
+     "expr": "rim_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer rim",
+     "es": "Sin colocar: borde exterior"
+    }
+   }
+  },
+  {
+   "id": "rim_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer rim",
+     "es": "Borde exterior"
+    }
+   }
+  },
+  {
+   "id": "rim_bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "rim_inner_r"
+    },
+    "h": {
+     "expr": "rim_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rim bore",
+     "es": "Sin colocar: hueco de borde"
+    }
+   }
+  },
+  {
+   "id": "rim_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_w / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim bore",
+     "es": "Hueco de borde"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "cut",
+   "inputs": {
+    "a": "rim_outer",
+    "b": "rim_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "rim"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "rim_inner_r + 0.5"
+    },
+    "h": {
+     "expr": "rim_w * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_w * 0.6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "solid_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "spoke_w"
+    },
+    "h": {
+     "expr": "rim_w * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "length / 2"
+    },
+    "z": {
+     "expr": "rim_w * 0.7 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "solid_part"
+   },
+   "params": {
+    "count": {
+     "expr": "spokes"
+    },
+    "angle": {
+     "expr": "360 / (spokes == 0 ? 1 : spokes)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "solid_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "disc",
+    "if_false": "solid_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "spokes <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 3",
+     "es": "Parte de: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join",
+    "b": "solid_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 2",
+     "es": "Unión: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "knob_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "neck"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "r"
+      },
+      {
+       "expr": "handle_len * 0.3"
+      }
+     ],
+     [
+      {
+       "expr": "r"
+      },
+      {
+       "expr": "handle_len * 0.72"
+      }
+     ],
+     [
+      {
+       "expr": "r * 0.8"
+      },
+      {
+       "expr": "handle_len * 0.92"
+      }
+     ],
+     [
+      {
+       "expr": "r * 0.42"
+      },
+      {
+       "expr": "handle_len"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "handle_len"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Adjust Knob",
+     "es": "Contorno: Perilla de Ajuste"
+    }
+   }
+  },
+  {
+   "id": "knob",
+   "type": "revolve",
+   "inputs": {
+    "profile": "knob_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Knob",
+     "es": "Perilla"
+    }
+   }
+  },
+  {
+   "id": "knob_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "knob"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Knob 2",
+     "es": "Perilla 2"
+    }
+   }
+  },
+  {
+   "id": "handle_knob",
+   "type": "translate",
+   "inputs": {
+    "shape": "knob_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off_2"
+    },
+    "z": {
+     "expr": "rim_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle knob",
+     "es": "Perilla de mango"
+    }
+   }
+  },
+  {
+   "id": "solid_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join_2",
+    "b": "handle_knob"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 3",
+     "es": "Unión: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_join_3",
+    "if_false": "solid_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "handle"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 4",
+     "es": "Parte de: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "cr"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "cr * 0.5000000000000001"
+      },
+      {
+       "expr": "cr * 0.8660254037844386"
+      }
+     ],
+     [
+      {
+       "expr": "cr * (-0.4999999999999998)"
+      },
+      {
+       "expr": "cr * 0.8660254037844388"
+      }
+     ],
+     [
+      {
+       "expr": "-cr"
+      },
+      {
+       "expr": "cr * 0.00000000000000012246"
+      }
+     ],
+     [
+      {
+       "expr": "cr * (-0.5000000000000004)"
+      },
+      {
+       "expr": "cr * (-0.8660254037844384)"
+      }
+     ],
+     [
+      {
+       "expr": "cr * 0.5"
+      },
+      {
+       "expr": "cr * (-0.8660254037844386)"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore cutter",
+     "es": "Contorno: cortador de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore cutter",
+     "es": "Sin colocar: cortador de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter",
+     "es": "Cortador de hueco"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slab_len"
+    },
+    "d": {
+     "expr": "bore_dia + 1"
+    },
+    "h": {
+     "expr": "hub_len + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "flat_at + slab_len / 2"
+    },
+    "z": {
+     "expr": "hub_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "union",
+   "inputs": {
+    "a": "cutter",
+    "b": "slab"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "key_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "key_w"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "hub_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: key",
+     "es": "Sin colocar: llave"
+    }
+   }
+  },
+  {
+   "id": "key",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step / 2"
+    },
+    "z": {
+     "expr": "(hub_len + 2) / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Key",
+     "es": "Llave"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "union",
+   "inputs": {
+    "a": "cutter",
+    "b": "key"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_3",
+    "if_false": "cutter"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore cutter",
+     "es": "Parte de: cortador de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_2",
+    "if_false": "bore_cutter_part"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 2",
+     "es": "Cortador de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "solid_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "bore_cutter",
+    "if_false": "bore_cutter_2"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 5",
+     "es": "Parte de: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part_4",
+    "b": "solid_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "setscrew_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "ss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_dia / 2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "ss_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "ss_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ss",
+   "type": "translate",
+   "inputs": {
+    "shape": "ss_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "hub_len * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid",
+    "b": "ss"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "handwheel",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_2",
+    "if_false": "solid"
+   },
+   "params": {
+    "when": {
+     "expr": "setscrew && setscrew_d > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handwheel",
+     "es": "Volante"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "crank_len + arm_w"
+    },
+    "d": {
+     "expr": "arm_w"
+    },
+    "h": {
+     "expr": "rim_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(crank_len + arm_w) / 2 + -arm_w / 2"
+    },
+    "z": {
+     "expr": "rim_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "solid_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 4",
+     "es": "Unión: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "end_boss_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "arm_w / 2"
+    },
+    "h": {
+     "expr": "rim_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: end boss",
+     "es": "Sin colocar: resalte de extremo"
+    }
+   }
+  },
+  {
+   "id": "end_boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "crank_len"
+    },
+    "z": {
+     "expr": "rim_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "End boss",
+     "es": "Resalte de extremo"
+    }
+   }
+  },
+  {
+   "id": "solid_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join_4",
+    "b": "end_boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 5",
+     "es": "Unión: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "handle_knob_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "knob_2"
+   },
+   "params": {
+    "x": {
+     "expr": "crank_len"
+    },
+    "z": {
+     "expr": "rim_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle knob 2",
+     "es": "Perilla de mango 2"
+    }
+   }
+  },
+  {
+   "id": "solid_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join_5",
+    "b": "handle_knob_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 6",
+     "es": "Unión: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join_6",
+    "b": "solid_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_3",
+    "b": "ss"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "crank",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_4",
+    "if_false": "solid_3"
+   },
+   "params": {
+    "when": {
+     "expr": "setscrew && setscrew_d > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Crank",
+     "es": "Manivela"
+    }
+   }
+  },
+  {
+   "id": "solid_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "knob_r"
+    },
+    "h": {
+     "expr": "knob_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "solid_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "knob_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 6",
+     "es": "Parte de: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "solid_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "flute_r"
+    },
+    "h": {
+     "expr": "knob_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "solid_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "knob_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 7",
+     "es": "Parte de: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "solid_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "solid_part_7"
+   },
+   "params": {
+    "count": {
+     "expr": "flute_n"
+    },
+    "angle": {
+     "expr": "360 / flute_n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "solid_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "knob_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 8",
+     "es": "Parte de: cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "solid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part_6",
+    "b": "solid_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_part_9",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "solid_cut"
+   },
+   "params": {
+    "edges": "",
+    "distance": {
+     "expr": "min(1.5, knob_r * 0.15)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bevelled body",
+     "es": "Parte de: cuerpo achaflanado"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "cr"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "cr * 0.5000000000000001"
+      },
+      {
+       "expr": "cr * 0.8660254037844386"
+      }
+     ],
+     [
+      {
+       "expr": "cr * (-0.4999999999999998)"
+      },
+      {
+       "expr": "cr * 0.8660254037844388"
+      }
+     ],
+     [
+      {
+       "expr": "-cr"
+      },
+      {
+       "expr": "cr * 0.00000000000000012246"
+      }
+     ],
+     [
+      {
+       "expr": "cr * (-0.5000000000000004)"
+      },
+      {
+       "expr": "cr * (-0.8660254037844384)"
+      }
+     ],
+     [
+      {
+       "expr": "cr * 0.5"
+      },
+      {
+       "expr": "cr * (-0.8660254037844386)"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore cutter 2",
+     "es": "Contorno: cortador de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "knob_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore cutter 2",
+     "es": "Sin colocar: cortador de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 3",
+     "es": "Cortador de hueco 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "knob_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slab_len"
+    },
+    "d": {
+     "expr": "bore_dia + 1"
+    },
+    "h": {
+     "expr": "knob_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "flat_at + slab_len / 2"
+    },
+    "z": {
+     "expr": "knob_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_5",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_4",
+    "b": "slab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 5",
+     "es": "Cortador 5"
+    }
+   }
+  },
+  {
+   "id": "key_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "key_w"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "knob_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: key 2",
+     "es": "Sin colocar: llave 2"
+    }
+   }
+  },
+  {
+   "id": "key_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step / 2"
+    },
+    "z": {
+     "expr": "(knob_h + 2) / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Key 2",
+     "es": "Llave 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_6",
+   "type": "union",
+   "inputs": {
+    "a": "cutter_4",
+    "b": "key_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 6",
+     "es": "Cortador 6"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_6",
+    "if_false": "cutter_4"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore cutter 2",
+     "es": "Parte de: cortador de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cutter_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "cutter_5",
+    "if_false": "bore_cutter_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 4",
+     "es": "Cortador de hueco 4"
+    }
+   }
+  },
+  {
+   "id": "solid_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "bore_cutter_3",
+    "if_false": "bore_cutter_4"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 9",
+     "es": "Parte de: cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "solid_5",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part_9",
+    "b": "solid_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "ss_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ss_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "knob_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "solid_6",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_5",
+    "b": "ss_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "knob_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_6",
+    "if_false": "solid_5"
+   },
+   "params": {
+    "when": {
+     "expr": "setscrew && setscrew_d > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Adjust Knob",
+     "es": "Perilla de Ajuste"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "handwheel": "handwheel",
+  "crank": "crank",
+  "knob": "knob_3"
+ }
+}

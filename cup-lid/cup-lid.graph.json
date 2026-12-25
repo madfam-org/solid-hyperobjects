@@ -1,0 +1,750 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Universal Cup Lid"
+ },
+ "parameters": {
+  "rim_dia": {
+   "default": 82
+  },
+  "rim_wall": {
+   "default": 2.2
+  },
+  "skirt_h": {
+   "default": 12
+  },
+  "interference": {
+   "default": 0.4
+  },
+  "top_dome": {
+   "default": 3.0
+  },
+  "sip_dia": {
+   "default": 16.0
+  },
+  "straw_dia": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "rim_wall_2",
+   "expr": "max(1.6, min(rim_wall, 4))"
+  },
+  {
+   "id": "rim_dia_2",
+   "expr": "max(40, min(rim_dia, 120))"
+  },
+  {
+   "id": "rim_r",
+   "expr": "rim_dia_2 / 2"
+  },
+  {
+   "id": "skirt_outer_r",
+   "expr": "rim_r + rim_wall_2"
+  },
+  {
+   "id": "skirt_h_2",
+   "expr": "max(6, min(skirt_h, 30))"
+  },
+  {
+   "id": "root_r",
+   "expr": "rim_r + rim_wall_2 * 0.5"
+  },
+  {
+   "id": "bead_h",
+   "expr": "min(3, skirt_h_2 * 0.35)"
+  },
+  {
+   "id": "bead_z",
+   "expr": "-skirt_h_2 * 0.62"
+  },
+  {
+   "id": "interference_2",
+   "expr": "max(0.1, min(interference, 1))"
+  },
+  {
+   "id": "crest_r",
+   "expr": "rim_r - interference_2"
+  },
+  {
+   "id": "step",
+   "expr": "rim_wall_2 - 0.6"
+  },
+  {
+   "id": "top_dome_2",
+   "expr": "max(0, min(top_dome, rim_dia_2 * 0.15))"
+  },
+  {
+   "id": "sip_dia_2",
+   "expr": "max(6, min(sip_dia, rim_dia_2 * 0.4))"
+  },
+  {
+   "id": "r",
+   "expr": "sip_dia_2 / 2"
+  },
+  {
+   "id": "top_thickness",
+   "expr": "rim_wall_2 + top_dome_2 + 2"
+  },
+  {
+   "id": "off",
+   "expr": "skirt_outer_r * 0.55"
+  },
+  {
+   "id": "straw_dia_2",
+   "expr": "max(4, min(straw_dia, 14))"
+  },
+  {
+   "id": "r_2",
+   "expr": "straw_dia_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "skirt_outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-skirt_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rim_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(skirt_h_2 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "skirt",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt",
+     "es": "Faldón"
+    }
+   }
+  },
+  {
+   "id": "bead_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "bead_z - bead_h / 2"
+      }
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      {
+       "expr": "bead_z"
+      }
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      {
+       "expr": "bead_z + bead_h / 2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bead",
+     "es": "Contorno: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "revolve",
+   "inputs": {
+    "profile": "bead_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "skirt_2",
+   "type": "union",
+   "inputs": {
+    "a": "skirt",
+    "b": "bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Skirt 2",
+     "es": "Faldón 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "skirt_outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rim_wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "dome_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "skirt_outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: dome",
+     "es": "Contorno: domo"
+    }
+   }
+  },
+  {
+   "id": "dome_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(2, skirt_outer_r * 0.45)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: dome 2",
+     "es": "Contorno: domo 2"
+    }
+   }
+  },
+  {
+   "id": "dome_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "dome_outline",
+    "upper": "dome_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step + (top_dome_2 + 0.6) - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: dome 3",
+     "es": "Contorno: domo 3"
+    }
+   }
+  },
+  {
+   "id": "dome_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "dome_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: dome",
+     "es": "Sin colocar: domo"
+    }
+   }
+  },
+  {
+   "id": "dome",
+   "type": "translate",
+   "inputs": {
+    "shape": "dome_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dome",
+     "es": "Domo"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "dome"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "top_plate",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_2",
+    "if_false": "plate"
+   },
+   "params": {
+    "when": {
+     "expr": "top_dome_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top plate",
+     "es": "Placa de parte superior"
+    }
+   }
+  },
+  {
+   "id": "solid_lid",
+   "type": "union",
+   "inputs": {
+    "a": "skirt_2",
+    "b": "top_plate"
+   },
+   "meta": {
+    "label": {
+     "en": "Solid Cover",
+     "es": "Cubierta Sólida"
+    }
+   }
+  },
+  {
+   "id": "end_a_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: end",
+     "es": "Contorno: extremo"
+    }
+   }
+  },
+  {
+   "id": "end_a_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "end_a_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "top_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: end",
+     "es": "Sin colocar: extremo"
+    }
+   }
+  },
+  {
+   "id": "end_a",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_a_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off - r * 0.6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "End",
+     "es": "Extremo"
+    }
+   }
+  },
+  {
+   "id": "end_b",
+   "type": "translate",
+   "inputs": {
+    "shape": "end_a_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off + r * 0.6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "End 2",
+     "es": "Extremo 2"
+    }
+   }
+  },
+  {
+   "id": "opening_join",
+   "type": "union",
+   "inputs": {
+    "a": "end_a",
+    "b": "end_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: opening",
+     "es": "Unión: abertura"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r * 1.2"
+    },
+    "d": {
+     "expr": "r * 2"
+    },
+    "h": {
+     "expr": "top_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    },
+    "z": {
+     "expr": "top_thickness / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "opening",
+   "type": "union",
+   "inputs": {
+    "a": "opening_join",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Opening",
+     "es": "Abertura"
+    }
+   }
+  },
+  {
+   "id": "sip_lid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_lid",
+    "b": "opening"
+   },
+   "meta": {
+    "label": {
+     "en": "Sip Lid",
+     "es": "Tapa para Beber"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "top_thickness"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_lid",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2 + rim_wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: collar",
+     "es": "Parte de: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar 2",
+     "es": "Contorno: collarín 2"
+    }
+   }
+  },
+  {
+   "id": "collar_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline_2"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: collar 2",
+     "es": "Parte de: collarín 2"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "collar_part",
+    "b": "collar_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_wall_2 + top_dome_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "straw_lid",
+   "type": "union",
+   "inputs": {
+    "a": "lid",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Straw Lid",
+     "es": "Tapa con Popote"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "sip_lid": "sip_lid",
+  "solid_lid": "solid_lid",
+  "straw_lid": "straw_lid"
+ }
+}

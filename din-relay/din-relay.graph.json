@@ -1,0 +1,1049 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "DIN Rail Relay Holder"
+ },
+ "parameters": {
+  "relay_w": {
+   "default": 28.0
+  },
+  "relay_l": {
+   "default": 28.0
+  },
+  "relay_h": {
+   "default": 32.0
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "fin_count": {
+   "default": 6
+  },
+  "fin_h": {
+   "default": 16.0
+  },
+  "vent_w": {
+   "default": 3.0
+  },
+  "plate_th": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.8, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "relay_w_2",
+   "expr": "max(12, min(relay_w, 80))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "relay_w_2 + step"
+  },
+  {
+   "id": "relay_l_2",
+   "expr": "max(12, min(relay_l, 80))"
+  },
+  {
+   "id": "base_len",
+   "expr": "max(24, relay_l_2 + step)"
+  },
+  {
+   "id": "plate_th_2",
+   "expr": "max(2.5, min(plate_th, 10))"
+  },
+  {
+   "id": "step_2",
+   "expr": "base_len / 2"
+  },
+  {
+   "id": "cav_w",
+   "expr": "relay_w_2 + 1"
+  },
+  {
+   "id": "outer_w",
+   "expr": "cav_w + step"
+  },
+  {
+   "id": "cav_l",
+   "expr": "relay_l_2 + 1"
+  },
+  {
+   "id": "outer_l",
+   "expr": "cav_l + step"
+  },
+  {
+   "id": "relay_h_2",
+   "expr": "max(10, min(relay_h, 80))"
+  },
+  {
+   "id": "wall_h",
+   "expr": "relay_h_2 * 0.7"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_th_2 - 0.01"
+  },
+  {
+   "id": "wall_h_2",
+   "expr": "relay_h_2 * 0.55"
+  },
+  {
+   "id": "vent_w_2",
+   "expr": "max(1.5, min(vent_w, 8))"
+  },
+  {
+   "id": "n",
+   "expr": "max(3, floor(relay_l_2 / (vent_w_2 + 2)))"
+  },
+  {
+   "id": "span",
+   "expr": "relay_l_2 - 4"
+  },
+  {
+   "id": "face_h",
+   "expr": "relay_h_2 * 0.9"
+  },
+  {
+   "id": "fin_h_2",
+   "expr": "max(6, min(fin_h, 40))"
+  },
+  {
+   "id": "fin_count_2",
+   "expr": "max(2, min(fin_count, 20))"
+  },
+  {
+   "id": "span_2",
+   "expr": "plate_w - 4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(43, plate_w)"
+    },
+    "d": {
+     "expr": "base_len"
+    },
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      14.149999999999999,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -7.4
+     ],
+     [
+      17.15,
+      -7.4
+     ],
+     [
+      17.15,
+      0
+     ],
+     [
+      14.149999999999999,
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "clip_back_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "extrude_profile_xz"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clip back",
+     "es": "Unión: respaldo de clip"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.5,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      {
+       "expr": "plate_th_2 - 2 - 3"
+      }
+     ],
+     [
+      -10.5,
+      {
+       "expr": "plate_th_2 - 2 - 3"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 2",
+     "es": "Contorno: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 2",
+     "es": "Sin colocar: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "relief_blank",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "base_len + 2"
+    },
+    "h": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank"
+   },
+   "params": {
+    "x": -10.5,
+    "z": {
+     "expr": "plate_th_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "beam",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_profile_xz_2",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Beam",
+     "es": "Viga"
+    }
+   }
+  },
+  {
+   "id": "clip_back",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_join",
+    "b": "beam"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip back",
+     "es": "Respaldo de clip"
+    }
+   }
+  },
+  {
+   "id": "cradle_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "min(outer_l, base_len)"
+    },
+    "h": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cradle",
+     "es": "Sin colocar: cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "translate",
+   "inputs": {
+    "shape": "cradle_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + wall_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "socket_cradle_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back",
+    "b": "cradle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Socket Cradle",
+     "es": "Unión: Cuna de Relé"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_w"
+    },
+    "d": {
+     "expr": "cav_l"
+    },
+    "h": {
+     "expr": "wall_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 + 1 + wall_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "socket_cradle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "socket_cradle_join",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Socket Cradle",
+     "es": "Corte: Cuna de Relé"
+    }
+   }
+  },
+  {
+   "id": "win_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cav_l * 0.6"
+    },
+    "d": {
+     "expr": "wall_h * 0.5"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "win_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "win_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-outer_w - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_w / 2 + 1"
+    },
+    "z": {
+     "expr": "plate_th_2 + wall_h * 0.45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "socket_cradle",
+   "type": "cut",
+   "inputs": {
+    "a": "socket_cradle_cut",
+    "b": "win"
+   },
+   "meta": {
+    "label": {
+     "en": "Socket Cradle",
+     "es": "Cuna de Relé"
+    }
+   }
+  },
+  {
+   "id": "walls_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "relay_l_2 + step"
+    },
+    "h": {
+     "expr": "wall_h_2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wall",
+     "es": "Sin colocar: pared"
+    }
+   }
+  },
+  {
+   "id": "walls",
+   "type": "translate",
+   "inputs": {
+    "shape": "walls_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + (wall_h_2 + wall_2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wall",
+     "es": "Pared"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back",
+    "b": "walls"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger-Safe Guard",
+     "es": "Unión: Guarda a Prueba de Dedos"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_w"
+    },
+    "d": {
+     "expr": "relay_l_2 - 1"
+    },
+    "h": {
+     "expr": "wall_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 + 1 + wall_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_guard_join",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger-Safe Guard",
+     "es": "Corte: Guarda a Prueba de Dedos"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_w * 0.8"
+    },
+    "d": {
+     "expr": "vent_w_2"
+    },
+    "h": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Finger-Safe Guard",
+     "es": "Sin colocar: Guarda a Prueba de Dedos"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_guard_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(4 - relay_l_2) / 2"
+    },
+    "z": {
+     "expr": "plate_th_2 + wall_h_2 - 0.5 + (wall_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Finger-Safe Guard",
+     "es": "Parte de: Guarda a Prueba de Dedos"
+    }
+   }
+  },
+  {
+   "id": "finger_guard_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "finger_guard_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "span / max(1, n - 1)"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Finger-Safe Guard 2",
+     "es": "Parte de: Guarda a Prueba de Dedos 2"
+    }
+   }
+  },
+  {
+   "id": "finger_guard",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_guard_cut",
+    "b": "finger_guard_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger-Safe Guard",
+     "es": "Guarda a Prueba de Dedos"
+    }
+   }
+  },
+  {
+   "id": "face_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "wall_2 * 1.6"
+    },
+    "h": {
+     "expr": "face_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face",
+     "es": "Sin colocar: cara"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + face_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back",
+    "b": "face"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: SSR Heat-Sink Mount",
+     "es": "Unión: Montaje SSR con Disipador"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_blank",
+   "type": "box",
+   "params": {
+    "w": 1.6,
+    "d": {
+     "expr": "fin_h_2"
+    },
+    "h": {
+     "expr": "face_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: SSR Heat-Sink Mount",
+     "es": "Sin colocar: Montaje SSR con Disipador"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ssr_heatsink_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(4 - plate_w) / 2"
+    },
+    "y": {
+     "expr": "-wall_2 * 0.8 - fin_h_2 / 2 + 0.5"
+    },
+    "z": {
+     "expr": "step_3 + face_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: SSR Heat-Sink Mount",
+     "es": "Parte de: Montaje SSR con Disipador"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "ssr_heatsink_part"
+   },
+   "params": {
+    "count": {
+     "expr": "fin_count_2"
+    },
+    "dx": {
+     "expr": "span_2 / max(1, fin_count_2 - 1)"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: SSR Heat-Sink Mount 2",
+     "es": "Parte de: Montaje SSR con Disipador 2"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "ssr_heatsink_join",
+    "b": "ssr_heatsink_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: SSR Heat-Sink Mount 2",
+     "es": "Unión: Montaje SSR con Disipador 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "plate_w * 0.5"
+    },
+    "width": 4.5,
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-wall_2 * 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(wall_2 * 1.2)"
+    },
+    "z": {
+     "expr": "plate_th_2 + face_h * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ssr_heatsink_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: SSR Heat-Sink Mount",
+     "es": "Corte: Montaje SSR con Disipador"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(wall_2 * 1.2)"
+    },
+    "z": {
+     "expr": "plate_th_2 + face_h * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "ssr_heatsink",
+   "type": "cut",
+   "inputs": {
+    "a": "ssr_heatsink_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "SSR Heat-Sink Mount",
+     "es": "Montaje SSR con Disipador"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "socket_cradle": "socket_cradle",
+  "finger_guard": "finger_guard",
+  "ssr_heatsink": "ssr_heatsink"
+ }
+}

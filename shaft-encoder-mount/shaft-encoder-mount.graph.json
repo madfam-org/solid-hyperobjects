@@ -1,0 +1,907 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Shaft Encoder Mount"
+ },
+ "parameters": {
+  "shaft_d": {
+   "default": 8.0
+  },
+  "shaft_fit": {
+   "default": 0.1
+  },
+  "bore_depth": {
+   "default": 10.0
+  },
+  "setscrew": {
+   "default": true
+  },
+  "set_d": {
+   "default": 3.0
+  },
+  "cap_wall": {
+   "default": 3.0
+  },
+  "magnet_d": {
+   "default": 6.0
+  },
+  "magnet_h": {
+   "default": 2.5
+  },
+  "magnet_fit": {
+   "default": 0.1
+  },
+  "web_t": {
+   "default": 1.5
+  },
+  "board_px": {
+   "default": 20.0
+  },
+  "board_py": {
+   "default": 14.0
+  },
+  "board_hole_d": {
+   "default": 2.7
+  },
+  "window_d": {
+   "default": 10.0
+  },
+  "stand_h": {
+   "default": 25.0
+  },
+  "leg_span": {
+   "default": 50.0
+  },
+  "bridge_d": {
+   "default": 24.0
+  },
+  "plate_t": {
+   "default": 3.0
+  },
+  "foot_w": {
+   "default": 12.0
+  },
+  "mount_bolt_d": {
+   "default": 3.4
+  }
+ },
+ "derived": [
+  {
+   "id": "rs",
+   "expr": "(shaft_d + shaft_fit) / 2"
+  },
+  {
+   "id": "rm",
+   "expr": "(magnet_d + magnet_fit) / 2"
+  },
+  {
+   "id": "ro",
+   "expr": "max(rs, rm) + cap_wall"
+  },
+  {
+   "id": "floor",
+   "expr": "bore_depth + web_t"
+  },
+  {
+   "id": "top",
+   "expr": "floor + magnet_h"
+  },
+  {
+   "id": "inner",
+   "expr": "leg_span / 2"
+  },
+  {
+   "id": "outer",
+   "expr": "inner + plate_t"
+  },
+  {
+   "id": "wide",
+   "expr": "outer + foot_w"
+  },
+  {
+   "id": "top_2",
+   "expr": "stand_h + plate_t"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cap_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "rs"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "ro"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "ro"
+      },
+      {
+       "expr": "top"
+      }
+     ],
+     [
+      {
+       "expr": "rm"
+      },
+      {
+       "expr": "top"
+      }
+     ],
+     [
+      {
+       "expr": "rm"
+      },
+      {
+       "expr": "floor"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "floor"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "bore_depth"
+      }
+     ],
+     [
+      {
+       "expr": "rs"
+      },
+      {
+       "expr": "bore_depth"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "revolve",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "y"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "set_d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ro + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bore_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_2",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "cap_3",
+    "if_false": "cap_2"
+   },
+   "params": {
+    "when": {
+     "expr": "setscrew"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet Cap",
+     "es": "Tapa de Imán"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-wide"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "-inner"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "-inner"
+      },
+      {
+       "expr": "stand_h"
+      }
+     ],
+     [
+      {
+       "expr": "inner"
+      },
+      {
+       "expr": "stand_h"
+      }
+     ],
+     [
+      {
+       "expr": "inner"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wide"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wide"
+      },
+      {
+       "expr": "plate_t"
+      }
+     ],
+     [
+      {
+       "expr": "outer"
+      },
+      {
+       "expr": "plate_t"
+      }
+     ],
+     [
+      {
+       "expr": "outer"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "-outer"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "-outer"
+      },
+      {
+       "expr": "plate_t"
+      }
+     ],
+     [
+      {
+       "expr": "-wide"
+      },
+      {
+       "expr": "plate_t"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge",
+     "es": "Contorno: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bridge_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge",
+     "es": "Sin colocar: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "bridge_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "window_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "window_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "stand_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "bridge_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bridge",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge 2",
+     "es": "Puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_hole_d / 2"
+    },
+    "x": {
+     "expr": "-board_px / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge 2",
+     "es": "Contorno: puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge",
+     "es": "Parte de: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_hole_d / 2"
+    },
+    "x": {
+     "expr": "-board_px / 2"
+    },
+    "y": {
+     "expr": "-board_py / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge 3",
+     "es": "Contorno: puente 3"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 2",
+     "es": "Parte de: puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_hole_d / 2"
+    },
+    "x": {
+     "expr": "-board_px / 2"
+    },
+    "y": {
+     "expr": "board_py / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge 4",
+     "es": "Contorno: puente 4"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 3",
+     "es": "Parte de: puente 3"
+    }
+   }
+  },
+  {
+   "id": "bridge_join",
+   "type": "union",
+   "inputs": {
+    "a": "bridge_part_2",
+    "b": "bridge_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bridge",
+     "es": "Unión: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_hole_d / 2"
+    },
+    "x": {
+     "expr": "board_px / 2"
+    },
+    "y": {
+     "expr": "-board_py / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge 5",
+     "es": "Contorno: puente 5"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 4",
+     "es": "Parte de: puente 4"
+    }
+   }
+  },
+  {
+   "id": "bridge_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bridge_join",
+    "b": "bridge_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bridge 2",
+     "es": "Unión: puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "bridge_part",
+    "if_false": "bridge_join_2"
+   },
+   "params": {
+    "when": {
+     "expr": "board_py < 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 5",
+     "es": "Parte de: puente 5"
+    }
+   }
+  },
+  {
+   "id": "bridge_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "board_hole_d / 2"
+    },
+    "x": {
+     "expr": "board_px / 2"
+    },
+    "y": {
+     "expr": "board_py < 1 ? 0 : board_py / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bridge 6",
+     "es": "Contorno: puente 6"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bridge_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 6",
+     "es": "Parte de: puente 6"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "bridge_part_5",
+    "b": "bridge_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge 2",
+     "es": "Sin colocar: puente 2"
+    }
+   }
+  },
+  {
+   "id": "bridge_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "stand_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bridge 7",
+     "es": "Parte de: puente 7"
+    }
+   }
+  },
+  {
+   "id": "bridge_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bridge_2",
+    "b": "bridge_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge 3",
+     "es": "Puente 3"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "-(outer + foot_w / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sensor Bridge",
+     "es": "Contorno: Puente del Sensor"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sensor_bridge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sensor Bridge",
+     "es": "Parte de: Puente del Sensor"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "outer + foot_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Sensor Bridge 2",
+     "es": "Contorno: Puente del Sensor 2"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sensor_bridge_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sensor Bridge 2",
+     "es": "Parte de: Puente del Sensor 2"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_blank",
+   "type": "union",
+   "inputs": {
+    "a": "sensor_bridge_part",
+    "b": "sensor_bridge_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Sensor Bridge",
+     "es": "Sin colocar: Puente del Sensor"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "sensor_bridge_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Sensor Bridge 3",
+     "es": "Parte de: Puente del Sensor 3"
+    }
+   }
+  },
+  {
+   "id": "sensor_bridge",
+   "type": "cut",
+   "inputs": {
+    "a": "bridge_3",
+    "b": "sensor_bridge_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Sensor Bridge",
+     "es": "Puente del Sensor"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "magnet_cap": "magnet_cap",
+  "sensor_bridge": "sensor_bridge"
+ }
+}

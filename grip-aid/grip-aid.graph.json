@@ -1,0 +1,906 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Key / Zipper Grip Aid"
+ },
+ "parameters": {
+  "grip_len": {
+   "default": 55.0
+  },
+  "grip_w": {
+   "default": 24.0
+  },
+  "thick": {
+   "default": 12.0
+  },
+  "tab_w": {
+   "default": 9.0
+  },
+  "tab_t": {
+   "default": 2.4
+  },
+  "tab_depth": {
+   "default": 12.0
+  },
+  "pin_dia": {
+   "default": 3.2
+  },
+  "loop_dia": {
+   "default": 14.0
+  }
+ },
+ "derived": [
+  {
+   "id": "grip_w_2",
+   "expr": "max(14, min(grip_w, 45))"
+  },
+  {
+   "id": "grip_len_2",
+   "expr": "max(25, min(grip_len, 100))"
+  },
+  {
+   "id": "thick_2",
+   "expr": "max(6, min(thick, 22))"
+  },
+  {
+   "id": "step",
+   "expr": "thick_2 / 2"
+  },
+  {
+   "id": "tab_w_2",
+   "expr": "max(3, min(tab_w, 30))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "min(tab_w_2, grip_w_2 - 6)"
+  },
+  {
+   "id": "tab_depth_2",
+   "expr": "max(4, min(tab_depth, grip_len_2 - 8))"
+  },
+  {
+   "id": "tab_t_2",
+   "expr": "max(0.8, min(tab_t, 6))"
+  },
+  {
+   "id": "y_end",
+   "expr": "grip_len_2 / 2"
+  },
+  {
+   "id": "pin_dia_2",
+   "expr": "max(1.5, min(pin_dia, 6))"
+  },
+  {
+   "id": "step_2",
+   "expr": "thick_2 + 2"
+  },
+  {
+   "id": "big_r",
+   "expr": "grip_w_2 / 2"
+  },
+  {
+   "id": "small_r",
+   "expr": "max(3, grip_w_2 * 0.22)"
+  },
+  {
+   "id": "loop_dia_2",
+   "expr": "max(8, min(loop_dia, grip_w_2 - 4, 30))"
+  },
+  {
+   "id": "bar_w",
+   "expr": "max(small_r * 1.6, loop_dia_2 + 4)"
+  },
+  {
+   "id": "reach",
+   "expr": "grip_len_2 - big_r - small_r"
+  },
+  {
+   "id": "z",
+   "expr": "0.2 * grip_len_2"
+  },
+  {
+   "id": "z_2",
+   "expr": "0.55 * grip_len_2"
+  },
+  {
+   "id": "z_3",
+   "expr": "0.82 * grip_len_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "z + (z_2 - z) + (z_3 - z_2) + (grip_len_2 - z_3)"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "min(tab_depth_2, grip_len_2 * 0.55)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "key_turner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "grip_w_2"
+    },
+    "d": {
+     "expr": "grip_len_2"
+    },
+    "h": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Key Turner",
+     "es": "Sin colocar: Girador de Llaves"
+    }
+   }
+  },
+  {
+   "id": "key_turner_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_turner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Key Turner",
+     "es": "Parte de: Girador de Llaves"
+    }
+   }
+  },
+  {
+   "id": "key_turner_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "key_turner_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(grip_w_2 * 0.28, 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Key Turner 2",
+     "es": "Parte de: Girador de Llaves 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "tab_depth_2 + 2"
+    },
+    "h": {
+     "expr": "tab_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_end + 1 - tab_depth_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "key_turner_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "key_turner_part_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Key Turner",
+     "es": "Corte: Girador de Llaves"
+    }
+   }
+  },
+  {
+   "id": "pin_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin",
+     "es": "Contorno: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_end - tab_depth_2 * 0.5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "key_turner",
+   "type": "cut",
+   "inputs": {
+    "a": "key_turner_cut",
+    "b": "pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Key Turner",
+     "es": "Girador de Llaves"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Zipper Pull",
+     "es": "Contorno: Tirador de Cremallera"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "zip_pull_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Zipper Pull",
+     "es": "Parte de: Tirador de Cremallera"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_w"
+    },
+    "d": {
+     "expr": "reach + 0.2"
+    },
+    "h": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_join",
+   "type": "union",
+   "inputs": {
+    "a": "zip_pull_part",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Zipper Pull",
+     "es": "Unión: Tirador de Cremallera"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "small_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "zip_pull_join",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Zipper Pull 2",
+     "es": "Unión: Tirador de Cremallera 2"
+    }
+   }
+  },
+  {
+   "id": "loop_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "loop_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: loop",
+     "es": "Contorno: lazo"
+    }
+   }
+  },
+  {
+   "id": "loop_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "loop_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: loop",
+     "es": "Sin colocar: lazo"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "type": "translate",
+   "inputs": {
+    "shape": "loop_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-big_r * 0.15"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Loop",
+     "es": "Lazo"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "zip_pull_join_2",
+    "b": "loop"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Zipper Pull",
+     "es": "Corte: Tirador de Cremallera"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "max(tab_w_2, tab_t_2 + 0.01)"
+    },
+    "width": {
+     "expr": "tab_t_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook",
+     "es": "Contorno: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach + small_r * 0.1"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "zip_pull_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "zip_pull_cut",
+    "b": "hook"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Zipper Pull 2",
+     "es": "Corte: Tirador de Cremallera 2"
+    }
+   }
+  },
+  {
+   "id": "zip_pull",
+   "type": "fillet",
+   "inputs": {
+    "shape": "zip_pull_cut_2"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "radius": {
+     "expr": "min(1.4, thick_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Zipper Pull",
+     "es": "Tirador de Cremallera"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r * 0.94"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip",
+     "es": "Contorno: Agarre de Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 2",
+     "es": "Contorno: Agarre de Lengüeta 2"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tab_grip_outline",
+    "upper": "tab_grip_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 3",
+     "es": "Contorno: Agarre de Lengüeta 3"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r * 0.92"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 4",
+     "es": "Contorno: Agarre de Lengüeta 4"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_5",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tab_grip_outline_3",
+    "upper": "tab_grip_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "z + (z_2 - z)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 5",
+     "es": "Contorno: Agarre de Lengüeta 5"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 6",
+     "es": "Contorno: Agarre de Lengüeta 6"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_7",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tab_grip_outline_5",
+    "upper": "tab_grip_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "z + (z_2 - z) + (z_3 - z_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 7",
+     "es": "Contorno: Agarre de Lengüeta 7"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 8",
+     "es": "Contorno: Agarre de Lengüeta 8"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_outline_9",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tab_grip_outline_7",
+    "upper": "tab_grip_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tab Grip 9",
+     "es": "Contorno: Agarre de Lengüeta 9"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_part",
+   "type": "loft",
+   "inputs": {
+    "profile": "tab_grip_outline_9"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tab Grip",
+     "es": "Parte de: Agarre de Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(tab_w_2, grip_w_2 - 5)"
+    },
+    "d": {
+     "expr": "tab_t_2"
+    },
+    "h": {
+     "expr": "slot_depth + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.5 + (slot_depth + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "tab_grip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tab_grip_part",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tab Grip",
+     "es": "Corte: Agarre de Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "pin_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin 2",
+     "es": "Contorno: pasador 2"
+    }
+   }
+  },
+  {
+   "id": "pin_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "(grip_w_2 + 4) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin 2",
+     "es": "Sin colocar: pasador 2"
+    }
+   }
+  },
+  {
+   "id": "pin_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "grip_w_2 + 4"
+    },
+    "z": {
+     "expr": "tab_depth_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 2",
+     "es": "Pasador 2"
+    }
+   }
+  },
+  {
+   "id": "tab_grip",
+   "type": "cut",
+   "inputs": {
+    "a": "tab_grip_cut",
+    "b": "pin_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tab Grip",
+     "es": "Agarre de Lengüeta"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "key_turner": "key_turner",
+  "zip_pull": "zip_pull",
+  "tab_grip": "tab_grip"
+ }
+}

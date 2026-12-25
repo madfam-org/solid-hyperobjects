@@ -1,0 +1,779 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Terrain Clip"
+ },
+ "parameters": {
+  "magnet_d": {
+   "default": 6.0
+  },
+  "magnet_h": {
+   "default": 2.0
+  },
+  "plate_th": {
+   "default": 3.0
+  },
+  "mag_cols": {
+   "default": 2
+  },
+  "mag_rows": {
+   "default": 2
+  },
+  "mag_pitch": {
+   "default": 20.0
+  },
+  "mag_margin": {
+   "default": 5.0
+  },
+  "peg_d": {
+   "default": 6.0
+  },
+  "peg_h": {
+   "default": 6.0
+  },
+  "peg_span": {
+   "default": 24.0
+  },
+  "bar_th": {
+   "default": 3.0
+  },
+  "clip_gap": {
+   "default": 4.0
+  },
+  "clip_arm": {
+   "default": 10.0
+  },
+  "clip_w": {
+   "default": 16.0
+  },
+  "clip_wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "mag_margin_2",
+   "expr": "max(2, min(mag_margin, 15))"
+  },
+  {
+   "id": "magnet_d_2",
+   "expr": "max(2, min(magnet_d, 12))"
+  },
+  {
+   "id": "mag_pitch_2",
+   "expr": "max(magnet_d_2 + 4, min(mag_pitch, 60))"
+  },
+  {
+   "id": "mag_cols_2",
+   "expr": "max(1, min(mag_cols, 6))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "(mag_cols_2 - 1) * mag_pitch_2 + magnet_d_2 + 2 * mag_margin_2"
+  },
+  {
+   "id": "mag_rows_2",
+   "expr": "max(1, min(mag_rows, 6))"
+  },
+  {
+   "id": "plate_d",
+   "expr": "(mag_rows_2 - 1) * mag_pitch_2 + magnet_d_2 + 2 * mag_margin_2"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(0.8, min(magnet_h, 4))"
+  },
+  {
+   "id": "plate_th_2",
+   "expr": "max(magnet_h_2 + 0.8, min(plate_th, 8))"
+  },
+  {
+   "id": "x0",
+   "expr": "-((mag_cols_2 - 1) * mag_pitch_2) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "-((mag_rows_2 - 1) * mag_pitch_2) / 2"
+  },
+  {
+   "id": "peg_d_2",
+   "expr": "max(3, min(peg_d, 12))"
+  },
+  {
+   "id": "bar_wid",
+   "expr": "peg_d_2 + 6"
+  },
+  {
+   "id": "peg_span_2",
+   "expr": "max(bar_wid, min(peg_span, 80))"
+  },
+  {
+   "id": "bar_len",
+   "expr": "peg_span_2 + peg_d_2 + 8"
+  },
+  {
+   "id": "bar_th_2",
+   "expr": "max(2, min(bar_th, 8))"
+  },
+  {
+   "id": "peg_h_2",
+   "expr": "max(3, min(peg_h, 20))"
+  },
+  {
+   "id": "x",
+   "expr": "-peg_span_2 / 2"
+  },
+  {
+   "id": "x_2",
+   "expr": "peg_span_2 / 2"
+  },
+  {
+   "id": "clip_wall_2",
+   "expr": "max(1.6, min(clip_wall, 6))"
+  },
+  {
+   "id": "clip_gap_2",
+   "expr": "max(1.5, min(clip_gap, 20))"
+  },
+  {
+   "id": "outer_x",
+   "expr": "clip_gap_2 + 2 * clip_wall_2"
+  },
+  {
+   "id": "clip_w_2",
+   "expr": "max(6, min(clip_w, 40))"
+  },
+  {
+   "id": "clip_arm_2",
+   "expr": "max(4, min(clip_arm, 30))"
+  },
+  {
+   "id": "x_3",
+   "expr": "clip_gap_2 / 2 + clip_wall_2 / 2"
+  },
+  {
+   "id": "x_4",
+   "expr": "-x_3"
+  },
+  {
+   "id": "lip_x",
+   "expr": "max(0.6, clip_wall_2 * 0.5)"
+  },
+  {
+   "id": "lip_h",
+   "expr": "min(clip_wall_2, 2)"
+  },
+  {
+   "id": "x_5",
+   "expr": "clip_gap_2 / 2 - lip_x / 2 + 0.01"
+  },
+  {
+   "id": "x_6",
+   "expr": "-x_5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "magnet_base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_d"
+    },
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Magnet Base",
+     "es": "Sin colocar: Base Magnética"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Base",
+     "es": "Parte de: Base Magnética"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "magnet_base_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(mag_margin_2, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Base 2",
+     "es": "Parte de: Base Magnética 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "magnet_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Magnet Base",
+     "es": "Contorno: Base Magnética"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_base_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "magnet_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Base 3",
+     "es": "Parte de: Base Magnética 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_base_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "mag_cols_2"
+    },
+    "dx": {
+     "expr": "mag_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Magnet Base 2",
+     "es": "Sin colocar: Base Magnética 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_base_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Base 4",
+     "es": "Parte de: Base Magnética 4"
+    }
+   }
+  },
+  {
+   "id": "magnet_base_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_base_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "mag_rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "mag_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Base 5",
+     "es": "Parte de: Base Magnética 5"
+    }
+   }
+  },
+  {
+   "id": "magnet_base",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_base_part_2",
+    "b": "magnet_base_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet Base",
+     "es": "Base Magnética"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_len"
+    },
+    "d": {
+     "expr": "bar_wid"
+    },
+    "h": {
+     "expr": "bar_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bar_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(bar_wid * 0.35, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "peg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "peg_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "peg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "peg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "bar_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "peg"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(peg_d_2 * 0.25, 1.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Peg 2",
+     "es": "Clavija 2"
+    }
+   }
+  },
+  {
+   "id": "peg_connector_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar_2",
+    "b": "peg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Peg Connector",
+     "es": "Unión: Conector"
+    }
+   }
+  },
+  {
+   "id": "peg_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "bar_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg 3",
+     "es": "Clavija 3"
+    }
+   }
+  },
+  {
+   "id": "peg_4",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "peg_3"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(peg_d_2 * 0.25, 1.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Peg 4",
+     "es": "Clavija 4"
+    }
+   }
+  },
+  {
+   "id": "peg_connector",
+   "type": "union",
+   "inputs": {
+    "a": "peg_connector_join",
+    "b": "peg_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Peg Connector",
+     "es": "Conector"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_x"
+    },
+    "d": {
+     "expr": "clip_w_2"
+    },
+    "h": {
+     "expr": "clip_wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "clip_wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "clip_wall_2"
+    },
+    "d": {
+     "expr": "clip_w_2"
+    },
+    "h": {
+     "expr": "clip_arm_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "clip_wall_2 + clip_arm_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "spine",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Panel Clip",
+     "es": "Unión: Grapa"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "clip_wall_2 + clip_arm_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Panel Clip 2",
+     "es": "Unión: Grapa 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_x"
+    },
+    "d": {
+     "expr": "clip_w_2"
+    },
+    "h": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_6"
+    },
+    "z": {
+     "expr": "clip_wall_2 + clip_arm_2 - lip_h + lip_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "clip_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join_2",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Panel Clip 3",
+     "es": "Unión: Grapa 3"
+    }
+   }
+  },
+  {
+   "id": "lip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_5"
+    },
+    "z": {
+     "expr": "clip_wall_2 + clip_arm_2 - lip_h + lip_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip 2",
+     "es": "Labio 2"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join_3",
+    "b": "lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel Clip",
+     "es": "Grapa"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "magnet_base": "magnet_base",
+  "peg_connector": "peg_connector",
+  "clip": "clip"
+ }
+}

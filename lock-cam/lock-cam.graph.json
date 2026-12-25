@@ -1,0 +1,740 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cabinet Cam-Lock Cam"
+ },
+ "parameters": {
+  "body_d": {
+   "default": 16.0
+  },
+  "cam_reach": {
+   "default": 43.0
+  },
+  "cam_w": {
+   "default": 14.0
+  },
+  "cam_t": {
+   "default": 2.5
+  },
+  "tail_w": {
+   "default": 6.0
+  },
+  "tail_len": {
+   "default": 9.0
+  },
+  "screw_d": {
+   "default": 3.4
+  },
+  "offset_z": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "cam_reach_2",
+   "expr": "max(20, min(cam_reach, 80))"
+  },
+  {
+   "id": "cam_w_2",
+   "expr": "max(8, min(cam_w, 30))"
+  },
+  {
+   "id": "cam_t_2",
+   "expr": "max(1.5, min(cam_t, 6))"
+  },
+  {
+   "id": "body_d_2",
+   "expr": "max(10, min(body_d, 25))"
+  },
+  {
+   "id": "collar_od",
+   "expr": "body_d_2 + 6"
+  },
+  {
+   "id": "collar_h",
+   "expr": "max(cam_t_2 + 2, 6)"
+  },
+  {
+   "id": "tail_w_2",
+   "expr": "max(3, tail_w)"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2, screw_d)"
+  },
+  {
+   "id": "screw_x",
+   "expr": "collar_od / 2 + max(4, screw_d_2)"
+  },
+  {
+   "id": "screw_x_2",
+   "expr": "min(screw_x, cam_reach_2 - screw_d_2)"
+  },
+  {
+   "id": "body_d_3",
+   "expr": "max(body_d_2, 19)"
+  },
+  {
+   "id": "collar_od_2",
+   "expr": "body_d_3 + 6"
+  },
+  {
+   "id": "screw_x_3",
+   "expr": "collar_od_2 / 2 + max(4, screw_d_2)"
+  },
+  {
+   "id": "screw_x_4",
+   "expr": "min(screw_x_3, cam_reach_2 - screw_d_2)"
+  },
+  {
+   "id": "step_x",
+   "expr": "cam_reach_2 * 0.45"
+  },
+  {
+   "id": "high_len",
+   "expr": "cam_reach_2 - step_x + cam_w_2 * 0.5"
+  },
+  {
+   "id": "offset_z_2",
+   "expr": "max(3, min(offset_z, 25))"
+  },
+  {
+   "id": "screw_x_5",
+   "expr": "min(screw_x, step_x - screw_d_2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cam_blank_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "cam_reach_2"
+    },
+    "width": {
+     "expr": "cam_w_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blank cam",
+     "es": "Contorno: leva en bruto"
+    }
+   }
+  },
+  {
+   "id": "cam_blank_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cam_blank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank cam",
+     "es": "Sin colocar: leva en bruto"
+    }
+   }
+  },
+  {
+   "id": "cam_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "cam_blank_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cam_reach_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blank cam",
+     "es": "Leva en bruto"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "collar_od / 2"
+    },
+    "h": {
+     "expr": "collar_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "collar_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "cam_16mm_join",
+   "type": "union",
+   "inputs": {
+    "a": "cam_blank",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: 16 mm Cam",
+     "es": "Unión: Leva 16 mm"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "tail_len"
+    },
+    "width": {
+     "expr": "tail_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "collar_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "cam_16mm_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cam_16mm_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: 16 mm Cam",
+     "es": "Corte: Leva 16 mm"
+    }
+   }
+  },
+  {
+   "id": "screw_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw bore",
+     "es": "Contorno: hueco de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_t_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw bore",
+     "es": "Sin colocar: hueco de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "screw_x_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Screw bore",
+     "es": "Hueco de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cam_16mm",
+   "type": "cut",
+   "inputs": {
+    "a": "cam_16mm_cut",
+    "b": "screw_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "16 mm Cam",
+     "es": "Leva 16 mm"
+    }
+   }
+  },
+  {
+   "id": "hub_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "collar_od_2 / 2"
+    },
+    "h": {
+     "expr": "collar_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub 2",
+     "es": "Sin colocar: cubo 2"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "collar_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "cam_19mm_join",
+   "type": "union",
+   "inputs": {
+    "a": "cam_blank",
+    "b": "hub_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: 19 mm Cam",
+     "es": "Unión: Leva 19 mm"
+    }
+   }
+  },
+  {
+   "id": "cam_19mm_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cam_19mm_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: 19 mm Cam",
+     "es": "Corte: Leva 19 mm"
+    }
+   }
+  },
+  {
+   "id": "screw_bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "screw_x_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Screw bore 2",
+     "es": "Hueco de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "cam_19mm",
+   "type": "cut",
+   "inputs": {
+    "a": "cam_19mm_cut",
+    "b": "screw_bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "19 mm Cam",
+     "es": "Leva 19 mm"
+    }
+   }
+  },
+  {
+   "id": "cam_blank_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "step_x + cam_w_2 * 0.5"
+    },
+    "width": {
+     "expr": "cam_w_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blank cam 2",
+     "es": "Contorno: leva en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "cam_blank_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cam_blank_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank cam 2",
+     "es": "Sin colocar: leva en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "cam_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cam_blank_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_x + cam_w_2 * 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blank cam 2",
+     "es": "Leva en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "offset_cam_join",
+   "type": "union",
+   "inputs": {
+    "a": "cam_blank_2",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Offset Cam",
+     "es": "Unión: Leva con Desfase"
+    }
+   }
+  },
+  {
+   "id": "high_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "high_len"
+    },
+    "width": {
+     "expr": "cam_w_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: high block",
+     "es": "Contorno: bloque alto"
+    }
+   }
+  },
+  {
+   "id": "high_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "high_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: high block",
+     "es": "Sin colocar: bloque alto"
+    }
+   }
+  },
+  {
+   "id": "high",
+   "type": "translate",
+   "inputs": {
+    "shape": "high_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_x + high_len / 2 - cam_w_2 * 0.25"
+    },
+    "z": {
+     "expr": "offset_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "offset_cam_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "offset_cam_join",
+    "b": "high"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Offset Cam 2",
+     "es": "Unión: Leva con Desfase 2"
+    }
+   }
+  },
+  {
+   "id": "ramp_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cam_w_2 * 0.9"
+    },
+    "d": {
+     "expr": "cam_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ramp",
+     "es": "Contorno: rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cam_w_2 * 0.9"
+    },
+    "d": {
+     "expr": "cam_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ramp 2",
+     "es": "Contorno: rampa 2"
+    }
+   }
+  },
+  {
+   "id": "ramp_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "ramp_outline",
+    "upper": "ramp_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "offset_z_2 + cam_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ramp 3",
+     "es": "Contorno: rampa 3"
+    }
+   }
+  },
+  {
+   "id": "ramp_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "ramp_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ramp",
+     "es": "Sin colocar: rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp",
+   "type": "translate",
+   "inputs": {
+    "shape": "ramp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ramp",
+     "es": "Rampa"
+    }
+   }
+  },
+  {
+   "id": "offset_cam_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "offset_cam_join_2",
+    "b": "ramp"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Offset Cam 3",
+     "es": "Unión: Leva con Desfase 3"
+    }
+   }
+  },
+  {
+   "id": "offset_cam_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "offset_cam_join_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Offset Cam",
+     "es": "Corte: Leva con Desfase"
+    }
+   }
+  },
+  {
+   "id": "screw_bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "screw_x_5"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Screw bore 3",
+     "es": "Hueco de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "offset_cam",
+   "type": "cut",
+   "inputs": {
+    "a": "offset_cam_cut",
+    "b": "screw_bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Offset Cam",
+     "es": "Leva con Desfase"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cam_16mm": "cam_16mm",
+  "cam_19mm": "cam_19mm",
+  "offset_cam": "offset_cam"
+ }
+}

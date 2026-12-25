@@ -1,0 +1,560 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pill Organizer Insert"
+ },
+ "parameters": {
+  "cols": {
+   "default": 7
+  },
+  "rows": {
+   "default": 1
+  },
+  "cell": {
+   "default": 22.0
+  },
+  "depth": {
+   "default": 18.0
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "clearance": {
+   "default": 0.4
+  }
+ },
+ "derived": [
+  {
+   "id": "pitch",
+   "expr": "cell + wall"
+  },
+  {
+   "id": "n_c",
+   "expr": "max(1, cols)"
+  },
+  {
+   "id": "length",
+   "expr": "n_c * pitch + wall"
+  },
+  {
+   "id": "n_r",
+   "expr": "max(1, rows)"
+  },
+  {
+   "id": "width",
+   "expr": "n_r * pitch + wall"
+  },
+  {
+   "id": "height",
+   "expr": "depth + 2"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - n_c) * pitch / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - n_r) * pitch / 2"
+  },
+  {
+   "id": "outer_l",
+   "expr": "length + 2 * wall"
+  },
+  {
+   "id": "outer_w",
+   "expr": "width + 2 * wall"
+  },
+  {
+   "id": "cav_l",
+   "expr": "length + 2 * clearance"
+  },
+  {
+   "id": "cav_w",
+   "expr": "width + 2 * clearance"
+  },
+  {
+   "id": "side",
+   "expr": "cell - 2 * clearance"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "pockets_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "cell"
+    },
+    "d": {
+     "expr": "cell"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pockets_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pockets_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pocket",
+     "es": "Parte de: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pockets_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pockets_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_c"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pocket 2",
+     "es": "Parte de: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pockets_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pockets_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "n_r"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pockets",
+   "type": "translate",
+   "inputs": {
+    "shape": "pockets_blank"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Compartment Tray",
+     "es": "Bandeja de Compartimentos"
+    }
+   }
+  },
+  {
+   "id": "lid_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_l"
+    },
+    "d": {
+     "expr": "outer_w"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Friction Lid",
+     "es": "Sin colocar: Tapa a Fricción"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "translate",
+   "inputs": {
+    "shape": "lid_blank"
+   },
+   "params": {
+    "z": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "lid"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cav_l"
+    },
+    "d": {
+     "expr": "cav_w"
+    },
+    "h": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "lid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Friction Lid",
+     "es": "Tapa a Fricción"
+    }
+   }
+  },
+  {
+   "id": "cup_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "side"
+    },
+    "d": {
+     "expr": "side"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cup",
+     "es": "Sin colocar: copa"
+    }
+   }
+  },
+  {
+   "id": "cup",
+   "type": "translate",
+   "inputs": {
+    "shape": "cup_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cup",
+     "es": "Copa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cup"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "side - 2 * wall"
+    },
+    "d": {
+     "expr": "side - 2 * wall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket 2",
+     "es": "Contorno: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cup_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 2",
+     "es": "Copa 2"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "side * 0.5"
+    },
+    "d": {
+     "expr": "wall + 2"
+    },
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "side / 2"
+    },
+    "z": {
+     "expr": "height - 6 + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "cup_3",
+   "type": "union",
+   "inputs": {
+    "a": "cup_2",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup 3",
+     "es": "Copa 3"
+    }
+   }
+  },
+  {
+   "id": "single_cup",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cup_3"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 0.8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dose Cup",
+     "es": "Vaso de Dosis"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tray": "tray",
+  "lid": "lid_2",
+  "single_cup": "single_cup"
+ }
+}

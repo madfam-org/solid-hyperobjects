@@ -1,0 +1,607 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Linear Bushing / V-Wheel"
+ },
+ "parameters": {
+  "wheel_type": {
+   "default": "vslot",
+   "map": {
+    "vslot": 0,
+    "flat": 1
+   }
+  },
+  "outer_dia": {
+   "default": 24.0
+  },
+  "width": {
+   "default": 10.9
+  },
+  "v_angle": {
+   "default": 90.0
+  },
+  "bearing_bore": {
+   "default": 16.0
+  },
+  "counterbore": {
+   "default": true
+  },
+  "cb_depth": {
+   "default": 0.0
+  },
+  "axle_bore": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_dia_2",
+   "expr": "max(8, outer_dia)"
+  },
+  {
+   "id": "outer_r",
+   "expr": "outer_dia_2 / 2"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(4, width)"
+  },
+  {
+   "id": "ch",
+   "expr": "min(1.2, width_2 * 0.15, outer_r * 0.1)"
+  },
+  {
+   "id": "bearing_bore_2",
+   "expr": "max(3, bearing_bore)"
+  },
+  {
+   "id": "seat_r",
+   "expr": "bearing_bore_2 / 2"
+  },
+  {
+   "id": "rec_r",
+   "expr": "seat_r + 1.5"
+  },
+  {
+   "id": "d",
+   "expr": "cb_depth > 0.05 ? cb_depth : 1"
+  },
+  {
+   "id": "d_2",
+   "expr": "min(d, width_2 / 2 - 0.5)"
+  },
+  {
+   "id": "axle_bore_2",
+   "expr": "max(2, min(axle_bore, outer_dia_2 - 4))"
+  },
+  {
+   "id": "min_r_floor",
+   "expr": "max(rec_r, axle_bore_2 / 2 + 1.5)"
+  },
+  {
+   "id": "v_angle_2",
+   "expr": "max(60, min(v_angle, 120))"
+  },
+  {
+   "id": "half",
+   "expr": "v_angle_2 / 2 * 0.017453292519943295"
+  },
+  {
+   "id": "dr",
+   "expr": "width_2 / 2 * tan(half)"
+  },
+  {
+   "id": "r_min",
+   "expr": "max(min_r_floor, outer_r - dr)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flat_body_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flat body",
+     "es": "Contorno: cuerpo plano"
+    }
+   }
+  },
+  {
+   "id": "flat_body_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flat_body_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: flat body",
+     "es": "Parte de: cuerpo plano"
+    }
+   }
+  },
+  {
+   "id": "flat_body",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "flat_body_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "distance": {
+     "expr": "ch"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Flat body",
+     "es": "Cuerpo plano"
+    }
+   }
+  },
+  {
+   "id": "seat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "seat_r + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat",
+     "es": "Contorno: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: seat",
+     "es": "Sin colocar: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "type": "translate",
+   "inputs": {
+    "shape": "seat_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Seat",
+     "es": "Asiento"
+    }
+   }
+  },
+  {
+   "id": "flat_wheel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "flat_body",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Flat Wheel",
+     "es": "Corte: Rueda Plana"
+    }
+   }
+  },
+  {
+   "id": "top_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rec_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: top",
+     "es": "Contorno: parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "top_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top",
+     "es": "Sin colocar: parte superior"
+    }
+   }
+  },
+  {
+   "id": "top",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top",
+     "es": "Parte superior"
+    }
+   }
+  },
+  {
+   "id": "flat_wheel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "flat_wheel_cut",
+    "b": "top"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Flat Wheel 2",
+     "es": "Corte: Rueda Plana 2"
+    }
+   }
+  },
+  {
+   "id": "bot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rec_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bottom",
+     "es": "Contorno: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bot",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom",
+     "es": "Parte inferior"
+    }
+   }
+  },
+  {
+   "id": "flat_wheel_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "flat_wheel_cut_2",
+    "b": "bot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Flat Wheel 3",
+     "es": "Corte: Rueda Plana 3"
+    }
+   }
+  },
+  {
+   "id": "flat_wheel",
+   "type": "select",
+   "inputs": {
+    "if_true": "flat_wheel_cut_3",
+    "if_false": "flat_wheel_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "counterbore"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flat Wheel",
+     "es": "Rueda Plana"
+    }
+   }
+  },
+  {
+   "id": "vwheel_body_blank",
+   "type": "cone",
+   "params": {
+    "r1": {
+     "expr": "outer_r"
+    },
+    "r2": {
+     "expr": "r_min"
+    },
+    "h": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "vwheel_body_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "vwheel_body_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "width_2 / 2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "vwheel_body_blank_2",
+   "type": "cone",
+   "params": {
+    "r1": {
+     "expr": "r_min"
+    },
+    "r2": {
+     "expr": "outer_r"
+    },
+    "h": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "vwheel_body_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "vwheel_body_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "width_2 / 2 + width_2 / 2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "vwheel_body",
+   "type": "union",
+   "inputs": {
+    "a": "vwheel_body_part",
+    "b": "vwheel_body_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bearing_seat_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "vwheel_body",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bearing seat",
+     "es": "Corte: asiento de rodamiento"
+    }
+   }
+  },
+  {
+   "id": "bearing_seat_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bearing_seat_cut",
+    "b": "top"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bearing seat 2",
+     "es": "Corte: asiento de rodamiento 2"
+    }
+   }
+  },
+  {
+   "id": "bearing_seat_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bearing_seat_cut_2",
+    "b": "bot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bearing seat 3",
+     "es": "Corte: asiento de rodamiento 3"
+    }
+   }
+  },
+  {
+   "id": "bearing_seat",
+   "type": "select",
+   "inputs": {
+    "if_true": "bearing_seat_cut_3",
+    "if_false": "bearing_seat_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "counterbore"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bearing seat",
+     "es": "Asiento de rodamiento"
+    }
+   }
+  },
+  {
+   "id": "vwheel",
+   "type": "select",
+   "inputs": {
+    "if_true": "flat_wheel",
+    "if_false": "bearing_seat"
+   },
+   "params": {
+    "when": {
+     "expr": "wheel_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "V-Wheel",
+     "es": "Rueda en V"
+    }
+   }
+  },
+  {
+   "id": "solid_wheel_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "vwheel_body",
+    "if_false": "flat_body"
+   },
+   "params": {
+    "when": {
+     "expr": "wheel_type == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Solid Wheel",
+     "es": "Parte de: Rueda Maciza"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "axle_bore_2 / 2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "solid_wheel",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_wheel_part",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Solid Wheel",
+     "es": "Rueda Maciza"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "vwheel": "vwheel",
+  "flat_wheel": "flat_wheel",
+  "solid_wheel": "solid_wheel"
+ }
+}

@@ -1,0 +1,1212 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "MC4 Junction Bracket"
+ },
+ "parameters": {
+  "body_d": {
+   "default": 16.0
+  },
+  "lead_d": {
+   "default": 6.5
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "plate_th": {
+   "default": 4.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "count": {
+   "default": 4
+  },
+  "pitch": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.02, min(clearance, 1))"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * clearance_2"
+  },
+  {
+   "id": "body_d_2",
+   "expr": "max(10, min(body_d, 24))"
+  },
+  {
+   "id": "block_h",
+   "expr": "body_d_2 + step"
+  },
+  {
+   "id": "cradle_od",
+   "expr": "block_h + step_2"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(14, min(pitch, 40))"
+  },
+  {
+   "id": "span",
+   "expr": "3 * pitch_2"
+  },
+  {
+   "id": "plate_l",
+   "expr": "span + cradle_od + step"
+  },
+  {
+   "id": "plate_w",
+   "expr": "cradle_od + step"
+  },
+  {
+   "id": "plate_th_2",
+   "expr": "max(2.5, min(plate_th, 8))"
+  },
+  {
+   "id": "cradle_h",
+   "expr": "body_d_2 * 0.7"
+  },
+  {
+   "id": "step_3",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "cr",
+   "expr": "(body_d_2 + step_2) / 2"
+  },
+  {
+   "id": "slot_w",
+   "expr": "cr * 1.1"
+  },
+  {
+   "id": "step_4",
+   "expr": "wall_2 * 1.5 - plate_l / 2"
+  },
+  {
+   "id": "ear_x",
+   "expr": "plate_l / 2 - wall_2 * 1.5"
+  },
+  {
+   "id": "block_len",
+   "expr": "body_d_2 * 3.2"
+  },
+  {
+   "id": "step_5",
+   "expr": "block_h / 2"
+  },
+  {
+   "id": "lead_d_2",
+   "expr": "max(3, min(lead_d, 12))"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "lead_d_2 + step_2"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(2, min(round(count), 8))"
+  },
+  {
+   "id": "span_2",
+   "expr": "(count_2 - 1) * pitch_2"
+  },
+  {
+   "id": "bar_l",
+   "expr": "span_2 + slot_w_2 + step"
+  },
+  {
+   "id": "bar_w",
+   "expr": "lead_d_2 + 4 * wall_2"
+  },
+  {
+   "id": "bar_h",
+   "expr": "lead_d_2 + step"
+  },
+  {
+   "id": "fillet_r",
+   "expr": "min(3, bar_w / 4)"
+  },
+  {
+   "id": "inset",
+   "expr": "max(wall_2, 2 + fillet_r * 0.5 + 0.8)"
+  },
+  {
+   "id": "step_6",
+   "expr": "inset - bar_l / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "bar_l / 2 - inset"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_l"
+    },
+    "d": {
+     "expr": "plate_w"
+    },
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "junction_4_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Four-Up Junction Plate",
+     "es": "Contorno: Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "junction_4_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "junction_4_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Four-Up Junction Plate",
+     "es": "Sin colocar: Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "junction_4_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "plate_th_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate",
+     "es": "Parte de: Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "junction_4_part"
+   },
+   "params": {
+    "count": 4,
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate 2",
+     "es": "Parte de: Placa de Unión para Cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "junction_4_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "junction_4_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Four-Up Junction Plate",
+     "es": "Unión: Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "junction_4_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Four-Up Junction Plate 2",
+     "es": "Contorno: Placa de Unión para Cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "junction_4_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "junction_4_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cradle_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Four-Up Junction Plate 2",
+     "es": "Sin colocar: Placa de Unión para Cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "junction_4_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate 3",
+     "es": "Parte de: Placa de Unión para Cuatro 3"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "junction_4_part_3"
+   },
+   "params": {
+    "count": 4,
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate 4",
+     "es": "Parte de: Placa de Unión para Cuatro 4"
+    }
+   }
+  },
+  {
+   "id": "junction_4_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "junction_4_join",
+    "b": "junction_4_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Four-Up Junction Plate",
+     "es": "Corte: Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "junction_4_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "cradle_od"
+    },
+    "h": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Four-Up Junction Plate 3",
+     "es": "Sin colocar: Placa de Unión para Cuatro 3"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "junction_4_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "cradle_od / 2"
+    },
+    "z": {
+     "expr": "plate_th_2 + cradle_h * 0.45 + cradle_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate 5",
+     "es": "Parte de: Placa de Unión para Cuatro 5"
+    }
+   }
+  },
+  {
+   "id": "junction_4_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "junction_4_part_5"
+   },
+   "params": {
+    "count": 4,
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Four-Up Junction Plate 6",
+     "es": "Parte de: Placa de Unión para Cuatro 6"
+    }
+   }
+  },
+  {
+   "id": "junction_4_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "junction_4_cut",
+    "b": "junction_4_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Four-Up Junction Plate 2",
+     "es": "Corte: Placa de Unión para Cuatro 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_th_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "junction_4_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "junction_4_cut_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Four-Up Junction Plate 3",
+     "es": "Corte: Placa de Unión para Cuatro 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ear_x"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "junction_4",
+   "type": "cut",
+   "inputs": {
+    "a": "junction_4_cut_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Four-Up Junction Plate",
+     "es": "Placa de Unión para Cuatro"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_len"
+    },
+    "d": {
+     "expr": "cradle_od"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block_part"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(4, cradle_od / 4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cr"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-block_len / 2 - 1"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "pair_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mated Pair Bracket",
+     "es": "Corte: Soporte de Par Acoplado"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_len + 1"
+    },
+    "d": {
+     "expr": "cr * 1.05"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h * 0.55 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "pair_bracket_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pair_bracket_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mated Pair Bracket 2",
+     "es": "Corte: Soporte de Par Acoplado 2"
+    }
+   }
+  },
+  {
+   "id": "mh_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "mh_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "mh_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "mh",
+   "type": "translate",
+   "inputs": {
+    "shape": "mh_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pair_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "pair_bracket_cut_2",
+    "b": "mh"
+   },
+   "meta": {
+    "label": {
+     "en": "Mated Pair Bracket",
+     "es": "Soporte de Par Acoplado"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_l"
+    },
+    "d": {
+     "expr": "bar_w"
+    },
+    "h": {
+     "expr": "bar_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bar_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar",
+     "es": "Parte de: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "fillet_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_w_2 + 0.01"
+    },
+    "width": {
+     "expr": "slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Strain-Relief Comb",
+     "es": "Contorno: Peine de Alivio de Tensión"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "strain_comb_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lead_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Strain-Relief Comb",
+     "es": "Sin colocar: Peine de Alivio de Tensión"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "strain_comb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-span_2 / 2"
+    },
+    "z": {
+     "expr": "bar_h - lead_d_2 * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain-Relief Comb",
+     "es": "Parte de: Peine de Alivio de Tensión"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "strain_comb_part"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain-Relief Comb 2",
+     "es": "Parte de: Peine de Alivio de Tensión 2"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bar",
+    "b": "strain_comb_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain-Relief Comb",
+     "es": "Corte: Peine de Alivio de Tensión"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w_2 * 0.7"
+    },
+    "d": {
+     "expr": "bar_w"
+    },
+    "h": {
+     "expr": "lead_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Strain-Relief Comb 2",
+     "es": "Sin colocar: Peine de Alivio de Tensión 2"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "strain_comb_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-span_2 / 2"
+    },
+    "z": {
+     "expr": "bar_h - lead_d_2 * 0.35 + lead_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain-Relief Comb 3",
+     "es": "Parte de: Peine de Alivio de Tensión 3"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "strain_comb_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain-Relief Comb 4",
+     "es": "Parte de: Peine de Alivio de Tensión 4"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_comb_cut",
+    "b": "strain_comb_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain-Relief Comb 2",
+     "es": "Corte: Peine de Alivio de Tensión 2"
+    }
+   }
+  },
+  {
+   "id": "tie_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 3,
+    "d": 3,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tie",
+     "es": "Contorno: amarre"
+    }
+   }
+  },
+  {
+   "id": "tie_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tie_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bar_l + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tie",
+     "es": "Sin colocar: amarre"
+    }
+   }
+  },
+  {
+   "id": "tie",
+   "type": "translate",
+   "inputs": {
+    "shape": "tie_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-bar_l / 2 - 1"
+    },
+    "z": {
+     "expr": "bar_w / 2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tie",
+     "es": "Amarre"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_comb_cut_2",
+    "b": "tie"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain-Relief Comb 3",
+     "es": "Corte: Peine de Alivio de Tensión 3"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "bar_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "strain_comb_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_comb_cut_3",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain-Relief Comb 4",
+     "es": "Corte: Peine de Alivio de Tensión 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "strain_comb",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_comb_cut_4",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Strain-Relief Comb",
+     "es": "Peine de Alivio de Tensión"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "junction_4": "junction_4",
+  "pair_bracket": "pair_bracket",
+  "strain_comb": "strain_comb"
+ }
+}

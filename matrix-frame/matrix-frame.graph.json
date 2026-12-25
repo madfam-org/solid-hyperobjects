@@ -1,0 +1,880 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Neopixel / LED Matrix Frame"
+ },
+ "parameters": {
+  "cols": {
+   "default": 8
+  },
+  "rows": {
+   "default": 8
+  },
+  "pitch": {
+   "default": 10.0
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "depth": {
+   "default": 8.0
+  },
+  "lip": {
+   "default": 2.5
+  },
+  "screw_d": {
+   "default": 3.2
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 5))"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(5, min(pitch, 20))"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 16))"
+  },
+  {
+   "id": "step",
+   "expr": "cols_2 * pitch_2"
+  },
+  {
+   "id": "outer_w",
+   "expr": "step + 2 * wall_2"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 16))"
+  },
+  {
+   "id": "step_2",
+   "expr": "rows_2 * pitch_2"
+  },
+  {
+   "id": "outer_h",
+   "expr": "step_2 + 2 * wall_2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(4, min(depth, 20))"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(1.2, min(lip, 6))"
+  },
+  {
+   "id": "win_w",
+   "expr": "step - 2 * lip_2"
+  },
+  {
+   "id": "win_h",
+   "expr": "step_2 - 2 * lip_2"
+  },
+  {
+   "id": "cell",
+   "expr": "max(1, pitch_2 - wall_2)"
+  },
+  {
+   "id": "x0",
+   "expr": "(pitch_2 - step) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(pitch_2 - step_2) / 2"
+  },
+  {
+   "id": "plate_th",
+   "expr": "max(2, lip_2)"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2, min(screw_d, 6))"
+  },
+  {
+   "id": "boss_r",
+   "expr": "max(screw_d_2, 3)"
+  },
+  {
+   "id": "step_3",
+   "expr": "0.5 - (outer_w / 2 - boss_r)"
+  },
+  {
+   "id": "step_4",
+   "expr": "0.5 - (outer_h / 2 - boss_r)"
+  },
+  {
+   "id": "by",
+   "expr": "outer_h / 2 - boss_r - 0.5"
+  },
+  {
+   "id": "bx",
+   "expr": "outer_w / 2 - boss_r - 0.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_h"
+    },
+    "h": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.5, outer_w / 8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "win_w"
+    },
+    "d": {
+     "expr": "win_h"
+    },
+    "h": {
+     "expr": "lip_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "depth_2 - lip_2 + (lip_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "bezel_frame_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bezel Frame",
+     "es": "Corte: Bisel"
+    }
+   }
+  },
+  {
+   "id": "rebate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "depth_2 - lip_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "rebate",
+   "type": "translate",
+   "inputs": {
+    "shape": "rebate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (depth_2 - lip_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bezel_frame",
+   "type": "cut",
+   "inputs": {
+    "a": "bezel_frame_cut",
+    "b": "rebate"
+   },
+   "meta": {
+    "label": {
+     "en": "Bezel Frame",
+     "es": "Bisel"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, outer_w / 10)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "diffuser_grid_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cell"
+    },
+    "d": {
+     "expr": "cell"
+    },
+    "h": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Diffuser Grid",
+     "es": "Parte de: Rejilla Difusora"
+    }
+   }
+  },
+  {
+   "id": "diffuser_grid_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "diffuser_grid_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Diffuser Grid",
+     "es": "Sin colocar: Rejilla Difusora"
+    }
+   }
+  },
+  {
+   "id": "diffuser_grid_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "diffuser_grid_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "lip_2 + depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Diffuser Grid 2",
+     "es": "Parte de: Rejilla Difusora 2"
+    }
+   }
+  },
+  {
+   "id": "diffuser_grid_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "diffuser_grid_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Diffuser Grid 3",
+     "es": "Parte de: Rejilla Difusora 3"
+    }
+   }
+  },
+  {
+   "id": "diffuser_grid",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "diffuser_grid_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Diffuser Grid",
+     "es": "Rejilla Difusora"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_h"
+    },
+    "h": {
+     "expr": "plate_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.5, outer_w / 8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "b_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "b_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "b_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "by"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "bosses",
+   "type": "union",
+   "inputs": {
+    "a": "b",
+    "b": "b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "b_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "y": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "bosses_2",
+   "type": "union",
+   "inputs": {
+    "a": "bosses",
+    "b": "b_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "b_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "y": {
+     "expr": "by"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "bosses_3",
+   "type": "union",
+   "inputs": {
+    "a": "bosses_2",
+    "b": "b_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "panel_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "bosses_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Panel Mount",
+     "es": "Unión: Montaje de Panel"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "by"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "union",
+   "inputs": {
+    "a": "h",
+    "b": "h_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "h_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "holes_2",
+   "type": "union",
+   "inputs": {
+    "a": "holes",
+    "b": "h_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "h_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "bx"
+    },
+    "y": {
+     "expr": "by"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "holes_3",
+   "type": "union",
+   "inputs": {
+    "a": "holes_2",
+    "b": "h_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "panel_mount_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_mount_join",
+    "b": "holes_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Panel Mount",
+     "es": "Corte: Montaje de Panel"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(step * 0.4, 24)"
+    },
+    "d": 6,
+    "h": {
+     "expr": "plate_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-outer_h / 2 + wall_2 + 3"
+    },
+    "z": {
+     "expr": "-1 + (plate_th + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "panel_mount",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_mount_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel Mount",
+     "es": "Montaje de Panel"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bezel_frame": "bezel_frame",
+  "diffuser_grid": "diffuser_grid",
+  "panel_mount": "panel_mount"
+ }
+}

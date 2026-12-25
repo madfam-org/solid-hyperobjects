@@ -1,0 +1,1149 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Toothbrush / Razor Holder"
+ },
+ "parameters": {
+  "hole_d": {
+   "default": 16.0
+  },
+  "hole_count": {
+   "default": 4
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "height": {
+   "default": 45.0
+  },
+  "depth": {
+   "default": 30.0
+  },
+  "screw_d": {
+   "default": 4.2
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 10))"
+  },
+  {
+   "id": "hole_d_2",
+   "expr": "max(6, min(hole_d, 40))"
+  },
+  {
+   "id": "pitch",
+   "expr": "hole_d_2 + wall_2"
+  },
+  {
+   "id": "hole_count_2",
+   "expr": "max(1, min(hole_count, 8))"
+  },
+  {
+   "id": "body_len",
+   "expr": "hole_count_2 * pitch + wall_2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(18, min(depth, 60))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "hole_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "body_w",
+   "expr": "max(depth_2, plate_w)"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(20, min(height, 90))"
+  },
+  {
+   "id": "step",
+   "expr": "height_2 / 2"
+  },
+  {
+   "id": "r",
+   "expr": "hole_d_2 / 2"
+  },
+  {
+   "id": "floor",
+   "expr": "max(3, wall_2 * 0.8)"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "height_2 - floor"
+  },
+  {
+   "id": "plate_th",
+   "expr": "max(depth_2 * 0.35, hole_d_2 * 0.6 + wall_2)"
+  },
+  {
+   "id": "slot_len",
+   "expr": "hole_d_2 * 1.9"
+  },
+  {
+   "id": "straight",
+   "expr": "max(0, slot_len - hole_d_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "straight / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-straight / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_th / 2 + 1"
+  },
+  {
+   "id": "slot_cz",
+   "expr": "height_2 - hole_d_2"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 8))"
+  },
+  {
+   "id": "step_5",
+   "expr": "height_2 * 0.5"
+  },
+  {
+   "id": "mount_x",
+   "expr": "body_len / 2 - pitch / 2"
+  },
+  {
+   "id": "plate_th_2",
+   "expr": "max(4, wall_2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "plate_th_2 / 2"
+  },
+  {
+   "id": "collar_or",
+   "expr": "r + wall_2"
+  },
+  {
+   "id": "arm_y",
+   "expr": "depth_2 * 0.7"
+  },
+  {
+   "id": "collar_z",
+   "expr": "height_2 * 0.32"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "hole_d_2 * 0.62"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "fillet_safe_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len"
+    },
+    "d": {
+     "expr": "body_w"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fillet",
+     "es": "Sin colocar: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "fillet_safe_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet",
+     "es": "Parte de: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.4, body_w / 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Counter Caddy",
+     "es": "Contorno: Soporte de Encimera"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "counter_caddy_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Counter Caddy",
+     "es": "Sin colocar: Soporte de Encimera"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "counter_caddy_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(1 - hole_count_2) / 2 * pitch"
+    },
+    "z": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Counter Caddy",
+     "es": "Parte de: Soporte de Encimera"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "counter_caddy_part"
+   },
+   "params": {
+    "count": {
+     "expr": "hole_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Counter Caddy 2",
+     "es": "Parte de: Soporte de Encimera 2"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "counter_caddy_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Counter Caddy",
+     "es": "Corte: Soporte de Encimera"
+    }
+   }
+  },
+  {
+   "id": "drain_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "body_len * 0.6"
+    },
+    "d": {
+     "expr": "min(6, body_w * 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: drain",
+     "es": "Contorno: desagüe"
+    }
+   }
+  },
+  {
+   "id": "drain_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "drain_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "floor + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: drain",
+     "es": "Sin colocar: desagüe"
+    }
+   }
+  },
+  {
+   "id": "drain",
+   "type": "translate",
+   "inputs": {
+    "shape": "drain_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Drain",
+     "es": "Desagüe"
+    }
+   }
+  },
+  {
+   "id": "counter_caddy",
+   "type": "cut",
+   "inputs": {
+    "a": "counter_caddy_cut",
+    "b": "drain"
+   },
+   "meta": {
+    "label": {
+     "en": "Counter Caddy",
+     "es": "Soporte de Encimera"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len"
+    },
+    "d": {
+     "expr": "plate_th"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, plate_th / 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step_2"
+       },
+       {
+        "expr": "r"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_2 + r"
+       },
+       0
+      ],
+      "to": [
+       {
+        "expr": "step_2"
+       },
+       {
+        "expr": "-r"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_3"
+       },
+       {
+        "expr": "-r"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "step_3 - r"
+       },
+       0
+      ],
+      "to": [
+       {
+        "expr": "step_3"
+       },
+       {
+        "expr": "r"
+       }
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_th + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(1 - hole_count_2) / 2 * pitch"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "slot_cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "plate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "hole_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate",
+     "es": "Corte: placa"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_th + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pitch / 2 - body_len / 2"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "plate_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_cut",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate 2",
+     "es": "Corte: placa 2"
+    }
+   }
+  },
+  {
+   "id": "head_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head",
+     "es": "Contorno: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline"
+   },
+   "params": {
+    "height": -3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: head",
+     "es": "Sin colocar: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "translate",
+   "inputs": {
+    "shape": "head_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pitch / 2 - body_len / 2"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_cut_2",
+    "b": "head"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "screw_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mount_x"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 2",
+     "es": "Tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "wall_rail_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "screw_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall Rail",
+     "es": "Corte: Riel de Pared"
+    }
+   }
+  },
+  {
+   "id": "head_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "head_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mount_x"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head 2",
+     "es": "Cabeza 2"
+    }
+   }
+  },
+  {
+   "id": "wall_rail",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_rail_cut",
+    "b": "head_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall Rail",
+     "es": "Riel de Pared"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_th_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, plate_w / 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 4",
+     "es": "Redondeo 4"
+    }
+   }
+  },
+  {
+   "id": "screw_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw 2",
+     "es": "Contorno: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(plate_th_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 2",
+     "es": "Sin colocar: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 + 1"
+    },
+    "z": {
+     "expr": "height_2 * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 3",
+     "es": "Tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_4",
+    "b": "screw_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "arm_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_or"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: arm",
+     "es": "Contorno: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "arm_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(arm_y + plate_th_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "collar_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "razor_cradle_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Razor Cradle",
+     "es": "Unión: Cuna para Rastrillo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_y + plate_th_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - (-step_6 - arm_y)"
+    },
+    "z": {
+     "expr": "collar_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "razor_cradle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "razor_cradle_join",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Razor Cradle",
+     "es": "Corte: Cuna para Rastrillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "mouth_w"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: mouth",
+     "es": "Contorno: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "mouth_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_y + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - (-step_6 - arm_y) + collar_or"
+    },
+    "z": {
+     "expr": "collar_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "razor_cradle",
+   "type": "cut",
+   "inputs": {
+    "a": "razor_cradle_cut",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Razor Cradle",
+     "es": "Cuna para Rastrillo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "counter_caddy": "counter_caddy",
+  "wall_rail": "wall_rail",
+  "razor_cradle": "razor_cradle"
+ }
+}

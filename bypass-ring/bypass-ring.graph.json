@@ -1,0 +1,259 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bypass ring"
+ },
+ "parameters": {
+  "size": {
+   "default": 20
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 20"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "12 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "10 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "12 * S"
+    },
+    "d": {
+     "expr": "12 * S"
+    },
+    "h": {
+     "expr": "8 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "10 * S"
+    },
+    "z": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bypass ring",
+     "es": "Corte: Anillo de brazos cruzados"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "10 * S"
+    },
+    "d": {
+     "expr": "2 * S"
+    },
+    "h": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "8 * S"
+    },
+    "y": {
+     "expr": "5 * S"
+    },
+    "z": {
+     "expr": "S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "model_cut",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bypass ring",
+     "es": "Unión: Anillo de brazos cruzados"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "8 * S"
+    },
+    "y": {
+     "expr": "(-5) * S"
+    },
+    "z": {
+     "expr": "3 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bypass ring",
+     "es": "Anillo de brazos cruzados"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

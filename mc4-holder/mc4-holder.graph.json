@@ -1,0 +1,1052 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Solar MC4 / Connector Holder"
+ },
+ "parameters": {
+  "socket_dia": {
+   "default": 16.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "depth": {
+   "default": 18.0
+  },
+  "socket_count": {
+   "default": 4
+  },
+  "pitch": {
+   "default": 22.0
+  },
+  "cable_dia": {
+   "default": 6.5
+  },
+  "screw_dia": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "socket_dia_2",
+   "expr": "max(8, min(socket_dia, 30))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(socket_dia_2 + 2 * clearance_2) / 2"
+  },
+  {
+   "id": "boss_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "flange_r",
+   "expr": "boss_r + wall_2"
+  },
+  {
+   "id": "flange_h",
+   "expr": "max(2, wall_2)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(8, min(depth, 50))"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2, min(screw_dia, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "end_pad",
+   "expr": "step + 3"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * boss_r"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(socket_dia_2 + 2, min(pitch, 60))"
+  },
+  {
+   "id": "eff_pitch",
+   "expr": "max(pitch_2, step_2 + 1.5)"
+  },
+  {
+   "id": "socket_count_2",
+   "expr": "max(2, min(socket_count, 8))"
+  },
+  {
+   "id": "step_3",
+   "expr": "(socket_count_2 - 1) * eff_pitch + step_2"
+  },
+  {
+   "id": "span",
+   "expr": "step_3 + 2 * end_pad"
+  },
+  {
+   "id": "step_4",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "base_d",
+   "expr": "step_2 + step_4"
+  },
+  {
+   "id": "base_h",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - socket_count_2) * eff_pitch / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "x0 - boss_r"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - end_pad / 2"
+  },
+  {
+   "id": "x_last",
+   "expr": "x0 + (socket_count_2 - 1) * eff_pitch"
+  },
+  {
+   "id": "step_7",
+   "expr": "x_last + boss_r"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + end_pad / 2"
+  },
+  {
+   "id": "p",
+   "expr": "max(pitch_2, socket_dia_2 + wall_2 + 2)"
+  },
+  {
+   "id": "span_2",
+   "expr": "p + 2 * bore_r + step_4"
+  },
+  {
+   "id": "block_d",
+   "expr": "depth_2 + step_4"
+  },
+  {
+   "id": "block_h",
+   "expr": "2 * bore_r + step_4"
+  },
+  {
+   "id": "zc",
+   "expr": "block_h / 2"
+  },
+  {
+   "id": "x0_2",
+   "expr": "-p / 2"
+  },
+  {
+   "id": "cable_dia_2",
+   "expr": "max(3, min(cable_dia, 12))"
+  },
+  {
+   "id": "cbl_r",
+   "expr": "(cable_dia_2 + 2 * clearance_2) / 2"
+  },
+  {
+   "id": "cx",
+   "expr": "x0_2 + p"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_h - 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "panel_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "flange_2",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Panel-Mount Collar",
+     "es": "Unión: Collar de Panel"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_h + depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "panel_mount",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_mount_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel-Mount Collar",
+     "es": "Collar de Panel"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "span"
+    },
+    "d": {
+     "expr": "base_d"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(3, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "base_h - 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Organizer",
+     "es": "Parte de: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rail_organizer_part"
+   },
+   "params": {
+    "count": {
+     "expr": "socket_count_2"
+    },
+    "dx": {
+     "expr": "eff_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Organizer 2",
+     "es": "Parte de: Organizador 2"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "rail_organizer_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rail Organizer",
+     "es": "Unión: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Rail Organizer",
+     "es": "Contorno: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rail_organizer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_h + depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Rail Organizer",
+     "es": "Sin colocar: Organizador"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_organizer_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Organizer 3",
+     "es": "Parte de: Organizador 3"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rail_organizer_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "socket_count_2"
+    },
+    "dx": {
+     "expr": "eff_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Organizer 4",
+     "es": "Parte de: Organizador 4"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_organizer_join",
+    "b": "rail_organizer_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Organizer",
+     "es": "Corte: Organizador"
+    }
+   }
+  },
+  {
+   "id": "scr_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "scr_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "scr_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "scr",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_organizer_cut",
+    "b": "scr"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Organizer 2",
+     "es": "Corte: Organizador 2"
+    }
+   }
+  },
+  {
+   "id": "scr_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 2",
+     "es": "Tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "rail_organizer",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_organizer_cut_2",
+    "b": "scr_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Organizer",
+     "es": "Organizador"
+    }
+   }
+  },
+  {
+   "id": "strain_block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "span_2"
+    },
+    "d": {
+     "expr": "block_d"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Strain Block",
+     "es": "Sin colocar: Bloque Aliviador"
+    }
+   }
+  },
+  {
+   "id": "strain_block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "strain_block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain Block",
+     "es": "Parte de: Bloque Aliviador"
+    }
+   }
+  },
+  {
+   "id": "strain_block_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "strain_block_part"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(3, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Strain Block 2",
+     "es": "Parte de: Bloque Aliviador 2"
+    }
+   }
+  },
+  {
+   "id": "sock_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sock_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "1 - -(block_d / 2)"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "strain_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_part_2",
+    "b": "sock"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain Block",
+     "es": "Corte: Bloque Aliviador"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cbl_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_d - depth_2 + 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "1 - (-(block_d / 2) + depth_2)"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "strain_block_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_cut",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain Block 2",
+     "es": "Corte: Bloque Aliviador 2"
+    }
+   }
+  },
+  {
+   "id": "sock_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "1 - -(block_d / 2)"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket 2",
+     "es": "Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "strain_block_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_cut_2",
+    "b": "sock_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain Block 3",
+     "es": "Corte: Bloque Aliviador 3"
+    }
+   }
+  },
+  {
+   "id": "groove_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "1 - (-(block_d / 2) + depth_2)"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "strain_block_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_cut_3",
+    "b": "groove_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain Block 4",
+     "es": "Corte: Bloque Aliviador 4"
+    }
+   }
+  },
+  {
+   "id": "scr_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw 2",
+     "es": "Contorno: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "scr_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "scr_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "block_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 2",
+     "es": "Sin colocar: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "scr_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0_2"
+    },
+    "y": {
+     "expr": "block_d / 2 - wall_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 3",
+     "es": "Tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "strain_block_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_cut_4",
+    "b": "scr_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strain Block 5",
+     "es": "Corte: Bloque Aliviador 5"
+    }
+   }
+  },
+  {
+   "id": "scr_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "block_d / 2 - wall_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 4",
+     "es": "Tornillo 4"
+    }
+   }
+  },
+  {
+   "id": "strain_block",
+   "type": "cut",
+   "inputs": {
+    "a": "strain_block_cut_5",
+    "b": "scr_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Strain Block",
+     "es": "Bloque Aliviador"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "panel_mount": "panel_mount",
+  "rail_organizer": "rail_organizer",
+  "strain_block": "strain_block"
+ }
+}

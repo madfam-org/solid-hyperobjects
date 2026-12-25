@@ -1,0 +1,1132 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Boot / Glove Dryer Manifold"
+ },
+ "parameters": {
+  "inlet_dia": {
+   "default": 60.0
+  },
+  "inlet_depth": {
+   "default": 20.0
+  },
+  "branches": {
+   "default": 2
+  },
+  "branch_dia": {
+   "default": 38.0
+  },
+  "branch_len": {
+   "default": 70.0
+  },
+  "branch_ang": {
+   "default": 35.0
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 8))"
+  },
+  {
+   "id": "inlet_dia_2",
+   "expr": "max(20, min(inlet_dia, 150))"
+  },
+  {
+   "id": "inlet_r",
+   "expr": "inlet_dia_2 / 2"
+  },
+  {
+   "id": "branch_dia_2",
+   "expr": "max(12, min(branch_dia, 90))"
+  },
+  {
+   "id": "branch_r",
+   "expr": "branch_dia_2 / 2"
+  },
+  {
+   "id": "plenum_r",
+   "expr": "max(inlet_r + wall_2 + 2, branch_r + wall_2)"
+  },
+  {
+   "id": "plenum_h",
+   "expr": "max(18, branch_dia_2 * 0.8)"
+  },
+  {
+   "id": "inlet_bore_r",
+   "expr": "inlet_r + 0.5"
+  },
+  {
+   "id": "inlet_depth_2",
+   "expr": "max(8, min(inlet_depth, 60))"
+  },
+  {
+   "id": "branch_len_2",
+   "expr": "max(20, min(branch_len, 200))"
+  },
+  {
+   "id": "branch_ang_2",
+   "expr": "max(0, min(branch_ang, 70))"
+  },
+  {
+   "id": "branches_2",
+   "expr": "max(2, min(branches, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "360 / branches_2"
+  },
+  {
+   "id": "cap",
+   "expr": "max(1.6, wall_2)"
+  },
+  {
+   "id": "branch_bore_r",
+   "expr": "max(2, branch_r - wall_2)"
+  },
+  {
+   "id": "plate_t",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "bore_bury",
+   "expr": "cap + plate_t + 1"
+  },
+  {
+   "id": "flat_y",
+   "expr": "min(branch_r - 0.2, branch_bore_r + 1.6)"
+  },
+  {
+   "id": "blk_d",
+   "expr": "branch_r - flat_y + branch_dia_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "flat_y + blk_d / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-step_2"
+  },
+  {
+   "id": "plate_w",
+   "expr": "max(plenum_r * 2 + 20, branch_len_2)"
+  },
+  {
+   "id": "plate_h",
+   "expr": "plenum_h + branch_len_2 * cos(branch_ang_2 * 0.017453292519943295) * 0.6 + 20"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_t + 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "plate_w / 2 - plenum_r"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 * 0.6"
+  },
+  {
+   "id": "hx_off",
+   "expr": "plenum_r + step_6"
+  },
+  {
+   "id": "step_7",
+   "expr": "-hx_off"
+  },
+  {
+   "id": "plate_front_y",
+   "expr": "plenum_r - 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "1 - plate_front_y"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plenum_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plenum_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "plenum",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plenum_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plenum_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inlet_bore_r + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-inlet_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "plenum_solid",
+   "type": "union",
+   "inputs": {
+    "a": "plenum",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "branch_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "branch_len_2 + (plenum_r + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-(plenum_r + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "branch_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_blank",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cyl_2"
+   },
+   "params": {
+    "count": {
+     "expr": "branches_2"
+    },
+    "angle": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Manifold",
+     "es": "Sin colocar: Colector"
+    }
+   }
+  },
+  {
+   "id": "manifold_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plenum_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Manifold",
+     "es": "Parte de: Colector"
+    }
+   }
+  },
+  {
+   "id": "manifold_join",
+   "type": "union",
+   "inputs": {
+    "a": "plenum_solid",
+    "b": "manifold_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Manifold",
+     "es": "Unión: Colector"
+    }
+   }
+  },
+  {
+   "id": "void_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plenum_r - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: void",
+     "es": "Contorno: vacío"
+    }
+   }
+  },
+  {
+   "id": "void",
+   "type": "extrude",
+   "inputs": {
+    "profile": "void_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plenum_h - cap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Void",
+     "es": "Vacío"
+    }
+   }
+  },
+  {
+   "id": "void_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "inlet_bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: void 2",
+     "es": "Contorno: vacío 2"
+    }
+   }
+  },
+  {
+   "id": "void_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "void_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "inlet_depth_2 + plenum_h - cap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: void",
+     "es": "Sin colocar: vacío"
+    }
+   }
+  },
+  {
+   "id": "void_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "void_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-inlet_depth_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: void",
+     "es": "Parte de: vacío"
+    }
+   }
+  },
+  {
+   "id": "void_2",
+   "type": "union",
+   "inputs": {
+    "a": "void",
+    "b": "void_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Void 2",
+     "es": "Vacío 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "branch_bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "branch_len_2 + 3 + bore_bury"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-bore_bury"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "branch_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 4",
+     "es": "Cilindro 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cyl_4"
+   },
+   "params": {
+    "count": {
+     "expr": "branches_2"
+    },
+    "angle": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Manifold 2",
+     "es": "Sin colocar: Colector 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plenum_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Manifold 2",
+     "es": "Parte de: Colector 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "void_2",
+    "b": "manifold_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Manifold 2",
+     "es": "Unión: Colector 2"
+    }
+   }
+  },
+  {
+   "id": "manifold",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_join",
+    "b": "manifold_join_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Manifold",
+     "es": "Colector"
+    }
+   }
+  },
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "branch_dia_2 * 1.4"
+    },
+    "d": {
+     "expr": "blk_d"
+    },
+    "h": {
+     "expr": "branch_len_2 * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "branch_len_2 * 0.6 / 2 + branch_len_2 * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "blk"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "branch_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boot Tree",
+     "es": "Parte de: Árbol de Botas"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_blank",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "boot_tree_part"
+   },
+   "params": {
+    "count": {
+     "expr": "branches_2"
+    },
+    "angle": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Boot Tree",
+     "es": "Sin colocar: Árbol de Botas"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "boot_tree_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plenum_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boot Tree 2",
+     "es": "Parte de: Árbol de Botas 2"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold",
+    "b": "boot_tree_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Boot Tree",
+     "es": "Corte: Árbol de Botas"
+    }
+   }
+  },
+  {
+   "id": "blk_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "branch_len_2 * 0.6 / 2 + branch_len_2 * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_part_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "blk_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "branch_ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boot Tree 3",
+     "es": "Parte de: Árbol de Botas 3"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "boot_tree_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "branches_2"
+    },
+    "angle": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Boot Tree 2",
+     "es": "Sin colocar: Árbol de Botas 2"
+    }
+   }
+  },
+  {
+   "id": "boot_tree_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "boot_tree_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plenum_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Boot Tree 4",
+     "es": "Parte de: Árbol de Botas 4"
+    }
+   }
+  },
+  {
+   "id": "boot_tree",
+   "type": "cut",
+   "inputs": {
+    "a": "boot_tree_cut",
+    "b": "boot_tree_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Boot Tree",
+     "es": "Árbol de Botas"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_h"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "2 - plenum_r"
+    },
+    "z": {
+     "expr": "plate_h / 2 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "wall_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "manifold",
+    "b": "plate"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall-Mount",
+     "es": "Unión: Montaje en Pared"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "plenum_r * 1.2"
+    },
+    "d": {
+     "expr": "plenum_h"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4 + plenum_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "2 - plenum_r"
+    },
+    "z": {
+     "expr": "plenum_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "wall_mount_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "wall_mount_join",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wall-Mount 2",
+     "es": "Unión: Montaje en Pared 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.6,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "plate_h * 0.18 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "wall_mount_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_mount_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall-Mount",
+     "es": "Corte: Montaje en Pared"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "plate_h * 0.82 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "wall_mount_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_mount_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall-Mount 2",
+     "es": "Corte: Montaje en Pared 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_off"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "plate_h * 0.18 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "wall_mount_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_mount_cut_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wall-Mount 3",
+     "es": "Corte: Montaje en Pared 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_off"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "plate_h * 0.82 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "wall_mount",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_mount_cut_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall-Mount",
+     "es": "Montaje en Pared"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "manifold": "manifold",
+  "boot_tree": "boot_tree",
+  "wall_mount": "wall_mount"
+ }
+}

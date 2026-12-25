@@ -1,0 +1,1023 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Caliper Base Stand"
+ },
+ "parameters": {
+  "beam_w": {
+   "default": 16.0
+  },
+  "beam_t": {
+   "default": 11.0
+  },
+  "fit_clear": {
+   "default": 0.4
+  },
+  "base_len": {
+   "default": 70.0
+  },
+  "base_thick": {
+   "default": 12.0
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "clamp_screw_d": {
+   "default": 4.3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(4, min(wall, 14))"
+  },
+  {
+   "id": "fit_clear_2",
+   "expr": "max(0.1, min(fit_clear, 1))"
+  },
+  {
+   "id": "beam_w_2",
+   "expr": "max(10, min(beam_w, 28))"
+  },
+  {
+   "id": "pw",
+   "expr": "beam_w_2 + 2 * fit_clear_2"
+  },
+  {
+   "id": "body_w",
+   "expr": "pw + 2 * wall_2"
+  },
+  {
+   "id": "base_len_2",
+   "expr": "max(40, min(base_len, 140))"
+  },
+  {
+   "id": "beam_t_2",
+   "expr": "max(6, min(beam_t, 18))"
+  },
+  {
+   "id": "pt",
+   "expr": "beam_t_2 + 2 * fit_clear_2"
+  },
+  {
+   "id": "base_thick_2",
+   "expr": "max(8, min(base_thick, 30))"
+  },
+  {
+   "id": "body_h",
+   "expr": "base_thick_2 + pt"
+  },
+  {
+   "id": "r",
+   "expr": "min(4, wall_2 * 0.5)"
+  },
+  {
+   "id": "step",
+   "expr": "body_h - pt + (pt + 0.5) / 2"
+  },
+  {
+   "id": "clamp_screw_d_2",
+   "expr": "max(2.5, min(clamp_screw_d, 8))"
+  },
+  {
+   "id": "step_2",
+   "expr": "body_w / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 * 0.75"
+  },
+  {
+   "id": "oy",
+   "expr": "base_len_2 / 2 - step_3"
+  },
+  {
+   "id": "ox",
+   "expr": "step_2 - step_3"
+  },
+  {
+   "id": "step_4",
+   "expr": "ox <= clamp_screw_d_2 || oy <= clamp_screw_d_2"
+  },
+  {
+   "id": "slit_x",
+   "expr": "step_2 - wall_2 * 0.5"
+  },
+  {
+   "id": "step_5",
+   "expr": "body_h - pt * 0.9 + pt * 0.95 / 2"
+  },
+  {
+   "id": "scr_z",
+   "expr": "body_h - pt * 0.5"
+  },
+  {
+   "id": "plate_w",
+   "expr": "body_w + base_len_2 * 0.3"
+  },
+  {
+   "id": "plate_d",
+   "expr": "beam_w_2 + 2 * wall_2 + 20"
+  },
+  {
+   "id": "plate_h",
+   "expr": "base_thick_2 + 6"
+  },
+  {
+   "id": "r_2",
+   "expr": "min(6, plate_w * 0.1)"
+  },
+  {
+   "id": "step_6",
+   "expr": "plate_h + 1"
+  },
+  {
+   "id": "step_7",
+   "expr": "plate_w / 2"
+  },
+  {
+   "id": "scr_z_2",
+   "expr": "plate_h * 0.55"
+  },
+  {
+   "id": "oy_2",
+   "expr": "plate_d / 2 - step_3"
+  },
+  {
+   "id": "ox_2",
+   "expr": "step_7 - step_3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "base_len_2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank block",
+     "es": "Sin colocar: bloque en bruto"
+    }
+   }
+  },
+  {
+   "id": "blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "blank_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blank"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw"
+    },
+    "d": {
+     "expr": "base_len_2 + 2"
+    },
+    "h": {
+     "expr": "pt + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner mount",
+     "es": "Soporte de esquina"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.6, clamp_screw_d_2 / 2 + 0.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_2"
+    },
+    "y": {
+     "expr": "step_3 - base_len_2 / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount",
+     "es": "Corte: soporte de esquina"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_2"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 2",
+     "es": "Corte: soporte de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "step_3 - base_len_2 / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 3",
+     "es": "Corte: soporte de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_2",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner mount 2",
+     "es": "Soporte de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "jaw_cradle",
+   "type": "select",
+   "inputs": {
+    "if_true": "corner_mounts",
+    "if_false": "corner_mounts_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hands-Free Cradle",
+     "es": "Cuna sin Manos"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": 1.6,
+    "d": {
+     "expr": "base_len_2 + 2"
+    },
+    "h": {
+     "expr": "pt * 0.95"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slit_x"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 4",
+     "es": "Corte: soporte de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.6, clamp_screw_d_2 / 2)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(step_2 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_2 + 1)"
+    },
+    "z": {
+     "expr": "scr_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_3",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_4",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner mount 3",
+     "es": "Soporte de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_3",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 5",
+     "es": "Corte: soporte de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_5",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 6",
+     "es": "Corte: soporte de esquina 6"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_6",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: corner mount 7",
+     "es": "Corte: soporte de esquina 7"
+    }
+   }
+  },
+  {
+   "id": "corner_mounts_4",
+   "type": "cut",
+   "inputs": {
+    "a": "corner_mounts_cut_7",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner mount 4",
+     "es": "Soporte de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "beam_clamp",
+   "type": "select",
+   "inputs": {
+    "if_true": "corner_mounts_3",
+    "if_false": "corner_mounts_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Locking Clamp",
+     "es": "Mordaza de Bloqueo"
+    }
+   }
+  },
+  {
+   "id": "blank_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_d"
+    },
+    "h": {
+     "expr": "plate_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank block 2",
+     "es": "Sin colocar: bloque en bruto 2"
+    }
+   }
+  },
+  {
+   "id": "blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "blank_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blank_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw"
+    },
+    "d": {
+     "expr": "pt"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.5 + step_6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "depth_base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_4",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Depth Base",
+     "es": "Corte: Base de Altura"
+    }
+   }
+  },
+  {
+   "id": "screw_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.6, clamp_screw_d_2 / 2)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw 2",
+     "es": "Contorno: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "(step_7 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw 2",
+     "es": "Sin colocar: tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_7 + 1)"
+    },
+    "z": {
+     "expr": "scr_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 2",
+     "es": "Tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "depth_base_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "depth_base_cut",
+    "b": "screw_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Depth Base 2",
+     "es": "Corte: Base de Altura 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.6, clamp_screw_d_2 / 2 + 0.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_7"
+    },
+    "y": {
+     "expr": "step_3 - plate_d / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "depth_base_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "depth_base_cut_2",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Depth Base 3",
+     "es": "Corte: Base de Altura 3"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - step_7"
+    },
+    "y": {
+     "expr": "oy_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "depth_base_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "depth_base_cut_3",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Depth Base 4",
+     "es": "Corte: Base de Altura 4"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ox_2"
+    },
+    "y": {
+     "expr": "step_3 - plate_d / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "depth_base_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "depth_base_cut_4",
+    "b": "hole_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Depth Base 5",
+     "es": "Corte: Base de Altura 5"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ox_2"
+    },
+    "y": {
+     "expr": "oy_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "depth_base",
+   "type": "cut",
+   "inputs": {
+    "a": "depth_base_cut_5",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Depth Base",
+     "es": "Base de Altura"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "jaw_cradle": "jaw_cradle",
+  "beam_clamp": "beam_clamp",
+  "depth_base": "depth_base"
+ }
+}

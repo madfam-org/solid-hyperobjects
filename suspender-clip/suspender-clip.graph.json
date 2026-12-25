@@ -1,0 +1,309 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Suspender Clip"
+ },
+ "parameters": {
+  "webbing": {
+   "default": 25.0
+  },
+  "body_h": {
+   "default": 45.0
+  },
+  "plate_t": {
+   "default": 3.0
+  },
+  "teeth": {
+   "default": 5
+  },
+  "slot_gap": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "webbing_2",
+   "expr": "max(10, min(webbing, 50))"
+  },
+  {
+   "id": "body_w",
+   "expr": "webbing_2 + 8"
+  },
+  {
+   "id": "body_h_2",
+   "expr": "max(25, min(body_h, 90))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(2, min(plate_t, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "plate_t_2 / 2"
+  },
+  {
+   "id": "top_y",
+   "expr": "body_h_2 / 2 - 8"
+  },
+  {
+   "id": "slot_gap_2",
+   "expr": "max(2, min(slot_gap, 8))"
+  },
+  {
+   "id": "teeth_2",
+   "expr": "max(2, min(teeth, 12))"
+  },
+  {
+   "id": "tooth_pitch",
+   "expr": "webbing_2 / teeth_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plate",
+     "es": "Contorno: Plate"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Plate",
+     "es": "Sin colocar: Plate"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Plate 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "webbing_2"
+    },
+    "d": 3.5,
+    "h": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "top_y"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "top_y - (slot_gap_2 + 4)"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "clip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tooth_pitch * 0.4"
+    },
+    "d": 4,
+    "h": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Clip",
+     "es": "Sin colocar: Clip"
+    }
+   }
+  },
+  {
+   "id": "clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-webbing_2 / 2 + 0.5 * tooth_pitch"
+    },
+    "y": {
+     "expr": "-(body_h_2 / 2)"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clip",
+     "es": "Parte de: Clip"
+    }
+   }
+  },
+  {
+   "id": "clip_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "clip_part"
+   },
+   "params": {
+    "count": {
+     "expr": "teeth_2"
+    },
+    "dx": {
+     "expr": "tooth_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Clip 2",
+     "es": "Parte de: Clip 2"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_4",
+    "b": "clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip",
+  "plate": "plate_2"
+ }
+}

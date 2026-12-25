@@ -1,0 +1,861 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "GoPro Extension Arm"
+ },
+ "parameters": {
+  "finger_thick": {
+   "default": 3.0
+  },
+  "finger_gap": {
+   "default": 3.2
+  },
+  "knuckle_d": {
+   "default": 15.0
+  },
+  "bolt_hole_d": {
+   "default": 5.0
+  },
+  "reach": {
+   "default": 12.0
+  },
+  "arm_len": {
+   "default": 60.0
+  },
+  "arm_th": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "knuckle_d_2",
+   "expr": "max(9, min(knuckle_d, 26))"
+  },
+  {
+   "id": "arm_len_2",
+   "expr": "max(30, min(arm_len, 160))"
+  },
+  {
+   "id": "arm_th_2",
+   "expr": "max(4, min(arm_th, 12))"
+  },
+  {
+   "id": "knuckle_r",
+   "expr": "max(1, knuckle_d_2 / 2)"
+  },
+  {
+   "id": "finger_thick_2",
+   "expr": "max(2, min(finger_thick, 6))"
+  },
+  {
+   "id": "shaft_w",
+   "expr": "knuckle_d_2 * 0.92"
+  },
+  {
+   "id": "reach_2",
+   "expr": "max(6, min(reach, 30))"
+  },
+  {
+   "id": "shaft_h",
+   "expr": "reach_2 + 4"
+  },
+  {
+   "id": "bolt_hole_d_2",
+   "expr": "max(3, min(bolt_hole_d, 8))"
+  },
+  {
+   "id": "bolt_r",
+   "expr": "min(max(0.5, bolt_hole_d_2 / 2), knuckle_r - 1.2)"
+  },
+  {
+   "id": "finger_gap_2",
+   "expr": "max(2.2, min(finger_gap, 8))"
+  },
+  {
+   "id": "pitch",
+   "expr": "finger_thick_2 + finger_gap_2"
+  },
+  {
+   "id": "span",
+   "expr": "2 * pitch"
+  },
+  {
+   "id": "x0",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "top_z",
+   "expr": "arm_th_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "top_z + reach_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "knuckle_d_2 * 0.6"
+  },
+  {
+   "id": "y_end",
+   "expr": "arm_len_2 / 2 - step_2"
+  },
+  {
+   "id": "length",
+   "expr": "max(30, min(arm_len_2 * 0.55, 40))"
+  },
+  {
+   "id": "y_end_2",
+   "expr": "length / 2 - knuckle_d_2 * 0.45"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(arm_len_2, 90)"
+  },
+  {
+   "id": "step_3",
+   "expr": "length_2 / 2"
+  },
+  {
+   "id": "y_end_3",
+   "expr": "step_3 - step_2"
+  },
+  {
+   "id": "hr",
+   "expr": "min(knuckle_d_2 * 0.3, 5)"
+  },
+  {
+   "id": "clear",
+   "expr": "step_3 - knuckle_d_2 * 1.2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bar",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "knuckle_d_2"
+    },
+    "d": {
+     "expr": "arm_len_2"
+    },
+    "h": {
+     "expr": "arm_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knuckle_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: knuckle",
+     "es": "Contorno: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knuckle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: knuckle",
+     "es": "Sin colocar: nudillo"
+    }
+   }
+  },
+  {
+   "id": "knuckle",
+   "type": "translate",
+   "inputs": {
+    "shape": "knuckle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(finger_thick_2 / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle",
+     "es": "Nudillo"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_thick_2"
+    },
+    "d": {
+     "expr": "shaft_w"
+    },
+    "h": {
+     "expr": "shaft_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-shaft_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle",
+    "b": "shaft"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "finger_thick_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-finger_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "finger_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "finger_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 3",
+     "es": "Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "finger_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + span"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 4",
+     "es": "Dedo 4"
+    }
+   }
+  },
+  {
+   "id": "bank",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank",
+     "es": "Banco"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "bank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_end"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "straight_arm_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar_2",
+    "b": "b"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Straight Arm",
+     "es": "Unión: Brazo Recto"
+    }
+   }
+  },
+  {
+   "id": "finger_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + pitch"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 5",
+     "es": "Dedo 5"
+    }
+   }
+  },
+  {
+   "id": "bank_2",
+   "type": "union",
+   "inputs": {
+    "a": "finger_3",
+    "b": "finger_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 2",
+     "es": "Banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_3",
+   "type": "union",
+   "inputs": {
+    "a": "bank_2",
+    "b": "finger_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 3",
+     "es": "Banco 3"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "b_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2 - arm_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "straight_arm",
+   "type": "union",
+   "inputs": {
+    "a": "straight_arm_join",
+    "b": "b_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Straight Arm",
+     "es": "Brazo Recto"
+    }
+   }
+  },
+  {
+   "id": "bar_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "knuckle_d_2"
+    },
+    "d": {
+     "expr": "length"
+    },
+    "h": {
+     "expr": "arm_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  },
+  {
+   "id": "bar_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 4",
+     "es": "Barra 4"
+    }
+   }
+  },
+  {
+   "id": "b_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_end_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "coupler_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar_4",
+    "b": "b_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Male-to-Male Coupler",
+     "es": "Unión: Acoplador Macho-Macho"
+    }
+   }
+  },
+  {
+   "id": "b_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "b_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_5"
+   },
+   "params": {
+    "y": {
+     "expr": "knuckle_d_2 * 0.45 - length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "coupler",
+   "type": "union",
+   "inputs": {
+    "a": "coupler_join",
+    "b": "b_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Male-to-Male Coupler",
+     "es": "Acoplador Macho-Macho"
+    }
+   }
+  },
+  {
+   "id": "bar_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "knuckle_d_2"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "arm_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 5",
+     "es": "Barra 5"
+    }
+   }
+  },
+  {
+   "id": "bar_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 6",
+     "es": "Barra 6"
+    }
+   }
+  },
+  {
+   "id": "b_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "bank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_end_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "add_bank_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar_6",
+    "b": "b_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bank",
+     "es": "Unión: banco"
+    }
+   }
+  },
+  {
+   "id": "b_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2 - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "add_bank",
+   "type": "union",
+   "inputs": {
+    "a": "add_bank_join",
+    "b": "b_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 4",
+     "es": "Banco 4"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_th_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(knuckle_d_2 * 1.2 - step_3) * 0.4"
+    },
+    "z": {
+     "expr": "-arm_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "long_arm_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "add_bank",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Long Lightened Arm",
+     "es": "Corte: Brazo Largo Aligerado"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "clear * 0.4"
+    },
+    "z": {
+     "expr": "-arm_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "long_arm",
+   "type": "cut",
+   "inputs": {
+    "a": "long_arm_cut",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Long Lightened Arm",
+     "es": "Brazo Largo Aligerado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "straight_arm": "straight_arm",
+  "coupler": "coupler",
+  "long_arm": "long_arm"
+ }
+}

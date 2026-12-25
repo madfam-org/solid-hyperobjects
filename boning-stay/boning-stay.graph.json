@@ -1,0 +1,410 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Boning Stay and Channel"
+ },
+ "parameters": {
+  "stay_length": {
+   "default": 150.0
+  },
+  "stay_width": {
+   "default": 7.0
+  },
+  "stay_t": {
+   "default": 1.5
+  },
+  "tip_r": {
+   "default": 3.0
+  },
+  "channel_wall": {
+   "default": 1.2
+  },
+  "channel_clear": {
+   "default": 0.4
+  }
+ },
+ "derived": [
+  {
+   "id": "stay_width_2",
+   "expr": "max(4, min(stay_width, 15))"
+  },
+  {
+   "id": "stay_length_2",
+   "expr": "max(40, min(stay_length, 400))"
+  },
+  {
+   "id": "stay_t_2",
+   "expr": "max(0.8, min(stay_t, 3))"
+  },
+  {
+   "id": "step",
+   "expr": "stay_length_2 / 2"
+  },
+  {
+   "id": "tip_r_2",
+   "expr": "max(0.5, min(tip_r, 7))"
+  },
+  {
+   "id": "tip_r_3",
+   "expr": "min(tip_r_2, stay_width_2 / 2 - 0.05)"
+  },
+  {
+   "id": "tip_r_4",
+   "expr": "max(0.25, tip_r_3)"
+  },
+  {
+   "id": "gap",
+   "expr": "max(4, stay_width_2 * 0.6)"
+  },
+  {
+   "id": "channel_wall_2",
+   "expr": "max(0.8, min(channel_wall, 2.5))"
+  },
+  {
+   "id": "channel_clear_2",
+   "expr": "max(0.2, min(channel_clear, 0.8))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "stay_width_2 + 2 * channel_clear_2"
+  },
+  {
+   "id": "chan_w",
+   "expr": "slot_w + 2 * channel_wall_2"
+  },
+  {
+   "id": "flange_w",
+   "expr": "max(2, min(4, chan_w * 0.55))"
+  },
+  {
+   "id": "step_2",
+   "expr": "stay_width_2 + 2 * flange_w + chan_w"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 4"
+  },
+  {
+   "id": "half",
+   "expr": "step_3 + gap / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "-half"
+  },
+  {
+   "id": "slot_h",
+   "expr": "stay_t_2 + 2 * channel_clear_2"
+  },
+  {
+   "id": "chan_h",
+   "expr": "slot_h + 2 * channel_wall_2"
+  },
+  {
+   "id": "chan_r",
+   "expr": "max(0.25, channel_wall_2 * 0.8)"
+  },
+  {
+   "id": "wing_span",
+   "expr": "chan_w + 2 * flange_w"
+  },
+  {
+   "id": "flange_t",
+   "expr": "max(0.6, min(channel_wall_2, 1.6))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blade_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "stay_width_2"
+    },
+    "d": {
+     "expr": "stay_length_2"
+    },
+    "h": {
+     "expr": "stay_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blade",
+     "es": "Sin colocar: hoja"
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "type": "translate",
+   "inputs": {
+    "shape": "blade_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "stay_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade",
+     "es": "Hoja"
+    }
+   }
+  },
+  {
+   "id": "stay",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blade"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "tip_r_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stay",
+     "es": "Varilla"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "stay"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stay and Channel",
+     "es": "Parte de: Varilla y canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "chan_w"
+    },
+    "d": {
+     "expr": "stay_length_2"
+    },
+    "h": {
+     "expr": "chan_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Channel",
+     "es": "Sin colocar: Canal"
+    }
+   }
+  },
+  {
+   "id": "channel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "chan_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Channel",
+     "es": "Parte de: Canal"
+    }
+   }
+  },
+  {
+   "id": "channel_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "channel_part"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "chan_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Channel 2",
+     "es": "Parte de: Canal 2"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wing_span"
+    },
+    "d": {
+     "expr": "stay_length_2"
+    },
+    "h": {
+     "expr": "flange_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "flange_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "channel_join",
+   "type": "union",
+   "inputs": {
+    "a": "channel_part_2",
+    "b": "flange"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Channel",
+     "es": "Unión: Canal"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "stay_length_2 + 4"
+    },
+    "h": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "chan_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "cut",
+   "inputs": {
+    "a": "channel_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel"
+   },
+   "params": {
+    "x": {
+     "expr": "half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stay and Channel 2",
+     "es": "Parte de: Varilla y canal 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Stay and Channel",
+     "es": "Varilla y canal"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "stay": "stay",
+  "channel": "channel"
+ }
+}

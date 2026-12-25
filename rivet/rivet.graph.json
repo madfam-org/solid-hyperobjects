@@ -1,0 +1,373 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Rivet + Burr"
+ },
+ "parameters": {
+  "cap_dia": {
+   "default": 9.0
+  },
+  "cap_h": {
+   "default": 2.2
+  },
+  "post_dia": {
+   "default": 4.0
+  },
+  "post_h": {
+   "default": 6.0
+  },
+  "bore_dia": {
+   "default": 2.0
+  },
+  "burr_dia": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "cap_dia_2",
+   "expr": "max(5, min(cap_dia, 20))"
+  },
+  {
+   "id": "cap_h_2",
+   "expr": "max(1, min(cap_h, 6))"
+  },
+  {
+   "id": "post_dia_2",
+   "expr": "max(2, post_dia)"
+  },
+  {
+   "id": "post_h_2",
+   "expr": "max(2, min(post_h, 20))"
+  },
+  {
+   "id": "bore_dia_2",
+   "expr": "max(0.6, bore_dia)"
+  },
+  {
+   "id": "burr_dia_2",
+   "expr": "min(burr_dia, 20)"
+  },
+  {
+   "id": "gap",
+   "expr": "cap_dia_2 * 0.4 + burr_dia_2 / 2 + cap_dia_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(cap_h_2, cap_dia_2 * 0.2) * 0.9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "post_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: post",
+     "es": "Contorno: poste"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_h_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cap_h_2 - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "rivet_join",
+   "type": "union",
+   "inputs": {
+    "a": "cap_2",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rivet",
+     "es": "Unión: Rivet"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 + post_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "rivet",
+   "type": "cut",
+   "inputs": {
+    "a": "rivet_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Rivet",
+     "es": "Rivet"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "burr_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(post_dia_2 + 0.3) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "burr",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Burr",
+     "es": "Burr"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "burr"
+   },
+   "params": {
+    "x": {
+     "expr": "gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rivet + Burr",
+     "es": "Parte de: Rivet + Burr"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "rivet",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Rivet + Burr",
+     "es": "Rivet + Burr"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "rivet": "rivet",
+  "burr": "burr"
+ }
+}

@@ -1,0 +1,1200 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Aquarium Fitting"
+ },
+ "parameters": {
+  "tube_dia": {
+   "default": 16.0
+  },
+  "rim_th": {
+   "default": 8.0
+  },
+  "hook_depth": {
+   "default": 22.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "width": {
+   "default": 14.0
+  },
+  "ring_dia": {
+   "default": 65.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "8 + wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.5))"
+  },
+  {
+   "id": "rim_th_2",
+   "expr": "max(3, min(rim_th, 25))"
+  },
+  {
+   "id": "RIM_GAP",
+   "expr": "rim_th_2 + 2 * clearance_2"
+  },
+  {
+   "id": "inner_face_y",
+   "expr": "RIM_GAP + 2 * wall_2"
+  },
+  {
+   "id": "hook_depth_2",
+   "expr": "max(10, min(hook_depth, 60))"
+  },
+  {
+   "id": "step_2",
+   "expr": "step - hook_depth_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "RIM_GAP + wall_2"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(8, min(width, 40))"
+  },
+  {
+   "id": "step_4",
+   "expr": "-width_2 / 2"
+  },
+  {
+   "id": "tube_dia_2",
+   "expr": "max(5, min(tube_dia, 40))"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "tube_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "BORE_R + wall_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "outer_r + 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "wall_2 * 2"
+  },
+  {
+   "id": "cradle_z",
+   "expr": "step_2 + BORE_R + wall_2"
+  },
+  {
+   "id": "mouth",
+   "expr": "max(2, tube_dia_2 * 0.82)"
+  },
+  {
+   "id": "brim_w",
+   "expr": "wall_2 + 3"
+  },
+  {
+   "id": "ring_dia_2",
+   "expr": "max(30, min(ring_dia, 150))"
+  },
+  {
+   "id": "ring_r",
+   "expr": "ring_dia_2 / 2"
+  },
+  {
+   "id": "wall_out",
+   "expr": "ring_r + brim_w"
+  },
+  {
+   "id": "step_7",
+   "expr": "step - hook_depth_2 * 0.8"
+  },
+  {
+   "id": "w",
+   "expr": "max(8, width_2 * 0.6)"
+  },
+  {
+   "id": "step_8",
+   "expr": "-w / 2"
+  },
+  {
+   "id": "cradle_z_2",
+   "expr": "step_7 + BORE_R + wall_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prof_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      8
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      8
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      0
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "prof",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prof_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "rim_hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "prof"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim hook",
+     "es": "Gancho de borde"
+    }
+   }
+  },
+  {
+   "id": "neck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck",
+     "es": "Sin colocar: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "inner_face_y + step_5 / 2"
+    },
+    "z": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "hose_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "rim_hook",
+    "b": "neck"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hose Holder",
+     "es": "Unión: Soporte de Manguera"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "mouth"
+    },
+    "d": {
+     "expr": "outer_r * 2.2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4 - 1"
+    },
+    "z": {
+     "expr": "-outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "hose_cradle",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Hose cradle",
+     "es": "Cuna de manguera"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "translate",
+   "inputs": {
+    "shape": "hose_cradle"
+   },
+   "params": {
+    "y": {
+     "expr": "inner_face_y + BORE_R + wall_2"
+    },
+    "z": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "hose_holder",
+   "type": "union",
+   "inputs": {
+    "a": "hose_holder_join",
+    "b": "cradle"
+   },
+   "meta": {
+    "label": {
+     "en": "Hose Holder",
+     "es": "Soporte de Manguera"
+    }
+   }
+  },
+  {
+   "id": "brim_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wall_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: brim",
+     "es": "Contorno: ala"
+    }
+   }
+  },
+  {
+   "id": "brim_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "brim_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: brim",
+     "es": "Parte de: ala"
+    }
+   }
+  },
+  {
+   "id": "brim_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: brim 2",
+     "es": "Contorno: ala 2"
+    }
+   }
+  },
+  {
+   "id": "brim_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "brim_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: brim 2",
+     "es": "Parte de: ala 2"
+    }
+   }
+  },
+  {
+   "id": "brim",
+   "type": "cut",
+   "inputs": {
+    "a": "brim_part",
+    "b": "brim_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Brim",
+     "es": "Ala"
+    }
+   }
+  },
+  {
+   "id": "wall_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wall_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wall ring",
+     "es": "Contorno: anillo de pared"
+    }
+   }
+  },
+  {
+   "id": "wall_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wall_ring_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall ring",
+     "es": "Parte de: anillo de pared"
+    }
+   }
+  },
+  {
+   "id": "wall_ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wall_out - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wall ring 2",
+     "es": "Contorno: anillo de pared 2"
+    }
+   }
+  },
+  {
+   "id": "wall_ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wall_ring_outline_2"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: wall ring 2",
+     "es": "Parte de: anillo de pared 2"
+    }
+   }
+  },
+  {
+   "id": "wall_ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "wall_ring_part",
+    "b": "wall_ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wall ring",
+     "es": "Sin colocar: anillo de pared"
+    }
+   }
+  },
+  {
+   "id": "wall_ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "wall_ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wall ring",
+     "es": "Anillo de pared"
+    }
+   }
+  },
+  {
+   "id": "feeding_ring_join",
+   "type": "union",
+   "inputs": {
+    "a": "brim",
+    "b": "wall_ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feeding Ring",
+     "es": "Unión: Aro de Alimentación"
+    }
+   }
+  },
+  {
+   "id": "lug_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "wall_2 * 4"
+    },
+    "h": 8.4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lug",
+     "es": "Sin colocar: orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug",
+   "type": "translate",
+   "inputs": {
+    "shape": "lug_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wall_out - wall_2 + wall_2 * 4 / 2"
+    },
+    "z": {
+     "expr": "wall_2 + 2.8000000000000003 + 4.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lug",
+     "es": "Orejeta"
+    }
+   }
+  },
+  {
+   "id": "feeding_ring_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "feeding_ring_join",
+    "b": "lug"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feeding Ring 2",
+     "es": "Unión: Aro de Alimentación 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 * 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "wall_out + step_6"
+    },
+    "z": {
+     "expr": "wall_2 + 6.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "feeding_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "feeding_ring_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Feeding Ring",
+     "es": "Aro de Alimentación"
+    }
+   }
+  },
+  {
+   "id": "prof_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step_7"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_7"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      8
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      8
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      0
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 2",
+     "es": "Contorno: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "prof_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prof_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "rim_hook_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prof_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim hook 2",
+     "es": "Gancho de borde 2"
+    }
+   }
+  },
+  {
+   "id": "neck_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck 2",
+     "es": "Sin colocar: cuello 2"
+    }
+   }
+  },
+  {
+   "id": "neck_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "inner_face_y + step_5 / 2"
+    },
+    "z": {
+     "expr": "cradle_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck 2",
+     "es": "Cuello 2"
+    }
+   }
+  },
+  {
+   "id": "lily_pipe_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "rim_hook_2",
+    "b": "neck_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Lily-Pipe Clip",
+     "es": "Unión: Clip para Tubo Lily"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 4",
+     "es": "Contorno: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 4",
+     "es": "Parte de: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_blank_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring 2",
+     "es": "Sin colocar: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "mouth"
+    },
+    "d": {
+     "expr": "outer_r * 2.2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8 - 1"
+    },
+    "z": {
+     "expr": "-outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "hose_cradle_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_2",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hose cradle 2",
+     "es": "Cuna de manguera 2"
+    }
+   }
+  },
+  {
+   "id": "cradle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hose_cradle_2"
+   },
+   "params": {
+    "y": {
+     "expr": "inner_face_y + BORE_R + wall_2"
+    },
+    "z": {
+     "expr": "cradle_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle 2",
+     "es": "Cuna 2"
+    }
+   }
+  },
+  {
+   "id": "lily_pipe_clip",
+   "type": "union",
+   "inputs": {
+    "a": "lily_pipe_clip_join",
+    "b": "cradle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Lily-Pipe Clip",
+     "es": "Clip para Tubo Lily"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "hose_holder": "hose_holder",
+  "feeding_ring": "feeding_ring",
+  "lily_pipe_clip": "lily_pipe_clip"
+ }
+}

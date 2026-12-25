@@ -1,0 +1,315 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "TPU Hinge Collar"
+ },
+ "parameters": {
+  "collar_len": {
+   "default": 400.0
+  },
+  "stand_h": {
+   "default": 35.0
+  },
+  "band_h": {
+   "default": 30.0
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "fold_slots": {
+   "default": 28
+  },
+  "slot_w": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "collar_len_2",
+   "expr": "max(120, min(collar_len, 700))"
+  },
+  {
+   "id": "band_h_2",
+   "expr": "max(10, min(band_h, 120))"
+  },
+  {
+   "id": "stand_h_2",
+   "expr": "max(10, min(stand_h, 120))"
+  },
+  {
+   "id": "total_h",
+   "expr": "stand_h_2 + band_h_2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(1, min(slot_w, 20))"
+  },
+  {
+   "id": "margin",
+   "expr": "max(3, collar_len_2 * 0.03)"
+  },
+  {
+   "id": "fold_slots_2",
+   "expr": "max(2, min(fold_slots, 80))"
+  },
+  {
+   "id": "span",
+   "expr": "collar_len_2 - 2 * margin"
+  },
+  {
+   "id": "step_2",
+   "expr": "span / (fold_slots_2 - 1)"
+  },
+  {
+   "id": "cols",
+   "expr": "max(2, floor(fold_slots_2 / 3))"
+  },
+  {
+   "id": "step_3",
+   "expr": "112.8 / (cols - 1)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "band_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "collar_len_2"
+    },
+    "d": {
+     "expr": "total_h"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Band",
+     "es": "Sin colocar: Pretina"
+    }
+   }
+  },
+  {
+   "id": "band",
+   "type": "translate",
+   "inputs": {
+    "shape": "band_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "collar_len_2 / 2"
+    },
+    "y": {
+     "expr": "total_h / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Band",
+     "es": "Pretina"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w_2"
+    },
+    "d": {
+     "expr": "wall_2 * 0.9"
+    },
+    "h": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hinge Collar",
+     "es": "Sin colocar: Cuello con bisagra"
+    }
+   }
+  },
+  {
+   "id": "collar_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "margin"
+    },
+    "y": {
+     "expr": "band_h_2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hinge Collar",
+     "es": "Parte de: Cuello con bisagra"
+    }
+   }
+  },
+  {
+   "id": "collar_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "collar_part"
+   },
+   "params": {
+    "count": {
+     "expr": "fold_slots_2"
+    },
+    "dx": {
+     "expr": "step_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hinge Collar 2",
+     "es": "Parte de: Cuello con bisagra 2"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "cut",
+   "inputs": {
+    "a": "band",
+    "b": "collar_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hinge Collar",
+     "es": "Cuello con bisagra"
+    }
+   }
+  },
+  {
+   "id": "swatch_blank",
+   "type": "box",
+   "params": {
+    "w": 120,
+    "d": {
+     "expr": "total_h"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Swatch",
+     "es": "Sin colocar: Muestra"
+    }
+   }
+  },
+  {
+   "id": "swatch_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "swatch_blank"
+   },
+   "params": {
+    "x": 60,
+    "y": {
+     "expr": "total_h / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch",
+     "es": "Parte de: Muestra"
+    }
+   }
+  },
+  {
+   "id": "swatch_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "x": 3.5999999999999996,
+    "y": {
+     "expr": "band_h_2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch 2",
+     "es": "Parte de: Muestra 2"
+    }
+   }
+  },
+  {
+   "id": "swatch_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "swatch_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "cols"
+    },
+    "dx": {
+     "expr": "step_3"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch 3",
+     "es": "Parte de: Muestra 3"
+    }
+   }
+  },
+  {
+   "id": "swatch",
+   "type": "cut",
+   "inputs": {
+    "a": "swatch_part",
+    "b": "swatch_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Swatch",
+     "es": "Muestra"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "collar": "collar",
+  "swatch": "swatch",
+  "band": "band"
+ }
+}

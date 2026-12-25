@@ -1,0 +1,258 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hair fork"
+ },
+ "parameters": {
+  "size": {
+   "default": 60
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 60"
+  },
+  {
+   "id": "step",
+   "expr": "4 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "10 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "7 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "poly_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "(-9) * S"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "(-5) * S"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "(-6) * S"
+      },
+      {
+       "expr": "(-48) * S"
+      }
+     ],
+     [
+      {
+       "expr": "(-7) * S"
+      },
+      {
+       "expr": "(-52) * S"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: polygon",
+     "es": "Contorno: polígono"
+    }
+   }
+  },
+  {
+   "id": "poly",
+   "type": "extrude",
+   "inputs": {
+    "profile": "poly_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Polygon",
+     "es": "Polígono"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring",
+    "b": "poly"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hair fork",
+     "es": "Unión: Horquilla de dos púas"
+    }
+   }
+  },
+  {
+   "id": "poly_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "5 * S"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "9 * S"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "7 * S"
+      },
+      {
+       "expr": "(-52) * S"
+      }
+     ],
+     [
+      {
+       "expr": "6 * S"
+      },
+      {
+       "expr": "(-48) * S"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: polygon 2",
+     "es": "Contorno: polígono 2"
+    }
+   }
+  },
+  {
+   "id": "poly_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "poly_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Polygon 2",
+     "es": "Polígono 2"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "poly_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hair fork",
+     "es": "Horquilla de dos púas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

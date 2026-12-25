@@ -1,0 +1,1132 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Gridfinity Baseplate (Screw-Down)"
+ },
+ "parameters": {
+  "nx": {
+   "default": 2
+  },
+  "ny": {
+   "default": 2
+  },
+  "floor_th": {
+   "default": 4.0
+  },
+  "screw_d": {
+   "default": 4.4
+  },
+  "screw_head_d": {
+   "default": 8.5
+  },
+  "magnet_d": {
+   "default": 6.2
+  },
+  "magnet_h": {
+   "default": 2.2
+  },
+  "skirt_h": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "nx_2",
+   "expr": "max(1, min(nx, 4))"
+  },
+  {
+   "id": "step",
+   "expr": "nx_2 * 42"
+  },
+  {
+   "id": "ny_2",
+   "expr": "max(1, min(ny, 4))"
+  },
+  {
+   "id": "step_2",
+   "expr": "ny_2 * 42"
+  },
+  {
+   "id": "floor_th_2",
+   "expr": "max(2.5, min(floor_th, 12))"
+  },
+  {
+   "id": "slab_h",
+   "expr": "4.75 + floor_th_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "slab_h / 2"
+  },
+  {
+   "id": "z_floor",
+   "expr": "slab_h - 4.75"
+  },
+  {
+   "id": "x0",
+   "expr": "(42 - step) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(42 - step_2) / 2"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 7))"
+  },
+  {
+   "id": "step_4",
+   "expr": "-step_3 + step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "step / 2 + step / 2 + (step_2 / 2 + step_2 / 2) + (step_3 + step_3 - step_4)"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + 1"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "-step_8"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 + step_4"
+  },
+  {
+   "id": "screw_head_d_2",
+   "expr": "max(screw_d_2 + 1.5, min(screw_head_d, 14))"
+  },
+  {
+   "id": "magnet_d_2",
+   "expr": "max(3, min(magnet_d, 10))"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(1, min(magnet_h, floor_th_2 - 1))"
+  },
+  {
+   "id": "step_11",
+   "expr": "-(-magnet_h_2 / 2) + step_4"
+  },
+  {
+   "id": "skirt_h_2",
+   "expr": "max(4, min(skirt_h, 25))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "slab_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3.75,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 35.6,
+    "d": 35.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut",
+     "es": "Contorno: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": 39.9,
+    "d": 39.9
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 2",
+     "es": "Contorno: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cut_sockets_outline",
+    "upper": "cut_sockets_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 3",
+     "es": "Contorno: corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_4",
+   "type": "profile_rect",
+   "params": {
+    "w": 39.9,
+    "d": 39.9
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 4",
+     "es": "Contorno: corte 4"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_5",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cut_sockets_outline_3",
+    "upper": "cut_sockets_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 + 1.8 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 5",
+     "es": "Contorno: corte 5"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_6",
+   "type": "profile_rect",
+   "params": {
+    "w": 41.5,
+    "d": 41.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 6",
+     "es": "Contorno: corte 6"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_7",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cut_sockets_outline_5",
+    "upper": "cut_sockets_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "z_floor + 2.15 + 1.8 + 0.8 - z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 7",
+     "es": "Contorno: corte 7"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cut_sockets_outline_7"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_sockets_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "z_floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut",
+     "es": "Parte de: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_outline_8",
+   "type": "profile_rect",
+   "params": {
+    "w": 41.5,
+    "d": 41.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cut 8",
+     "es": "Contorno: corte 8"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cut_sockets_outline_8"
+   },
+   "params": {
+    "height": 0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut 2",
+     "es": "Sin colocar: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_sockets_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "slab_h - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 2",
+     "es": "Parte de: corte 2"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_join",
+   "type": "union",
+   "inputs": {
+    "a": "cut_sockets_part",
+    "b": "cut_sockets_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cut",
+     "es": "Unión: corte"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cut_sockets_join"
+   },
+   "params": {
+    "count": {
+     "expr": "nx_2"
+    },
+    "dx": 42,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 3",
+     "es": "Parte de: corte 3"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cut_sockets_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": 42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut 4",
+     "es": "Parte de: corte 4"
+    }
+   }
+  },
+  {
+   "id": "cut_sockets",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "cut_sockets_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Screw-Down Baseplate",
+     "es": "Sin colocar: Base Atornillable"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_baseplate_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate",
+     "es": "Parte de: Base Atornillable"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_baseplate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "nx_2"
+    },
+    "dx": 42,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Screw-Down Baseplate 2",
+     "es": "Sin colocar: Base Atornillable 2"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_baseplate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "-y0"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate 2",
+     "es": "Parte de: Base Atornillable 2"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_baseplate_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate 3",
+     "es": "Parte de: Base Atornillable 3"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "screw_head_d_2 / 2"
+    },
+    "h": {
+     "expr": "floor_th_2 * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Screw-Down Baseplate 3",
+     "es": "Sin colocar: Base Atornillable 3"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_baseplate_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate 4",
+     "es": "Parte de: Base Atornillable 4"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_blank_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_baseplate_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "nx_2"
+    },
+    "dx": 42,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Screw-Down Baseplate 4",
+     "es": "Sin colocar: Base Atornillable 4"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_baseplate_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "-y0"
+    },
+    "z": {
+     "expr": "-(-(floor_th_2 * 0.6) / 2) + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate 5",
+     "es": "Parte de: Base Atornillable 5"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "screw_baseplate_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Screw-Down Baseplate 6",
+     "es": "Parte de: Base Atornillable 6"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate_join",
+   "type": "union",
+   "inputs": {
+    "a": "screw_baseplate_part_3",
+    "b": "screw_baseplate_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Screw-Down Baseplate",
+     "es": "Unión: Base Atornillable"
+    }
+   }
+  },
+  {
+   "id": "screw_baseplate",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_sockets",
+    "b": "screw_baseplate_join"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw-Down Baseplate",
+     "es": "Base Atornillable"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "magnet_d_2 / 2"
+    },
+    "h": {
+     "expr": "magnet_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Magnet Baseplate",
+     "es": "Sin colocar: Base con Imanes"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "magnet_baseplate_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate",
+     "es": "Parte de: Base con Imanes"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_baseplate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "nx_2"
+    },
+    "dx": 42,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Magnet Baseplate 2",
+     "es": "Sin colocar: Base con Imanes 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_baseplate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + (-13)"
+    },
+    "y": {
+     "expr": "-(y0 + (-13))"
+    },
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 2",
+     "es": "Parte de: Base con Imanes 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_baseplate_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 3",
+     "es": "Parte de: Base con Imanes 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_baseplate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + (-13)"
+    },
+    "y": {
+     "expr": "-(y0 + 13)"
+    },
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 4",
+     "es": "Parte de: Base con Imanes 4"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_baseplate_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 5",
+     "es": "Parte de: Base con Imanes 5"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_join",
+   "type": "union",
+   "inputs": {
+    "a": "magnet_baseplate_part_3",
+    "b": "magnet_baseplate_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Magnet Baseplate",
+     "es": "Unión: Base con Imanes"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_baseplate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 13"
+    },
+    "y": {
+     "expr": "-(y0 + (-13))"
+    },
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 6",
+     "es": "Parte de: Base con Imanes 6"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_baseplate_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 7",
+     "es": "Parte de: Base con Imanes 7"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "magnet_baseplate_join",
+    "b": "magnet_baseplate_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Magnet Baseplate 2",
+     "es": "Unión: Base con Imanes 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_baseplate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 13"
+    },
+    "y": {
+     "expr": "-(y0 + 13)"
+    },
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 8",
+     "es": "Parte de: Base con Imanes 8"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_part_9",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "magnet_baseplate_part_8"
+   },
+   "params": {
+    "count": {
+     "expr": "ny_2"
+    },
+    "dx": 0,
+    "dy": -42,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Magnet Baseplate 9",
+     "es": "Parte de: Base con Imanes 9"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "magnet_baseplate_join_2",
+    "b": "magnet_baseplate_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Magnet Baseplate 3",
+     "es": "Unión: Base con Imanes 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_baseplate",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_sockets",
+    "b": "magnet_baseplate_join_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet Baseplate",
+     "es": "Base con Imanes"
+    }
+   }
+  },
+  {
+   "id": "slab_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "skirt_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "skirt_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slab_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3.75,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "fillet_safe_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-skirt_h_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step - 6"
+    },
+    "d": {
+     "expr": "step_2 - 6"
+    },
+    "h": {
+     "expr": "skirt_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(skirt_h_2 + 1) / 2 + (-skirt_h_2 - 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "weighted_frame",
+   "type": "union",
+   "inputs": {
+    "a": "cut_sockets",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Weighted Frame",
+     "es": "Marco con Peso"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "screw_baseplate": "screw_baseplate",
+  "magnet_baseplate": "magnet_baseplate",
+  "weighted_frame": "weighted_frame"
+ }
+}

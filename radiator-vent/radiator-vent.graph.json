@@ -1,0 +1,1154 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Radiator / Baseboard Vent"
+ },
+ "parameters": {
+  "width": {
+   "default": 254
+  },
+  "height": {
+   "default": 180
+  },
+  "thickness": {
+   "default": 3.0
+  },
+  "louver_count": {
+   "default": 7
+  },
+  "louver_angle": {
+   "default": 35
+  },
+  "tab": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "width_2",
+   "expr": "max(80, min(width, 400))"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(60, min(height, 320))"
+  },
+  {
+   "id": "base_len",
+   "expr": "height_2 * 0.55"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(2, min(thickness, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "thickness_2 / 2"
+  },
+  {
+   "id": "louver_angle_2",
+   "expr": "max(10, min(louver_angle, 60))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "width_2 * 0.82"
+  },
+  {
+   "id": "louver_count_2",
+   "expr": "max(2, min(louver_count, 20))"
+  },
+  {
+   "id": "pitch",
+   "expr": "height_2 / (louver_count_2 + 1)"
+  },
+  {
+   "id": "slot_h",
+   "expr": "min(pitch * 0.5, 12)"
+  },
+  {
+   "id": "step_2",
+   "expr": "thickness_2 + 4"
+  },
+  {
+   "id": "step_3",
+   "expr": "cos(louver_angle_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "step_4",
+   "expr": "sin(louver_angle_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "step_5",
+   "expr": "-((-2) * step_4) + (base_len / 2 - 5) + (5 + pitch) * step_3"
+  },
+  {
+   "id": "slot_h_2",
+   "expr": "min(pitch * 0.55, 14)"
+  },
+  {
+   "id": "x",
+   "expr": "9 - width_2 / 2"
+  },
+  {
+   "id": "y",
+   "expr": "height_2 / 2 + 11 - 4"
+  },
+  {
+   "id": "x_2",
+   "expr": "width_2 / 2 - 9"
+  },
+  {
+   "id": "flange_len",
+   "expr": "height_2 * 0.4"
+  },
+  {
+   "id": "vane_len",
+   "expr": "height_2 * 0.7"
+  },
+  {
+   "id": "step_6",
+   "expr": "90 - (louver_angle_2 - 30)"
+  },
+  {
+   "id": "step_7",
+   "expr": "flange_len / 2"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "width_2 * 0.8"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "vane_len / (louver_count_2 + 1)"
+  },
+  {
+   "id": "slot_h_3",
+   "expr": "min(pitch_2 * 0.5, 11)"
+  },
+  {
+   "id": "step_8",
+   "expr": "-((-2) * sin(step_6 * 0.017453292519943295)) + step_7 + pitch_2 * cos(step_6 * 0.017453292519943295)"
+  },
+  {
+   "id": "y_2",
+   "expr": "step_7 + 11 - 4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "base_len"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "face_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "height_2 + 5"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face",
+     "es": "Sin colocar: cara"
+    }
+   }
+  },
+  {
+   "id": "face_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(height_2 + 5) / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face 2",
+     "es": "Sin colocar: cara 2"
+    }
+   }
+  },
+  {
+   "id": "face_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "face_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "louver_angle_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face 3",
+     "es": "Sin colocar: cara 3"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "base_len / 2 - 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "face_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: face",
+     "es": "Contorno: cara"
+    }
+   }
+  },
+  {
+   "id": "face_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "face_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face 4",
+     "es": "Sin colocar: cara 4"
+    }
+   }
+  },
+  {
+   "id": "face_blank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "face_blank_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "louver_angle_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face 5",
+     "es": "Sin colocar: cara 5"
+    }
+   }
+  },
+  {
+   "id": "face_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "(-2) * step_3 + (5 + pitch) * step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: face",
+     "es": "Parte de: cara"
+    }
+   }
+  },
+  {
+   "id": "face_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "face_part"
+   },
+   "params": {
+    "count": {
+     "expr": "louver_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch * step_3"
+    },
+    "dz": {
+     "expr": "pitch * step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: face 2",
+     "es": "Parte de: cara 2"
+    }
+   }
+  },
+  {
+   "id": "face_2",
+   "type": "cut",
+   "inputs": {
+    "a": "face",
+    "b": "face_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Face 2",
+     "es": "Cara 2"
+    }
+   }
+  },
+  {
+   "id": "deflector",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "face_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Scoop Deflector",
+     "es": "Deflector Pala"
+    }
+   }
+  },
+  {
+   "id": "panel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "height_2"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: panel",
+     "es": "Sin colocar: panel"
+    }
+   }
+  },
+  {
+   "id": "panel",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Panel",
+     "es": "Panel"
+    }
+   }
+  },
+  {
+   "id": "panel_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "slot_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: panel",
+     "es": "Contorno: panel"
+    }
+   }
+  },
+  {
+   "id": "panel_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "panel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: panel 2",
+     "es": "Sin colocar: panel 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-(height_2 / 2) + pitch"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel",
+     "es": "Parte de: panel"
+    }
+   }
+  },
+  {
+   "id": "panel_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part"
+   },
+   "params": {
+    "count": {
+     "expr": "louver_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 2",
+     "es": "Parte de: panel 2"
+    }
+   }
+  },
+  {
+   "id": "panel_2",
+   "type": "cut",
+   "inputs": {
+    "a": "panel",
+    "b": "panel_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 2",
+     "es": "Panel 2"
+    }
+   }
+  },
+  {
+   "id": "ear_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 18,
+    "d": 22
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ear",
+     "es": "Contorno: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ear_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "y + 11 - 7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ear",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ear_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "y": {
+     "expr": "y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 3",
+     "es": "Oreja 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "y": {
+     "expr": "y + 11 - 7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "ear_4",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 4",
+     "es": "Oreja 4"
+    }
+   }
+  },
+  {
+   "id": "ears",
+   "type": "union",
+   "inputs": {
+    "a": "ear_2",
+    "b": "ear_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 5",
+     "es": "Oreja 5"
+    }
+   }
+  },
+  {
+   "id": "panel_3",
+   "type": "union",
+   "inputs": {
+    "a": "panel_2",
+    "b": "ears"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 3",
+     "es": "Panel 3"
+    }
+   }
+  },
+  {
+   "id": "baseboard_cover",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_3",
+    "if_false": "panel_2"
+   },
+   "params": {
+    "when": {
+     "expr": "tab"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Baseboard Cover Panel",
+     "es": "Panel de Cubierta de Zocalo"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "flange_len"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "vane_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "vane_len"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane",
+     "es": "Sin colocar: aleta"
+    }
+   }
+  },
+  {
+   "id": "vane_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "vane_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "vane_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane 2",
+     "es": "Sin colocar: aleta 2"
+    }
+   }
+  },
+  {
+   "id": "vane_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "vane_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane 3",
+     "es": "Sin colocar: aleta 3"
+    }
+   }
+  },
+  {
+   "id": "vane",
+   "type": "translate",
+   "inputs": {
+    "shape": "vane_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vane",
+     "es": "Aleta"
+    }
+   }
+  },
+  {
+   "id": "vane_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "slot_w_2"
+    },
+    "d": {
+     "expr": "slot_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: vane",
+     "es": "Contorno: aleta"
+    }
+   }
+  },
+  {
+   "id": "vane_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vane_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane 4",
+     "es": "Sin colocar: aleta 4"
+    }
+   }
+  },
+  {
+   "id": "vane_blank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "vane_blank_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vane 5",
+     "es": "Sin colocar: aleta 5"
+    }
+   }
+  },
+  {
+   "id": "vane_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "vane_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "(-2) * cos(step_6 * 0.017453292519943295) + pitch_2 * sin(step_6 * 0.017453292519943295)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: vane",
+     "es": "Parte de: aleta"
+    }
+   }
+  },
+  {
+   "id": "vane_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "vane_part"
+   },
+   "params": {
+    "count": {
+     "expr": "louver_count_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2 * cos(step_6 * 0.017453292519943295)"
+    },
+    "dz": {
+     "expr": "pitch_2 * sin(step_6 * 0.017453292519943295)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: vane 2",
+     "es": "Parte de: aleta 2"
+    }
+   }
+  },
+  {
+   "id": "vane_2",
+   "type": "cut",
+   "inputs": {
+    "a": "vane",
+    "b": "vane_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Vane 2",
+     "es": "Aleta 2"
+    }
+   }
+  },
+  {
+   "id": "corner_deflector_join",
+   "type": "union",
+   "inputs": {
+    "a": "flange",
+    "b": "vane_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Corner Deflector",
+     "es": "Unión: Deflector de Esquina"
+    }
+   }
+  },
+  {
+   "id": "ear_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "y_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 6",
+     "es": "Oreja 6"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "y": {
+     "expr": "y_2 + 11 - 7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "ear_6",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_5",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 7",
+     "es": "Oreja 7"
+    }
+   }
+  },
+  {
+   "id": "ear_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "y": {
+     "expr": "y_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 8",
+     "es": "Oreja 8"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "y": {
+     "expr": "y_2 + 11 - 7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "ear_8",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_7",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 9",
+     "es": "Oreja 9"
+    }
+   }
+  },
+  {
+   "id": "ears_2",
+   "type": "union",
+   "inputs": {
+    "a": "ear_6",
+    "b": "ear_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 10",
+     "es": "Oreja 10"
+    }
+   }
+  },
+  {
+   "id": "corner_deflector_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "corner_deflector_join",
+    "b": "ears_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Corner Deflector 2",
+     "es": "Unión: Deflector de Esquina 2"
+    }
+   }
+  },
+  {
+   "id": "corner_deflector",
+   "type": "select",
+   "inputs": {
+    "if_true": "corner_deflector_join_2",
+    "if_false": "corner_deflector_join"
+   },
+   "params": {
+    "when": {
+     "expr": "tab"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Deflector",
+     "es": "Deflector de Esquina"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "deflector": "deflector",
+  "baseboard_cover": "baseboard_cover",
+  "corner_deflector": "corner_deflector"
+ }
+}

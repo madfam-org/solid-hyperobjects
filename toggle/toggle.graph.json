@@ -1,0 +1,445 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Toggle"
+ },
+ "parameters": {
+  "barrel_len": {
+   "default": 38.0
+  },
+  "barrel_dia": {
+   "default": 12.0
+  },
+  "cord_dia": {
+   "default": 4.0
+  },
+  "cords": {
+   "default": 2
+  }
+ },
+ "derived": [
+  {
+   "id": "barrel_dia_2",
+   "expr": "max(6, min(barrel_dia, 24))"
+  },
+  {
+   "id": "barrel_len_2",
+   "expr": "max(18, min(barrel_len, 80))"
+  },
+  {
+   "id": "cord_dia_2",
+   "expr": "max(1.5, cord_dia)"
+  },
+  {
+   "id": "cords_2",
+   "expr": "max(1, min(cords, 2))"
+  },
+  {
+   "id": "step",
+   "expr": "cords_2 == 1"
+  },
+  {
+   "id": "step_2",
+   "expr": "barrel_dia_2 * 0.7"
+  },
+  {
+   "id": "step_3",
+   "expr": "barrel_len_2 * 1.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "barrel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barrel_dia_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel",
+     "es": "Contorno: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "barrel_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barrel",
+     "es": "Sin colocar: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "translate",
+   "inputs": {
+    "shape": "barrel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-barrel_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "barrel"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "min(barrel_dia_2 * 0.28, barrel_len_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 2",
+     "es": "Barril 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cord_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "barrel_dia_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-barrel_len_2 * 0.22"
+    },
+    "z": {
+     "expr": "-(barrel_dia_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "barrel_3",
+   "type": "cut",
+   "inputs": {
+    "a": "barrel_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 3",
+     "es": "Barril 3"
+    }
+   }
+  },
+  {
+   "id": "toggle_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "barrel_2",
+    "if_false": "barrel_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Toggle",
+     "es": "Parte de: Toggle"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step ? 0 : barrel_len_2 * 0.22"
+    },
+    "z": {
+     "expr": "-(barrel_dia_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "toggle",
+   "type": "cut",
+   "inputs": {
+    "a": "toggle_part",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Toggle",
+     "es": "Toggle"
+    }
+   }
+  },
+  {
+   "id": "barrel_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel 2",
+     "es": "Contorno: barril 2"
+    }
+   }
+  },
+  {
+   "id": "barrel_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barrel 2",
+     "es": "Sin colocar: barril 2"
+    }
+   }
+  },
+  {
+   "id": "barrel_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "barrel_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 4",
+     "es": "Barril 4"
+    }
+   }
+  },
+  {
+   "id": "barrel_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "barrel_4"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "step_2 * 0.28"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 5",
+     "es": "Barril 5"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cord_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3 * 0.22"
+    },
+    "z": {
+     "expr": "-(step_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "barrel_6",
+   "type": "cut",
+   "inputs": {
+    "a": "barrel_5",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel 6",
+     "es": "Barril 6"
+    }
+   }
+  },
+  {
+   "id": "bar_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "barrel_5",
+    "if_false": "barrel_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bar",
+     "es": "Parte de: Bar"
+    }
+   }
+  },
+  {
+   "id": "bore_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step ? 0 : step_3 * 0.22"
+    },
+    "z": {
+     "expr": "-(step_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_part",
+    "b": "bore_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Bar"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "toggle": "toggle",
+  "bar": "bar"
+ }
+}

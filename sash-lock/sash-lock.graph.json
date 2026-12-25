@@ -1,0 +1,850 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Window / Sash Lock Insert"
+ },
+ "parameters": {
+  "channel_w": {
+   "default": 14.0
+  },
+  "body_len": {
+   "default": 40.0
+  },
+  "body_h": {
+   "default": 12.0
+  },
+  "arm_len": {
+   "default": 22.0
+  },
+  "arm_t": {
+   "default": 2.4
+  },
+  "snap_clear": {
+   "default": 0.5
+  },
+  "barb": {
+   "default": 1.2
+  },
+  "pin_d": {
+   "default": 4.2
+  },
+  "wedge_rise": {
+   "default": 6.0
+  }
+ },
+ "derived": [
+  {
+   "id": "channel_w_2",
+   "expr": "max(8, min(channel_w, 30))"
+  },
+  {
+   "id": "body_len_2",
+   "expr": "max(24, min(body_len, 90))"
+  },
+  {
+   "id": "seat_len",
+   "expr": "body_len_2 * 0.55"
+  },
+  {
+   "id": "body_h_2",
+   "expr": "max(6, min(body_h, 30))"
+  },
+  {
+   "id": "pin_d_2",
+   "expr": "max(2.5, pin_d)"
+  },
+  {
+   "id": "snap_clear_2",
+   "expr": "max(0.3, min(snap_clear, 1.5))"
+  },
+  {
+   "id": "arm_w",
+   "expr": "max(3, channel_w_2 - 2 * (1 + snap_clear_2))"
+  },
+  {
+   "id": "root_y",
+   "expr": "seat_len - 4"
+  },
+  {
+   "id": "arm_len_2",
+   "expr": "max(10, min(arm_len, body_len_2 - 8))"
+  },
+  {
+   "id": "tip_y",
+   "expr": "root_y + arm_len_2"
+  },
+  {
+   "id": "arm_span",
+   "expr": "tip_y - root_y"
+  },
+  {
+   "id": "step",
+   "expr": "channel_w_2 / 2"
+  },
+  {
+   "id": "arm_t_2",
+   "expr": "max(1.5, min(arm_t, step))"
+  },
+  {
+   "id": "arm_mid",
+   "expr": "(root_y + tip_y) / 2"
+  },
+  {
+   "id": "barb_2",
+   "expr": "max(0.6, min(barb, 3))"
+  },
+  {
+   "id": "ramp",
+   "expr": "min(barb_2 * 3, 6)"
+  },
+  {
+   "id": "crest_y",
+   "expr": "tip_y - 0.5"
+  },
+  {
+   "id": "base_y",
+   "expr": "crest_y - ramp - barb_2"
+  },
+  {
+   "id": "barb_h",
+   "expr": "min(body_h_2 * 0.6, 5)"
+  },
+  {
+   "id": "wedge_rise_2",
+   "expr": "max(2, wedge_rise)"
+  },
+  {
+   "id": "lead_h",
+   "expr": "max(1.5, body_h_2 - wedge_rise_2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "b_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "channel_w_2"
+    },
+    "d": {
+     "expr": "seat_len"
+    },
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "seat_len / 2"
+    },
+    "z": {
+     "expr": "body_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "b"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "seat_len * 0.45"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "cut",
+   "inputs": {
+    "a": "b_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_w"
+    },
+    "d": {
+     "expr": "arm_span"
+    },
+    "h": {
+     "expr": "arm_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "arm_mid"
+    },
+    "z": {
+     "expr": "arm_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "snap_catch_join",
+   "type": "union",
+   "inputs": {
+    "a": "block",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cantilever Snap Catch",
+     "es": "Unión: Enganche de Resorte"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "base_y"
+      },
+      {
+       "expr": "arm_t_2 - 0.6"
+      }
+     ],
+     [
+      {
+       "expr": "base_y"
+      },
+      {
+       "expr": "arm_t_2 + barb_h"
+      }
+     ],
+     [
+      {
+       "expr": "crest_y - barb_2"
+      },
+      {
+       "expr": "arm_t_2 + barb_h"
+      }
+     ],
+     [
+      {
+       "expr": "crest_y"
+      },
+      {
+       "expr": "arm_t_2 - 0.6"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook",
+     "es": "Contorno: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-arm_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "snap_catch",
+   "type": "union",
+   "inputs": {
+    "a": "snap_catch_join",
+    "b": "hook"
+   },
+   "meta": {
+    "label": {
+     "en": "Cantilever Snap Catch",
+     "es": "Enganche de Resorte"
+    }
+   }
+  },
+  {
+   "id": "b_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "channel_w_2"
+    },
+    "d": {
+     "expr": "body_len_2"
+    },
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "b_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "body_len_2 / 2"
+    },
+    "z": {
+     "expr": "body_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "b_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "b_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "shoulder_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "channel_w_2"
+    },
+    "d": 12,
+    "h": {
+     "expr": "body_h_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shoulder",
+     "es": "Sin colocar: hombro"
+    }
+   }
+  },
+  {
+   "id": "shoulder",
+   "type": "translate",
+   "inputs": {
+    "shape": "shoulder_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "body_len_2 - 6"
+    },
+    "z": {
+     "expr": "(body_h_2 + 6) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shoulder",
+     "es": "Hombro"
+    }
+   }
+  },
+  {
+   "id": "shoulder_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "shoulder"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Shoulder 2",
+     "es": "Hombro 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "union",
+   "inputs": {
+    "a": "b_4",
+    "b": "shoulder_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 10,
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "cross_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "min(pin_d_2 / 2, 2.5)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cross",
+     "es": "Contorno: cruz"
+    }
+   }
+  },
+  {
+   "id": "cross_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cross_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "channel_w_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cross",
+     "es": "Sin colocar: cruz"
+    }
+   }
+  },
+  {
+   "id": "cross",
+   "type": "translate",
+   "inputs": {
+    "shape": "cross_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-channel_w_2 / 2 - 1"
+    },
+    "y": {
+     "expr": "body_len_2 - 6"
+    },
+    "z": {
+     "expr": "body_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cross",
+     "es": "Cruz"
+    }
+   }
+  },
+  {
+   "id": "sash_stop",
+   "type": "cut",
+   "inputs": {
+    "a": "block_3",
+    "b": "cross"
+   },
+   "meta": {
+    "label": {
+     "en": "Sash Stop",
+     "es": "Tope de Hoja"
+    }
+   }
+  },
+  {
+   "id": "wedge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "body_len_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "body_len_2"
+      },
+      {
+       "expr": "body_h_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "lead_h"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge",
+     "es": "Contorno: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge",
+     "es": "Sin colocar: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge",
+     "es": "Cuña"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "channel_w_2 + 6"
+    },
+    "d": 6,
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "body_len_2 - 3"
+    },
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tab"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "wedge_lock_join",
+   "type": "union",
+   "inputs": {
+    "a": "wedge",
+    "b": "tab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Friction Wedge",
+     "es": "Unión: Cuña de Fricción"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "min(pin_d_2 / 2, 2.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "body_len_2 - 3"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "wedge_lock",
+   "type": "cut",
+   "inputs": {
+    "a": "wedge_lock_join",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Friction Wedge",
+     "es": "Cuña de Fricción"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "snap_catch": "snap_catch",
+  "sash_stop": "sash_stop",
+  "wedge_lock": "wedge_lock"
+ }
+}

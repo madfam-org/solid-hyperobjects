@@ -1,0 +1,333 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "D-Ring"
+ },
+ "parameters": {
+  "webbing": {
+   "default": 25.0
+  },
+  "bow_depth": {
+   "default": 20.0
+  },
+  "wire_t": {
+   "default": 4.0
+  },
+  "wire_h": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wire_t_2",
+   "expr": "max(2, min(wire_t, 10))"
+  },
+  {
+   "id": "webbing_2",
+   "expr": "max(10, min(webbing, 60))"
+  },
+  {
+   "id": "outer_w",
+   "expr": "webbing_2 + 2 * wire_t_2"
+  },
+  {
+   "id": "bow_depth_2",
+   "expr": "max(8, min(bow_depth, 60))"
+  },
+  {
+   "id": "outer_d",
+   "expr": "bow_depth_2 + 2 * wire_t_2"
+  },
+  {
+   "id": "wire_h_2",
+   "expr": "max(2, min(wire_h, 12))"
+  },
+  {
+   "id": "step",
+   "expr": "wire_h_2 / 2"
+  },
+  {
+   "id": "r_out",
+   "expr": "min(outer_d, outer_w) * 0.45"
+  },
+  {
+   "id": "r_in",
+   "expr": "min(bow_depth_2, webbing_2) * 0.45"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wire_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_out"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "webbing_2"
+    },
+    "d": {
+     "expr": "bow_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wire_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "inner"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_in"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_2",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "trim_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w + 4"
+    },
+    "d": {
+     "expr": "wire_t_2 * 0.6"
+    },
+    "h": {
+     "expr": "wire_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trim",
+     "es": "Sin colocar: recorte"
+    }
+   }
+  },
+  {
+   "id": "trim",
+   "type": "translate",
+   "inputs": {
+    "shape": "trim_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(outer_d / 2)"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trim",
+     "es": "Recorte"
+    }
+   }
+  },
+  {
+   "id": "d_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "trim"
+   },
+   "meta": {
+    "label": {
+     "en": "D-Ring",
+     "es": "D-Ring"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 0.8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "inner_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "inner"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 0.6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 4",
+     "es": "Cuerpo redondeado 4"
+    }
+   }
+  },
+  {
+   "id": "square",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_3",
+    "b": "inner_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Square Ring",
+     "es": "Square Ring"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "d_ring": "d_ring",
+  "square": "square"
+ }
+}

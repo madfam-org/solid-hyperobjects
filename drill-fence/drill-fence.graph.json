@@ -1,0 +1,956 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Drill Press Fence"
+ },
+ "parameters": {
+  "stud": {
+   "default": "1/4-20",
+   "map": {
+    "1/4-20": 0,
+    "5/16-18": 1,
+    "M6": 2,
+    "M8": 3
+   }
+  },
+  "fence_len": {
+   "default": 180.0
+  },
+  "fence_h": {
+   "default": 45.0
+  },
+  "fence_t": {
+   "default": 12.0
+  },
+  "channel_w": {
+   "default": 10.0
+  },
+  "mount_slot": {
+   "default": 40.0
+  },
+  "stop_h": {
+   "default": 30.0
+  }
+ },
+ "derived": [
+  {
+   "id": "fence_len_2",
+   "expr": "max(80, min(fence_len, 400))"
+  },
+  {
+   "id": "fence_t_2",
+   "expr": "max(8, min(fence_t, 25))"
+  },
+  {
+   "id": "fence_h_2",
+   "expr": "max(25, min(fence_h, 100))"
+  },
+  {
+   "id": "channel_w_2",
+   "expr": "max(6, min(channel_w, fence_t_2 - 2))"
+  },
+  {
+   "id": "ch_depth",
+   "expr": "min(fence_h_2 * 0.3, channel_w_2 * 1.2)"
+  },
+  {
+   "id": "step",
+   "expr": "(ch_depth + 0.02) / 2 + (fence_h_2 - ch_depth)"
+  },
+  {
+   "id": "step_2",
+   "expr": "min(mount_slot, fence_len_2 - 20)"
+  },
+  {
+   "id": "mount_slot_2",
+   "expr": "max(12.6, step_2)"
+  },
+  {
+   "id": "mount_slot_3",
+   "expr": "max(14.4, step_2)"
+  },
+  {
+   "id": "mount_slot_4",
+   "expr": "max(14.6, step_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "stud == 1 ? max(8.41, mount_slot_3) : (stud == 2 ? max(6.609999999999999, mount_slot_2) : max(8.61, mount_slot_4))"
+  },
+  {
+   "id": "step_4",
+   "expr": "stud == 0 ? max(6.609999999999999, mount_slot_2) : step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "fence_len_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "stud == 2 ? 6 - (step_5 - mount_slot_2 / 2) : 6 - (step_5 - mount_slot_4 / 2)"
+  },
+  {
+   "id": "step_7",
+   "expr": "stud == 1 ? 6 - (step_5 - mount_slot_3 / 2) : step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "stud == 0 ? 6 - (step_5 - mount_slot_2 / 2) : step_7"
+  },
+  {
+   "id": "off",
+   "expr": "step_5 - mount_slot_2 / 2 - 6"
+  },
+  {
+   "id": "off_2",
+   "expr": "step_5 - mount_slot_3 / 2 - 6"
+  },
+  {
+   "id": "off_3",
+   "expr": "step_5 - mount_slot_4 / 2 - 6"
+  },
+  {
+   "id": "step_9",
+   "expr": "stud == 2 ? off : off_3"
+  },
+  {
+   "id": "step_10",
+   "expr": "stud == 1 ? off_2 : step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "stud == 0 ? off : step_10"
+  },
+  {
+   "id": "base_w",
+   "expr": "max(channel_w_2 + 6, 16)"
+  },
+  {
+   "id": "stop_h_2",
+   "expr": "max(15, min(stop_h, 80))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slot_z_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fence_len_2"
+    },
+    "d": {
+     "expr": "fence_t_2"
+    },
+    "h": {
+     "expr": "fence_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_z_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_z_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "fence_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: slot",
+     "es": "Parte de: ranura"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fence_len_2 + 2"
+    },
+    "d": {
+     "expr": "channel_w_2"
+    },
+    "h": {
+     "expr": "ch_depth + 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "slot_z_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "slot_z_part",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: slot",
+     "es": "Corte: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "step_4"
+    },
+    "width": {
+     "expr": "stud == 0 ? 6.6 : (stud == 1 ? 8.4 : (stud == 2 ? 6.6 : 8.6))"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "fence_h_2 * 0.4 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_z",
+   "type": "cut",
+   "inputs": {
+    "a": "slot_z_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot_z_2",
+   "type": "cut",
+   "inputs": {
+    "a": "slot_z",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 4",
+     "es": "Ranura 4"
+    }
+   }
+  },
+  {
+   "id": "fence_body",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slot_z_2"
+   },
+   "params": {
+    "edges": "|X and >Z",
+    "radius": {
+     "expr": "min(2, fence_t_2 * 0.15)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fence Body",
+     "es": "Cuerpo de Guía"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": 34,
+    "d": {
+     "expr": "base_w"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "face_blank",
+   "type": "box",
+   "params": {
+    "w": 6,
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "stop_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face",
+     "es": "Sin colocar: cara"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank"
+   },
+   "params": {
+    "x": 14,
+    "z": {
+     "expr": "stop_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "slot_z_join",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "face"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: slot",
+     "es": "Unión: ranura"
+    }
+   }
+  },
+  {
+   "id": "web_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      11,
+      8
+     ],
+     [
+      11,
+      {
+       "expr": "stop_h_2 * 0.6"
+      }
+     ],
+     [
+      {
+       "expr": "11 - stop_h_2 * 0.4"
+      },
+      8
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: web",
+     "es": "Contorno: alma"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "web_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-base_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(base_w / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "slot_z_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "slot_z_join",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: slot 2",
+     "es": "Unión: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": 14,
+    "width": {
+     "expr": "stud == 0 ? 6.6 : (stud == 1 ? 8.4 : (stud == 2 ? 6.6 : 8.6))"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 3",
+     "es": "Sin colocar: ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "x": -6,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 5",
+     "es": "Ranura 5"
+    }
+   }
+  },
+  {
+   "id": "slot_z_3",
+   "type": "cut",
+   "inputs": {
+    "a": "slot_z_join_2",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 6",
+     "es": "Ranura 6"
+    }
+   }
+  },
+  {
+   "id": "pin_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.6,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin",
+     "es": "Contorno: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(base_w + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "x": -12,
+    "y": {
+     "expr": "-(base_w / 2 + 0.5)"
+    },
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "flip_stop",
+   "type": "cut",
+   "inputs": {
+    "a": "slot_z_3",
+    "b": "pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Flip Stop",
+     "es": "Tope Abatible"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "box",
+   "params": {
+    "w": 46,
+    "d": 26,
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "x": 23,
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "upstand_blank",
+   "type": "box",
+   "params": {
+    "w": 8,
+    "d": 26,
+    "h": {
+     "expr": "fence_h_2 * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upstand",
+     "es": "Sin colocar: reborde"
+    }
+   }
+  },
+  {
+   "id": "upstand",
+   "type": "translate",
+   "inputs": {
+    "shape": "upstand_blank"
+   },
+   "params": {
+    "x": 42,
+    "z": {
+     "expr": "fence_h_2 * 0.7 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Upstand",
+     "es": "Reborde"
+    }
+   }
+  },
+  {
+   "id": "mount_bracket_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "upstand"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mount Bracket",
+     "es": "Unión: Soporte de Montaje"
+    }
+   }
+  },
+  {
+   "id": "web_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      38,
+      8
+     ],
+     [
+      38,
+      {
+       "expr": "fence_h_2 * 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "38 - fence_h_2 * 0.35"
+      },
+      8
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: web 2",
+     "es": "Contorno: alma 2"
+    }
+   }
+  },
+  {
+   "id": "web_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "web_outline_2"
+   },
+   "params": {
+    "height": -26
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web 2",
+     "es": "Sin colocar: alma 2"
+    }
+   }
+  },
+  {
+   "id": "web_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank_2"
+   },
+   "params": {
+    "y": -13
+   },
+   "meta": {
+    "label": {
+     "en": "Web 2",
+     "es": "Alma 2"
+    }
+   }
+  },
+  {
+   "id": "mount_bracket_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "mount_bracket_join",
+    "b": "web_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mount Bracket 2",
+     "es": "Unión: Soporte de Montaje 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "stud == 0 ? 3.3 : (stud == 1 ? 4.2 : (stud == 2 ? 3.3 : 4.3))"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": 18.400000000000002,
+    "z": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "mount_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_bracket_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mount Bracket",
+     "es": "Corte: Soporte de Montaje"
+    }
+   }
+  },
+  {
+   "id": "b_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stud == 0 ? 3.3 : (stud == 1 ? 4.2 : (stud == 2 ? 3.3 : 4.3))"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "b_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "b_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": 37.5,
+    "z": {
+     "expr": "fence_h_2 * 0.25"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "mount_bracket_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_bracket_cut",
+    "b": "b"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mount Bracket 2",
+     "es": "Corte: Soporte de Montaje 2"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "x": 37.5,
+    "z": {
+     "expr": "fence_h_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "mount_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_bracket_cut_2",
+    "b": "b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Mount Bracket",
+     "es": "Soporte de Montaje"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "fence_body": "fence_body",
+  "flip_stop": "flip_stop",
+  "mount_bracket": "mount_bracket"
+ }
+}

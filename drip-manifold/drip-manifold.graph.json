@@ -1,0 +1,1721 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Drip Irrigation Manifold"
+ },
+ "parameters": {
+  "outlets": {
+   "default": 6
+  },
+  "barb_od": {
+   "default": 6.0
+  },
+  "barb_lumen": {
+   "default": 3.6
+  },
+  "barb_len": {
+   "default": 12.0
+  },
+  "inlet_od": {
+   "default": 16.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "spacing": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "inlet_od_2",
+   "expr": "max(10, min(inlet_od, 24))"
+  },
+  {
+   "id": "zc",
+   "expr": "inlet_od_2 / 2"
+  },
+  {
+   "id": "outlets_2",
+   "expr": "max(2, min(round(outlets), 8))"
+  },
+  {
+   "id": "barb_od_2",
+   "expr": "max(4.5, min(barb_od, 9))"
+  },
+  {
+   "id": "spacing_2",
+   "expr": "max(barb_od_2 + 6, min(spacing, 30))"
+  },
+  {
+   "id": "length",
+   "expr": "spacing_2 * outlets_2 + inlet_od_2 + 8"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 5))"
+  },
+  {
+   "id": "bore",
+   "expr": "inlet_od_2 - 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "bore / 2"
+  },
+  {
+   "id": "barb_len_2",
+   "expr": "max(8, min(barb_len, 20))"
+  },
+  {
+   "id": "step_2",
+   "expr": "-barb_len_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "barb_od_2 / 2"
+  },
+  {
+   "id": "barb_top",
+   "expr": "barb_od_2 * 0.68"
+  },
+  {
+   "id": "step_4",
+   "expr": "barb_top / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "zc - 1"
+  },
+  {
+   "id": "seg",
+   "expr": "barb_len_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + seg"
+  },
+  {
+   "id": "x0",
+   "expr": "inlet_od_2 * 0.6"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_5 + (seg - 0.6)"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 + (seg + 0.6) - step_7"
+  },
+  {
+   "id": "barb_lumen_2",
+   "expr": "max(2, min(barb_lumen, barb_od_2 - 1.6))"
+  },
+  {
+   "id": "step_9",
+   "expr": "barb_lumen_2 / 2"
+  },
+  {
+   "id": "hub_r",
+   "expr": "(barb_od_2 + spacing_2) * 0.28 * outlets_2 / 3.141592653589793 + zc"
+  },
+  {
+   "id": "step_10",
+   "expr": "hub_r - 1"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_10 + barb_len_2 - step_10"
+  },
+  {
+   "id": "body_len",
+   "expr": "inlet_od_2 * 1.8"
+  },
+  {
+   "id": "step_12",
+   "expr": "body_len - 3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "manifold_bar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold",
+     "es": "Contorno: Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "manifold_bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold",
+     "es": "Parte de: Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "plen_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "plen",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plen_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length - (wall_2 + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_bar_part",
+    "b": "plen"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Bar Manifold",
+     "es": "Corte: Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet barb",
+     "es": "Contorno: arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc * 0.8"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet barb 2",
+     "es": "Contorno: arpón de entrada 2"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "inlet_barb_outline",
+    "upper": "inlet_barb_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet barb 3",
+     "es": "Contorno: arpón de entrada 3"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb",
+   "type": "loft",
+   "inputs": {
+    "profile": "inlet_barb_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Inlet barb",
+     "es": "Arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_join",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_bar_cut",
+    "b": "inlet_barb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Bar Manifold",
+     "es": "Unión: Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 2",
+     "es": "Contorno: Manifold en Barra 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "manifold_bar_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(barb_len_2 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 2",
+     "es": "Parte de: Manifold en Barra 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_bar_join",
+    "b": "manifold_bar_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Bar Manifold 2",
+     "es": "Corte: Manifold en Barra 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 3",
+     "es": "Contorno: Manifold en Barra 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 4",
+     "es": "Contorno: Manifold en Barra 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_5",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "manifold_bar_outline_3",
+    "upper": "manifold_bar_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 - step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 5",
+     "es": "Contorno: Manifold en Barra 5"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "manifold_bar_outline_5"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Bar Manifold",
+     "es": "Sin colocar: Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_bar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 3",
+     "es": "Parte de: Manifold en Barra 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 6",
+     "es": "Contorno: Manifold en Barra 6"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 7",
+     "es": "Contorno: Manifold en Barra 7"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_8",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "manifold_bar_outline_6",
+    "upper": "manifold_bar_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 8",
+     "es": "Contorno: Manifold en Barra 8"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "manifold_bar_outline_8"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Bar Manifold 2",
+     "es": "Sin colocar: Manifold en Barra 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_bar_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 4",
+     "es": "Parte de: Manifold en Barra 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_bar_part_3",
+    "b": "manifold_bar_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Bar Manifold 2",
+     "es": "Unión: Manifold en Barra 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 9",
+     "es": "Contorno: Manifold en Barra 9"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 10",
+     "es": "Contorno: Manifold en Barra 10"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_11",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "manifold_bar_outline_9",
+    "upper": "manifold_bar_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 + barb_len_2 - step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 11",
+     "es": "Contorno: Manifold en Barra 11"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_blank_3",
+   "type": "loft",
+   "inputs": {
+    "profile": "manifold_bar_outline_11"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Bar Manifold 3",
+     "es": "Sin colocar: Manifold en Barra 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_bar_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 5",
+     "es": "Parte de: Manifold en Barra 5"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_blank_4",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_bar_join_2",
+    "b": "manifold_bar_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Bar Manifold 4",
+     "es": "Sin colocar: Manifold en Barra 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_bar_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "0.5 * spacing_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 6",
+     "es": "Parte de: Manifold en Barra 6"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_7",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "manifold_bar_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "outlets_2"
+    },
+    "dx": {
+     "expr": "spacing_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 7",
+     "es": "Parte de: Manifold en Barra 7"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_bar_cut_2",
+    "b": "manifold_bar_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Bar Manifold 3",
+     "es": "Unión: Manifold en Barra 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_outline_12",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Bar Manifold 12",
+     "es": "Contorno: Manifold en Barra 12"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "manifold_bar_outline_12"
+   },
+   "params": {
+    "height": {
+     "expr": "zc + barb_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Bar Manifold 5",
+     "es": "Sin colocar: Manifold en Barra 5"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "manifold_bar_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 0.5 * spacing_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 8",
+     "es": "Parte de: Manifold en Barra 8"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar_part_9",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "manifold_bar_part_8"
+   },
+   "params": {
+    "count": {
+     "expr": "outlets_2"
+    },
+    "dx": {
+     "expr": "spacing_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Bar Manifold 9",
+     "es": "Parte de: Manifold en Barra 9"
+    }
+   }
+  },
+  {
+   "id": "manifold_bar",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_bar_join_3",
+    "b": "manifold_bar_part_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Inline Bar Manifold",
+     "es": "Manifold en Barra"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hub_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "inlet_od_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "hub"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "min(2, wall_2 - 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 2",
+     "es": "Cubo 2"
+    }
+   }
+  },
+  {
+   "id": "plen_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "plen_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plen_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "inlet_od_2 - (wall_2 + 1.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "hub_3",
+   "type": "cut",
+   "inputs": {
+    "a": "hub_2",
+    "b": "plen_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 3",
+     "es": "Cubo 3"
+    }
+   }
+  },
+  {
+   "id": "inlet_b_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet",
+     "es": "Contorno: entrada"
+    }
+   }
+  },
+  {
+   "id": "inlet_b_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet 2",
+     "es": "Contorno: entrada 2"
+    }
+   }
+  },
+  {
+   "id": "inlet_b_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "inlet_b_outline",
+    "upper": "inlet_b_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet 3",
+     "es": "Contorno: entrada 3"
+    }
+   }
+  },
+  {
+   "id": "inlet_b",
+   "type": "loft",
+   "inputs": {
+    "profile": "inlet_b_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Inlet",
+     "es": "Entrada"
+    }
+   }
+  },
+  {
+   "id": "hub_4",
+   "type": "union",
+   "inputs": {
+    "a": "hub_3",
+    "b": "inlet_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 4",
+     "es": "Cubo 4"
+    }
+   }
+  },
+  {
+   "id": "hub_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub 2",
+     "es": "Contorno: cubo 2"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "barb_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hub",
+     "es": "Parte de: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_5",
+   "type": "cut",
+   "inputs": {
+    "a": "hub_4",
+    "b": "hub_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Hub 5",
+     "es": "Cubo 5"
+    }
+   }
+  },
+  {
+   "id": "barb_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb",
+     "es": "Contorno: arpón"
+    }
+   }
+  },
+  {
+   "id": "barb_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb 2",
+     "es": "Contorno: arpón 2"
+    }
+   }
+  },
+  {
+   "id": "barb_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "barb_outline",
+    "upper": "barb_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb 3",
+     "es": "Contorno: arpón 3"
+    }
+   }
+  },
+  {
+   "id": "barb_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "barb_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb",
+     "es": "Sin colocar: arpón"
+    }
+   }
+  },
+  {
+   "id": "barb",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb",
+     "es": "Arpón"
+    }
+   }
+  },
+  {
+   "id": "manifold_cross_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "barb"
+   },
+   "params": {
+    "count": {
+     "expr": "outlets_2"
+    },
+    "angle": {
+     "expr": "6.283185307179586 / outlets_2 * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Radial Star Hub",
+     "es": "Parte de: Concentrador en Estrella"
+    }
+   }
+  },
+  {
+   "id": "manifold_cross_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub_5",
+    "b": "manifold_cross_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Radial Star Hub",
+     "es": "Unión: Concentrador en Estrella"
+    }
+   }
+  },
+  {
+   "id": "lum_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_9"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "lum_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lum_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_r + barb_len_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "lum",
+   "type": "translate",
+   "inputs": {
+    "shape": "lum_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "manifold_cross_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "lum"
+   },
+   "params": {
+    "count": {
+     "expr": "outlets_2"
+    },
+    "angle": {
+     "expr": "6.283185307179586 / outlets_2 * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Radial Star Hub 2",
+     "es": "Parte de: Concentrador en Estrella 2"
+    }
+   }
+  },
+  {
+   "id": "manifold_cross",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_cross_join",
+    "b": "manifold_cross_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Radial Star Hub",
+     "es": "Concentrador en Estrella"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "zc"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Y-Splitter",
+     "es": "Contorno: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "manifold_wye_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Y-Splitter",
+     "es": "Parte de: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "plen_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "plen_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plen_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "body_len - (wall_2 + 1.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_wye_part",
+    "b": "plen_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Y-Splitter",
+     "es": "Corte: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_join",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_wye_cut",
+    "b": "inlet_barb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter",
+     "es": "Unión: Divisor en Y"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_wye_join",
+    "b": "manifold_bar_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Y-Splitter 2",
+     "es": "Corte: Divisor en Y 2"
+    }
+   }
+  },
+  {
+   "id": "barb_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb 4",
+     "es": "Contorno: arpón 4"
+    }
+   }
+  },
+  {
+   "id": "barb_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb 5",
+     "es": "Contorno: arpón 5"
+    }
+   }
+  },
+  {
+   "id": "barb_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "barb_outline_4",
+    "upper": "barb_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_12 + (barb_len_2 + 4) - step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barb 6",
+     "es": "Contorno: arpón 6"
+    }
+   }
+  },
+  {
+   "id": "barb_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "barb_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb 2",
+     "es": "Sin colocar: arpón 2"
+    }
+   }
+  },
+  {
+   "id": "barb_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb 2",
+     "es": "Arpón 2"
+    }
+   }
+  },
+  {
+   "id": "barb_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb 3",
+     "es": "Sin colocar: arpón 3"
+    }
+   }
+  },
+  {
+   "id": "barb_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "barb_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 32
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb 4",
+     "es": "Sin colocar: arpón 4"
+    }
+   }
+  },
+  {
+   "id": "barb_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb 3",
+     "es": "Arpón 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_wye_cut_2",
+    "b": "barb_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter 2",
+     "es": "Unión: Divisor en Y 2"
+    }
+   }
+  },
+  {
+   "id": "lum_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_9"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "lum_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lum_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "barb_len_2 + 12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "lum_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lum_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "body_len - 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "lum_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "lum_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "lum_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "lum_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 32
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "lum_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "lum_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_wye_join_2",
+    "b": "lum_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Y-Splitter 3",
+     "es": "Corte: Divisor en Y 3"
+    }
+   }
+  },
+  {
+   "id": "barb_blank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "barb_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -32
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb 5",
+     "es": "Sin colocar: arpón 5"
+    }
+   }
+  },
+  {
+   "id": "barb_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb 4",
+     "es": "Arpón 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "manifold_wye_cut_3",
+    "b": "barb_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Y-Splitter 3",
+     "es": "Unión: Divisor en Y 3"
+    }
+   }
+  },
+  {
+   "id": "lum_blank_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "lum_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -32
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 3",
+     "es": "Sin colocar: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "lum_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "lum_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "manifold_wye",
+   "type": "cut",
+   "inputs": {
+    "a": "manifold_wye_join_3",
+    "b": "lum_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Y-Splitter",
+     "es": "Divisor en Y"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "manifold_bar": "manifold_bar",
+  "manifold_cross": "manifold_cross",
+  "manifold_wye": "manifold_wye"
+ }
+}

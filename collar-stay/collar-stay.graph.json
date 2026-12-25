@@ -1,0 +1,175 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Collar Stay"
+ },
+ "parameters": {
+  "stay_len": {
+   "default": 65.0
+  },
+  "base_w": {
+   "default": 12.0
+  },
+  "tip_w": {
+   "default": 5.0
+  },
+  "stay_t": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "base_w_2",
+   "expr": "max(6, min(base_w, 25))"
+  },
+  {
+   "id": "tip_w_2",
+   "expr": "max(2, tip_w)"
+  },
+  {
+   "id": "stay_len_2",
+   "expr": "max(35, min(stay_len, 120))"
+  },
+  {
+   "id": "stay_t_2",
+   "expr": "max(0.6, min(stay_t, 4))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blade_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-base_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "base_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "tip_w_2 / 2"
+      },
+      {
+       "expr": "stay_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "-tip_w_2 / 2"
+      },
+      {
+       "expr": "stay_len_2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: blade",
+     "es": "Contorno: hoja"
+    }
+   }
+  },
+  {
+   "id": "blade",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blade_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "stay_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blade",
+     "es": "Hoja"
+    }
+   }
+  },
+  {
+   "id": "stay",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blade"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(tip_w_2 * 0.45, base_w_2 * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stay",
+     "es": "Stay"
+    }
+   }
+  },
+  {
+   "id": "pair_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "stay"
+   },
+   "params": {
+    "x": {
+     "expr": "-base_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pair",
+     "es": "Parte de: Pair"
+    }
+   }
+  },
+  {
+   "id": "pair_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "stay"
+   },
+   "params": {
+    "x": {
+     "expr": "base_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pair 2",
+     "es": "Parte de: Pair 2"
+    }
+   }
+  },
+  {
+   "id": "pair",
+   "type": "union",
+   "inputs": {
+    "a": "pair_part",
+    "b": "pair_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair",
+     "es": "Pair"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stay": "stay",
+  "pair": "pair"
+ }
+}

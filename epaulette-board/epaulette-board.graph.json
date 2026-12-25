@@ -1,0 +1,375 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Epaulette Board"
+ },
+ "parameters": {
+  "board_len": {
+   "default": 140.0
+  },
+  "wide_w": {
+   "default": 60.0
+  },
+  "narrow_w": {
+   "default": 40.0
+  },
+  "plate_t": {
+   "default": 2.5
+  },
+  "rim_h": {
+   "default": 3.0
+  },
+  "rim_w": {
+   "default": 3.0
+  },
+  "button_dia": {
+   "default": 10.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wide_w_2",
+   "expr": "max(20, min(wide_w, 120))"
+  },
+  {
+   "id": "narrow_w_2",
+   "expr": "max(15, min(narrow_w, wide_w_2))"
+  },
+  {
+   "id": "board_len_2",
+   "expr": "max(60, min(board_len, 260))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1.5, min(plate_t, 6))"
+  },
+  {
+   "id": "rim_h_2",
+   "expr": "max(1, min(rim_h, 8))"
+  },
+  {
+   "id": "rim_w_2",
+   "expr": "max(1.5, rim_w)"
+  },
+  {
+   "id": "button_dia_2",
+   "expr": "max(4, min(button_dia, narrow_w_2 - 4))"
+  },
+  {
+   "id": "post_z0",
+   "expr": "plate_t_2 - 0.4"
+  },
+  {
+   "id": "post_top",
+   "expr": "plate_t_2 + button_dia_2 * 0.2 + button_dia_2 * 0.4"
+  },
+  {
+   "id": "step",
+   "expr": "post_top - post_z0"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-wide_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wide_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "narrow_w_2 / 2"
+      },
+      {
+       "expr": "board_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "-narrow_w_2 / 2"
+      },
+      {
+       "expr": "board_len_2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plate",
+     "es": "Contorno: Placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "trapezoid_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-wide_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wide_w_2 / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "narrow_w_2 / 2"
+      },
+      {
+       "expr": "board_len_2"
+      }
+     ],
+     [
+      {
+       "expr": "-narrow_w_2 / 2"
+      },
+      {
+       "expr": "board_len_2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trapezoid",
+     "es": "Contorno: trapecio"
+    }
+   }
+  },
+  {
+   "id": "trapezoid",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trapezoid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + rim_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trapezoid",
+     "es": "Trapecio"
+    }
+   }
+  },
+  {
+   "id": "trapezoid_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "(2 * rim_w_2 - wide_w_2) / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "(wide_w_2 - 2 * rim_w_2) / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "(narrow_w_2 - 2 * rim_w_2) / 2"
+      },
+      {
+       "expr": "board_len_2 - 2 * rim_w_2"
+      }
+     ],
+     [
+      {
+       "expr": "(2 * rim_w_2 - narrow_w_2) / 2"
+      },
+      {
+       "expr": "board_len_2 - 2 * rim_w_2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trapezoid 2",
+     "es": "Contorno: trapecio 2"
+    }
+   }
+  },
+  {
+   "id": "trapezoid_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trapezoid_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + rim_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trapezoid 2",
+     "es": "Trapecio 2"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "trapezoid_2"
+   },
+   "params": {
+    "y": {
+     "expr": "rim_w_2"
+    },
+    "z": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "cut",
+   "inputs": {
+    "a": "trapezoid",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "board_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "rim"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shoulder Board",
+     "es": "Unión: Charretera"
+    }
+   }
+  },
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "button_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: post",
+     "es": "Contorno: poste"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "board_len_2 - narrow_w_2 * 0.35"
+    },
+    "z": {
+     "expr": "post_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "board",
+   "type": "union",
+   "inputs": {
+    "a": "board_join",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Shoulder Board",
+     "es": "Charretera"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "board": "board",
+  "plate": "plate"
+ }
+}

@@ -1,0 +1,1319 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "License Plate Frame"
+ },
+ "parameters": {
+  "plate": {
+   "default": "US",
+   "map": {
+    "US": 0,
+    "EU": 1
+   }
+  },
+  "frame_thick": {
+   "default": 5.0
+  },
+  "border": {
+   "default": 14.0
+  },
+  "slim_border": {
+   "default": 7.0
+  },
+  "lip": {
+   "default": 2.5
+  },
+  "corner_r": {
+   "default": 6.0
+  },
+  "slot_len": {
+   "default": 10.0
+  },
+  "filler_inset": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "ow",
+   "expr": "304.8 + 2 * max(3, border)"
+  },
+  {
+   "id": "oh",
+   "expr": "152.4 + 2 * max(3, border)"
+  },
+  {
+   "id": "frame_thick_2",
+   "expr": "max(2, frame_thick)"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(0, min(lip, frame_thick_2 - 1))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * lip_2"
+  },
+  {
+   "id": "win_w",
+   "expr": "304.8 - step"
+  },
+  {
+   "id": "win_h",
+   "expr": "152.4 - step"
+  },
+  {
+   "id": "relief_h",
+   "expr": "frame_thick_2 - lip_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "relief_h + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "lip_2 > 0.05"
+  },
+  {
+   "id": "travel",
+   "expr": "max(0, slot_len)"
+  },
+  {
+   "id": "ow_2",
+   "expr": "520 + 2 * max(3, border)"
+  },
+  {
+   "id": "oh_2",
+   "expr": "110 + 2 * max(3, border)"
+  },
+  {
+   "id": "win_w_2",
+   "expr": "520 - step"
+  },
+  {
+   "id": "win_h_2",
+   "expr": "110 - step"
+  },
+  {
+   "id": "ow_3",
+   "expr": "304.8 + 2 * max(2, slim_border)"
+  },
+  {
+   "id": "oh_3",
+   "expr": "152.4 + 2 * max(2, slim_border)"
+  },
+  {
+   "id": "ow_4",
+   "expr": "520 + 2 * max(2, slim_border)"
+  },
+  {
+   "id": "oh_4",
+   "expr": "110 + 2 * max(2, slim_border)"
+  },
+  {
+   "id": "fw",
+   "expr": "304.8 - 2 * filler_inset"
+  },
+  {
+   "id": "fh",
+   "expr": "152.4 - 2 * filler_inset"
+  },
+  {
+   "id": "fw_2",
+   "expr": "520 - 2 * filler_inset"
+  },
+  {
+   "id": "fh_2",
+   "expr": "110 - 2 * filler_inset"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow"
+    },
+    "d": {
+     "expr": "oh"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_2",
+    "if_false": "wp"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate",
+     "es": "Placa redondeada"
+    }
+   }
+  },
+  {
+   "id": "through_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "win_w"
+    },
+    "d": {
+     "expr": "win_h"
+    },
+    "h": {
+     "expr": "frame_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through block",
+     "es": "Sin colocar: bloque pasante"
+    }
+   }
+  },
+  {
+   "id": "through",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (frame_thick_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "frame_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_plate",
+    "b": "through"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame",
+     "es": "Corte: Marco"
+    }
+   }
+  },
+  {
+   "id": "relief_blank",
+   "type": "box",
+   "params": {
+    "w": 304.8,
+    "d": 152.4,
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_cut",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 2",
+     "es": "Corte: Marco 2"
+    }
+   }
+  },
+  {
+   "id": "frame_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "frame_cut_2",
+    "if_false": "frame_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame",
+     "es": "Parte de: Marco"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "travel + 8"
+    },
+    "width": 8,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "frame_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": -88.9,
+    "y": 47.6,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_part",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 3",
+     "es": "Corte: Marco 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": 88.9,
+    "y": 47.6,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_cut_3",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 4",
+     "es": "Corte: Marco 4"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow_2"
+    },
+    "d": {
+     "expr": "oh_2"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_4",
+    "if_false": "wp_3"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate 2",
+     "es": "Placa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "through_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "win_w_2"
+    },
+    "d": {
+     "expr": "win_h_2"
+    },
+    "h": {
+     "expr": "frame_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through block 2",
+     "es": "Sin colocar: bloque pasante 2"
+    }
+   }
+  },
+  {
+   "id": "through_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (frame_thick_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_plate_2",
+    "b": "through_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 5",
+     "es": "Corte: Marco 5"
+    }
+   }
+  },
+  {
+   "id": "relief_blank_2",
+   "type": "box",
+   "params": {
+    "w": 520,
+    "d": 110,
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief 2",
+     "es": "Sin colocar: alivio 2"
+    }
+   }
+  },
+  {
+   "id": "relief_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief 2",
+     "es": "Alivio 2"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_cut_5",
+    "b": "relief_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 6",
+     "es": "Corte: Marco 6"
+    }
+   }
+  },
+  {
+   "id": "frame_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "frame_cut_6",
+    "if_false": "frame_cut_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame 2",
+     "es": "Parte de: Marco 2"
+    }
+   }
+  },
+  {
+   "id": "frame_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "frame_cut_4",
+    "if_false": "frame_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "plate == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame 3",
+     "es": "Parte de: Marco 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "plate == 0 ? travel + 8 : travel + 7"
+    },
+    "width": {
+     "expr": "plate == 0 ? 8 : 7"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "frame_thick_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "plate == 0 ? -88.9 : -100"
+    },
+    "y": {
+     "expr": "plate == 0 ? -47.6 : 0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "frame_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_part_3",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame 7",
+     "es": "Corte: Marco 7"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "plate == 0 ? 88.9 : 100"
+    },
+    "y": {
+     "expr": "plate == 0 ? -47.6 : 0"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_cut_7",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Frame",
+     "es": "Marco"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow_3"
+    },
+    "d": {
+     "expr": "oh_3"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "wp_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "wp_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_6",
+    "if_false": "wp_5"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate 3",
+     "es": "Placa redondeada 3"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_plate_3",
+    "b": "through"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame",
+     "es": "Corte: Marco Delgado"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_cut",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 2",
+     "es": "Corte: Marco Delgado 2"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "tag_frame_slim_cut_2",
+    "if_false": "tag_frame_slim_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slim Frame",
+     "es": "Parte de: Marco Delgado"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_part",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 3",
+     "es": "Corte: Marco Delgado 3"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_cut_3",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 4",
+     "es": "Corte: Marco Delgado 4"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow_4"
+    },
+    "d": {
+     "expr": "oh_4"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "wp_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "wp_8",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_7"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 4",
+     "es": "Cuerpo redondeado 4"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_8",
+    "if_false": "wp_7"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate 4",
+     "es": "Placa redondeada 4"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_plate_4",
+    "b": "through_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 5",
+     "es": "Corte: Marco Delgado 5"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_cut_5",
+    "b": "relief_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 6",
+     "es": "Corte: Marco Delgado 6"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "tag_frame_slim_cut_6",
+    "if_false": "tag_frame_slim_cut_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slim Frame 2",
+     "es": "Parte de: Marco Delgado 2"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "tag_frame_slim_cut_4",
+    "if_false": "tag_frame_slim_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "plate == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slim Frame 3",
+     "es": "Parte de: Marco Delgado 3"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_part_3",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slim Frame 7",
+     "es": "Corte: Marco Delgado 7"
+    }
+   }
+  },
+  {
+   "id": "tag_frame_slim",
+   "type": "cut",
+   "inputs": {
+    "a": "tag_frame_slim_cut_7",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Slim Frame",
+     "es": "Marco Delgado"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fw"
+    },
+    "d": {
+     "expr": "fh"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "wp_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "wp_10",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_9"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 5",
+     "es": "Cuerpo redondeado 5"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_10",
+    "if_false": "wp_9"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate 5",
+     "es": "Placa redondeada 5"
+    }
+   }
+  },
+  {
+   "id": "panel_filler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_plate_5",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Panel Filler",
+     "es": "Corte: Panel de Relleno"
+    }
+   }
+  },
+  {
+   "id": "panel_filler_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_filler_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Panel Filler 2",
+     "es": "Corte: Panel de Relleno 2"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fw_2"
+    },
+    "d": {
+     "expr": "fh_2"
+    },
+    "h": {
+     "expr": "frame_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "wp_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "frame_thick_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "wp_12",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_11"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 6",
+     "es": "Cuerpo redondeado 6"
+    }
+   }
+  },
+  {
+   "id": "rounded_plate_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "wp_12",
+    "if_false": "wp_11"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded plate 6",
+     "es": "Placa redondeada 6"
+    }
+   }
+  },
+  {
+   "id": "panel_filler_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_filler_cut_2",
+    "if_false": "rounded_plate_6"
+   },
+   "params": {
+    "when": {
+     "expr": "plate == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel Filler",
+     "es": "Parte de: Panel de Relleno"
+    }
+   }
+  },
+  {
+   "id": "panel_filler_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_filler_part",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Panel Filler 3",
+     "es": "Corte: Panel de Relleno 3"
+    }
+   }
+  },
+  {
+   "id": "panel_filler",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_filler_cut_3",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel Filler",
+     "es": "Panel de Relleno"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "frame": "frame",
+  "tag_frame_slim": "tag_frame_slim",
+  "panel_filler": "panel_filler"
+ }
+}

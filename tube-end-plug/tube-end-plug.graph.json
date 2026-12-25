@@ -1,0 +1,1146 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tube End Plug"
+ },
+ "parameters": {
+  "tube_w": {
+   "default": 50.0
+  },
+  "tube_d": {
+   "default": 50.0
+  },
+  "tube_wall": {
+   "default": 3.0
+  },
+  "fit": {
+   "default": 0.3
+  },
+  "corner_c": {
+   "default": 3.0
+  },
+  "flange_t": {
+   "default": 4.0
+  },
+  "insert_l": {
+   "default": 20.0
+  },
+  "skirt_wall": {
+   "default": 3.0
+  },
+  "bolt_seat": {
+   "default": false
+  },
+  "bolt_d": {
+   "default": 8.5
+  },
+  "nut_af": {
+   "default": 13.0
+  },
+  "nut_h": {
+   "default": 6.5
+  },
+  "lead_d": {
+   "default": 0.0
+  },
+  "lead_x": {
+   "default": 0.0
+  },
+  "lead_y": {
+   "default": 0.0
+  }
+ },
+ "derived": [
+  {
+   "id": "a",
+   "expr": "max(2, tube_w / 2 - tube_wall - fit)"
+  },
+  {
+   "id": "step",
+   "expr": "-a"
+  },
+  {
+   "id": "b",
+   "expr": "max(2, tube_d / 2 - tube_wall - fit)"
+  },
+  {
+   "id": "step_2",
+   "expr": "-b"
+  },
+  {
+   "id": "step_3",
+   "expr": "skirt_wall - a"
+  },
+  {
+   "id": "step_4",
+   "expr": "skirt_wall - b"
+  },
+  {
+   "id": "step_5",
+   "expr": "a - skirt_wall"
+  },
+  {
+   "id": "step_6",
+   "expr": "b - skirt_wall"
+  },
+  {
+   "id": "c",
+   "expr": "max(corner_c, 0)"
+  },
+  {
+   "id": "across",
+   "expr": "nut_af / 0.8660254037844387"
+  },
+  {
+   "id": "depth",
+   "expr": "min(nut_h, insert_l - 2)"
+  },
+  {
+   "id": "ic",
+   "expr": "max(0, c - skirt_wall * 0.4)"
+  },
+  {
+   "id": "step_7",
+   "expr": "min(ic, min(step_5, step_6) - 0.5)"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_3 + step_7"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_5 - step_7"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_4 + step_7"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_6 - step_7"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prism_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-(tube_w / 2)"
+      },
+      {
+       "expr": "-(tube_d / 2)"
+      }
+     ],
+     [
+      {
+       "expr": "tube_w / 2"
+      },
+      {
+       "expr": "-(tube_d / 2)"
+      }
+     ],
+     [
+      {
+       "expr": "tube_w / 2"
+      },
+      {
+       "expr": "tube_d / 2"
+      }
+     ],
+     [
+      {
+       "expr": "-(tube_w / 2)"
+      },
+      {
+       "expr": "tube_d / 2"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism",
+     "es": "Contorno: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t + insert_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism",
+     "es": "Sin colocar: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism",
+     "es": "Prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-(tube_w / 2 + 1)"
+      },
+      {
+       "expr": "-(tube_d / 2 + 1)"
+      }
+     ],
+     [
+      {
+       "expr": "tube_w / 2 + 1"
+      },
+      {
+       "expr": "-(tube_d / 2 + 1)"
+      }
+     ],
+     [
+      {
+       "expr": "tube_w / 2 + 1"
+      },
+      {
+       "expr": "tube_d / 2 + 1"
+      }
+     ],
+     [
+      {
+       "expr": "-(tube_w / 2 + 1)"
+      },
+      {
+       "expr": "tube_d / 2 + 1"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 2",
+     "es": "Contorno: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "1 - -insert_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 2",
+     "es": "Sin colocar: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 2",
+     "es": "Prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "a"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "a"
+      },
+      {
+       "expr": "b"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "b"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 3",
+     "es": "Contorno: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "1 - (-insert_l - 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 3",
+     "es": "Sin colocar: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 3",
+     "es": "Prisma 3"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "prism_2",
+    "b": "prism_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "type": "cut",
+   "inputs": {
+    "a": "prism",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug",
+     "es": "Tapón"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_6"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 4",
+     "es": "Contorno: prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "1 - -insert_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 4",
+     "es": "Sin colocar: prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 4",
+     "es": "Prisma 4"
+    }
+   }
+  },
+  {
+   "id": "plug_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plug",
+    "b": "prism_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 2",
+     "es": "Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lead_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plug",
+     "es": "Contorno: Tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plug_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "insert_l + flange_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Plug",
+     "es": "Sin colocar: Tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "lead_x"
+    },
+    "y": {
+     "expr": "lead_y"
+    },
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug",
+     "es": "Parte de: Tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_2",
+    "b": "plug_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 3",
+     "es": "Tapón 3"
+    }
+   }
+  },
+  {
+   "id": "build_plug",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_3",
+    "if_false": "plug_2"
+   },
+   "params": {
+    "when": {
+     "expr": "lead_d > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 4",
+     "es": "Tapón 4"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_5",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step + c"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "a - c"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "a"
+      },
+      {
+       "expr": "step_2 + c"
+      }
+     ],
+     [
+      {
+       "expr": "a"
+      },
+      {
+       "expr": "b - c"
+      }
+     ],
+     [
+      {
+       "expr": "a - c"
+      },
+      {
+       "expr": "b"
+      }
+     ],
+     [
+      {
+       "expr": "step + c"
+      },
+      {
+       "expr": "b"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "b - c"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "step_2 + c"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 5",
+     "es": "Contorno: prisma 5"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "1 - (-insert_l - 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 5",
+     "es": "Sin colocar: prisma 5"
+    }
+   }
+  },
+  {
+   "id": "prism_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 5",
+     "es": "Prisma 5"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "prism_2",
+    "b": "prism_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "plug_4",
+   "type": "cut",
+   "inputs": {
+    "a": "prism",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 5",
+     "es": "Tapón 5"
+    }
+   }
+  },
+  {
+   "id": "plug_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plug 2",
+     "es": "Contorno: Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plug_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "insert_l + flange_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Plug 2",
+     "es": "Sin colocar: Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug 2",
+     "es": "Parte de: Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_5",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_4",
+    "b": "plug_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 6",
+     "es": "Tapón 6"
+    }
+   }
+  },
+  {
+   "id": "plug_outline_3",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "across"
+    },
+    "sides": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Plug 3",
+     "es": "Contorno: Tapón 3"
+    }
+   }
+  },
+  {
+   "id": "plug_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plug_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Plug 3",
+     "es": "Sin colocar: Tapón 3"
+    }
+   }
+  },
+  {
+   "id": "plug_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug 3",
+     "es": "Parte de: Tapón 3"
+    }
+   }
+  },
+  {
+   "id": "plug_6",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_5",
+    "b": "plug_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 7",
+     "es": "Tapón 7"
+    }
+   }
+  },
+  {
+   "id": "plug_7",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_4",
+    "b": "prism_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 8",
+     "es": "Tapón 8"
+    }
+   }
+  },
+  {
+   "id": "plug_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_6",
+    "if_false": "plug_7"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_seat"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug 4",
+     "es": "Parte de: Tapón 4"
+    }
+   }
+  },
+  {
+   "id": "plug_8",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_part_4",
+    "b": "plug_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 9",
+     "es": "Tapón 9"
+    }
+   }
+  },
+  {
+   "id": "build_plug_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_8",
+    "if_false": "plug_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "lead_d > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 10",
+     "es": "Tapón 10"
+    }
+   }
+  },
+  {
+   "id": "prism_outline_6",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_8"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "step_9"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "step_10"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "step_11"
+      }
+     ],
+     [
+      {
+       "expr": "step_9"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "step_8"
+      },
+      {
+       "expr": "step_6"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_11"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "step_10"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prism 6",
+     "es": "Contorno: prisma 6"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prism_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "1 - -insert_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 6",
+     "es": "Sin colocar: prisma 6"
+    }
+   }
+  },
+  {
+   "id": "prism_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "-insert_l - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 6",
+     "es": "Prisma 6"
+    }
+   }
+  },
+  {
+   "id": "plug_9",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_4",
+    "b": "prism_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 11",
+     "es": "Tapón 11"
+    }
+   }
+  },
+  {
+   "id": "plug_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_6",
+    "if_false": "plug_9"
+   },
+   "params": {
+    "when": {
+     "expr": "bolt_seat"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug 5",
+     "es": "Parte de: Tapón 5"
+    }
+   }
+  },
+  {
+   "id": "plug_10",
+   "type": "cut",
+   "inputs": {
+    "a": "plug_part_5",
+    "b": "plug_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 12",
+     "es": "Tapón 12"
+    }
+   }
+  },
+  {
+   "id": "build_plug_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_10",
+    "if_false": "plug_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "lead_d > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 13",
+     "es": "Tapón 13"
+    }
+   }
+  },
+  {
+   "id": "plug_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_plug_2",
+    "if_false": "build_plug_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 < 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug 6",
+     "es": "Parte de: Tapón 6"
+    }
+   }
+  },
+  {
+   "id": "plug_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_plug",
+    "if_false": "plug_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "c < 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 14",
+     "es": "Tapón 14"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "plug": "plug_11"
+ }
+}

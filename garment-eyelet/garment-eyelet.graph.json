@@ -1,0 +1,393 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Garment Eyelet and Washer"
+ },
+ "parameters": {
+  "inner_dia": {
+   "default": 5.0
+  },
+  "flange_dia": {
+   "default": 10.0
+  },
+  "barrel_h": {
+   "default": 3.0
+  },
+  "wall": {
+   "default": 1.2
+  },
+  "washer_t": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "flange_dia_2",
+   "expr": "min(flange_dia, 24)"
+  },
+  {
+   "id": "washer_t_2",
+   "expr": "max(0.8, min(washer_t, 3))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(0.8, min(wall, 2.5))"
+  },
+  {
+   "id": "inner_dia_2",
+   "expr": "max(3, min(inner_dia, 12))"
+  },
+  {
+   "id": "barrel_outer",
+   "expr": "inner_dia_2 + 2 * wall_2"
+  },
+  {
+   "id": "BARREL_BITE",
+   "expr": "min(0.4, washer_t_2 * 0.3)"
+  },
+  {
+   "id": "barrel_h_2",
+   "expr": "max(1.5, min(barrel_h, 8))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "inner_dia_2 / 2"
+  },
+  {
+   "id": "total_h",
+   "expr": "washer_t_2 + barrel_h_2"
+  },
+  {
+   "id": "hole_r",
+   "expr": "min(barrel_outer / 2 + 0.2, flange_dia_2 / 2 - 0.5)"
+  },
+  {
+   "id": "gap",
+   "expr": "flange_dia_2 * 0.35 + flange_dia_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "washer_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "barrel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barrel_outer / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel",
+     "es": "Contorno: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "barrel_h_2 + BARREL_BITE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barrel",
+     "es": "Sin colocar: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "translate",
+   "inputs": {
+    "shape": "barrel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "washer_t_2 - BARREL_BITE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "eyelet_join",
+   "type": "union",
+   "inputs": {
+    "a": "flange",
+    "b": "barrel"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Eyelet",
+     "es": "Unión: Ojillo"
+    }
+   }
+  },
+  {
+   "id": "eyelet_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "eyelet_join"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.45, barrel_h_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eyelet",
+     "es": "Parte de: Ojillo"
+    }
+   }
+  },
+  {
+   "id": "eyelet_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "eyelet_part"
+   },
+   "params": {
+    "edges": "<Z",
+    "radius": {
+     "expr": "min(washer_t_2 * 0.3, 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eyelet 2",
+     "es": "Parte de: Ojillo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "eyelet",
+   "type": "cut",
+   "inputs": {
+    "a": "eyelet_part_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Eyelet",
+     "es": "Ojillo"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "edges": "|Z",
+    "distance": {
+     "expr": "min(washer_t_2 * 0.25, 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "washer_t_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "washer",
+   "type": "cut",
+   "inputs": {
+    "a": "disc",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Washer",
+     "es": "Arandela"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "washer"
+   },
+   "params": {
+    "x": {
+     "expr": "gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Eyelet and Washer",
+     "es": "Parte de: Ojillo y arandela"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "eyelet",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Eyelet and Washer",
+     "es": "Ojillo y arandela"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "eyelet": "eyelet",
+  "washer": "washer"
+ }
+}

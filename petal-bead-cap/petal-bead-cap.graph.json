@@ -1,0 +1,284 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Petal bead cap"
+ },
+ "parameters": {
+  "size": {
+   "default": 14
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 14"
+  },
+  {
+   "id": "step",
+   "expr": "4 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "7 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "5.5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl",
+    "b": "cyl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Petal bead cap",
+     "es": "Corte: Casquillo de pétalos para cuenta"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 3",
+     "es": "Contorno: cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "8 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "model_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "model_cut",
+    "b": "cyl_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Petal bead cap 2",
+     "es": "Corte: Casquillo de pétalos para cuenta 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "5 * S"
+    },
+    "d": {
+     "expr": "1.3 * S"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "6 * S"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "box"
+   },
+   "params": {
+    "count": 6,
+    "angle": 60
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Petal bead cap",
+     "es": "Parte de: Casquillo de pétalos para cuenta"
+    }
+   }
+  },
+  {
+   "id": "model_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "model_cut_2",
+    "b": "model_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Petal bead cap 3",
+     "es": "Corte: Casquillo de pétalos para cuenta 3"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 11.200000000000001 && size <= 16.8) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Petal bead cap",
+     "es": "Casquillo de pétalos para cuenta"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

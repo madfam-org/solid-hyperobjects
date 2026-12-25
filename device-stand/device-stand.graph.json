@@ -1,0 +1,1189 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Phone / Tablet Stand"
+ },
+ "parameters": {
+  "device_t": {
+   "default": 11.0
+  },
+  "angle": {
+   "default": 60.0
+  },
+  "width": {
+   "default": 100.0
+  },
+  "lip_h": {
+   "default": 12.0
+  },
+  "depth": {
+   "default": 75.0
+  },
+  "height": {
+   "default": 70.0
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "cable_slot": {
+   "default": true
+  },
+  "cable_w": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "device_t_2",
+   "expr": "max(3, min(device_t, 40))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 10))"
+  },
+  {
+   "id": "step",
+   "expr": "wall_2 + device_t_2 + 6"
+  },
+  {
+   "id": "angle_2",
+   "expr": "max(35, min(angle, 80))"
+  },
+  {
+   "id": "ang",
+   "expr": "angle_2 * 0.017453292519943295"
+  },
+  {
+   "id": "height_2",
+   "expr": "max(35, height)"
+  },
+  {
+   "id": "run",
+   "expr": "height_2 / max(tan(ang), 0.3)"
+  },
+  {
+   "id": "base_len",
+   "expr": "run + step"
+  },
+  {
+   "id": "width_2",
+   "expr": "max(40, width)"
+  },
+  {
+   "id": "slot_x",
+   "expr": "wall_2 + device_t_2 / 2"
+  },
+  {
+   "id": "rest_slot_floor",
+   "expr": "abs(device_t_2 / 2 * sin((90 - angle_2) * 0.017453292519943295))"
+  },
+  {
+   "id": "lip_h_2",
+   "expr": "max(4, min(lip_h, device_t_2 * 3 + 20))"
+  },
+  {
+   "id": "step_2",
+   "expr": "width_2 - 2 * wall_2"
+  },
+  {
+   "id": "cable_w_2",
+   "expr": "max(6, min(cable_w, step_2))"
+  },
+  {
+   "id": "r",
+   "expr": "min(1.2, wall_2 * 0.3)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(40, depth)"
+  },
+  {
+   "id": "base_h",
+   "expr": "max(10, wall_2 * 2 + 4)"
+  },
+  {
+   "id": "start_x",
+   "expr": "-depth_2 / 2 + 22"
+  },
+  {
+   "id": "slot_d",
+   "expr": "min(device_t_2 + 6, max(2, height_2 - wall_2))"
+  },
+  {
+   "id": "base_len_2",
+   "expr": "run + (wall_2 + device_t_2 + 10)"
+  },
+  {
+   "id": "back_x",
+   "expr": "step + run * 0.35"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wedge_prism_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "base_len"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "height_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "height_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge prism",
+     "es": "Contorno: prisma de cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_prism_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_prism_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge prism",
+     "es": "Sin colocar: prisma de cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_prism",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_prism_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge prism",
+     "es": "Prisma de cuña"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "device_t_2"
+    },
+    "d": 60,
+    "y": 30,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(width_2 + 20) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "angle_2 - 90"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_2"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x + device_t_2"
+    },
+    "z": {
+     "expr": "rest_slot_floor + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "stand_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wedge_prism",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stand",
+     "es": "Corte: Soporte"
+    }
+   }
+  },
+  {
+   "id": "clip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "device_t_2 + 2 * wall_2 + 4"
+    },
+    "d": {
+     "expr": "width_2 + 4"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clip",
+     "es": "Sin colocar: clip"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x"
+    },
+    "z": {
+     "expr": "height_2 / 2 + lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "stand_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "stand_cut",
+    "b": "clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stand 2",
+     "es": "Corte: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "stand_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "stand_cut_2",
+    "if_false": "stand_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "lip_h_2 < height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stand",
+     "es": "Parte de: Soporte"
+    }
+   }
+  },
+  {
+   "id": "cable_cutter_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "device_t_2 + 4"
+    },
+    "d": {
+     "expr": "cable_w_2"
+    },
+    "h": {
+     "expr": "wall_2 * 3 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cable cutter",
+     "es": "Sin colocar: cortador de cable"
+    }
+   }
+  },
+  {
+   "id": "cable_cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cable_cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x + 2"
+    },
+    "z": {
+     "expr": "(wall_2 * 3 + 4) / 2 + (-2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cable cutter",
+     "es": "Cortador de cable"
+    }
+   }
+  },
+  {
+   "id": "stand_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "stand_part",
+    "b": "cable_cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stand 3",
+     "es": "Corte: Soporte 3"
+    }
+   }
+  },
+  {
+   "id": "stand_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "stand_cut_3",
+    "if_false": "stand_part"
+   },
+   "params": {
+    "when": {
+     "expr": "cable_slot"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stand 2",
+     "es": "Parte de: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "stand",
+   "type": "fillet",
+   "inputs": {
+    "shape": "stand_part_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stand",
+     "es": "Soporte"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "depth_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "width_2"
+    },
+    "h": {
+     "expr": "base_h + lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-depth_2 / 2 + wall_2 / 2"
+    },
+    "z": {
+     "expr": "(base_h + lip_h_2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "adjustable_blank",
+   "type": "box",
+   "params": {
+    "w": 6,
+    "d": {
+     "expr": "step_2"
+    },
+    "h": 3.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Adjustable",
+     "es": "Sin colocar: Ajustable"
+    }
+   }
+  },
+  {
+   "id": "adjustable_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "adjustable_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "start_x"
+    },
+    "z": {
+     "expr": "1.75 + (base_h - 3.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Adjustable",
+     "es": "Parte de: Ajustable"
+    }
+   }
+  },
+  {
+   "id": "adjustable_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "adjustable_part"
+   },
+   "params": {
+    "count": 4,
+    "dx": {
+     "expr": "(depth_2 - 34) / 3"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Adjustable 2",
+     "es": "Parte de: Ajustable 2"
+    }
+   }
+  },
+  {
+   "id": "adjustable_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "base_2",
+    "b": "adjustable_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adjustable",
+     "es": "Corte: Ajustable"
+    }
+   }
+  },
+  {
+   "id": "leg_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 2.5"
+    },
+    "d": {
+     "expr": "height_2"
+    },
+    "y": {
+     "expr": "height_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: leg",
+     "es": "Contorno: pata"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "leg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "device_t_2"
+    },
+    "d": {
+     "expr": "slot_d * 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(width_2 + 20) / 2"
+    },
+    "z": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 4",
+     "es": "Ranura 4"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "cut",
+   "inputs": {
+    "a": "leg",
+    "b": "slot_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "box",
+   "params": {
+    "w": 5.4,
+    "d": {
+     "expr": "step_2 - 0.6"
+    },
+    "h": 3.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "z": -1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "leg_3",
+   "type": "union",
+   "inputs": {
+    "a": "leg_2",
+    "b": "foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "leg_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_3"
+   },
+   "params": {
+    "x": {
+     "expr": "depth_2 / 2 + 22"
+    },
+    "z": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "adjustable_join",
+   "type": "union",
+   "inputs": {
+    "a": "adjustable_cut",
+    "b": "leg_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Adjustable",
+     "es": "Unión: Ajustable"
+    }
+   }
+  },
+  {
+   "id": "adjustable",
+   "type": "fillet",
+   "inputs": {
+    "shape": "adjustable_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Adjustable",
+     "es": "Ajustable"
+    }
+   }
+  },
+  {
+   "id": "wedge_prism_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "base_len_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wall_2 + device_t_2 + 10"
+      },
+      {
+       "expr": "height_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "height_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge prism 2",
+     "es": "Contorno: prisma de cuña 2"
+    }
+   }
+  },
+  {
+   "id": "wedge_prism_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_prism_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge prism 2",
+     "es": "Sin colocar: prisma de cuña 2"
+    }
+   }
+  },
+  {
+   "id": "wedge_prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_prism_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge prism 2",
+     "es": "Prisma de cuña 2"
+    }
+   }
+  },
+  {
+   "id": "dock_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wedge_prism_2",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock",
+     "es": "Corte: Dock"
+    }
+   }
+  },
+  {
+   "id": "dock_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dock_cut",
+    "b": "clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock 2",
+     "es": "Corte: Dock 2"
+    }
+   }
+  },
+  {
+   "id": "dock_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "dock_cut_2",
+    "if_false": "dock_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "lip_h_2 < height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dock",
+     "es": "Parte de: Dock"
+    }
+   }
+  },
+  {
+   "id": "support_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 * 1.8"
+    },
+    "d": {
+     "expr": "width_2 * 0.55"
+    },
+    "h": {
+     "expr": "height_2 * 0.45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: support",
+     "es": "Sin colocar: apoyo"
+    }
+   }
+  },
+  {
+   "id": "support",
+   "type": "translate",
+   "inputs": {
+    "shape": "support_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "back_x"
+    },
+    "z": {
+     "expr": "height_2 * 0.45 / 2 + height_2 * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Support",
+     "es": "Apoyo"
+    }
+   }
+  },
+  {
+   "id": "dock_join",
+   "type": "union",
+   "inputs": {
+    "a": "dock_part",
+    "b": "support"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dock",
+     "es": "Unión: Dock"
+    }
+   }
+  },
+  {
+   "id": "horiz_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "depth_2"
+    },
+    "d": {
+     "expr": "cable_w_2"
+    },
+    "h": {
+     "expr": "cable_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: horizontal block",
+     "es": "Sin colocar: bloque horizontal"
+    }
+   }
+  },
+  {
+   "id": "horiz",
+   "type": "translate",
+   "inputs": {
+    "shape": "horiz_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cable_w_2 / 2 + (wall_2 + cable_w_2 / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "dock_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "dock_join",
+    "b": "horiz"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock 3",
+     "es": "Corte: Dock 3"
+    }
+   }
+  },
+  {
+   "id": "vert_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cable_w_2"
+    },
+    "d": {
+     "expr": "cable_w_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vertical block",
+     "es": "Sin colocar: bloque vertical"
+    }
+   }
+  },
+  {
+   "id": "vert",
+   "type": "translate",
+   "inputs": {
+    "shape": "vert_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x + 2"
+    },
+    "z": {
+     "expr": "height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dock_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "dock_cut_3",
+    "b": "vert"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dock 4",
+     "es": "Corte: Dock 4"
+    }
+   }
+  },
+  {
+   "id": "dock",
+   "type": "fillet",
+   "inputs": {
+    "shape": "dock_cut_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Dock",
+     "es": "Dock"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stand": "stand",
+  "adjustable": "adjustable",
+  "dock": "dock"
+ }
+}

@@ -1,0 +1,2291 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Shelf Bracket"
+ },
+ "parameters": {
+  "arm_h": {
+   "default": 80
+  },
+  "arm_v": {
+   "default": 80
+  },
+  "width": {
+   "default": 30
+  },
+  "thickness": {
+   "default": 5.0
+  },
+  "brace": {
+   "default": true
+  },
+  "screw_d": {
+   "default": 4.5
+  },
+  "holes_per_arm": {
+   "default": 2
+  },
+  "gap": {
+   "default": 10.0
+  }
+ },
+ "derived": [
+  {
+   "id": "width_2",
+   "expr": "max(12, width)"
+  },
+  {
+   "id": "arm_h_2",
+   "expr": "max(20, arm_h)"
+  },
+  {
+   "id": "arm_v_2",
+   "expr": "max(20, arm_v)"
+  },
+  {
+   "id": "t_max",
+   "expr": "max(3, min(arm_h_2, arm_v_2) / 4)"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(2, min(thickness, t_max, width_2 / 2 - 0.5))"
+  },
+  {
+   "id": "reach_y",
+   "expr": "min(arm_h_2 - thickness_2, arm_v_2)"
+  },
+  {
+   "id": "reach_z",
+   "expr": "min(arm_v_2 - thickness_2, arm_h_2)"
+  },
+  {
+   "id": "step",
+   "expr": "min(reach_y, reach_z)"
+  },
+  {
+   "id": "step_2",
+   "expr": "step * 0.7"
+  },
+  {
+   "id": "reach",
+   "expr": "max(8, step_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "thickness_2 + reach"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2, screw_d)"
+  },
+  {
+   "id": "r",
+   "expr": "screw_d_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "thickness_2 + (arm_h_2 - thickness_2) / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "thickness_2 + (arm_v_2 - thickness_2) / 2"
+  },
+  {
+   "id": "margin",
+   "expr": "max(thickness_2 + screw_d_2, 12)"
+  },
+  {
+   "id": "holes_per_arm_2",
+   "expr": "max(0, min(holes_per_arm, 4))"
+  },
+  {
+   "id": "usable",
+   "expr": "arm_v_2 - 2 * margin"
+  },
+  {
+   "id": "step_6",
+   "expr": "usable / (holes_per_arm_2 - 1 == 0 ? 1 : holes_per_arm_2 - 1)"
+  },
+  {
+   "id": "step_7",
+   "expr": "margin + step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "margin + step_6 * 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "margin + step_6 * 3"
+  },
+  {
+   "id": "step_10",
+   "expr": "holes_per_arm_2 == 3"
+  },
+  {
+   "id": "step_11",
+   "expr": "holes_per_arm_2 == 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "usable <= 0 || holes_per_arm_2 == 1"
+  },
+  {
+   "id": "usable_2",
+   "expr": "arm_h_2 - 2 * margin"
+  },
+  {
+   "id": "step_13",
+   "expr": "usable_2 / (holes_per_arm_2 - 1 == 0 ? 1 : holes_per_arm_2 - 1)"
+  },
+  {
+   "id": "step_14",
+   "expr": "margin + step_13"
+  },
+  {
+   "id": "step_15",
+   "expr": "margin + step_13 * 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "margin + step_13 * 3"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_12 ? step_5 : step_7"
+  },
+  {
+   "id": "step_18",
+   "expr": "step_12 ? step_5 : step_8"
+  },
+  {
+   "id": "step_19",
+   "expr": "step_10 ? step_18 : step_9"
+  },
+  {
+   "id": "step_20",
+   "expr": "step_11 ? step_17 : step_19"
+  },
+  {
+   "id": "step_21",
+   "expr": "min(thickness_2 * 0.3, 1)"
+  },
+  {
+   "id": "shift",
+   "expr": "width_2 / 2 + gap / 2"
+  },
+  {
+   "id": "step_22",
+   "expr": "-shift"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "horiz_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "arm_h_2"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: horizontal block",
+     "es": "Sin colocar: bloque horizontal"
+    }
+   }
+  },
+  {
+   "id": "horiz",
+   "type": "translate",
+   "inputs": {
+    "shape": "horiz_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "arm_h_2 / 2"
+    },
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "vert_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "thickness_2"
+    },
+    "h": {
+     "expr": "arm_v_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: vertical block",
+     "es": "Sin colocar: bloque vertical"
+    }
+   }
+  },
+  {
+   "id": "vert",
+   "type": "translate",
+   "inputs": {
+    "shape": "vert_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "thickness_2 / 2"
+    },
+    "z": {
+     "expr": "arm_v_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "l_body",
+   "type": "union",
+   "inputs": {
+    "a": "horiz",
+    "b": "vert"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "tri_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "thickness_2"
+      },
+      {
+       "expr": "thickness_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_3"
+      },
+      {
+       "expr": "thickness_2"
+      }
+     ],
+     [
+      {
+       "expr": "thickness_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: triangle",
+     "es": "Contorno: triángulo"
+    }
+   }
+  },
+  {
+   "id": "tri_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tri_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: triangle",
+     "es": "Sin colocar: triángulo"
+    }
+   }
+  },
+  {
+   "id": "tri",
+   "type": "translate",
+   "inputs": {
+    "shape": "tri_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(width_2 / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Triangle",
+     "es": "Triángulo"
+    }
+   }
+  },
+  {
+   "id": "drill_join",
+   "type": "union",
+   "inputs": {
+    "a": "l_body",
+    "b": "tri"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: drill",
+     "es": "Unión: perforación"
+    }
+   }
+  },
+  {
+   "id": "drill",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_join",
+    "if_false": "l_body"
+   },
+   "params": {
+    "when": {
+     "expr": "brace"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Drill",
+     "es": "Perforación"
+    }
+   }
+  },
+  {
+   "id": "tool_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tool_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "drill_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "drill",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill",
+     "es": "Corte: perforación"
+    }
+   }
+  },
+  {
+   "id": "tool_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tool_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "drill_2",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 2",
+     "es": "Perforación 2"
+    }
+   }
+  },
+  {
+   "id": "tool_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "margin"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 2",
+     "es": "Corte: perforación 2"
+    }
+   }
+  },
+  {
+   "id": "tool_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "drill_3",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_2",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 3",
+     "es": "Perforación 3"
+    }
+   }
+  },
+  {
+   "id": "tool_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "drill_4",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_3",
+    "b": "tool_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 4",
+     "es": "Perforación 4"
+    }
+   }
+  },
+  {
+   "id": "tool_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "drill_5",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_4",
+    "b": "tool_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 5",
+     "es": "Perforación 5"
+    }
+   }
+  },
+  {
+   "id": "bracket_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_4",
+    "if_false": "drill_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket",
+     "es": "Parte de: Soporte"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_3",
+    "if_false": "bracket_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket 2",
+     "es": "Parte de: Soporte 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_2",
+    "if_false": "bracket_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket 3",
+     "es": "Parte de: Soporte 3"
+    }
+   }
+  },
+  {
+   "id": "tool_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "margin"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 10",
+     "es": "Cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "drill",
+    "b": "tool_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 3",
+     "es": "Corte: perforación 3"
+    }
+   }
+  },
+  {
+   "id": "tool_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_14"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 11",
+     "es": "Cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_3",
+    "b": "tool_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 4",
+     "es": "Corte: perforación 4"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_4",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 5",
+     "es": "Corte: perforación 5"
+    }
+   }
+  },
+  {
+   "id": "drill_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_cut_4",
+    "if_false": "drill_cut_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill",
+     "es": "Parte de: perforación"
+    }
+   }
+  },
+  {
+   "id": "tool_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_15"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 12",
+     "es": "Cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_4",
+    "b": "tool_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 6",
+     "es": "Corte: perforación 6"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_6",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 7",
+     "es": "Corte: perforación 7"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_8",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_7",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 8",
+     "es": "Corte: perforación 8"
+    }
+   }
+  },
+  {
+   "id": "drill_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_cut_6",
+    "if_false": "drill_cut_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill 2",
+     "es": "Parte de: perforación 2"
+    }
+   }
+  },
+  {
+   "id": "tool_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_16"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 13",
+     "es": "Cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_9",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_6",
+    "b": "tool_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 9",
+     "es": "Corte: perforación 9"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_10",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_9",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 10",
+     "es": "Corte: perforación 10"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_11",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_10",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 11",
+     "es": "Corte: perforación 11"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_12",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_11",
+    "b": "tool_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 12",
+     "es": "Corte: perforación 12"
+    }
+   }
+  },
+  {
+   "id": "drill_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_part_2",
+    "if_false": "drill_cut_12"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill 3",
+     "es": "Parte de: perforación 3"
+    }
+   }
+  },
+  {
+   "id": "drill_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill_part",
+    "if_false": "drill_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: drill 4",
+     "es": "Parte de: perforación 4"
+    }
+   }
+  },
+  {
+   "id": "tool_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank_2"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 14",
+     "es": "Cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "drill_6",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_part_4",
+    "b": "tool_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 6",
+     "es": "Perforación 6"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_part_3",
+    "if_false": "drill_6"
+   },
+   "params": {
+    "when": {
+     "expr": "usable_2 <= 0 || holes_per_arm_2 == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket 4",
+     "es": "Parte de: Soporte 4"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "drill",
+    "if_false": "bracket_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_arm_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket 5",
+     "es": "Parte de: Soporte 5"
+    }
+   }
+  },
+  {
+   "id": "bracket",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "bracket_part_5"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket",
+     "es": "Soporte"
+    }
+   }
+  },
+  {
+   "id": "build_bracket",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 2",
+     "es": "Escuadra 2"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair",
+     "es": "Parte de: par"
+    }
+   }
+  },
+  {
+   "id": "right",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 15",
+     "es": "Cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "right"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 2",
+     "es": "Parte de: par 2"
+    }
+   }
+  },
+  {
+   "id": "build_pair",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part",
+    "b": "build_pair_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair",
+     "es": "Par"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_2"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 3",
+     "es": "Escuadra 3"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 3",
+     "es": "Parte de: par 3"
+    }
+   }
+  },
+  {
+   "id": "right_2",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_2"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 16",
+     "es": "Cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_2"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 4",
+     "es": "Parte de: par 4"
+    }
+   }
+  },
+  {
+   "id": "build_pair_2",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_3",
+    "b": "build_pair_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 2",
+     "es": "Par 2"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_3",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_3"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 4",
+     "es": "Escuadra 4"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 5",
+     "es": "Parte de: par 5"
+    }
+   }
+  },
+  {
+   "id": "right_3",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_3"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 17",
+     "es": "Cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_3"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 6",
+     "es": "Parte de: par 6"
+    }
+   }
+  },
+  {
+   "id": "build_pair_3",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_5",
+    "b": "build_pair_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 3",
+     "es": "Par 3"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_4",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_4"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 5",
+     "es": "Escuadra 5"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 7",
+     "es": "Parte de: par 7"
+    }
+   }
+  },
+  {
+   "id": "right_4",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_4"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 18",
+     "es": "Cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_4"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 8",
+     "es": "Parte de: par 8"
+    }
+   }
+  },
+  {
+   "id": "build_pair_4",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_7",
+    "b": "build_pair_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 4",
+     "es": "Par 4"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_5",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_5"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 6",
+     "es": "Escuadra 6"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 9",
+     "es": "Parte de: par 9"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_13",
+   "type": "cut",
+   "inputs": {
+    "a": "l_body",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 13",
+     "es": "Corte: perforación 13"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_14",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_13",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 14",
+     "es": "Corte: perforación 14"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_15",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_14",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 15",
+     "es": "Corte: perforación 15"
+    }
+   }
+  },
+  {
+   "id": "drill_cut_16",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_15",
+    "b": "tool_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: drill 16",
+     "es": "Corte: perforación 16"
+    }
+   }
+  },
+  {
+   "id": "drill_7",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_16",
+    "b": "tool_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 7",
+     "es": "Perforación 7"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_6",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_7"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 7",
+     "es": "Escuadra 7"
+    }
+   }
+  },
+  {
+   "id": "right_5",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_6"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 19",
+     "es": "Cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_5"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 10",
+     "es": "Parte de: par 10"
+    }
+   }
+  },
+  {
+   "id": "build_pair_5",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_9",
+    "b": "build_pair_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 5",
+     "es": "Par 5"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair_4",
+    "if_false": "build_pair_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair",
+     "es": "Parte de: Par de Soportes"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair_3",
+    "if_false": "bracket_pair_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 2",
+     "es": "Parte de: Par de Soportes 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair_2",
+    "if_false": "bracket_pair_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 3",
+     "es": "Parte de: Par de Soportes 3"
+    }
+   }
+  },
+  {
+   "id": "drill_8",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_4",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 8",
+     "es": "Perforación 8"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_7",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_8"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 8",
+     "es": "Escuadra 8"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_7"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 11",
+     "es": "Parte de: par 11"
+    }
+   }
+  },
+  {
+   "id": "right_6",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_7"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 20",
+     "es": "Cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_6"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 12",
+     "es": "Parte de: par 12"
+    }
+   }
+  },
+  {
+   "id": "build_pair_6",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_11",
+    "b": "build_pair_part_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 6",
+     "es": "Par 6"
+    }
+   }
+  },
+  {
+   "id": "drill_9",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_5",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 9",
+     "es": "Perforación 9"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_8",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_9"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 9",
+     "es": "Escuadra 9"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_8"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 13",
+     "es": "Parte de: par 13"
+    }
+   }
+  },
+  {
+   "id": "right_7",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_8"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 21",
+     "es": "Cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_7"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 14",
+     "es": "Parte de: par 14"
+    }
+   }
+  },
+  {
+   "id": "build_pair_7",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_13",
+    "b": "build_pair_part_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 7",
+     "es": "Par 7"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair_6",
+    "if_false": "build_pair_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 4",
+     "es": "Parte de: Par de Soportes 4"
+    }
+   }
+  },
+  {
+   "id": "drill_10",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_6",
+    "b": "tool_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 10",
+     "es": "Perforación 10"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_9",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_10"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 10",
+     "es": "Escuadra 10"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_9"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 15",
+     "es": "Parte de: par 15"
+    }
+   }
+  },
+  {
+   "id": "right_8",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_9"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 22",
+     "es": "Cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_8"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 16",
+     "es": "Parte de: par 16"
+    }
+   }
+  },
+  {
+   "id": "build_pair_8",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_15",
+    "b": "build_pair_part_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 8",
+     "es": "Par 8"
+    }
+   }
+  },
+  {
+   "id": "drill_11",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_8",
+    "b": "tool_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 11",
+     "es": "Perforación 11"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_10",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_11"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 11",
+     "es": "Escuadra 11"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_10"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 17",
+     "es": "Parte de: par 17"
+    }
+   }
+  },
+  {
+   "id": "right_9",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_10"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 23",
+     "es": "Cuerpo 23"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_9"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 18",
+     "es": "Parte de: par 18"
+    }
+   }
+  },
+  {
+   "id": "build_pair_9",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_17",
+    "b": "build_pair_part_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 9",
+     "es": "Par 9"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair_8",
+    "if_false": "build_pair_9"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 5",
+     "es": "Parte de: Par de Soportes 5"
+    }
+   }
+  },
+  {
+   "id": "drill_12",
+   "type": "cut",
+   "inputs": {
+    "a": "drill_cut_12",
+    "b": "tool_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Drill 12",
+     "es": "Perforación 12"
+    }
+   }
+  },
+  {
+   "id": "build_bracket_11",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "drill_12"
+   },
+   "params": {
+    "edges": "(|X) and (>Y or >Z)",
+    "distance": {
+     "expr": "step_21"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 12",
+     "es": "Escuadra 12"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_bracket_11"
+   },
+   "params": {
+    "x": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 19",
+     "es": "Parte de: par 19"
+    }
+   }
+  },
+  {
+   "id": "right_10",
+   "type": "reflect",
+   "inputs": {
+    "shape": "build_bracket_11"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 24",
+     "es": "Cuerpo 24"
+    }
+   }
+  },
+  {
+   "id": "build_pair_part_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "right_10"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pair 20",
+     "es": "Parte de: par 20"
+    }
+   }
+  },
+  {
+   "id": "build_pair_10",
+   "type": "union",
+   "inputs": {
+    "a": "build_pair_part_19",
+    "b": "build_pair_part_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair 10",
+     "es": "Par 10"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_pair_part_5",
+    "if_false": "build_pair_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 6",
+     "es": "Parte de: Par de Soportes 6"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_pair_part_4",
+    "if_false": "bracket_pair_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 7",
+     "es": "Parte de: Par de Soportes 7"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_pair_part_3",
+    "if_false": "bracket_pair_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "usable_2 <= 0 || holes_per_arm_2 == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bracket Pair 8",
+     "es": "Parte de: Par de Soportes 8"
+    }
+   }
+  },
+  {
+   "id": "bracket_pair",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_pair",
+    "if_false": "bracket_pair_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "holes_per_arm_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket Pair",
+     "es": "Par de Soportes"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bracket": "bracket",
+  "bracket_pair": "bracket_pair"
+ }
+}

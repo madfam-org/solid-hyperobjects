@@ -1,0 +1,679 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Compliant Gripper Pad"
+ },
+ "parameters": {
+  "pad_len": {
+   "default": 60.0
+  },
+  "pad_w": {
+   "default": 34.0
+  },
+  "back_th": {
+   "default": 4.0
+  },
+  "rib_pitch": {
+   "default": 4.0
+  },
+  "rib_w": {
+   "default": 1.8
+  },
+  "rib_h": {
+   "default": 3.5
+  },
+  "rib_taper": {
+   "default": 0.55
+  },
+  "vee_angle": {
+   "default": 90.0
+  },
+  "bolt_span": {
+   "default": 40.0
+  },
+  "bolt_dia": {
+   "default": 4.3
+  },
+  "dove_w": {
+   "default": 16.0
+  },
+  "dove_h": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pad_len_2",
+   "expr": "max(15, min(pad_len, 220))"
+  },
+  {
+   "id": "pad_w_2",
+   "expr": "max(10, min(pad_w, 160))"
+  },
+  {
+   "id": "back_th_2",
+   "expr": "max(1.5, min(back_th, 15))"
+  },
+  {
+   "id": "rib_w_2",
+   "expr": "max(0.6, min(rib_w, 12))"
+  },
+  {
+   "id": "rib_pitch_2",
+   "expr": "max(1.2, min(rib_pitch, 20))"
+  },
+  {
+   "id": "RIB_W",
+   "expr": "min(rib_w_2, rib_pitch_2 - 0.4)"
+  },
+  {
+   "id": "RIB_W_2",
+   "expr": "max(0.4, RIB_W)"
+  },
+  {
+   "id": "step",
+   "expr": "pad_w_2 / 2"
+  },
+  {
+   "id": "rib_taper_2",
+   "expr": "max(0.2, min(rib_taper, 1))"
+  },
+  {
+   "id": "RIB_TIP",
+   "expr": "max(0.3, RIB_W_2 * rib_taper_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "back_th_2 - 0.2"
+  },
+  {
+   "id": "rib_h_2",
+   "expr": "max(0.5, min(rib_h, 20))"
+  },
+  {
+   "id": "N_RIB",
+   "expr": "max(1, floor((pad_len_2 - RIB_W_2) / rib_pitch_2) + 1)"
+  },
+  {
+   "id": "FIELD",
+   "expr": "(N_RIB - 1) * rib_pitch_2"
+  },
+  {
+   "id": "X0",
+   "expr": "-FIELD / 2"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(1.5, min(bolt_dia, 12))"
+  },
+  {
+   "id": "BOLT_R",
+   "expr": "min(bolt_dia_2 / 2, pad_w_2 / 4 - 0.8, pad_len_2 / 4 - 0.8)"
+  },
+  {
+   "id": "BOLT_R_2",
+   "expr": "max(0.5, BOLT_R)"
+  },
+  {
+   "id": "top_z",
+   "expr": "back_th_2 + rib_h_2"
+  },
+  {
+   "id": "bolt_span_2",
+   "expr": "max(6, min(bolt_span, 200))"
+  },
+  {
+   "id": "SPAN",
+   "expr": "min(bolt_span_2, pad_len_2 - 2 * BOLT_R_2 - 3)"
+  },
+  {
+   "id": "SPAN_2",
+   "expr": "max(2 * BOLT_R_2 + 1, SPAN)"
+  },
+  {
+   "id": "step_3",
+   "expr": "-SPAN_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "SPAN_2 / 2"
+  },
+  {
+   "id": "vee_angle_2",
+   "expr": "max(45, min(vee_angle, 150))"
+  },
+  {
+   "id": "VEE_HALF",
+   "expr": "vee_angle_2 / 2 * 0.017453292519943295"
+  },
+  {
+   "id": "VEE_DEPTH_FULL",
+   "expr": "step / max(tan(VEE_HALF), 0.2)"
+  },
+  {
+   "id": "VEE_DEPTH",
+   "expr": "min(VEE_DEPTH_FULL, back_th_2 - 1, rib_h_2 + back_th_2 * 0.6)"
+  },
+  {
+   "id": "VEE_DEPTH_2",
+   "expr": "max(0.4, VEE_DEPTH)"
+  },
+  {
+   "id": "VEE_HALF_W",
+   "expr": "VEE_DEPTH_2 * tan(VEE_HALF)"
+  },
+  {
+   "id": "VEE_HALF_W_2",
+   "expr": "min(VEE_HALF_W, step - 0.5)"
+  },
+  {
+   "id": "step_6",
+   "expr": "-VEE_HALF_W_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "top_z - VEE_DEPTH_2"
+  },
+  {
+   "id": "dove_w_2",
+   "expr": "max(5, min(dove_w, 120))"
+  },
+  {
+   "id": "DOVE_W",
+   "expr": "min(dove_w_2, pad_w_2 - 4)"
+  },
+  {
+   "id": "DOVE_W_2",
+   "expr": "max(3, DOVE_W)"
+  },
+  {
+   "id": "narrow",
+   "expr": "DOVE_W_2 * 0.72"
+  },
+  {
+   "id": "dove_h_2",
+   "expr": "max(1.5, min(dove_h, 25))"
+  },
+  {
+   "id": "DOVE_H",
+   "expr": "min(dove_h_2, pad_len_2 * 0.5)"
+  },
+  {
+   "id": "DOVE_H_2",
+   "expr": "max(1, DOVE_H)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flat_pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_len_2"
+    },
+    "d": {
+     "expr": "pad_w_2"
+    },
+    "h": {
+     "expr": "back_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Flat Pad",
+     "es": "Sin colocar: Almohadilla Plana"
+    }
+   }
+  },
+  {
+   "id": "flat_pad_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_pad_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "back_th_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Flat Pad",
+     "es": "Parte de: Almohadilla Plana"
+    }
+   }
+  },
+  {
+   "id": "rib_field_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "RIB_W_2"
+    },
+    "d": {
+     "expr": "2 * step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib_field_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "RIB_TIP"
+    },
+    "d": {
+     "expr": "2 * step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 2",
+     "es": "Contorno: nervio 2"
+    }
+   }
+  },
+  {
+   "id": "rib_field_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "rib_field_outline",
+    "upper": "rib_field_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + (rib_h_2 + 0.2) - step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib 3",
+     "es": "Contorno: nervio 3"
+    }
+   }
+  },
+  {
+   "id": "rib_field_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "rib_field_outline_3"
+   },
+   "params": {
+    "ruled": true
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib_field_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_field_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "X0"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rib",
+     "es": "Parte de: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib_field",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rib_field_part"
+   },
+   "params": {
+    "count": {
+     "expr": "N_RIB"
+    },
+    "dx": {
+     "expr": "rib_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "flat_pad_join",
+   "type": "union",
+   "inputs": {
+    "a": "flat_pad_part",
+    "b": "rib_field"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Flat Pad",
+     "es": "Unión: Almohadilla Plana"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOLT_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "top_z + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "union",
+   "inputs": {
+    "a": "h",
+    "b": "h_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "flat_pad",
+   "type": "cut",
+   "inputs": {
+    "a": "flat_pad_join",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Flat Pad",
+     "es": "Almohadilla Plana"
+    }
+   }
+  },
+  {
+   "id": "wedge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "top_z + 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "VEE_HALF_W_2"
+      },
+      {
+       "expr": "top_z + 0.5"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "step_7"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge",
+     "es": "Contorno: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge",
+     "es": "Sin colocar: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(pad_len_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge",
+     "es": "Cuña"
+    }
+   }
+  },
+  {
+   "id": "vee_pad_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "flat_pad_join",
+    "b": "wedge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: V-Groove Pad",
+     "es": "Corte: Almohadilla en V"
+    }
+   }
+  },
+  {
+   "id": "vee_pad",
+   "type": "cut",
+   "inputs": {
+    "a": "vee_pad_cut",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "V-Groove Pad",
+     "es": "Almohadilla en V"
+    }
+   }
+  },
+  {
+   "id": "tongue_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-narrow / 2"
+      },
+      0.2
+     ],
+     [
+      {
+       "expr": "narrow / 2"
+      },
+      0.2
+     ],
+     [
+      {
+       "expr": "DOVE_W_2 / 2"
+      },
+      {
+       "expr": "-DOVE_H_2"
+      }
+     ],
+     [
+      {
+       "expr": "-DOVE_W_2 / 2"
+      },
+      {
+       "expr": "-DOVE_H_2"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tongue",
+     "es": "Contorno: lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tongue_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tongue",
+     "es": "Sin colocar: lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue",
+   "type": "translate",
+   "inputs": {
+    "shape": "tongue_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-pad_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue",
+     "es": "Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "dovetail_pad",
+   "type": "union",
+   "inputs": {
+    "a": "flat_pad_join",
+    "b": "tongue"
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail Pad",
+     "es": "Almohadilla con Cola de Milano"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "flat_pad": "flat_pad",
+  "vee_pad": "vee_pad",
+  "dovetail_pad": "dovetail_pad"
+ }
+}

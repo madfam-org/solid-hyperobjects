@@ -1,0 +1,711 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bra Underwire + Tip Cap"
+ },
+ "parameters": {
+  "cup_width": {
+   "default": 120.0
+  },
+  "wire_d": {
+   "default": 2.5
+  },
+  "sweep_deg": {
+   "default": 180.0
+  },
+  "cap_len": {
+   "default": 8.0
+  },
+  "cap_wall": {
+   "default": 1.2
+  }
+ },
+ "derived": [
+  {
+   "id": "cup_width_2",
+   "expr": "max(80, min(cup_width, 160))"
+  },
+  {
+   "id": "arc_r",
+   "expr": "cup_width_2 / 2"
+  },
+  {
+   "id": "wire_d_2",
+   "expr": "max(1.5, min(wire_d, 4))"
+  },
+  {
+   "id": "sec_r",
+   "expr": "wire_d_2 / 2"
+  },
+  {
+   "id": "big",
+   "expr": "cup_width_2 * 3 + 20"
+  },
+  {
+   "id": "tall",
+   "expr": "wire_d_2 * 6 + 10"
+  },
+  {
+   "id": "sweep_deg_2",
+   "expr": "max(150, min(sweep_deg, 210))"
+  },
+  {
+   "id": "half_sweep",
+   "expr": "sweep_deg_2 / 2"
+  },
+  {
+   "id": "plug_r",
+   "expr": "sec_r * 0.98"
+  },
+  {
+   "id": "cap_l",
+   "expr": "wire_d_2 * 1.4"
+  },
+  {
+   "id": "ang",
+   "expr": "(90 + half_sweep) * 0.017453292519943295"
+  },
+  {
+   "id": "ty",
+   "expr": "cos(ang)"
+  },
+  {
+   "id": "tx",
+   "expr": "sin(ang)"
+  },
+  {
+   "id": "bury",
+   "expr": "wire_d_2 * 0.5"
+  },
+  {
+   "id": "cx",
+   "expr": "arc_r * ty"
+  },
+  {
+   "id": "cy",
+   "expr": "-arc_r * tx"
+  },
+  {
+   "id": "ang_2",
+   "expr": "(90 - half_sweep) * 0.017453292519943295"
+  },
+  {
+   "id": "ty_2",
+   "expr": "-cos(ang_2)"
+  },
+  {
+   "id": "tx_2",
+   "expr": "-sin(ang_2)"
+  },
+  {
+   "id": "cx_2",
+   "expr": "arc_r * cos(ang_2)"
+  },
+  {
+   "id": "cy_2",
+   "expr": "-arc_r * sin(ang_2)"
+  },
+  {
+   "id": "cap_wall_2",
+   "expr": "max(0.8, min(cap_wall, 2))"
+  },
+  {
+   "id": "cap_r",
+   "expr": "(wire_d_2 + 2 * cap_wall_2) / 2"
+  },
+  {
+   "id": "cap_len_2",
+   "expr": "max(5, min(cap_len, 12))"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "max(1, cap_len_2 - cap_wall_2)"
+  },
+  {
+   "id": "gap",
+   "expr": "wire_d_2 + 4"
+  },
+  {
+   "id": "y_off",
+   "expr": "-(arc_r + cap_r + gap)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wire_part",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "arc_r"
+    },
+    "minor": {
+     "expr": "sec_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Underwire Arc",
+     "es": "Parte de: Arco de varilla"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "big"
+    },
+    "d": {
+     "expr": "big"
+    },
+    "h": {
+     "expr": "tall"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(big / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "rotate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "90 + half_sweep"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "wire_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wire_part",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Underwire Arc",
+     "es": "Corte: Arco de varilla"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "big / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "90 - half_sweep"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "wire_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "wire_cut",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Underwire Arc 2",
+     "es": "Corte: Arco de varilla 2"
+    }
+   }
+  },
+  {
+   "id": "wire_part_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Underwire Arc 2",
+     "es": "Parte de: Arco de varilla 2"
+    }
+   }
+  },
+  {
+   "id": "wire_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "wire_part",
+    "b": "wire_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Underwire Arc 3",
+     "es": "Corte: Arco de varilla 3"
+    }
+   }
+  },
+  {
+   "id": "wire_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "wire_cut_2",
+    "if_false": "wire_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "sweep_deg_2 <= 180.000000001"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Underwire Arc 3",
+     "es": "Parte de: Arco de varilla 3"
+    }
+   }
+  },
+  {
+   "id": "plug_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plug_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plug",
+     "es": "Contorno: tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plug_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug",
+     "es": "Sin colocar: tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-cap_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug 2",
+     "es": "Sin colocar: tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plug_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Plug",
+     "es": "Tapón"
+    }
+   }
+  },
+  {
+   "id": "plug_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plug"
+   },
+   "params": {
+    "edges": ">X",
+    "radius": {
+     "expr": "plug_r * 0.7"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 2",
+     "es": "Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plug_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "atan2(ty, tx) * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 3",
+     "es": "Tapón 3"
+    }
+   }
+  },
+  {
+   "id": "wire_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_3"
+   },
+   "params": {
+    "x": {
+     "expr": "cx + tx * bury"
+    },
+    "y": {
+     "expr": "cy + ty * bury"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Underwire Arc 4",
+     "es": "Parte de: Arco de varilla 4"
+    }
+   }
+  },
+  {
+   "id": "wire_join",
+   "type": "union",
+   "inputs": {
+    "a": "wire_part_3",
+    "b": "wire_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Underwire Arc",
+     "es": "Unión: Arco de varilla"
+    }
+   }
+  },
+  {
+   "id": "plug_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plug_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "atan2(ty_2, tx_2) * 57.29577951308232"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plug 4",
+     "es": "Tapón 4"
+    }
+   }
+  },
+  {
+   "id": "wire_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_4"
+   },
+   "params": {
+    "x": {
+     "expr": "cx_2 + tx_2 * bury"
+    },
+    "y": {
+     "expr": "cy_2 + ty_2 * bury"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Underwire Arc 5",
+     "es": "Parte de: Arco de varilla 5"
+    }
+   }
+  },
+  {
+   "id": "wire",
+   "type": "union",
+   "inputs": {
+    "a": "wire_join",
+    "b": "wire_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Underwire Arc",
+     "es": "Arco de varilla"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(cap_r * 0.6, cap_wall_2 * 1.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(wire_d_2 + 0.3) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tip_cap",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Tip Cap",
+     "es": "Tope de punta"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_cap"
+   },
+   "params": {
+    "x": {
+     "expr": "-(cap_r + gap / 2)"
+    },
+    "y": {
+     "expr": "y_off"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wire + Two Tip Caps",
+     "es": "Parte de: Varilla y dos topes"
+    }
+   }
+  },
+  {
+   "id": "set_join",
+   "type": "union",
+   "inputs": {
+    "a": "wire",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wire + Two Tip Caps",
+     "es": "Unión: Varilla y dos topes"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_cap"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_r + gap / 2"
+    },
+    "y": {
+     "expr": "y_off"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wire + Two Tip Caps 2",
+     "es": "Parte de: Varilla y dos topes 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_join",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Wire + Two Tip Caps",
+     "es": "Varilla y dos topes"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "wire": "wire",
+  "tip_cap": "tip_cap"
+ }
+}

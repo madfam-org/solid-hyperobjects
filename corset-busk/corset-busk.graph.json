@@ -1,0 +1,665 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Corset Busk"
+ },
+ "parameters": {
+  "busk_len": {
+   "default": 300.0
+  },
+  "plate_w": {
+   "default": 16.0
+  },
+  "plate_t": {
+   "default": 3.0
+  },
+  "knobs": {
+   "default": 5
+  },
+  "knob_dia": {
+   "default": 6.0
+  },
+  "post_dia": {
+   "default": 3.5
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w_2",
+   "expr": "max(8, min(plate_w, 40))"
+  },
+  {
+   "id": "busk_len_2",
+   "expr": "max(120, min(busk_len, 500))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1.5, min(plate_t, 8))"
+  },
+  {
+   "id": "cx",
+   "expr": "plate_w_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "plate_t_2 / 2"
+  },
+  {
+   "id": "knob_dia_2",
+   "expr": "max(3, min(knob_dia, plate_w_2 - 2))"
+  },
+  {
+   "id": "post_dia_2",
+   "expr": "max(1.5, min(post_dia, knob_dia_2 - 1))"
+  },
+  {
+   "id": "post_h",
+   "expr": "post_dia_2 * 0.8"
+  },
+  {
+   "id": "end_gap",
+   "expr": "min(30, busk_len_2 * 0.12)"
+  },
+  {
+   "id": "knobs_2",
+   "expr": "max(2, min(knobs, 12))"
+  },
+  {
+   "id": "usable",
+   "expr": "busk_len_2 - 2 * end_gap"
+  },
+  {
+   "id": "step_2",
+   "expr": "usable / (knobs_2 - 1)"
+  },
+  {
+   "id": "head_h",
+   "expr": "plate_t_2 * 0.8"
+  },
+  {
+   "id": "gap",
+   "expr": "plate_w_2 * 0.6"
+  },
+  {
+   "id": "cx_2",
+   "expr": "plate_w_2 + gap + cx"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "busk_len_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "busk_len_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "knob_side_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "post_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Knob plate",
+     "es": "Contorno: Placa de pernos"
+    }
+   }
+  },
+  {
+   "id": "knob_side_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knob_side_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_h + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Knob plate",
+     "es": "Sin colocar: Placa de pernos"
+    }
+   }
+  },
+  {
+   "id": "knob_side_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "knob_side_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "end_gap"
+    },
+    "z": {
+     "expr": "plate_t_2 - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Knob plate",
+     "es": "Parte de: Placa de pernos"
+    }
+   }
+  },
+  {
+   "id": "knob_side_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "knob_side_part"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Knob plate 2",
+     "es": "Parte de: Placa de pernos 2"
+    }
+   }
+  },
+  {
+   "id": "knob_side_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "knob_side_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knob plate",
+     "es": "Unión: Placa de pernos"
+    }
+   }
+  },
+  {
+   "id": "knob_side_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knob_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Knob plate 2",
+     "es": "Contorno: Placa de pernos 2"
+    }
+   }
+  },
+  {
+   "id": "knob_side_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knob_side_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Knob plate 2",
+     "es": "Sin colocar: Placa de pernos 2"
+    }
+   }
+  },
+  {
+   "id": "knob_side_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "knob_side_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "end_gap"
+    },
+    "z": {
+     "expr": "plate_t_2 + post_h - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Knob plate 3",
+     "es": "Parte de: Placa de pernos 3"
+    }
+   }
+  },
+  {
+   "id": "knob_side_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "knob_side_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Knob plate 4",
+     "es": "Parte de: Placa de pernos 4"
+    }
+   }
+  },
+  {
+   "id": "knob_side",
+   "type": "union",
+   "inputs": {
+    "a": "knob_side_join",
+    "b": "knob_side_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Knob plate",
+     "es": "Placa de pernos"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx_2"
+    },
+    "y": {
+     "expr": "busk_len_2 / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knob_dia_2 / 2 + 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: loop side",
+     "es": "Contorno: lado de lazo"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_loop_side_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: loop side",
+     "es": "Sin colocar: lado de lazo"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_loop_side_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx_2"
+    },
+    "y": {
+     "expr": "end_gap"
+    },
+    "z": {
+     "expr": "step + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: loop side",
+     "es": "Parte de: lado de lazo"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_loop_side_part"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: loop side 2",
+     "es": "Parte de: lado de lazo 2"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "build_loop_side_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: loop side",
+     "es": "Corte: lado de lazo"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "post_dia_2 + 0.6"
+    },
+    "d": {
+     "expr": "knob_dia_2"
+    },
+    "h": {
+     "expr": "plate_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: loop side 2",
+     "es": "Sin colocar: lado de lazo 2"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_loop_side_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "cx_2"
+    },
+    "y": {
+     "expr": "end_gap - knob_dia_2 * 0.6"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: loop side 3",
+     "es": "Parte de: lado de lazo 3"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_loop_side_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: loop side 4",
+     "es": "Parte de: lado de lazo 4"
+    }
+   }
+  },
+  {
+   "id": "build_loop_side",
+   "type": "cut",
+   "inputs": {
+    "a": "build_loop_side_cut",
+    "b": "build_loop_side_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Loop side",
+     "es": "Lado de lazo"
+    }
+   }
+  },
+  {
+   "id": "busk",
+   "type": "union",
+   "inputs": {
+    "a": "knob_side",
+    "b": "build_loop_side"
+   },
+   "meta": {
+    "label": {
+     "en": "Busk",
+     "es": "Busco"
+    }
+   }
+  },
+  {
+   "id": "loop_side_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_loop_side_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "end_gap"
+    },
+    "z": {
+     "expr": "step + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keyhole plate",
+     "es": "Parte de: Placa de ojales"
+    }
+   }
+  },
+  {
+   "id": "loop_side_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "loop_side_part"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keyhole plate 2",
+     "es": "Parte de: Placa de ojales 2"
+    }
+   }
+  },
+  {
+   "id": "loop_side_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "loop_side_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keyhole plate",
+     "es": "Corte: Placa de ojales"
+    }
+   }
+  },
+  {
+   "id": "loop_side_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_loop_side_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "end_gap - knob_dia_2 * 0.6"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keyhole plate 3",
+     "es": "Parte de: Placa de ojales 3"
+    }
+   }
+  },
+  {
+   "id": "loop_side_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "loop_side_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "knobs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "step_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keyhole plate 4",
+     "es": "Parte de: Placa de ojales 4"
+    }
+   }
+  },
+  {
+   "id": "loop_side",
+   "type": "cut",
+   "inputs": {
+    "a": "loop_side_cut",
+    "b": "loop_side_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Keyhole plate",
+     "es": "Placa de ojales"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "busk": "busk",
+  "knob_side": "knob_side",
+  "loop_side": "loop_side"
+ }
+}

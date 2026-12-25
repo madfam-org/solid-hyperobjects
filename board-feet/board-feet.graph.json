@@ -1,0 +1,5049 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cutting-Board Non-Slip Feet"
+ },
+ "parameters": {
+  "board_t": {
+   "default": 18
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "grip_depth": {
+   "default": 14
+  },
+  "foot_h": {
+   "default": 10
+  },
+  "riser_h": {
+   "default": 22
+  },
+  "pad_grip": {
+   "default": true
+  },
+  "clip_len": {
+   "default": 30
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "board_t_2",
+   "expr": "max(4, min(board_t, 60))"
+  },
+  {
+   "id": "CHAN",
+   "expr": "board_t_2 + 2 * clearance_2"
+  },
+  {
+   "id": "CLIP_H",
+   "expr": "CHAN + 2 * wall_2"
+  },
+  {
+   "id": "grip_depth_2",
+   "expr": "max(6, min(grip_depth, 60))"
+  },
+  {
+   "id": "REACH",
+   "expr": "wall_2 + grip_depth_2"
+  },
+  {
+   "id": "ch_high",
+   "expr": "wall_2 + CHAN"
+  },
+  {
+   "id": "clip_len_2",
+   "expr": "max(12, min(clip_len, 120))"
+  },
+  {
+   "id": "pad_w",
+   "expr": "REACH + 2"
+  },
+  {
+   "id": "foot_h_2",
+   "expr": "max(4, min(foot_h, 40))"
+  },
+  {
+   "id": "step",
+   "expr": "0.5 + (-foot_h_2 - 0.3)"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, floor(pad_w / 3))"
+  },
+  {
+   "id": "step_2",
+   "expr": "n == 21"
+  },
+  {
+   "id": "step_3",
+   "expr": "n == 20"
+  },
+  {
+   "id": "step_4",
+   "expr": "n == 19"
+  },
+  {
+   "id": "step_5",
+   "expr": "n == 18"
+  },
+  {
+   "id": "step_6",
+   "expr": "n == 17"
+  },
+  {
+   "id": "step_7",
+   "expr": "n == 16"
+  },
+  {
+   "id": "step_8",
+   "expr": "n == 15"
+  },
+  {
+   "id": "step_9",
+   "expr": "n == 14"
+  },
+  {
+   "id": "step_10",
+   "expr": "n == 13"
+  },
+  {
+   "id": "step_11",
+   "expr": "n == 12"
+  },
+  {
+   "id": "step_12",
+   "expr": "n == 11"
+  },
+  {
+   "id": "step_13",
+   "expr": "n == 10"
+  },
+  {
+   "id": "step_14",
+   "expr": "n == 9"
+  },
+  {
+   "id": "step_15",
+   "expr": "n == 8"
+  },
+  {
+   "id": "step_16",
+   "expr": "n == 7"
+  },
+  {
+   "id": "step_17",
+   "expr": "n == 6"
+  },
+  {
+   "id": "step_18",
+   "expr": "n == 5"
+  },
+  {
+   "id": "step_19",
+   "expr": "n == 4"
+  },
+  {
+   "id": "step_20",
+   "expr": "n == 3"
+  },
+  {
+   "id": "step_21",
+   "expr": "clip_len_2 / 2"
+  },
+  {
+   "id": "riser_h_2",
+   "expr": "max(foot_h_2 + 4, min(riser_h, 80))"
+  },
+  {
+   "id": "step_22",
+   "expr": "0.5 + (-riser_h_2 - 0.3)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "clip_profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "CLIP_H"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "CLIP_H"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "ch_high"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "ch_high"
+      }
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ],
+     [
+      {
+       "expr": "REACH"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clip profile",
+     "es": "Contorno: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clip_profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clip profile",
+     "es": "Sin colocar: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_profile_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-clip_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clip profile",
+     "es": "Parte de: perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "clip_profile",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "clip_profile_part"
+   },
+   "params": {
+    "edges": "(>X) and (|Y)",
+    "distance": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Clip profile",
+     "es": "Perfil de clip"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_w"
+    },
+    "d": {
+     "expr": "clip_len_2 + 2"
+    },
+    "h": {
+     "expr": "foot_h_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_w / 2 + (-1)"
+    },
+    "z": {
+     "expr": "(foot_h_2 + 0.8) / 2 - foot_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2, foot_h_2 * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "box",
+   "params": {
+    "w": 1,
+    "d": {
+     "expr": "clip_len_2 + 3"
+    },
+    "h": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 0.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "pad_3",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_2",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "groove_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 3.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "pad_4",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_3",
+    "b": "groove_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 4",
+     "es": "Almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "groove_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 6.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 3",
+     "es": "Surco 3"
+    }
+   }
+  },
+  {
+   "id": "pad_5",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_4",
+    "b": "groove_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 5",
+     "es": "Almohadilla 5"
+    }
+   }
+  },
+  {
+   "id": "groove_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 9.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 4",
+     "es": "Surco 4"
+    }
+   }
+  },
+  {
+   "id": "pad_6",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_5",
+    "b": "groove_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 6",
+     "es": "Almohadilla 6"
+    }
+   }
+  },
+  {
+   "id": "groove_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 12.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 5",
+     "es": "Surco 5"
+    }
+   }
+  },
+  {
+   "id": "pad_7",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_6",
+    "b": "groove_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 7",
+     "es": "Almohadilla 7"
+    }
+   }
+  },
+  {
+   "id": "groove_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 15.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 6",
+     "es": "Surco 6"
+    }
+   }
+  },
+  {
+   "id": "pad_8",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_7",
+    "b": "groove_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 8",
+     "es": "Almohadilla 8"
+    }
+   }
+  },
+  {
+   "id": "groove_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 18.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 7",
+     "es": "Surco 7"
+    }
+   }
+  },
+  {
+   "id": "pad_9",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_8",
+    "b": "groove_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 9",
+     "es": "Almohadilla 9"
+    }
+   }
+  },
+  {
+   "id": "groove_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 21.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 8",
+     "es": "Surco 8"
+    }
+   }
+  },
+  {
+   "id": "pad_10",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_9",
+    "b": "groove_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 10",
+     "es": "Almohadilla 10"
+    }
+   }
+  },
+  {
+   "id": "groove_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 24.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 9",
+     "es": "Surco 9"
+    }
+   }
+  },
+  {
+   "id": "pad_11",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_10",
+    "b": "groove_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 11",
+     "es": "Almohadilla 11"
+    }
+   }
+  },
+  {
+   "id": "groove_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 27.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 10",
+     "es": "Surco 10"
+    }
+   }
+  },
+  {
+   "id": "pad_12",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_11",
+    "b": "groove_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 12",
+     "es": "Almohadilla 12"
+    }
+   }
+  },
+  {
+   "id": "groove_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 30.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 11",
+     "es": "Surco 11"
+    }
+   }
+  },
+  {
+   "id": "pad_13",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_12",
+    "b": "groove_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 13",
+     "es": "Almohadilla 13"
+    }
+   }
+  },
+  {
+   "id": "groove_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 33.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 12",
+     "es": "Surco 12"
+    }
+   }
+  },
+  {
+   "id": "pad_14",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_13",
+    "b": "groove_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 14",
+     "es": "Almohadilla 14"
+    }
+   }
+  },
+  {
+   "id": "groove_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 36.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 13",
+     "es": "Surco 13"
+    }
+   }
+  },
+  {
+   "id": "pad_15",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_14",
+    "b": "groove_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 15",
+     "es": "Almohadilla 15"
+    }
+   }
+  },
+  {
+   "id": "groove_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 39.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 14",
+     "es": "Surco 14"
+    }
+   }
+  },
+  {
+   "id": "pad_16",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_15",
+    "b": "groove_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 16",
+     "es": "Almohadilla 16"
+    }
+   }
+  },
+  {
+   "id": "groove_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 42.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 15",
+     "es": "Surco 15"
+    }
+   }
+  },
+  {
+   "id": "pad_17",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_16",
+    "b": "groove_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 17",
+     "es": "Almohadilla 17"
+    }
+   }
+  },
+  {
+   "id": "groove_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 45.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 16",
+     "es": "Surco 16"
+    }
+   }
+  },
+  {
+   "id": "pad_18",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_17",
+    "b": "groove_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 18",
+     "es": "Almohadilla 18"
+    }
+   }
+  },
+  {
+   "id": "groove_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 48.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 17",
+     "es": "Surco 17"
+    }
+   }
+  },
+  {
+   "id": "pad_19",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_18",
+    "b": "groove_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 19",
+     "es": "Almohadilla 19"
+    }
+   }
+  },
+  {
+   "id": "groove_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 51.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 18",
+     "es": "Surco 18"
+    }
+   }
+  },
+  {
+   "id": "pad_20",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_19",
+    "b": "groove_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 20",
+     "es": "Almohadilla 20"
+    }
+   }
+  },
+  {
+   "id": "groove_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 54.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 19",
+     "es": "Surco 19"
+    }
+   }
+  },
+  {
+   "id": "pad_21",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_20",
+    "b": "groove_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 21",
+     "es": "Almohadilla 21"
+    }
+   }
+  },
+  {
+   "id": "groove_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 57.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 20",
+     "es": "Surco 20"
+    }
+   }
+  },
+  {
+   "id": "pad_22",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_21",
+    "b": "groove_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 22",
+     "es": "Almohadilla 22"
+    }
+   }
+  },
+  {
+   "id": "groove_21",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 60.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 21",
+     "es": "Surco 21"
+    }
+   }
+  },
+  {
+   "id": "pad_23",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_22",
+    "b": "groove_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 23",
+     "es": "Almohadilla 23"
+    }
+   }
+  },
+  {
+   "id": "groove_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 63.5,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 22",
+     "es": "Surco 22"
+    }
+   }
+  },
+  {
+   "id": "pad_24",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_23",
+    "b": "groove_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 24",
+     "es": "Almohadilla 24"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_23",
+    "if_false": "pad_24"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad",
+     "es": "Parte de: almohadilla de pie"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_22",
+    "if_false": "foot_pad_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 2",
+     "es": "Parte de: almohadilla de pie 2"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_21",
+    "if_false": "foot_pad_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 3",
+     "es": "Parte de: almohadilla de pie 3"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_20",
+    "if_false": "foot_pad_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 4",
+     "es": "Parte de: almohadilla de pie 4"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_19",
+    "if_false": "foot_pad_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 5",
+     "es": "Parte de: almohadilla de pie 5"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_18",
+    "if_false": "foot_pad_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 6",
+     "es": "Parte de: almohadilla de pie 6"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_17",
+    "if_false": "foot_pad_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 7",
+     "es": "Parte de: almohadilla de pie 7"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_16",
+    "if_false": "foot_pad_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 8",
+     "es": "Parte de: almohadilla de pie 8"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_15",
+    "if_false": "foot_pad_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 9",
+     "es": "Parte de: almohadilla de pie 9"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_14",
+    "if_false": "foot_pad_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 10",
+     "es": "Parte de: almohadilla de pie 10"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_13",
+    "if_false": "foot_pad_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 11",
+     "es": "Parte de: almohadilla de pie 11"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_12",
+    "if_false": "foot_pad_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 12",
+     "es": "Parte de: almohadilla de pie 12"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_11",
+    "if_false": "foot_pad_part_12"
+   },
+   "params": {
+    "when": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 13",
+     "es": "Parte de: almohadilla de pie 13"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_10",
+    "if_false": "foot_pad_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 14",
+     "es": "Parte de: almohadilla de pie 14"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_9",
+    "if_false": "foot_pad_part_14"
+   },
+   "params": {
+    "when": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 15",
+     "es": "Parte de: almohadilla de pie 15"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_8",
+    "if_false": "foot_pad_part_15"
+   },
+   "params": {
+    "when": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 16",
+     "es": "Parte de: almohadilla de pie 16"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_7",
+    "if_false": "foot_pad_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 17",
+     "es": "Parte de: almohadilla de pie 17"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_6",
+    "if_false": "foot_pad_part_17"
+   },
+   "params": {
+    "when": {
+     "expr": "step_19"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 18",
+     "es": "Parte de: almohadilla de pie 18"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_5",
+    "if_false": "foot_pad_part_18"
+   },
+   "params": {
+    "when": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 19",
+     "es": "Parte de: almohadilla de pie 19"
+    }
+   }
+  },
+  {
+   "id": "foot_pad",
+   "type": "select",
+   "inputs": {
+    "if_true": "foot_pad_part_19",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad",
+     "es": "Almohadilla de pie"
+    }
+   }
+  },
+  {
+   "id": "clip_foot",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Clip Foot",
+     "es": "Pata de Clip de Borde"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_5",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 2",
+     "es": "Almohadilla de pie 2"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot",
+     "es": "Pie de clip"
+    }
+   }
+  },
+  {
+   "id": "leg_a",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_b",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a",
+    "b": "leg_b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot",
+     "es": "Pie de esquina"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_6",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 3",
+     "es": "Almohadilla de pie 3"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_2",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 2",
+     "es": "Pie de clip 2"
+    }
+   }
+  },
+  {
+   "id": "leg_a_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "leg_b_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 5",
+     "es": "Pata 5"
+    }
+   }
+  },
+  {
+   "id": "leg_b_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 6",
+     "es": "Pata 6"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_2",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_2",
+    "b": "leg_b_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 2",
+     "es": "Pie de esquina 2"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_7",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 4",
+     "es": "Almohadilla de pie 4"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_3",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 3",
+     "es": "Pie de clip 3"
+    }
+   }
+  },
+  {
+   "id": "leg_a_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 7",
+     "es": "Pata 7"
+    }
+   }
+  },
+  {
+   "id": "leg_b_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 8",
+     "es": "Pata 8"
+    }
+   }
+  },
+  {
+   "id": "leg_b_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 9",
+     "es": "Pata 9"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_3",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_3",
+    "b": "leg_b_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 3",
+     "es": "Pie de esquina 3"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_8",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 5",
+     "es": "Almohadilla de pie 5"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_4",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 4",
+     "es": "Pie de clip 4"
+    }
+   }
+  },
+  {
+   "id": "leg_a_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 10",
+     "es": "Pata 10"
+    }
+   }
+  },
+  {
+   "id": "leg_b_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_4"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 11",
+     "es": "Pata 11"
+    }
+   }
+  },
+  {
+   "id": "leg_b_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_7"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 12",
+     "es": "Pata 12"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_4",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_4",
+    "b": "leg_b_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 4",
+     "es": "Pie de esquina 4"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_9",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 6",
+     "es": "Almohadilla de pie 6"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_5",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 5",
+     "es": "Pie de clip 5"
+    }
+   }
+  },
+  {
+   "id": "leg_a_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 13",
+     "es": "Pata 13"
+    }
+   }
+  },
+  {
+   "id": "leg_b_9",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_5"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 14",
+     "es": "Pata 14"
+    }
+   }
+  },
+  {
+   "id": "leg_b_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_9"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 15",
+     "es": "Pata 15"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_5",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_5",
+    "b": "leg_b_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 5",
+     "es": "Pie de esquina 5"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_10",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 7",
+     "es": "Almohadilla de pie 7"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_6",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 6",
+     "es": "Pie de clip 6"
+    }
+   }
+  },
+  {
+   "id": "leg_a_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 16",
+     "es": "Pata 16"
+    }
+   }
+  },
+  {
+   "id": "leg_b_11",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_6"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 17",
+     "es": "Pata 17"
+    }
+   }
+  },
+  {
+   "id": "leg_b_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_11"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 18",
+     "es": "Pata 18"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_6",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_6",
+    "b": "leg_b_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 6",
+     "es": "Pie de esquina 6"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_11",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 8",
+     "es": "Almohadilla de pie 8"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_7",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 7",
+     "es": "Pie de clip 7"
+    }
+   }
+  },
+  {
+   "id": "leg_a_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_7"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 19",
+     "es": "Pata 19"
+    }
+   }
+  },
+  {
+   "id": "leg_b_13",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_7"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 20",
+     "es": "Pata 20"
+    }
+   }
+  },
+  {
+   "id": "leg_b_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_13"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 21",
+     "es": "Pata 21"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_7",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_7",
+    "b": "leg_b_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 7",
+     "es": "Pie de esquina 7"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_12",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 9",
+     "es": "Almohadilla de pie 9"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_8",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 8",
+     "es": "Pie de clip 8"
+    }
+   }
+  },
+  {
+   "id": "leg_a_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_8"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 22",
+     "es": "Pata 22"
+    }
+   }
+  },
+  {
+   "id": "leg_b_15",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_8"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 23",
+     "es": "Pata 23"
+    }
+   }
+  },
+  {
+   "id": "leg_b_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_15"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 24",
+     "es": "Pata 24"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_8",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_8",
+    "b": "leg_b_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 8",
+     "es": "Pie de esquina 8"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_13",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 10",
+     "es": "Almohadilla de pie 10"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_9",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 9",
+     "es": "Pie de clip 9"
+    }
+   }
+  },
+  {
+   "id": "leg_a_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_9"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 25",
+     "es": "Pata 25"
+    }
+   }
+  },
+  {
+   "id": "leg_b_17",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_9"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 26",
+     "es": "Pata 26"
+    }
+   }
+  },
+  {
+   "id": "leg_b_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_17"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 27",
+     "es": "Pata 27"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_9",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_9",
+    "b": "leg_b_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 9",
+     "es": "Pie de esquina 9"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_14",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 11",
+     "es": "Almohadilla de pie 11"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_10",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 10",
+     "es": "Pie de clip 10"
+    }
+   }
+  },
+  {
+   "id": "leg_a_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_10"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 28",
+     "es": "Pata 28"
+    }
+   }
+  },
+  {
+   "id": "leg_b_19",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_10"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 29",
+     "es": "Pata 29"
+    }
+   }
+  },
+  {
+   "id": "leg_b_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_19"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 30",
+     "es": "Pata 30"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_10",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_10",
+    "b": "leg_b_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 10",
+     "es": "Pie de esquina 10"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_15",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 12",
+     "es": "Almohadilla de pie 12"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_11",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 11",
+     "es": "Pie de clip 11"
+    }
+   }
+  },
+  {
+   "id": "leg_a_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_11"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 31",
+     "es": "Pata 31"
+    }
+   }
+  },
+  {
+   "id": "leg_b_21",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_11"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 32",
+     "es": "Pata 32"
+    }
+   }
+  },
+  {
+   "id": "leg_b_22",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_21"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 33",
+     "es": "Pata 33"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_11",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_11",
+    "b": "leg_b_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 11",
+     "es": "Pie de esquina 11"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_16",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 13",
+     "es": "Almohadilla de pie 13"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_12",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 12",
+     "es": "Pie de clip 12"
+    }
+   }
+  },
+  {
+   "id": "leg_a_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_12"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 34",
+     "es": "Pata 34"
+    }
+   }
+  },
+  {
+   "id": "leg_b_23",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_12"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 35",
+     "es": "Pata 35"
+    }
+   }
+  },
+  {
+   "id": "leg_b_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_23"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 36",
+     "es": "Pata 36"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_12",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_12",
+    "b": "leg_b_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 12",
+     "es": "Pie de esquina 12"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_17",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 14",
+     "es": "Almohadilla de pie 14"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_13",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 13",
+     "es": "Pie de clip 13"
+    }
+   }
+  },
+  {
+   "id": "leg_a_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_13"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 37",
+     "es": "Pata 37"
+    }
+   }
+  },
+  {
+   "id": "leg_b_25",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_13"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 38",
+     "es": "Pata 38"
+    }
+   }
+  },
+  {
+   "id": "leg_b_26",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_25"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 39",
+     "es": "Pata 39"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_13",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_13",
+    "b": "leg_b_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 13",
+     "es": "Pie de esquina 13"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_18",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 15",
+     "es": "Almohadilla de pie 15"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_14",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 14",
+     "es": "Pie de clip 14"
+    }
+   }
+  },
+  {
+   "id": "leg_a_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_14"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 40",
+     "es": "Pata 40"
+    }
+   }
+  },
+  {
+   "id": "leg_b_27",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_14"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 41",
+     "es": "Pata 41"
+    }
+   }
+  },
+  {
+   "id": "leg_b_28",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_27"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 42",
+     "es": "Pata 42"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_14",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_14",
+    "b": "leg_b_28"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 14",
+     "es": "Pie de esquina 14"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_19",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 16",
+     "es": "Almohadilla de pie 16"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_15",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 15",
+     "es": "Pie de clip 15"
+    }
+   }
+  },
+  {
+   "id": "leg_a_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_15"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 43",
+     "es": "Pata 43"
+    }
+   }
+  },
+  {
+   "id": "leg_b_29",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_15"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 44",
+     "es": "Pata 44"
+    }
+   }
+  },
+  {
+   "id": "leg_b_30",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_29"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 45",
+     "es": "Pata 45"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_15",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_15",
+    "b": "leg_b_30"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 15",
+     "es": "Pie de esquina 15"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_20",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 17",
+     "es": "Almohadilla de pie 17"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_16",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 16",
+     "es": "Pie de clip 16"
+    }
+   }
+  },
+  {
+   "id": "leg_a_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_16"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 46",
+     "es": "Pata 46"
+    }
+   }
+  },
+  {
+   "id": "leg_b_31",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_16"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 47",
+     "es": "Pata 47"
+    }
+   }
+  },
+  {
+   "id": "leg_b_32",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_31"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 48",
+     "es": "Pata 48"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_16",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_16",
+    "b": "leg_b_32"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 16",
+     "es": "Pie de esquina 16"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_21",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 18",
+     "es": "Almohadilla de pie 18"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_17",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 17",
+     "es": "Pie de clip 17"
+    }
+   }
+  },
+  {
+   "id": "leg_a_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_17"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 49",
+     "es": "Pata 49"
+    }
+   }
+  },
+  {
+   "id": "leg_b_33",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_17"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 50",
+     "es": "Pata 50"
+    }
+   }
+  },
+  {
+   "id": "leg_b_34",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_33"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 51",
+     "es": "Pata 51"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_17",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_17",
+    "b": "leg_b_34"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 17",
+     "es": "Pie de esquina 17"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_19",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_22",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 19",
+     "es": "Almohadilla de pie 19"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_18",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 18",
+     "es": "Pie de clip 18"
+    }
+   }
+  },
+  {
+   "id": "leg_a_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_18"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 52",
+     "es": "Pata 52"
+    }
+   }
+  },
+  {
+   "id": "leg_b_35",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_18"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 53",
+     "es": "Pata 53"
+    }
+   }
+  },
+  {
+   "id": "leg_b_36",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_35"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 54",
+     "es": "Pata 54"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_18",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_18",
+    "b": "leg_b_36"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 18",
+     "es": "Pie de esquina 18"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_20",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_23",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 20",
+     "es": "Almohadilla de pie 20"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_19",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_20"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 19",
+     "es": "Pie de clip 19"
+    }
+   }
+  },
+  {
+   "id": "leg_a_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_19"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 55",
+     "es": "Pata 55"
+    }
+   }
+  },
+  {
+   "id": "leg_b_37",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_19"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 56",
+     "es": "Pata 56"
+    }
+   }
+  },
+  {
+   "id": "leg_b_38",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_37"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 57",
+     "es": "Pata 57"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_19",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_19",
+    "b": "leg_b_38"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 19",
+     "es": "Pie de esquina 19"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_21",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_24",
+    "if_false": "pad_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 21",
+     "es": "Almohadilla de pie 21"
+    }
+   }
+  },
+  {
+   "id": "build_clip_foot_20",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_21"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip foot 20",
+     "es": "Pie de clip 20"
+    }
+   }
+  },
+  {
+   "id": "leg_a_20",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_clip_foot_20"
+   },
+   "params": {
+    "y": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 58",
+     "es": "Pata 58"
+    }
+   }
+  },
+  {
+   "id": "leg_b_39",
+   "type": "rotate",
+   "inputs": {
+    "shape": "build_clip_foot_20"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 59",
+     "es": "Pata 59"
+    }
+   }
+  },
+  {
+   "id": "leg_b_40",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_39"
+   },
+   "params": {
+    "x": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 60",
+     "es": "Pata 60"
+    }
+   }
+  },
+  {
+   "id": "build_corner_foot_20",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a_20",
+    "b": "leg_b_40"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner foot 20",
+     "es": "Pie de esquina 20"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_19",
+    "if_false": "build_corner_foot_20"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot",
+     "es": "Parte de: Pata de Esquina"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_18",
+    "if_false": "corner_foot_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 2",
+     "es": "Parte de: Pata de Esquina 2"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_17",
+    "if_false": "corner_foot_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 3",
+     "es": "Parte de: Pata de Esquina 3"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_16",
+    "if_false": "corner_foot_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 4",
+     "es": "Parte de: Pata de Esquina 4"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_5",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_15",
+    "if_false": "corner_foot_part_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 5",
+     "es": "Parte de: Pata de Esquina 5"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_14",
+    "if_false": "corner_foot_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 6",
+     "es": "Parte de: Pata de Esquina 6"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_13",
+    "if_false": "corner_foot_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 7",
+     "es": "Parte de: Pata de Esquina 7"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_12",
+    "if_false": "corner_foot_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 8",
+     "es": "Parte de: Pata de Esquina 8"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_11",
+    "if_false": "corner_foot_part_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 9",
+     "es": "Parte de: Pata de Esquina 9"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_10",
+    "if_false": "corner_foot_part_9"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 10",
+     "es": "Parte de: Pata de Esquina 10"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_9",
+    "if_false": "corner_foot_part_10"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 11",
+     "es": "Parte de: Pata de Esquina 11"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_8",
+    "if_false": "corner_foot_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 12",
+     "es": "Parte de: Pata de Esquina 12"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_7",
+    "if_false": "corner_foot_part_12"
+   },
+   "params": {
+    "when": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 13",
+     "es": "Parte de: Pata de Esquina 13"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_6",
+    "if_false": "corner_foot_part_13"
+   },
+   "params": {
+    "when": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 14",
+     "es": "Parte de: Pata de Esquina 14"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_15",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_5",
+    "if_false": "corner_foot_part_14"
+   },
+   "params": {
+    "when": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 15",
+     "es": "Parte de: Pata de Esquina 15"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_16",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_4",
+    "if_false": "corner_foot_part_15"
+   },
+   "params": {
+    "when": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 16",
+     "es": "Parte de: Pata de Esquina 16"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_17",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_3",
+    "if_false": "corner_foot_part_16"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 17",
+     "es": "Parte de: Pata de Esquina 17"
+    }
+   }
+  },
+  {
+   "id": "corner_foot_part_18",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot_2",
+    "if_false": "corner_foot_part_17"
+   },
+   "params": {
+    "when": {
+     "expr": "step_19"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Corner Foot 18",
+     "es": "Parte de: Pata de Esquina 18"
+    }
+   }
+  },
+  {
+   "id": "corner_foot",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_corner_foot",
+    "if_false": "corner_foot_part_18"
+   },
+   "params": {
+    "when": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Foot",
+     "es": "Pata de Esquina"
+    }
+   }
+  },
+  {
+   "id": "pad_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_w"
+    },
+    "d": {
+     "expr": "clip_len_2 + 2"
+    },
+    "h": {
+     "expr": "riser_h_2 + 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 2",
+     "es": "Sin colocar: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pad_25",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_w / 2 + (-1)"
+    },
+    "z": {
+     "expr": "(riser_h_2 + 0.8) / 2 - riser_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 25",
+     "es": "Almohadilla 25"
+    }
+   }
+  },
+  {
+   "id": "pad_26",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad_25"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 26",
+     "es": "Almohadilla 26"
+    }
+   }
+  },
+  {
+   "id": "groove_23",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 0.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 23",
+     "es": "Surco 23"
+    }
+   }
+  },
+  {
+   "id": "pad_27",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_26",
+    "b": "groove_23"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 27",
+     "es": "Almohadilla 27"
+    }
+   }
+  },
+  {
+   "id": "groove_24",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 3.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 24",
+     "es": "Surco 24"
+    }
+   }
+  },
+  {
+   "id": "pad_28",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_27",
+    "b": "groove_24"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 28",
+     "es": "Almohadilla 28"
+    }
+   }
+  },
+  {
+   "id": "groove_25",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 6.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 25",
+     "es": "Surco 25"
+    }
+   }
+  },
+  {
+   "id": "pad_29",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_28",
+    "b": "groove_25"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 29",
+     "es": "Almohadilla 29"
+    }
+   }
+  },
+  {
+   "id": "groove_26",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 9.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 26",
+     "es": "Surco 26"
+    }
+   }
+  },
+  {
+   "id": "pad_30",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_29",
+    "b": "groove_26"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 30",
+     "es": "Almohadilla 30"
+    }
+   }
+  },
+  {
+   "id": "groove_27",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 12.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 27",
+     "es": "Surco 27"
+    }
+   }
+  },
+  {
+   "id": "pad_31",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_30",
+    "b": "groove_27"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 31",
+     "es": "Almohadilla 31"
+    }
+   }
+  },
+  {
+   "id": "groove_28",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 15.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 28",
+     "es": "Surco 28"
+    }
+   }
+  },
+  {
+   "id": "pad_32",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_31",
+    "b": "groove_28"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 32",
+     "es": "Almohadilla 32"
+    }
+   }
+  },
+  {
+   "id": "groove_29",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 18.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 29",
+     "es": "Surco 29"
+    }
+   }
+  },
+  {
+   "id": "pad_33",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_32",
+    "b": "groove_29"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 33",
+     "es": "Almohadilla 33"
+    }
+   }
+  },
+  {
+   "id": "groove_30",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 21.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 30",
+     "es": "Surco 30"
+    }
+   }
+  },
+  {
+   "id": "pad_34",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_33",
+    "b": "groove_30"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 34",
+     "es": "Almohadilla 34"
+    }
+   }
+  },
+  {
+   "id": "groove_31",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 24.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 31",
+     "es": "Surco 31"
+    }
+   }
+  },
+  {
+   "id": "pad_35",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_34",
+    "b": "groove_31"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 35",
+     "es": "Almohadilla 35"
+    }
+   }
+  },
+  {
+   "id": "groove_32",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 27.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 32",
+     "es": "Surco 32"
+    }
+   }
+  },
+  {
+   "id": "pad_36",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_35",
+    "b": "groove_32"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 36",
+     "es": "Almohadilla 36"
+    }
+   }
+  },
+  {
+   "id": "groove_33",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 30.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 33",
+     "es": "Surco 33"
+    }
+   }
+  },
+  {
+   "id": "pad_37",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_36",
+    "b": "groove_33"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 37",
+     "es": "Almohadilla 37"
+    }
+   }
+  },
+  {
+   "id": "groove_34",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 33.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 34",
+     "es": "Surco 34"
+    }
+   }
+  },
+  {
+   "id": "pad_38",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_37",
+    "b": "groove_34"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 38",
+     "es": "Almohadilla 38"
+    }
+   }
+  },
+  {
+   "id": "groove_35",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 36.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 35",
+     "es": "Surco 35"
+    }
+   }
+  },
+  {
+   "id": "pad_39",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_38",
+    "b": "groove_35"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 39",
+     "es": "Almohadilla 39"
+    }
+   }
+  },
+  {
+   "id": "groove_36",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 39.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 36",
+     "es": "Surco 36"
+    }
+   }
+  },
+  {
+   "id": "pad_40",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_39",
+    "b": "groove_36"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 40",
+     "es": "Almohadilla 40"
+    }
+   }
+  },
+  {
+   "id": "groove_37",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 42.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 37",
+     "es": "Surco 37"
+    }
+   }
+  },
+  {
+   "id": "pad_41",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_40",
+    "b": "groove_37"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 41",
+     "es": "Almohadilla 41"
+    }
+   }
+  },
+  {
+   "id": "groove_38",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 45.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 38",
+     "es": "Surco 38"
+    }
+   }
+  },
+  {
+   "id": "pad_42",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_41",
+    "b": "groove_38"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 42",
+     "es": "Almohadilla 42"
+    }
+   }
+  },
+  {
+   "id": "groove_39",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 48.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 39",
+     "es": "Surco 39"
+    }
+   }
+  },
+  {
+   "id": "pad_43",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_42",
+    "b": "groove_39"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 43",
+     "es": "Almohadilla 43"
+    }
+   }
+  },
+  {
+   "id": "groove_40",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 51.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 40",
+     "es": "Surco 40"
+    }
+   }
+  },
+  {
+   "id": "pad_44",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_43",
+    "b": "groove_40"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 44",
+     "es": "Almohadilla 44"
+    }
+   }
+  },
+  {
+   "id": "groove_41",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 54.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 41",
+     "es": "Surco 41"
+    }
+   }
+  },
+  {
+   "id": "pad_45",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_44",
+    "b": "groove_41"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 45",
+     "es": "Almohadilla 45"
+    }
+   }
+  },
+  {
+   "id": "groove_42",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 57.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 42",
+     "es": "Surco 42"
+    }
+   }
+  },
+  {
+   "id": "pad_46",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_45",
+    "b": "groove_42"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 46",
+     "es": "Almohadilla 46"
+    }
+   }
+  },
+  {
+   "id": "groove_43",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 60.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 43",
+     "es": "Surco 43"
+    }
+   }
+  },
+  {
+   "id": "pad_47",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_46",
+    "b": "groove_43"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 47",
+     "es": "Almohadilla 47"
+    }
+   }
+  },
+  {
+   "id": "groove_44",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "x": 63.5,
+    "z": {
+     "expr": "step_22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 44",
+     "es": "Surco 44"
+    }
+   }
+  },
+  {
+   "id": "pad_48",
+   "type": "cut",
+   "inputs": {
+    "a": "pad_47",
+    "b": "groove_44"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 48",
+     "es": "Almohadilla 48"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_20",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_47",
+    "if_false": "pad_48"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 20",
+     "es": "Parte de: almohadilla de pie 20"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_21",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_46",
+    "if_false": "foot_pad_part_20"
+   },
+   "params": {
+    "when": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 21",
+     "es": "Parte de: almohadilla de pie 21"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_22",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_45",
+    "if_false": "foot_pad_part_21"
+   },
+   "params": {
+    "when": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 22",
+     "es": "Parte de: almohadilla de pie 22"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_23",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_44",
+    "if_false": "foot_pad_part_22"
+   },
+   "params": {
+    "when": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 23",
+     "es": "Parte de: almohadilla de pie 23"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_24",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_43",
+    "if_false": "foot_pad_part_23"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 24",
+     "es": "Parte de: almohadilla de pie 24"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_25",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_42",
+    "if_false": "foot_pad_part_24"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 25",
+     "es": "Parte de: almohadilla de pie 25"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_26",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_41",
+    "if_false": "foot_pad_part_25"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 26",
+     "es": "Parte de: almohadilla de pie 26"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_27",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_40",
+    "if_false": "foot_pad_part_26"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 27",
+     "es": "Parte de: almohadilla de pie 27"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_28",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_39",
+    "if_false": "foot_pad_part_27"
+   },
+   "params": {
+    "when": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 28",
+     "es": "Parte de: almohadilla de pie 28"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_29",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_38",
+    "if_false": "foot_pad_part_28"
+   },
+   "params": {
+    "when": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 29",
+     "es": "Parte de: almohadilla de pie 29"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_30",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_37",
+    "if_false": "foot_pad_part_29"
+   },
+   "params": {
+    "when": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 30",
+     "es": "Parte de: almohadilla de pie 30"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_31",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_36",
+    "if_false": "foot_pad_part_30"
+   },
+   "params": {
+    "when": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 31",
+     "es": "Parte de: almohadilla de pie 31"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_32",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_35",
+    "if_false": "foot_pad_part_31"
+   },
+   "params": {
+    "when": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 32",
+     "es": "Parte de: almohadilla de pie 32"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_33",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_34",
+    "if_false": "foot_pad_part_32"
+   },
+   "params": {
+    "when": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 33",
+     "es": "Parte de: almohadilla de pie 33"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_34",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_33",
+    "if_false": "foot_pad_part_33"
+   },
+   "params": {
+    "when": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 34",
+     "es": "Parte de: almohadilla de pie 34"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_35",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_32",
+    "if_false": "foot_pad_part_34"
+   },
+   "params": {
+    "when": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 35",
+     "es": "Parte de: almohadilla de pie 35"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_36",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_31",
+    "if_false": "foot_pad_part_35"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 36",
+     "es": "Parte de: almohadilla de pie 36"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_37",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_30",
+    "if_false": "foot_pad_part_36"
+   },
+   "params": {
+    "when": {
+     "expr": "step_19"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 37",
+     "es": "Parte de: almohadilla de pie 37"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_part_38",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_29",
+    "if_false": "foot_pad_part_37"
+   },
+   "params": {
+    "when": {
+     "expr": "step_20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: foot pad 38",
+     "es": "Parte de: almohadilla de pie 38"
+    }
+   }
+  },
+  {
+   "id": "foot_pad_22",
+   "type": "select",
+   "inputs": {
+    "if_true": "foot_pad_part_38",
+    "if_false": "pad_26"
+   },
+   "params": {
+    "when": {
+     "expr": "pad_grip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot pad 22",
+     "es": "Almohadilla de pie 22"
+    }
+   }
+  },
+  {
+   "id": "riser_set",
+   "type": "union",
+   "inputs": {
+    "a": "clip_profile",
+    "b": "foot_pad_22"
+   },
+   "meta": {
+    "label": {
+     "en": "Riser Foot",
+     "es": "Pata Elevadora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip_foot": "clip_foot",
+  "corner_foot": "corner_foot",
+  "riser_set": "riser_set"
+ }
+}

@@ -1,0 +1,1109 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Shoe Accessories"
+ },
+ "parameters": {
+  "lace_w": {
+   "default": 6.0
+  },
+  "lace_t": {
+   "default": 2.5
+  },
+  "heel_w": {
+   "default": 62
+  },
+  "heel_h": {
+   "default": 34
+  },
+  "sole_t": {
+   "default": 16
+  },
+  "shaft_h": {
+   "default": 150
+  },
+  "shaft_w": {
+   "default": 90
+  },
+  "wall": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "lace_w_2",
+   "expr": "max(3, min(lace_w, 14))"
+  },
+  {
+   "id": "chan_w",
+   "expr": "lace_w_2 + 0.8"
+  },
+  {
+   "id": "r",
+   "expr": "chan_w + step"
+  },
+  {
+   "id": "h",
+   "expr": "lace_w_2 * 1.4 + 8"
+  },
+  {
+   "id": "step_2",
+   "expr": "h / 2"
+  },
+  {
+   "id": "lace_t_2",
+   "expr": "max(1, min(lace_t, 4))"
+  },
+  {
+   "id": "chan_t",
+   "expr": "lace_t_2 + 0.6"
+  },
+  {
+   "id": "r_2",
+   "expr": "min(chan_t / 2 - 0.01, 0.8)"
+  },
+  {
+   "id": "spacing",
+   "expr": "chan_w + wall_2"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(wall_2 * 0.9, 1)"
+  },
+  {
+   "id": "beam_reach",
+   "expr": "h * 0.7"
+  },
+  {
+   "id": "beam_half",
+   "expr": "spacing / 2 + chan_w / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + (h - beam_reach) / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + beam_reach * 0.1"
+  },
+  {
+   "id": "sole_t_2",
+   "expr": "max(6, min(sole_t, 40))"
+  },
+  {
+   "id": "depth",
+   "expr": "sole_t_2 + step"
+  },
+  {
+   "id": "hook",
+   "expr": "wall_2 * 1.6"
+  },
+  {
+   "id": "spine",
+   "expr": "wall_2 * 1.4"
+  },
+  {
+   "id": "heel_h_2",
+   "expr": "max(15, min(heel_h, 70))"
+  },
+  {
+   "id": "height",
+   "expr": "heel_h_2 + step"
+  },
+  {
+   "id": "heel_w_2",
+   "expr": "max(30, min(heel_w, 120))"
+  },
+  {
+   "id": "step_5",
+   "expr": "wall_2 * 2.5"
+  },
+  {
+   "id": "spine_t",
+   "expr": "max(step_5, 8)"
+  },
+  {
+   "id": "spine_d",
+   "expr": "max(wall_2 * 2, 6)"
+  },
+  {
+   "id": "shaft_h_2",
+   "expr": "max(60, min(shaft_h, 300))"
+  },
+  {
+   "id": "shaft_w_2",
+   "expr": "max(40, min(shaft_w, 160))"
+  },
+  {
+   "id": "foot_w",
+   "expr": "shaft_w_2 * 0.55"
+  },
+  {
+   "id": "spread_w",
+   "expr": "shaft_w_2 * 0.9"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lace_lock_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Lace Lock",
+     "es": "Sin colocar: Fijador de Agujetas"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "lace_lock_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Lace Lock",
+     "es": "Parte de: Fijador de Agujetas"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "h + 2"
+    },
+    "d": {
+     "expr": "chan_w"
+    },
+    "h": {
+     "expr": "chan_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slot"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "chan_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan"
+   },
+   "params": {
+    "x": {
+     "expr": "-spacing / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "lace_lock_part",
+    "b": "chan_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Lace Lock",
+     "es": "Corte: Fijador de Agujetas"
+    }
+   }
+  },
+  {
+   "id": "chan_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan"
+   },
+   "params": {
+    "x": {
+     "expr": "spacing / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 3",
+     "es": "Canal 3"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "lace_lock_cut",
+    "b": "chan_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Lace Lock 2",
+     "es": "Corte: Fijador de Agujetas 2"
+    }
+   }
+  },
+  {
+   "id": "side_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "r"
+    },
+    "h": {
+     "expr": "beam_reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: side",
+     "es": "Sin colocar: lado"
+    }
+   }
+  },
+  {
+   "id": "side",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(beam_half + slot_w / 2)"
+    },
+    "y": {
+     "expr": "r * 0.4"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side",
+     "es": "Lado"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "lace_lock_cut_2",
+    "b": "side"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Lace Lock 3",
+     "es": "Corte: Fijador de Agujetas 3"
+    }
+   }
+  },
+  {
+   "id": "side_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_half + slot_w / 2"
+    },
+    "y": {
+     "expr": "r * 0.4"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 2",
+     "es": "Lado 2"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "lace_lock_cut_3",
+    "b": "side_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Lace Lock 4",
+     "es": "Corte: Fijador de Agujetas 4"
+    }
+   }
+  },
+  {
+   "id": "relief_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * beam_half"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "beam_reach * 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "r * 0.5 + wall_2"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "lace_lock_cut_4",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Lace Lock 5",
+     "es": "Corte: Fijador de Agujetas 5"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * beam_half"
+    },
+    "d": 1.2,
+    "h": {
+     "expr": "h * 0.22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "r - 0.4"
+    },
+    "z": {
+     "expr": "h * 0.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "lace_lock_join",
+   "type": "union",
+   "inputs": {
+    "a": "lace_lock_cut_5",
+    "b": "pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Lace Lock",
+     "es": "Unión: Fijador de Agujetas"
+    }
+   }
+  },
+  {
+   "id": "lace_lock",
+   "type": "fillet",
+   "inputs": {
+    "shape": "lace_lock_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(0.8, wall_2 * 0.35)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Lace Lock",
+     "es": "Fijador de Agujetas"
+    }
+   }
+  },
+  {
+   "id": "profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "depth"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "depth"
+      },
+      {
+       "expr": "hook"
+      }
+     ],
+     [
+      {
+       "expr": "spine"
+      },
+      {
+       "expr": "hook"
+      }
+     ],
+     [
+      {
+       "expr": "spine"
+      },
+      {
+       "expr": "height - hook"
+      }
+     ],
+     [
+      {
+       "expr": "depth"
+      },
+      {
+       "expr": "height - hook"
+      }
+     ],
+     [
+      {
+       "expr": "depth"
+      },
+      {
+       "expr": "height"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "height"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "heel_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "profile",
+   "type": "translate",
+   "inputs": {
+    "shape": "profile_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "heel_w_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "profile_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "profile"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(spine * 0.4, 1.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "rib_blank",
+   "type": "box",
+   "params": {
+    "w": 1.2,
+    "d": {
+     "expr": "heel_w_2 * 0.9"
+    },
+    "h": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "spine + 0.6"
+    },
+    "z": {
+     "expr": "hook * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "profile_3",
+   "type": "union",
+   "inputs": {
+    "a": "profile_2",
+    "b": "rib"
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 3",
+     "es": "Perfil 3"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "spine + 0.6"
+    },
+    "z": {
+     "expr": "height - hook * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "heel_clip",
+   "type": "union",
+   "inputs": {
+    "a": "profile_3",
+    "b": "rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Heel Clip",
+     "es": "Clip de Talón"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_t"
+    },
+    "d": {
+     "expr": "spine_d"
+    },
+    "h": {
+     "expr": "shaft_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shaft_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "spine_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spine_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spine 2",
+     "es": "Lomo 2"
+    }
+   }
+  },
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w"
+    },
+    "d": {
+     "expr": "spine_d + 10"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "boot_shaper_join",
+   "type": "union",
+   "inputs": {
+    "a": "spine_3",
+    "b": "wp_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boot Shaper",
+     "es": "Unión: Horma de Bota"
+    }
+   }
+  },
+  {
+   "id": "spreader_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spread_w"
+    },
+    "d": {
+     "expr": "spine_d + 4"
+    },
+    "h": {
+     "expr": "spine_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spreader",
+     "es": "Sin colocar: separador"
+    }
+   }
+  },
+  {
+   "id": "spreader",
+   "type": "translate",
+   "inputs": {
+    "shape": "spreader_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shaft_h_2 - spine_d + spine_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spreader",
+     "es": "Separador"
+    }
+   }
+  },
+  {
+   "id": "spreader_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spreader"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(spine_d * 0.4, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spreader 2",
+     "es": "Separador 2"
+    }
+   }
+  },
+  {
+   "id": "boot_shaper_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "boot_shaper_join",
+    "b": "spreader_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boot Shaper 2",
+     "es": "Unión: Horma de Bota 2"
+    }
+   }
+  },
+  {
+   "id": "pad_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "spine_d * 0.9"
+    },
+    "h": {
+     "expr": "spine_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 2",
+     "es": "Sin colocar: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-spread_w / 2"
+    },
+    "z": {
+     "expr": "shaft_h_2 - spine_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "boot_shaper_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "boot_shaper_join_2",
+    "b": "pad_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boot Shaper 3",
+     "es": "Unión: Horma de Bota 3"
+    }
+   }
+  },
+  {
+   "id": "pad_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "spread_w / 2"
+    },
+    "z": {
+     "expr": "shaft_h_2 - spine_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "boot_shaper_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "boot_shaper_join_3",
+    "b": "pad_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boot Shaper 4",
+     "es": "Unión: Horma de Bota 4"
+    }
+   }
+  },
+  {
+   "id": "win_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_t * 0.5"
+    },
+    "d": {
+     "expr": "spine_d + 2"
+    },
+    "h": {
+     "expr": "shaft_h_2 * 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shaft_h_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "boot_shaper",
+   "type": "cut",
+   "inputs": {
+    "a": "boot_shaper_join_4",
+    "b": "win"
+   },
+   "meta": {
+    "label": {
+     "en": "Boot Shaper",
+     "es": "Horma de Bota"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "lace_lock": "lace_lock",
+  "heel_clip": "heel_clip",
+  "boot_shaper": "boot_shaper"
+ }
+}

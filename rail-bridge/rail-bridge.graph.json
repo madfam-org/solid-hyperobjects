@@ -1,0 +1,1262 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Rail Standard Bridge"
+ },
+ "parameters": {
+  "slots": {
+   "default": 4
+  },
+  "dovetail_len": {
+   "default": 50.0
+  },
+  "core_th": {
+   "default": 6.0
+  },
+  "relief_d": {
+   "default": 6.6
+  },
+  "grip_notch": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "slots_2",
+   "expr": "max(2, min(slots, 12))"
+  },
+  {
+   "id": "pic_len",
+   "expr": "slots_2 * 10 + 4"
+  },
+  {
+   "id": "bridge_length",
+   "expr": "max(pic_len, 30)"
+  },
+  {
+   "id": "core_th_2",
+   "expr": "max(3, min(core_th, 16))"
+  },
+  {
+   "id": "step",
+   "expr": "core_th_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "min(1.2, core_th_2 / 3)"
+  },
+  {
+   "id": "step_3",
+   "expr": "bridge_length / 2"
+  },
+  {
+   "id": "span",
+   "expr": "(slots_2 - 1) * 10"
+  },
+  {
+   "id": "y0",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "top_z",
+   "expr": "core_th_2 + 4.45"
+  },
+  {
+   "id": "relief_d_2",
+   "expr": "max(3, min(relief_d, 12))"
+  },
+  {
+   "id": "br",
+   "expr": "max(1.5, relief_d_2 / 2)"
+  },
+  {
+   "id": "total_h",
+   "expr": "top_z + 6 + 4"
+  },
+  {
+   "id": "total_h_2",
+   "expr": "top_z + 9 + 4"
+  },
+  {
+   "id": "dovetail_len_2",
+   "expr": "max(24, min(dovetail_len, 140))"
+  },
+  {
+   "id": "top_z_2",
+   "expr": "core_th_2 + 6"
+  },
+  {
+   "id": "total_h_3",
+   "expr": "top_z_2 + 9 + 4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "core_blank",
+   "type": "box",
+   "params": {
+    "w": 24.2,
+    "d": {
+     "expr": "bridge_length"
+    },
+    "h": {
+     "expr": "core_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core",
+     "es": "Sin colocar: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "core_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "core"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "step_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Core 2",
+     "es": "Núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.6,
+      0
+     ],
+     [
+      -10.6,
+      3.15
+     ],
+     [
+      -10.6,
+      4.45
+     ],
+     [
+      -7.85,
+      4.45
+     ],
+     [
+      7.85,
+      4.45
+     ],
+     [
+      10.6,
+      4.45
+     ],
+     [
+      10.6,
+      3.15
+     ],
+     [
+      10.6,
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bridge_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 2",
+     "es": "Sin colocar: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile"
+   },
+   "params": {
+    "z": {
+     "expr": "core_th_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_join",
+   "type": "union",
+   "inputs": {
+    "a": "core_2",
+    "b": "solid"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: groove",
+     "es": "Unión: surco"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -16.394132648842444,
+      0
+     ],
+     [
+      16.394132648842444,
+      0
+     ],
+     [
+      10.6,
+      6
+     ],
+     [
+      -10.6,
+      6
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 2",
+     "es": "Contorno: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "bridge_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 3",
+     "es": "Sin colocar: perfil 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 4",
+     "es": "Sin colocar: perfil 4"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "solid_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank"
+   },
+   "params": {
+    "z": 0.6
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_recoil_grooves_join",
+    "b": "solid_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: groove 2",
+     "es": "Unión: surco 2"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_blank",
+   "type": "box",
+   "params": {
+    "w": 25.2,
+    "d": 5.35,
+    "h": 4.3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_recoil_grooves_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "2.15 + (top_z - 3.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_recoil_grooves_part"
+   },
+   "params": {
+    "count": {
+     "expr": "slots_2"
+    },
+    "dx": 0,
+    "dy": 10,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove 2",
+     "es": "Parte de: surco 2"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves",
+   "type": "cut",
+   "inputs": {
+    "a": "add_recoil_grooves_join_2",
+    "b": "add_recoil_grooves_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "br"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -8
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "pic_to_nato",
+   "type": "cut",
+   "inputs": {
+    "a": "add_recoil_grooves",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Picatinny ↔ NATO Bridge",
+     "es": "Puente Picatinny ↔ NATO"
+    }
+   }
+  },
+  {
+   "id": "core_blank_2",
+   "type": "box",
+   "params": {
+    "w": 41,
+    "d": {
+     "expr": "bridge_length"
+    },
+    "h": {
+     "expr": "core_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core 2",
+     "es": "Sin colocar: núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "core_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core 3",
+     "es": "Núcleo 3"
+    }
+   }
+  },
+  {
+   "id": "core_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "core_3"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "step_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Core 4",
+     "es": "Núcleo 4"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "core_4",
+    "b": "solid"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: groove 3",
+     "es": "Unión: surco 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -28,
+      0
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      19,
+      9
+     ],
+     [
+      -19,
+      9
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 3",
+     "es": "Contorno: perfil 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "bridge_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 5",
+     "es": "Sin colocar: perfil 5"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_blank_5"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 6",
+     "es": "Sin colocar: perfil 6"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 3",
+     "es": "Perfil 3"
+    }
+   }
+  },
+  {
+   "id": "solid_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank_2"
+   },
+   "params": {
+    "z": 0.6
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "add_recoil_grooves_join_3",
+    "b": "solid_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: groove 4",
+     "es": "Unión: surco 4"
+    }
+   }
+  },
+  {
+   "id": "add_recoil_grooves_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_recoil_grooves_join_4",
+    "b": "add_recoil_grooves_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "br"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -11
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "pic_to_arca",
+   "type": "cut",
+   "inputs": {
+    "a": "add_recoil_grooves_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Picatinny ↔ Arca Bridge",
+     "es": "Puente Picatinny ↔ Arca"
+    }
+   }
+  },
+  {
+   "id": "core_blank_3",
+   "type": "box",
+   "params": {
+    "w": 41,
+    "d": {
+     "expr": "dovetail_len_2"
+    },
+    "h": {
+     "expr": "core_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core 3",
+     "es": "Sin colocar: núcleo 3"
+    }
+   }
+  },
+  {
+   "id": "core_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core 5",
+     "es": "Núcleo 5"
+    }
+   }
+  },
+  {
+   "id": "core_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "core_5"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "step_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Core 6",
+     "es": "Núcleo 6"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -16.394132648842444,
+      0
+     ],
+     [
+      16.394132648842444,
+      0
+     ],
+     [
+      10.6,
+      6
+     ],
+     [
+      -10.6,
+      6
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 4",
+     "es": "Contorno: perfil 4"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "dovetail_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 7",
+     "es": "Sin colocar: perfil 7"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_8",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_blank_7"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 8",
+     "es": "Sin colocar: perfil 8"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_blank_8"
+   },
+   "params": {
+    "y": {
+     "expr": "dovetail_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 4",
+     "es": "Perfil 4"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_4"
+   },
+   "params": {
+    "z": {
+     "expr": "core_th_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "add_safety_notch_join",
+   "type": "union",
+   "inputs": {
+    "a": "core_6",
+    "b": "solid_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: notch",
+     "es": "Unión: muesca"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_outline_5",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -28,
+      0
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      19,
+      9
+     ],
+     [
+      -19,
+      9
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 5",
+     "es": "Contorno: perfil 5"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "dovetail_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 9",
+     "es": "Sin colocar: perfil 9"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_blank_10",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_blank_9"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 10",
+     "es": "Sin colocar: perfil 10"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_blank_10"
+   },
+   "params": {
+    "y": {
+     "expr": "dovetail_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 5",
+     "es": "Perfil 5"
+    }
+   }
+  },
+  {
+   "id": "solid_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "extrude_profile_5"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 3",
+     "es": "Sin colocar: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank_3"
+   },
+   "params": {
+    "z": 0.6
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "add_safety_notch",
+   "type": "union",
+   "inputs": {
+    "a": "add_safety_notch_join",
+    "b": "solid_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "box",
+   "params": {
+    "w": 25.2,
+    "d": 1.6,
+    "h": 1.4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "0.7 + (top_z_2 - 1.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch 2",
+     "es": "Muesca 2"
+    }
+   }
+  },
+  {
+   "id": "add_safety_notch_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_safety_notch",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Notch 3",
+     "es": "Muesca 3"
+    }
+   }
+  },
+  {
+   "id": "nato_to_arca_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_safety_notch",
+    "if_false": "add_safety_notch_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!grip_notch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: NATO ↔ Arca Bridge",
+     "es": "Parte de: Puente NATO ↔ Arca"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "br"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "z": -11
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "nato_to_arca",
+   "type": "cut",
+   "inputs": {
+    "a": "nato_to_arca_part",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "NATO ↔ Arca Bridge",
+     "es": "Puente NATO ↔ Arca"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pic_to_nato": "pic_to_nato",
+  "pic_to_arca": "pic_to_arca",
+  "nato_to_arca": "nato_to_arca"
+ }
+}

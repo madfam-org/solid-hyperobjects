@@ -1,0 +1,1311 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Soft Pneumatic Finger"
+ },
+ "parameters": {
+  "finger_len": {
+   "default": 80.0
+  },
+  "finger_w": {
+   "default": 20.0
+  },
+  "body_h": {
+   "default": 14.0
+  },
+  "n_ribs": {
+   "default": 8
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "chamber_w": {
+   "default": 12.0
+  },
+  "barb_od": {
+   "default": 6.0
+  },
+  "barb_id": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "finger_w_2",
+   "expr": "max(12, min(finger_w, 34))"
+  },
+  {
+   "id": "finger_len_2",
+   "expr": "max(40, min(finger_len, 140))"
+  },
+  {
+   "id": "n_ribs_2",
+   "expr": "max(3, min(n_ribs, 16))"
+  },
+  {
+   "id": "rib_zone",
+   "expr": "finger_len_2 - 14 - 6"
+  },
+  {
+   "id": "pitch",
+   "expr": "rib_zone / n_ribs_2"
+  },
+  {
+   "id": "rib_th",
+   "expr": "pitch * 0.6"
+  },
+  {
+   "id": "body_h_2",
+   "expr": "max(8, min(body_h, 22))"
+  },
+  {
+   "id": "step",
+   "expr": "body_h_2 / 2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 4))"
+  },
+  {
+   "id": "chamber_w_2",
+   "expr": "max(4, min(chamber_w, finger_w_2 - 4 * wall_2))"
+  },
+  {
+   "id": "ch_len",
+   "expr": "finger_len_2 - 2.8000000000000003 - 8"
+  },
+  {
+   "id": "ch_h",
+   "expr": "min(body_h_2 - wall_2 - 5, body_h_2 * 0.5)"
+  },
+  {
+   "id": "ch_h_2",
+   "expr": "max(3, ch_h)"
+  },
+  {
+   "id": "barb_od_2",
+   "expr": "max(4, min(barb_od, 10))"
+  },
+  {
+   "id": "step_2",
+   "expr": "barb_od_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "5 + wall_2 + ch_h_2 * 0.4"
+  },
+  {
+   "id": "collar_r",
+   "expr": "max(step_2 + 1.6, chamber_w_2 / 2 + 1.6)"
+  },
+  {
+   "id": "barb_id_2",
+   "expr": "max(2, min(barb_id, barb_od_2 - 1.2))"
+  },
+  {
+   "id": "sw",
+   "expr": "max(1.2, wall_2)"
+  },
+  {
+   "id": "sock_w",
+   "expr": "max(2, finger_w_2 - 2 * sw)"
+  },
+  {
+   "id": "sock_h",
+   "expr": "max(2, body_h_2 - 2 * sw)"
+  },
+  {
+   "id": "rib_w",
+   "expr": "max(2, finger_w_2 - 3)"
+  },
+  {
+   "id": "hx",
+   "expr": "finger_w_2 / 2 + 4"
+  },
+  {
+   "id": "hx_2",
+   "expr": "-hx"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": {
+     "expr": "finger_len_2"
+    },
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base slab",
+     "es": "Sin colocar: losa de base"
+    }
+   }
+  },
+  {
+   "id": "base_slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_slab_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "finger_len_2 / 2"
+    },
+    "z": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Base slab",
+     "es": "Losa de base"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": {
+     "expr": "rib_th"
+    },
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bellows body",
+     "es": "Sin colocar: cuerpo de fuelle"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bellows_body_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "14 + rib_th / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bellows body",
+     "es": "Parte de: cuerpo de fuelle"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bellows_body_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_ribs_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bellows body 2",
+     "es": "Parte de: cuerpo de fuelle 2"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_slab",
+    "b": "bellows_body_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bellows body",
+     "es": "Unión: cuerpo de fuelle"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": {
+     "expr": "rib_zone"
+    },
+    "h": 6.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "14 + rib_zone / 2"
+    },
+    "z": 3.25
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bellows_body_join",
+    "b": "spine"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bellows body 2",
+     "es": "Unión: cuerpo de fuelle 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": 14,
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "y": 7,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bellows_body_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "bellows_body_join_2",
+    "b": "block"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bellows body 3",
+     "es": "Unión: cuerpo de fuelle 3"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": 6,
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "finger_len_2 - 6"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "bellows_body",
+   "type": "union",
+   "inputs": {
+    "a": "bellows_body_join_3",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Bellows body",
+     "es": "Cuerpo de fuelle"
+    }
+   }
+  },
+  {
+   "id": "chamber_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "chamber_w_2"
+    },
+    "d": {
+     "expr": "ch_len"
+    },
+    "h": {
+     "expr": "ch_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: chamber",
+     "es": "Sin colocar: cámara"
+    }
+   }
+  },
+  {
+   "id": "chamber",
+   "type": "translate",
+   "inputs": {
+    "shape": "chamber_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-0.5 + ch_len / 2"
+    },
+    "z": {
+     "expr": "5 + wall_2 + ch_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Chamber",
+     "es": "Cámara"
+    }
+   }
+  },
+  {
+   "id": "bellows_finger_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bellows_body",
+    "b": "chamber"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bellows Finger",
+     "es": "Corte: Dedo de Fuelle"
+    }
+   }
+  },
+  {
+   "id": "port_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: port",
+     "es": "Contorno: puerto"
+    }
+   }
+  },
+  {
+   "id": "port_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "port_outline"
+   },
+   "params": {
+    "height": 9.8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: port",
+     "es": "Sin colocar: puerto"
+    }
+   }
+  },
+  {
+   "id": "port",
+   "type": "translate",
+   "inputs": {
+    "shape": "port_blank"
+   },
+   "params": {
+    "y": 0.8,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Port",
+     "es": "Puerto"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 2.4000000000000004
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "y": 0.8,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "port_2",
+   "type": "union",
+   "inputs": {
+    "a": "port",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Port 2",
+     "es": "Puerto 2"
+    }
+   }
+  },
+  {
+   "id": "bellows_finger_join",
+   "type": "union",
+   "inputs": {
+    "a": "bellows_finger_cut",
+    "b": "port_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bellows Finger",
+     "es": "Unión: Dedo de Fuelle"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2 + 0.9"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ridge_outline"
+   },
+   "params": {
+    "height": 1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "y": -6.5,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "bellows_finger_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "bellows_finger_join",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bellows Finger 2",
+     "es": "Unión: Dedo de Fuelle 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_id_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": 1,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "bellows_finger",
+   "type": "cut",
+   "inputs": {
+    "a": "bellows_finger_join_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Bellows Finger",
+     "es": "Dedo de Fuelle"
+    }
+   }
+  },
+  {
+   "id": "cap_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": 18,
+    "h": {
+     "expr": "body_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap 2",
+     "es": "Sin colocar: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_2"
+   },
+   "params": {
+    "y": 9,
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "sock_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sock_w"
+    },
+    "d": 13,
+    "h": {
+     "expr": "sock_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "sock",
+   "type": "translate",
+   "inputs": {
+    "shape": "sock_blank"
+   },
+   "params": {
+    "y": 6,
+    "z": {
+     "expr": "sw + sock_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "cap_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_3",
+    "b": "sock"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 4",
+     "es": "Tapa 4"
+    }
+   }
+  },
+  {
+   "id": "finger_tip_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rib_w"
+    },
+    "d": 0.9,
+    "h": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Grip Tip",
+     "es": "Parte de: Punta de Agarre"
+    }
+   }
+  },
+  {
+   "id": "finger_tip_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "finger_tip_part"
+   },
+   "params": {
+    "count": 4,
+    "y": {
+     "expr": "min(13 + i, 17.2)"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Grip Tip",
+     "es": "Sin colocar: Punta de Agarre"
+    }
+   }
+  },
+  {
+   "id": "finger_tip_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_tip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h_2 + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Grip Tip 2",
+     "es": "Parte de: Punta de Agarre 2"
+    }
+   }
+  },
+  {
+   "id": "finger_tip",
+   "type": "union",
+   "inputs": {
+    "a": "cap_4",
+    "b": "finger_tip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip Tip",
+     "es": "Punta de Agarre"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2"
+    },
+    "d": 14,
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "y": 7,
+    "z": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "ears_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w_2 + 16"
+    },
+    "d": 9.799999999999999,
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ears",
+   "type": "translate",
+   "inputs": {
+    "shape": "ears_blank"
+   },
+   "params": {
+    "y": 7,
+    "z": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "ears_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ears"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "base_port_join",
+   "type": "union",
+   "inputs": {
+    "a": "block_3",
+    "b": "ears_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base Air Port",
+     "es": "Unión: Puerto de Aire Base"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.7
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_2"
+    },
+    "y": 7,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "base_port_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "base_port_join",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Base Air Port",
+     "es": "Corte: Puerto de Aire Base"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "y": 7,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "base_port_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base_port_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Base Air Port 2",
+     "es": "Corte: Puerto de Aire Base 2"
+    }
+   }
+  },
+  {
+   "id": "port_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: port 2",
+     "es": "Contorno: puerto 2"
+    }
+   }
+  },
+  {
+   "id": "port_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "port_outline_2"
+   },
+   "params": {
+    "height": -11
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: port 2",
+     "es": "Sin colocar: puerto 2"
+    }
+   }
+  },
+  {
+   "id": "port_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "port_blank_2"
+   },
+   "params": {
+    "y": -9,
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Port 3",
+     "es": "Puerto 3"
+    }
+   }
+  },
+  {
+   "id": "base_port_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_port_cut_2",
+    "b": "port_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base Air Port 2",
+     "es": "Unión: Puerto de Aire Base 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2 + 0.9"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 2",
+     "es": "Contorno: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ridge_outline_2"
+   },
+   "params": {
+    "height": -1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge 2",
+     "es": "Sin colocar: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank_2"
+   },
+   "params": {
+    "y": -8,
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "base_port_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "base_port_join_2",
+    "b": "ridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Base Air Port 3",
+     "es": "Unión: Puerto de Aire Base 3"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_id_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": -26
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "y": -10,
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "base_port",
+   "type": "cut",
+   "inputs": {
+    "a": "base_port_join_3",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base Air Port",
+     "es": "Puerto de Aire Base"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bellows_finger": "bellows_finger",
+  "finger_tip": "finger_tip",
+  "base_port": "base_port"
+ }
+}

@@ -1,0 +1,1131 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "15mm Rod Rig Clamp"
+ },
+ "parameters": {
+  "rod_d": {
+   "default": 15.0
+  },
+  "rod_clear": {
+   "default": 0.3
+  },
+  "rod_spacing": {
+   "default": 60.0
+  },
+  "body_th": {
+   "default": 20.0
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "clamp_bolt_d": {
+   "default": 5.2
+  },
+  "slit_w": {
+   "default": 2.0
+  },
+  "face_th": {
+   "default": 6.0
+  },
+  "face_hole_d": {
+   "default": 6.6
+  },
+  "riser_h": {
+   "default": 30.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 15))"
+  },
+  {
+   "id": "rod_d_2",
+   "expr": "max(6, min(rod_d, 30))"
+  },
+  {
+   "id": "block_h",
+   "expr": "rod_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "body_th_2",
+   "expr": "max(8, min(body_th, 50))"
+  },
+  {
+   "id": "zc",
+   "expr": "block_h / 2"
+  },
+  {
+   "id": "rod_clear_2",
+   "expr": "max(0.1, min(rod_clear, 1))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(rod_d_2 + 2 * rod_clear_2) / 2"
+  },
+  {
+   "id": "step",
+   "expr": "-zc + (body_th_2 / 2 + 1)"
+  },
+  {
+   "id": "slit_w_2",
+   "expr": "max(0.8, min(slit_w, 5))"
+  },
+  {
+   "id": "slit_depth",
+   "expr": "block_h - zc + bore_r * 0.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "slit_depth + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "block_h - slit_depth"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + step_3"
+  },
+  {
+   "id": "clamp_bolt_d_2",
+   "expr": "max(2.5, min(clamp_bolt_d, 8))"
+  },
+  {
+   "id": "step_6",
+   "expr": "zc + 1"
+  },
+  {
+   "id": "step_7",
+   "expr": "(block_h - (zc + bore_r)) * 0.5"
+  },
+  {
+   "id": "bolt_z",
+   "expr": "zc + bore_r + step_7"
+  },
+  {
+   "id": "bolt_z_2",
+   "expr": "min(bolt_z, block_h - clamp_bolt_d_2 / 2 - 0.6)"
+  },
+  {
+   "id": "face_th_2",
+   "expr": "max(3, min(face_th, 15))"
+  },
+  {
+   "id": "face_hole_d_2",
+   "expr": "max(3, min(face_hole_d, 10))"
+  },
+  {
+   "id": "hr",
+   "expr": "max(0.5, face_hole_d_2 / 2)"
+  },
+  {
+   "id": "depth",
+   "expr": "face_th_2 - 0.8"
+  },
+  {
+   "id": "hx",
+   "expr": "zc - hr - 2"
+  },
+  {
+   "id": "face_top",
+   "expr": "block_h + face_th_2"
+  },
+  {
+   "id": "rod_spacing_2",
+   "expr": "max(20, min(rod_spacing, 120))"
+  },
+  {
+   "id": "half",
+   "expr": "rod_spacing_2 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "-half"
+  },
+  {
+   "id": "spine_w",
+   "expr": "rod_spacing_2 + block_h"
+  },
+  {
+   "id": "spine_h",
+   "expr": "block_h * 0.6"
+  },
+  {
+   "id": "step_9",
+   "expr": "block_h - spine_h + (spine_h + 0.01) / 2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "min(face_th_2, spine_h - 1)"
+  },
+  {
+   "id": "depth_3",
+   "expr": "max(2.5, depth_2)"
+  },
+  {
+   "id": "col_w",
+   "expr": "block_h * 0.7"
+  },
+  {
+   "id": "col_d",
+   "expr": "body_th_2 * 0.8"
+  },
+  {
+   "id": "riser_h_2",
+   "expr": "max(10, min(riser_h, 100))"
+  },
+  {
+   "id": "cap_top",
+   "expr": "block_h + riser_h_2 + face_th_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_h"
+    },
+    "d": {
+     "expr": "body_th_2"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2 - 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(body_th_2 / 2 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "single_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Clamp",
+     "es": "Corte: Abrazadera Simple"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slit_w_2"
+    },
+    "d": {
+     "expr": "body_th_2 + 2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "single_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "single_clamp_cut",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Clamp 2",
+     "es": "Corte: Abrazadera Simple 2"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.5, clamp_bolt_d_2 / 2)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_6"
+    },
+    "z": {
+     "expr": "bolt_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "single_clamp_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "single_clamp_cut_2",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Clamp 3",
+     "es": "Corte: Abrazadera Simple 3"
+    }
+   }
+  },
+  {
+   "id": "face_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_h"
+    },
+    "d": {
+     "expr": "body_th_2"
+    },
+    "h": {
+     "expr": "face_th_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: face",
+     "es": "Sin colocar: cara"
+    }
+   }
+  },
+  {
+   "id": "face",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h - 0.01 + (face_th_2 + 0.01) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Face",
+     "es": "Cara"
+    }
+   }
+  },
+  {
+   "id": "face_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "face"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Face 2",
+     "es": "Cara 2"
+    }
+   }
+  },
+  {
+   "id": "single_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "single_clamp_cut_3",
+    "b": "face_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Single Clamp",
+     "es": "Unión: Abrazadera Simple"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hx"
+    },
+    "z": {
+     "expr": "face_top - depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "single_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "single_clamp_join",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Clamp",
+     "es": "Abrazadera Simple"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge",
+     "es": "Corte: Puente Doble"
+    }
+   }
+  },
+  {
+   "id": "slit_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit 2",
+     "es": "Hendidura 2"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_rod_bridge_cut",
+    "b": "slit_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge 2",
+     "es": "Corte: Puente Doble 2"
+    }
+   }
+  },
+  {
+   "id": "bolt_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8 - step_6"
+    },
+    "z": {
+     "expr": "bolt_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt 2",
+     "es": "Perno 2"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_rod_bridge_cut_2",
+    "b": "bolt_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge 3",
+     "es": "Corte: Puente Doble 3"
+    }
+   }
+  },
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "spine_w"
+    },
+    "d": {
+     "expr": "body_th_2"
+    },
+    "h": {
+     "expr": "spine_h + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "spine_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spine"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spine 2",
+     "es": "Lomo 2"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_join",
+   "type": "union",
+   "inputs": {
+    "a": "dual_rod_bridge_cut_3",
+    "b": "spine_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dual Rod Bridge",
+     "es": "Unión: Puente Doble"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_2"
+   },
+   "params": {
+    "x": {
+     "expr": "half"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "half"
+    },
+    "y": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge 4",
+     "es": "Corte: Puente Doble 4"
+    }
+   }
+  },
+  {
+   "id": "slit_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "half"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit 3",
+     "es": "Hendidura 3"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_rod_bridge_cut_4",
+    "b": "slit_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge 5",
+     "es": "Corte: Puente Doble 5"
+    }
+   }
+  },
+  {
+   "id": "bolt_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "half - step_6"
+    },
+    "z": {
+     "expr": "bolt_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt 3",
+     "es": "Perno 3"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_rod_bridge_cut_5",
+    "b": "bolt_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual Rod Bridge 6",
+     "es": "Corte: Puente Doble 6"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "dual_rod_bridge_join",
+    "b": "dual_rod_bridge_cut_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dual Rod Bridge 2",
+     "es": "Unión: Puente Doble 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h - depth_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "dual_rod_bridge",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_rod_bridge_join_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Dual Rod Bridge",
+     "es": "Puente Doble"
+    }
+   }
+  },
+  {
+   "id": "col_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "col_w"
+    },
+    "d": {
+     "expr": "col_d"
+    },
+    "h": {
+     "expr": "riser_h_2 + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "col",
+   "type": "translate",
+   "inputs": {
+    "shape": "col_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h - 0.01 + (riser_h_2 + 0.01) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "col_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "col"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Column 2",
+     "es": "Columna 2"
+    }
+   }
+  },
+  {
+   "id": "riser_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "single_clamp_cut_3",
+    "b": "col_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Riser Clamp",
+     "es": "Unión: Elevadora"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "face_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h + riser_h_2 - 0.01 + (face_th_2 + 0.01) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "riser_clamp_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "riser_clamp_join",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Riser Clamp 2",
+     "es": "Unión: Elevadora 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cap_top - depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "riser_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "riser_clamp_join_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Riser Clamp",
+     "es": "Elevadora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "single_clamp": "single_clamp",
+  "dual_rod_bridge": "dual_rod_bridge",
+  "riser_clamp": "riser_clamp"
+ }
+}

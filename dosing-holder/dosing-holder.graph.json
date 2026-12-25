@@ -1,0 +1,921 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Drip / Dosing Line Holder"
+ },
+ "parameters": {
+  "tube_od": {
+   "default": 6.35
+  },
+  "wall": {
+   "default": 2.2
+  },
+  "clip_w": {
+   "default": 8.0
+  },
+  "mouth": {
+   "default": 0.78
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "rim_th": {
+   "default": 8.0
+  },
+  "hook_drop": {
+   "default": 18.0
+  },
+  "n_clips": {
+   "default": 3.0
+  },
+  "clip_pitch": {
+   "default": 14.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.4, min(wall, 5))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "tube_od_2",
+   "expr": "max(2.5, min(tube_od, 25))"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "tube_od_2 / 2 + clearance_2"
+  },
+  {
+   "id": "OUTER_R",
+   "expr": "BORE_R + wall_2"
+  },
+  {
+   "id": "clip_w_2",
+   "expr": "max(4, min(clip_w, 30))"
+  },
+  {
+   "id": "step",
+   "expr": "-clip_w_2 / 2"
+  },
+  {
+   "id": "mouth_2",
+   "expr": "max(0.55, min(mouth, 0.92))"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "max(1.2, tube_od_2 * mouth_2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "7 + wall_2"
+  },
+  {
+   "id": "rim_th_2",
+   "expr": "max(3, min(rim_th, 20))"
+  },
+  {
+   "id": "g",
+   "expr": "rim_th_2 + 2 * clearance_2"
+  },
+  {
+   "id": "inner_face_y",
+   "expr": "g + 2 * wall_2"
+  },
+  {
+   "id": "hook_drop_2",
+   "expr": "max(8, min(hook_drop, 60))"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 - hook_drop_2"
+  },
+  {
+   "id": "cradle_z",
+   "expr": "step_3 + OUTER_R + wall_2"
+  },
+  {
+   "id": "cradle_y",
+   "expr": "inner_face_y + OUTER_R"
+  },
+  {
+   "id": "clip_pitch_2",
+   "expr": "max(tube_od_2 + 2 * wall_2 + 2, min(clip_pitch, 40))"
+  },
+  {
+   "id": "n_clips_2",
+   "expr": "max(1, min(n_clips, 8))"
+  },
+  {
+   "id": "span",
+   "expr": "(n_clips_2 - 1) * clip_pitch_2"
+  },
+  {
+   "id": "rail_len",
+   "expr": "span + 2 * (OUTER_R + 6)"
+  },
+  {
+   "id": "rail_w",
+   "expr": "clip_w_2 + 4"
+  },
+  {
+   "id": "rail_th",
+   "expr": "max(3, wall_2 + 1)"
+  },
+  {
+   "id": "step_4",
+   "expr": "rail_th + BORE_R"
+  },
+  {
+   "id": "x0",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "cz",
+   "expr": "step_4 - 0.5"
+  },
+  {
+   "id": "step_5",
+   "expr": "rail_len / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "(OUTER_R + 6) * 0.5 - step_5"
+  },
+  {
+   "id": "hx",
+   "expr": "step_5 - (OUTER_R + 6) * 0.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "OUTER_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "OUTER_R * 2.2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_w_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - 1"
+    },
+    "z": {
+     "expr": "OUTER_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "peg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.5, wall_2 * 1.1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "peg_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "max(5, tube_od_2 * 0.9)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "peg_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "peg_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg 2",
+     "es": "Sin colocar: clavija 2"
+    }
+   }
+  },
+  {
+   "id": "peg",
+   "type": "translate",
+   "inputs": {
+    "shape": "peg_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-OUTER_R + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "line_clip",
+   "type": "union",
+   "inputs": {
+    "a": "clip",
+    "b": "peg"
+   },
+   "meta": {
+    "label": {
+     "en": "Line Clip",
+     "es": "Clip de Línea"
+    }
+   }
+  },
+  {
+   "id": "prof_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step_2"
+      }
+     ],
+     [
+      {
+       "expr": "inner_face_y"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "g + wall_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "g + wall_2"
+      },
+      7
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      7
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      0
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "prof",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prof_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "rim_hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "prof"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim hook",
+     "es": "Gancho de borde"
+    }
+   }
+  },
+  {
+   "id": "neck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "clip_w_2"
+    },
+    "d": {
+     "expr": "OUTER_R + 2"
+    },
+    "h": {
+     "expr": "wall_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck",
+     "es": "Sin colocar: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "inner_face_y + (OUTER_R + 2) / 2"
+    },
+    "z": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "rim_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "rim_hook",
+    "b": "neck"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rim Clip",
+     "es": "Unión: Clip de Borde"
+    }
+   }
+  },
+  {
+   "id": "c_clip",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip"
+   },
+   "params": {
+    "y": {
+     "expr": "cradle_y"
+    },
+    "z": {
+     "expr": "cradle_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 2",
+     "es": "Clip 2"
+    }
+   }
+  },
+  {
+   "id": "rim_clip",
+   "type": "union",
+   "inputs": {
+    "a": "rim_clip_join",
+    "b": "c_clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim Clip",
+     "es": "Clip de Borde"
+    }
+   }
+  },
+  {
+   "id": "rail_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rail_len"
+    },
+    "d": {
+     "expr": "rail_w"
+    },
+    "h": {
+     "expr": "rail_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail",
+     "es": "Sin colocar: riel"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "rail_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "rail_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rail"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, rail_w * 0.3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rail 2",
+     "es": "Riel 2"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "clip_w_2"
+    },
+    "d": {
+     "expr": "wall_2 * 2.2"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Routing Rail",
+     "es": "Sin colocar: Riel de Enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "multi_clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Routing Rail",
+     "es": "Parte de: Riel de Enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "multi_clip_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_clips_2"
+    },
+    "dx": {
+     "expr": "clip_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Routing Rail 2",
+     "es": "Parte de: Riel de Enrutamiento 2"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "rail_2",
+    "b": "multi_clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Routing Rail",
+     "es": "Unión: Riel de Enrutamiento"
+    }
+   }
+  },
+  {
+   "id": "clip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 3",
+     "es": "Clip 3"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "clip_2"
+   },
+   "params": {
+    "count": {
+     "expr": "n_clips_2"
+    },
+    "dx": {
+     "expr": "clip_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Routing Rail 3",
+     "es": "Parte de: Riel de Enrutamiento 3"
+    }
+   }
+  },
+  {
+   "id": "multi_clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "multi_clip_join",
+    "b": "multi_clip_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Routing Rail 2",
+     "es": "Unión: Riel de Enrutamiento 2"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.6, wall_2)"
+    },
+    "x": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rail_th + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1.6, wall_2)"
+    },
+    "x": {
+     "expr": "hx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "rail_th + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_part",
+    "b": "holes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "multi_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_clip_join_2",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Routing Rail",
+     "es": "Riel de Enrutamiento"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "line_clip": "line_clip",
+  "rim_clip": "rim_clip",
+  "multi_clip": "multi_clip"
+ }
+}

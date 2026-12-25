@@ -1,0 +1,1537 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Vacuum Manifold Block"
+ },
+ "parameters": {
+  "block_len": {
+   "default": 90.0
+  },
+  "block_w": {
+   "default": 18.0
+  },
+  "block_h": {
+   "default": 16.0
+  },
+  "port_pitch": {
+   "default": 20.0
+  },
+  "plenum_dia": {
+   "default": 6.0
+  },
+  "tube_id": {
+   "default": 4.0
+  },
+  "bore": {
+   "default": 2.6
+  },
+  "barb_rise": {
+   "default": 0.7
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "mount_dia": {
+   "default": 4.3
+  }
+ },
+ "derived": [
+  {
+   "id": "block_len_2",
+   "expr": "max(20, min(block_len, 300))"
+  },
+  {
+   "id": "block_w_2",
+   "expr": "max(8, min(block_w, 80))"
+  },
+  {
+   "id": "block_h_2",
+   "expr": "max(8, min(block_h, 80))"
+  },
+  {
+   "id": "z_mid",
+   "expr": "block_h_2 / 2"
+  },
+  {
+   "id": "tube_id_2",
+   "expr": "max(1.5, min(tube_id, 12))"
+  },
+  {
+   "id": "bore_2",
+   "expr": "max(0.8, min(bore, 10))"
+  },
+  {
+   "id": "STEM_R",
+   "expr": "max(tube_id_2 / 2, bore_2 / 2 + 0.8)"
+  },
+  {
+   "id": "barb_rise_2",
+   "expr": "max(0.2, min(barb_rise, 2))"
+  },
+  {
+   "id": "BARB_R",
+   "expr": "STEM_R + barb_rise_2"
+  },
+  {
+   "id": "port_pitch_2",
+   "expr": "max(6, min(port_pitch, 100))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1, min(wall, 15))"
+  },
+  {
+   "id": "USABLE",
+   "expr": "block_len_2 - 2 * (STEM_R + wall_2)"
+  },
+  {
+   "id": "N_PORT",
+   "expr": "max(1, floor(USABLE / port_pitch_2) + 1)"
+  },
+  {
+   "id": "FIELD",
+   "expr": "(N_PORT - 1) * port_pitch_2"
+  },
+  {
+   "id": "step",
+   "expr": "-FIELD"
+  },
+  {
+   "id": "X0",
+   "expr": "step / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "block_w_2 / 2"
+  },
+  {
+   "id": "plenum_dia_2",
+   "expr": "max(2, min(plenum_dia, 40))"
+  },
+  {
+   "id": "PLEN_R",
+   "expr": "min(plenum_dia_2 / 2, step_2 - wall_2, z_mid - wall_2)"
+  },
+  {
+   "id": "PLEN_R_2",
+   "expr": "max(0.6, PLEN_R)"
+  },
+  {
+   "id": "plen_len",
+   "expr": "block_len_2 - 2 * wall_2"
+  },
+  {
+   "id": "plen_len_2",
+   "expr": "max(2, plen_len)"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "min(bore_2 / 2, PLEN_R_2 * 0.85)"
+  },
+  {
+   "id": "BORE_R_2",
+   "expr": "max(0.35, BORE_R)"
+  },
+  {
+   "id": "reach",
+   "expr": "step_2 + 9 + 2"
+  },
+  {
+   "id": "length",
+   "expr": "abs(reach - (-0.5))"
+  },
+  {
+   "id": "in_len",
+   "expr": "9 + wall_2 + 3"
+  },
+  {
+   "id": "mount_dia_2",
+   "expr": "max(1.5, min(mount_dia, 12))"
+  },
+  {
+   "id": "MNT_R",
+   "expr": "min(mount_dia_2 / 2, step_2 - 1.2)"
+  },
+  {
+   "id": "MNT_R_2",
+   "expr": "max(0.5, MNT_R)"
+  },
+  {
+   "id": "step_3",
+   "expr": "PLEN_R_2 + MNT_R_2"
+  },
+  {
+   "id": "MNT_Y",
+   "expr": "step_3 + 1"
+  },
+  {
+   "id": "step_4",
+   "expr": "-MNT_Y"
+  },
+  {
+   "id": "MNT_X",
+   "expr": "block_len_2 / 2 - MNT_R_2 - 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "MNT_X > MNT_R_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "MNT_Y + MNT_R_2"
+  },
+  {
+   "id": "MNT_OK",
+   "expr": "step_6 <= step_2 - 0.8"
+  },
+  {
+   "id": "step_7",
+   "expr": "MNT_OK && step_5"
+  },
+  {
+   "id": "length_2",
+   "expr": "abs(0.5 + reach)"
+  },
+  {
+   "id": "step_8",
+   "expr": "BORE_R_2 - 0.08"
+  },
+  {
+   "id": "plug_r",
+   "expr": "max(0.6, step_8)"
+  },
+  {
+   "id": "head_r",
+   "expr": "plug_r + max(1.2, wall_2 * 0.6)"
+  },
+  {
+   "id": "head_h",
+   "expr": "max(1.6, wall_2 * 0.7)"
+  },
+  {
+   "id": "plug_l",
+   "expr": "max(3, wall_2 + 3)"
+  },
+  {
+   "id": "step_9",
+   "expr": "plug_r * 0.35"
+  },
+  {
+   "id": "step_10",
+   "expr": "min(0.5, step_9)"
+  },
+  {
+   "id": "step_11",
+   "expr": "head_r * 0.22"
+  },
+  {
+   "id": "step_12",
+   "expr": "max(0.3, step_11)"
+  },
+  {
+   "id": "d",
+   "expr": "head_r * 0.94"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "inline_manifold_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_len_2"
+    },
+    "d": {
+     "expr": "block_w_2"
+    },
+    "h": {
+     "expr": "block_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Manifold",
+     "es": "Sin colocar: Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "inline_manifold_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Manifold",
+     "es": "Parte de: Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "STEM_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Inline Manifold",
+     "es": "Contorno: Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inline_manifold_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Manifold 2",
+     "es": "Parte de: Colector en Linea 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BARB_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "STEM_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 2",
+     "es": "Contorno: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "ridge_outline",
+    "upper": "ridge_outline_2"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 3",
+     "es": "Contorno: cresta 3"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "ridge_outline_3"
+   },
+   "params": {
+    "ruled": true
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "z": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_join",
+   "type": "union",
+   "inputs": {
+    "a": "inline_manifold_part_2",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Manifold",
+     "es": "Unión: Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "ridge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "z": 4.6
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "inline_manifold_join",
+    "b": "ridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Manifold 2",
+     "es": "Sin colocar: Colector en Linea 2"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inline_manifold_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Inline Manifold 3",
+     "es": "Sin colocar: Colector en Linea 3"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "inline_manifold_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "X0"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Manifold 3",
+     "es": "Parte de: Colector en Linea 3"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "inline_manifold_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "N_PORT"
+    },
+    "dx": {
+     "expr": "port_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Manifold 4",
+     "es": "Parte de: Colector en Linea 4"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "inline_manifold_part",
+    "b": "inline_manifold_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Manifold 2",
+     "es": "Unión: Colector en Linea 2"
+    }
+   }
+  },
+  {
+   "id": "barb_x_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inline_manifold_blank_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb",
+     "es": "Sin colocar: arpón"
+    }
+   }
+  },
+  {
+   "id": "barb_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-block_len_2 / 2"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb",
+     "es": "Arpón"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "inline_manifold_join_2",
+    "b": "barb_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Manifold 3",
+     "es": "Unión: Colector en Linea 3"
+    }
+   }
+  },
+  {
+   "id": "plenum_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "PLEN_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "plenum",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plenum_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plen_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "plenum_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plenum"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "plenum_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plenum_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-plen_len_2 / 2"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "inline_manifold_join_3",
+    "b": "plenum_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Manifold",
+     "es": "Corte: Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_2"
+   },
+   "params": {
+    "x": {
+     "expr": "X0"
+    },
+    "y": -0.5,
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cyl_3"
+   },
+   "params": {
+    "count": {
+     "expr": "N_PORT"
+    },
+    "dx": {
+     "expr": "port_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Inline Manifold 5",
+     "es": "Parte de: Colector en Linea 5"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "inline_manifold_cut",
+    "b": "inline_manifold_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Manifold 2",
+     "es": "Corte: Colector en Linea 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "in_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 4",
+     "es": "Cilindro 4"
+    }
+   }
+  },
+  {
+   "id": "cyl_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_4"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 5",
+     "es": "Cilindro 5"
+    }
+   }
+  },
+  {
+   "id": "bore_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_5"
+   },
+   "params": {
+    "x": {
+     "expr": "-block_len_2 / 2 - 9 - 1"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "inline_manifold_cut_2",
+    "b": "bore_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Manifold 3",
+     "es": "Corte: Colector en Linea 3"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "MNT_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "block_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 - (block_len_2 / 2 - MNT_R_2)"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 - (block_len_2 / 2 - MNT_R_2)"
+    },
+    "y": {
+     "expr": "MNT_Y"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "union",
+   "inputs": {
+    "a": "h",
+    "b": "h_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "h_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "MNT_X"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "union",
+   "inputs": {
+    "a": "tool",
+    "b": "h_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "h_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "MNT_X"
+    },
+    "y": {
+     "expr": "MNT_Y"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "tool_3",
+   "type": "union",
+   "inputs": {
+    "a": "tool_2",
+    "b": "h_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "inline_manifold_cut_3",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Inline Manifold 4",
+     "es": "Corte: Colector en Linea 4"
+    }
+   }
+  },
+  {
+   "id": "inline_manifold",
+   "type": "select",
+   "inputs": {
+    "if_true": "inline_manifold_cut_4",
+    "if_false": "inline_manifold_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inline Manifold",
+     "es": "Colector en Linea"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inline_manifold_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Dual-Face Manifold",
+     "es": "Sin colocar: Colector de Doble Cara"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "dual_manifold_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "X0"
+    },
+    "y": {
+     "expr": "-block_w_2 / 2"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual-Face Manifold",
+     "es": "Parte de: Colector de Doble Cara"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "dual_manifold_part"
+   },
+   "params": {
+    "count": {
+     "expr": "N_PORT"
+    },
+    "dx": {
+     "expr": "port_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual-Face Manifold 2",
+     "es": "Parte de: Colector de Doble Cara 2"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_join",
+   "type": "union",
+   "inputs": {
+    "a": "inline_manifold_join_2",
+    "b": "dual_manifold_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dual-Face Manifold",
+     "es": "Unión: Colector de Doble Cara"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "dual_manifold_join",
+    "b": "barb_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dual-Face Manifold 2",
+     "es": "Unión: Colector de Doble Cara 2"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_manifold_join_2",
+    "b": "plenum_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual-Face Manifold",
+     "es": "Corte: Colector de Doble Cara"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_manifold_cut",
+    "b": "inline_manifold_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual-Face Manifold 2",
+     "es": "Corte: Colector de Doble Cara 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 3",
+     "es": "Contorno: cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 6",
+     "es": "Cilindro 6"
+    }
+   }
+  },
+  {
+   "id": "cyl_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_6"
+   },
+   "params": {
+    "axis": "x",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 7",
+     "es": "Cilindro 7"
+    }
+   }
+  },
+  {
+   "id": "cyl_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_7"
+   },
+   "params": {
+    "x": {
+     "expr": "X0"
+    },
+    "y": {
+     "expr": "min(-reach, 0.5)"
+    },
+    "z": {
+     "expr": "z_mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 8",
+     "es": "Cilindro 8"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cyl_8"
+   },
+   "params": {
+    "count": {
+     "expr": "N_PORT"
+    },
+    "dx": {
+     "expr": "port_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dual-Face Manifold 3",
+     "es": "Parte de: Colector de Doble Cara 3"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_manifold_cut_2",
+    "b": "dual_manifold_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual-Face Manifold 3",
+     "es": "Corte: Colector de Doble Cara 3"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_manifold_cut_3",
+    "b": "bore_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual-Face Manifold 4",
+     "es": "Corte: Colector de Doble Cara 4"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "dual_manifold_cut_4",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dual-Face Manifold 5",
+     "es": "Corte: Colector de Doble Cara 5"
+    }
+   }
+  },
+  {
+   "id": "dual_manifold",
+   "type": "select",
+   "inputs": {
+    "if_true": "dual_manifold_cut_5",
+    "if_false": "dual_manifold_cut_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dual-Face Manifold",
+     "es": "Colector de Doble Cara"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "head_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Blanking Plug",
+     "es": "Contorno: Tapon Ciego"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blank_plug_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blanking Plug",
+     "es": "Parte de: Tapon Ciego"
+    }
+   }
+  },
+  {
+   "id": "stub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plug_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub",
+     "es": "Contorno: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plug_l"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub",
+     "es": "Sin colocar: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "head_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_join",
+   "type": "union",
+   "inputs": {
+    "a": "blank_plug_part",
+    "b": "stub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Blanking Plug",
+     "es": "Unión: Tapon Ciego"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_part_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "blank_plug_join"
+   },
+   "params": {
+    "edges": "",
+    "distance": {
+     "expr": "step_10"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blanking Plug 2",
+     "es": "Parte de: Tapon Ciego 2"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Blanking Plug 2",
+     "es": "Contorno: Tapon Ciego 2"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blank_plug_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Blanking Plug",
+     "es": "Sin colocar: Tapon Ciego"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_plug_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blanking Plug 3",
+     "es": "Parte de: Tapon Ciego 3"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "blank_plug_part_3"
+   },
+   "params": {
+    "count": 6,
+    "angle": 60
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Blanking Plug 2",
+     "es": "Sin colocar: Tapon Ciego 2"
+    }
+   }
+  },
+  {
+   "id": "blank_plug_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_plug_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blanking Plug 4",
+     "es": "Parte de: Tapon Ciego 4"
+    }
+   }
+  },
+  {
+   "id": "blank_plug",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_plug_part_2",
+    "b": "blank_plug_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Blanking Plug",
+     "es": "Tapon Ciego"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "inline_manifold": "inline_manifold",
+  "dual_manifold": "dual_manifold",
+  "blank_plug": "blank_plug"
+ }
+}

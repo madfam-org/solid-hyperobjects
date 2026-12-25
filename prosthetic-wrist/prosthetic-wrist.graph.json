@@ -1,0 +1,970 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Prosthetic Wrist Adapter"
+ },
+ "parameters": {
+  "plate_dia": {
+   "default": 58.0
+  },
+  "bolt_circle_dia": {
+   "default": 40.0
+  },
+  "bolt_dia": {
+   "default": 5.5
+  },
+  "plate_th": {
+   "default": 8.0
+  },
+  "disc_dia": {
+   "default": 22.0
+  },
+  "flex_angle": {
+   "default": 20.0
+  }
+ },
+ "derived": [
+  {
+   "id": "post_h",
+   "expr": "max(6, disc_dia * 0.5)"
+  },
+  {
+   "id": "total_th",
+   "expr": "plate_th + post_h"
+  },
+  {
+   "id": "r",
+   "expr": "bolt_circle_dia / 2"
+  },
+  {
+   "id": "r_2",
+   "expr": "(disc_dia + 0.7) / 2"
+  },
+  {
+   "id": "sock_depth",
+   "expr": "total_th - plate_th"
+  },
+  {
+   "id": "flange_d",
+   "expr": "max(disc_dia + 14, bolt_circle_dia + bolt_dia + 8)"
+  },
+  {
+   "id": "base_th",
+   "expr": "max(6, plate_th * 0.7)"
+  },
+  {
+   "id": "r_3",
+   "expr": "disc_dia / 2 - 0.35"
+  },
+  {
+   "id": "fl_d",
+   "expr": "max(plate_dia, bolt_circle_dia + bolt_dia + 10)"
+  },
+  {
+   "id": "fl_th",
+   "expr": "max(6, plate_th * 0.8)"
+  },
+  {
+   "id": "col_r",
+   "expr": "fl_d / 2 - 3"
+  },
+  {
+   "id": "col_h",
+   "expr": "fl_d * 0.55"
+  },
+  {
+   "id": "ang",
+   "expr": "max(0, min(45, flex_angle))"
+  },
+  {
+   "id": "col_top",
+   "expr": "fl_th + col_h"
+  },
+  {
+   "id": "seat_z",
+   "expr": "col_top - fl_th"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "plate_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "holes_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "holes_part"
+   },
+   "params": {
+    "count": 4,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "four_bolt_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt plate",
+     "es": "Placa de perno"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "sock_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r_2 * 4"
+    },
+    "d": {
+     "expr": "r_2 * 2"
+    },
+    "h": {
+     "expr": "sock_depth + 1 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "r_2 * 0.72 + r_2"
+    },
+    "z": {
+     "expr": "(sock_depth + 1 + 2) / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "key_socket",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Key socket",
+     "es": "Casquillo de llave"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_socket"
+   },
+   "params": {
+    "z": {
+     "expr": "total_th - sock_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "wrist_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "four_bolt_plate",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Wrist Plate",
+     "es": "Placa de Muñeca"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 2",
+     "es": "Contorno: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "base_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "base_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 4",
+     "es": "Sin colocar: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 5",
+     "es": "Sin colocar: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "holes_blank_5"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_6",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "holes_part_2"
+   },
+   "params": {
+    "count": 4,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 6",
+     "es": "Sin colocar: agujero 6"
+    }
+   }
+  },
+  {
+   "id": "holes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_6"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "four_bolt_plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "holes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt plate 2",
+     "es": "Placa de perno 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "flat_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r_3 * 4"
+    },
+    "d": {
+     "expr": "r_3 * 2"
+    },
+    "h": {
+     "expr": "post_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block 2",
+     "es": "Sin colocar: bloque plano 2"
+    }
+   }
+  },
+  {
+   "id": "flat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "r_3 * 0.72 + r_3 + 0.35"
+    },
+    "z": {
+     "expr": "(post_h + 2) / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "key_post",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl_2",
+    "b": "flat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Key post",
+     "es": "Poste de llave"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "key_post"
+   },
+   "params": {
+    "z": {
+     "expr": "base_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "puck",
+   "type": "union",
+   "inputs": {
+    "a": "four_bolt_plate_2",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "terminal_puck",
+   "type": "fillet",
+   "inputs": {
+    "shape": "puck"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 0.8,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Terminal Puck",
+     "es": "Puck Terminal"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fl_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 3",
+     "es": "Contorno: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "fl_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "holes_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "fl_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 7",
+     "es": "Sin colocar: agujero 7"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_7"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 8",
+     "es": "Sin colocar: agujero 8"
+    }
+   }
+  },
+  {
+   "id": "holes_part_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "holes_blank_8"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_blank_9",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "holes_part_3"
+   },
+   "params": {
+    "count": 4,
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 9",
+     "es": "Sin colocar: agujero 9"
+    }
+   }
+  },
+  {
+   "id": "holes_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank_9"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "four_bolt_plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "holes_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt plate 3",
+     "es": "Placa de perno 3"
+    }
+   }
+  },
+  {
+   "id": "column_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "col_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: column",
+     "es": "Contorno: columna"
+    }
+   }
+  },
+  {
+   "id": "column_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "column_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "col_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "column",
+   "type": "translate",
+   "inputs": {
+    "shape": "column_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "fl_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "wrist_flexion_join",
+   "type": "union",
+   "inputs": {
+    "a": "four_bolt_plate_3",
+    "b": "column"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fixed-Flexion Block",
+     "es": "Unión: Bloque de Flexión Fija"
+    }
+   }
+  },
+  {
+   "id": "distal",
+   "type": "translate",
+   "inputs": {
+    "shape": "four_bolt_plate_3"
+   },
+   "params": {
+    "z": {
+     "expr": "-fl_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "distal_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "distal"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "ang"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "distal_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "distal_2"
+   },
+   "params": {
+    "z": {
+     "expr": "seat_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "wrist_flexion_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "wrist_flexion_join",
+    "b": "distal_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fixed-Flexion Block 2",
+     "es": "Unión: Bloque de Flexión Fija 2"
+    }
+   }
+  },
+  {
+   "id": "wrist_flexion",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wrist_flexion_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fixed-Flexion Block",
+     "es": "Bloque de Flexión Fija"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "wrist_plate": "wrist_plate",
+  "terminal_puck": "terminal_puck",
+  "wrist_flexion": "wrist_flexion"
+ }
+}

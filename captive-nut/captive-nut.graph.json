@@ -1,0 +1,908 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Captive Nut Channel"
+ },
+ "parameters": {
+  "nut_size": {
+   "default": "M5",
+   "map": {
+    "M4": 0,
+    "M5": 1
+   }
+  },
+  "nut_clear": {
+   "default": 0.35
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "depth_clear": {
+   "default": 0.4
+  },
+  "body_len": {
+   "default": 30.0
+  }
+ },
+ "derived": [
+  {
+   "id": "body_len_2",
+   "expr": "max(16, min(body_len, 80))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "depth_clear_2",
+   "expr": "max(0, min(depth_clear, 2))"
+  },
+  {
+   "id": "nut_thick",
+   "expr": "3.2 + depth_clear_2"
+  },
+  {
+   "id": "thickness",
+   "expr": "nut_thick + step"
+  },
+  {
+   "id": "nut_thick_2",
+   "expr": "4 + depth_clear_2"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "nut_thick_2 + step"
+  },
+  {
+   "id": "nut_clear_2",
+   "expr": "max(0, min(nut_clear, 1))"
+  },
+  {
+   "id": "af",
+   "expr": "7 + nut_clear_2"
+  },
+  {
+   "id": "height",
+   "expr": "af + step"
+  },
+  {
+   "id": "af_2",
+   "expr": "8 + nut_clear_2"
+  },
+  {
+   "id": "height_2",
+   "expr": "af_2 + step"
+  },
+  {
+   "id": "step_2",
+   "expr": "nut_size == 0 ? height : height_2"
+  },
+  {
+   "id": "circ_r",
+   "expr": "af / 1.7320508075688774"
+  },
+  {
+   "id": "circ_r_2",
+   "expr": "af_2 / 1.7320508075688774"
+  },
+  {
+   "id": "step_3",
+   "expr": "nut_size == 0 ? circ_r * 0.49999999999999994 : circ_r_2 * 0.49999999999999994"
+  },
+  {
+   "id": "x_min",
+   "expr": "-body_len_2 / 2"
+  },
+  {
+   "id": "slot_x0",
+   "expr": "x_min + wall_2"
+  },
+  {
+   "id": "slot_len",
+   "expr": "body_len_2 / 2 - slot_x0 + 1"
+  },
+  {
+   "id": "step_4",
+   "expr": "nut_size == 0 ? 2.3 : 2.8"
+  },
+  {
+   "id": "bore_x",
+   "expr": "slot_x0 + circ_r"
+  },
+  {
+   "id": "bore_x_2",
+   "expr": "slot_x0 + circ_r_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "nut_size == 0 ? bore_x : bore_x_2"
+  },
+  {
+   "id": "height_3",
+   "expr": "nut_thick + wall_2 + 5"
+  },
+  {
+   "id": "height_4",
+   "expr": "nut_thick_2 + wall_2 + 5"
+  },
+  {
+   "id": "pocket_depth",
+   "expr": "nut_thick + 0.2"
+  },
+  {
+   "id": "pocket_depth_2",
+   "expr": "nut_thick_2 + 0.2"
+  },
+  {
+   "id": "step_6",
+   "expr": "nut_size == 0 ? height_3 - pocket_depth : height_4 - pocket_depth_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "nut_size == 0 ? height_3 - pocket_depth - 0.1 + (pocket_depth + 2) / 2 : height_4 - pocket_depth_2 - 0.1 + (pocket_depth_2 + 2) / 2"
+  },
+  {
+   "id": "plate_h",
+   "expr": "nut_thick + wall_2 + 2"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "nut_thick_2 + wall_2 + 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slide_channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len_2"
+    },
+    "d": {
+     "expr": "nut_size == 0 ? thickness : thickness_2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Slide-In Channel",
+     "es": "Sin colocar: Canal Deslizante"
+    }
+   }
+  },
+  {
+   "id": "slide_channel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "slide_channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "nut_size == 0 ? height / 2 : height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slide-In Channel",
+     "es": "Parte de: Canal Deslizante"
+    }
+   }
+  },
+  {
+   "id": "slide_channel_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slide_channel_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.6, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slide-In Channel 2",
+     "es": "Parte de: Canal Deslizante 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.8660254037844387 : circ_r_2 * 0.8660254037844387"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.00000000000000006123 : circ_r_2 * 0.00000000000000006123"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r : circ_r_2"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.8660254037844387) : circ_r_2 * (-0.8660254037844387)"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.8660254037844386) : circ_r_2 * (-0.8660254037844386)"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.5000000000000001) : circ_r_2 * (-0.5000000000000001)"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.0000000000000001837) : circ_r_2 * (-0.0000000000000001837)"
+      },
+      {
+       "expr": "nut_size == 0 ? -circ_r : -circ_r_2"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.8660254037844384 : circ_r_2 * 0.8660254037844384"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.5000000000000004) : circ_r_2 * (-0.5000000000000004)"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "slot_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_x0"
+    },
+    "z": {
+     "expr": "nut_size == 0 ? height / 2 : height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "slide_channel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "slide_channel_part_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slide-In Channel",
+     "es": "Corte: Canal Deslizante"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "nut_size == 0 ? height + 2 : height_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "slide_channel",
+   "type": "cut",
+   "inputs": {
+    "a": "slide_channel_cut",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Slide-In Channel",
+     "es": "Canal Deslizante"
+    }
+   }
+  },
+  {
+   "id": "tnut_block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "nut_size == 0 ? height_3 : height_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: T-Slot Block",
+     "es": "Sin colocar: Bloque Ranura en T"
+    }
+   }
+  },
+  {
+   "id": "tnut_block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tnut_block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "nut_size == 0 ? height_3 / 2 : height_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Slot Block",
+     "es": "Parte de: Bloque Ranura en T"
+    }
+   }
+  },
+  {
+   "id": "tnut_block_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tnut_block_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.6, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: T-Slot Block 2",
+     "es": "Parte de: Bloque Ranura en T 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.8660254037844387 : circ_r_2 * 0.8660254037844387"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.00000000000000006123 : circ_r_2 * 0.00000000000000006123"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r : circ_r_2"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.8660254037844387) : circ_r_2 * (-0.8660254037844387)"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.8660254037844386) : circ_r_2 * (-0.8660254037844386)"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.5000000000000001) : circ_r_2 * (-0.5000000000000001)"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.0000000000000001837) : circ_r_2 * (-0.0000000000000001837)"
+      },
+      {
+       "expr": "nut_size == 0 ? -circ_r : -circ_r_2"
+      }
+     ],
+     [
+      {
+       "expr": "nut_size == 0 ? circ_r * 0.8660254037844384 : circ_r_2 * 0.8660254037844384"
+      },
+      {
+       "expr": "nut_size == 0 ? circ_r * (-0.5000000000000004) : circ_r_2 * (-0.5000000000000004)"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "nut_size == 0 ? pocket_depth + 0.1 : pocket_depth_2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "tnut_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tnut_block_part_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: T-Slot Block",
+     "es": "Corte: Bloque Ranura en T"
+    }
+   }
+  },
+  {
+   "id": "ret_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len_2 * 0.5"
+    },
+    "d": {
+     "expr": "nut_size == 0 ? 5.6 : 6.6"
+    },
+    "h": {
+     "expr": "nut_size == 0 ? pocket_depth + 2 : pocket_depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: return",
+     "es": "Sin colocar: retorno"
+    }
+   }
+  },
+  {
+   "id": "ret",
+   "type": "translate",
+   "inputs": {
+    "shape": "ret_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Return",
+     "es": "Retorno"
+    }
+   }
+  },
+  {
+   "id": "tnut_block_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tnut_block_cut",
+    "b": "ret"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: T-Slot Block 2",
+     "es": "Corte: Bloque Ranura en T 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "nut_size == 0 ? height_3 + 2 : height_4 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "tnut_block",
+   "type": "cut",
+   "inputs": {
+    "a": "tnut_block_cut_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "T-Slot Block",
+     "es": "Bloque Ranura en T"
+    }
+   }
+  },
+  {
+   "id": "trap_plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_len_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "nut_size == 0 ? plate_h : plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Trap Plate",
+     "es": "Sin colocar: Placa Trampa"
+    }
+   }
+  },
+  {
+   "id": "trap_plate_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "trap_plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "nut_size == 0 ? plate_h / 2 : plate_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Trap Plate",
+     "es": "Parte de: Placa Trampa"
+    }
+   }
+  },
+  {
+   "id": "trap_plate_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "trap_plate_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.7, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Trap Plate 2",
+     "es": "Parte de: Placa Trampa 2"
+    }
+   }
+  },
+  {
+   "id": "trap",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": -0.1
+   },
+   "meta": {
+    "label": {
+     "en": "Trapezoid",
+     "es": "Trapecio"
+    }
+   }
+  },
+  {
+   "id": "trap_plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "trap_plate_part_2",
+    "b": "trap"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Trap Plate",
+     "es": "Corte: Placa Trampa"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "nut_size == 0 ? plate_h + 2 : plate_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "trap_plate_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "trap_plate_cut",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Trap Plate 2",
+     "es": "Corte: Placa Trampa 2"
+    }
+   }
+  },
+  {
+   "id": "cb_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "nut_size == 0 ? 3.6999999999999997 : 4.199999999999999"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: counterbore",
+     "es": "Contorno: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cb_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cb_outline"
+   },
+   "params": {
+    "height": 1.7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: counterbore",
+     "es": "Sin colocar: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cb",
+   "type": "translate",
+   "inputs": {
+    "shape": "cb_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "nut_size == 0 ? plate_h - 1.6 : plate_h_2 - 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Counterbore",
+     "es": "Caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "trap_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "trap_plate_cut_2",
+    "b": "cb"
+   },
+   "meta": {
+    "label": {
+     "en": "Trap Plate",
+     "es": "Placa Trampa"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "slide_channel": "slide_channel",
+  "tnut_block": "tnut_block",
+  "trap_plate": "trap_plate"
+ }
+}

@@ -1,0 +1,727 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Growler Cap / Handle"
+ },
+ "parameters": {
+  "clearance": {
+   "default": 0.5
+  },
+  "turns": {
+   "default": 1.5
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "top_th": {
+   "default": 3.0
+  },
+  "grip_knurl": {
+   "default": true
+  },
+  "handle_w": {
+   "default": 12.0
+  },
+  "handle_h": {
+   "default": 34.0
+  },
+  "handle_t": {
+   "default": 8.0
+  },
+  "port_dia": {
+   "default": 9.5
+  },
+  "boss_dia": {
+   "default": 20.0
+  },
+  "boss_h": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "38 + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "thr_major + 2 * wall_2"
+  },
+  {
+   "id": "r",
+   "expr": "outer_d / 2"
+  },
+  {
+   "id": "top_th_2",
+   "expr": "max(1.8, min(top_th, 6))"
+  },
+  {
+   "id": "turns_2",
+   "expr": "max(1.5, min(turns, 3.5))"
+  },
+  {
+   "id": "half_turns",
+   "expr": "floor(max(0.5, turns_2)) + 0.5"
+  },
+  {
+   "id": "thread_h",
+   "expr": "4.2 * half_turns"
+  },
+  {
+   "id": "body_h",
+   "expr": "thread_h + top_th_2 + 1.5"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.7"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - 2.1)"
+  },
+  {
+   "id": "handle_t_2",
+   "expr": "max(4, min(handle_t, 16))"
+  },
+  {
+   "id": "handle_w_2",
+   "expr": "max(6, min(handle_w, 30))"
+  },
+  {
+   "id": "span",
+   "expr": "min(outer_d - handle_w_2, outer_d * 0.72)"
+  },
+  {
+   "id": "step",
+   "expr": "-span / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step - handle_t_2"
+  },
+  {
+   "id": "handle_h_2",
+   "expr": "max(15, min(handle_h, 70))"
+  },
+  {
+   "id": "step_3",
+   "expr": "span / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "handle_h_2 + step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + handle_t_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_3 + handle_t_2"
+  },
+  {
+   "id": "boss_dia_2",
+   "expr": "max(10, min(boss_dia, 34))"
+  },
+  {
+   "id": "boss_h_2",
+   "expr": "max(3, min(boss_h, 25))"
+  },
+  {
+   "id": "port_dia_2",
+   "expr": "max(2, min(port_dia, 20))"
+  },
+  {
+   "id": "pr",
+   "expr": "min(port_dia_2, boss_dia_2 - 3) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "solid_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thread_h + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "solid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      -1.344
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.5880000000000001
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.5880000000000001
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      1.344
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": 4.2,
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": 2.1
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "solid_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.8,
+    "d": 2.4000000000000004
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 28,
+    "angle": 12.857142857142858
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "sealing_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid",
+    "if_false": "solid_join"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_knurl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Sealing Cap",
+     "es": "Tapa de Sellado"
+    }
+   }
+  },
+  {
+   "id": "outer_loop_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step_2"
+       },
+       {
+        "expr": "handle_h_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "step_5"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step_6"
+       },
+       {
+        "expr": "handle_h_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_6"
+       },
+       0
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_3"
+       },
+       0
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_3"
+       },
+       {
+        "expr": "handle_h_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "step_4"
+       }
+      ],
+      "to": [
+       {
+        "expr": "step"
+       },
+       {
+        "expr": "handle_h_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step"
+       },
+       0
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step_2"
+       },
+       0
+      ]
+     }
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer loop",
+     "es": "Contorno: lazo exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_loop_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_loop_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "handle_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer loop",
+     "es": "Sin colocar: lazo exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_loop",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_loop_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(-handle_w_2 / 2)"
+    },
+    "z": {
+     "expr": "body_h - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer loop",
+     "es": "Lazo exterior"
+    }
+   }
+  },
+  {
+   "id": "handle_cap",
+   "type": "union",
+   "inputs": {
+    "a": "sealing_cap",
+    "b": "outer_loop"
+   },
+   "meta": {
+    "label": {
+     "en": "Handle Cap",
+     "es": "Tapa con Asa"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "carbonation_cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "sealing_cap",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Carbonation Cap",
+     "es": "Unión: Tapa de Carbonatación"
+    }
+   }
+  },
+  {
+   "id": "port_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: port",
+     "es": "Contorno: puerto"
+    }
+   }
+  },
+  {
+   "id": "port_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "port_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h_2 + top_th_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: port",
+     "es": "Sin colocar: puerto"
+    }
+   }
+  },
+  {
+   "id": "port",
+   "type": "translate",
+   "inputs": {
+    "shape": "port_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h - top_th_2 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Port",
+     "es": "Puerto"
+    }
+   }
+  },
+  {
+   "id": "carbonation_cap",
+   "type": "cut",
+   "inputs": {
+    "a": "carbonation_cap_join",
+    "b": "port"
+   },
+   "meta": {
+    "label": {
+     "en": "Carbonation Cap",
+     "es": "Tapa de Carbonatación"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "sealing_cap": "sealing_cap",
+  "handle_cap": "handle_cap",
+  "carbonation_cap": "carbonation_cap"
+ }
+}

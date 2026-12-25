@@ -1,0 +1,1127 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "GT2 Belt Idler Bracket"
+ },
+ "parameters": {
+  "belt_type": {
+   "default": "GT2-2mm",
+   "map": {
+    "GT2-2mm": 0,
+    "GT2-3mm": 1,
+    "HTD-3M": 2
+   }
+  },
+  "teeth": {
+   "default": 20
+  },
+  "belt_width": {
+   "default": 7.0
+  },
+  "od": {
+   "default": 18.0
+  },
+  "flange_h": {
+   "default": 2.0
+  },
+  "arm_len": {
+   "default": 40.0
+  },
+  "slot_len": {
+   "default": 12.0
+  },
+  "bolt_dia": {
+   "default": 4.5
+  }
+ },
+ "derived": [
+  {
+   "id": "od_2",
+   "expr": "max(26, min(od, 120))"
+  },
+  {
+   "id": "step",
+   "expr": "od_2 / 2"
+  },
+  {
+   "id": "belt_width_2",
+   "expr": "max(3, min(belt_width, 20))"
+  },
+  {
+   "id": "width",
+   "expr": "max(8, belt_width_2 + 1)"
+  },
+  {
+   "id": "flange_h_2",
+   "expr": "max(0, min(flange_h, 8))"
+  },
+  {
+   "id": "fr",
+   "expr": "step + flange_h_2"
+  },
+  {
+   "id": "teeth_2",
+   "expr": "max(10, min(teeth, 80))"
+  },
+  {
+   "id": "pitch_dia",
+   "expr": "teeth_2 * 2 / 3.141592653589793"
+  },
+  {
+   "id": "outside_dia",
+   "expr": "pitch_dia - 0.508"
+  },
+  {
+   "id": "outside_r",
+   "expr": "outside_dia / 2"
+  },
+  {
+   "id": "pitch_dia_2",
+   "expr": "teeth_2 * 3 / 3.141592653589793"
+  },
+  {
+   "id": "outside_dia_2",
+   "expr": "pitch_dia_2 - 0.762"
+  },
+  {
+   "id": "outside_r_2",
+   "expr": "outside_dia_2 / 2"
+  },
+  {
+   "id": "pitch_r",
+   "expr": "pitch_dia / 2"
+  },
+  {
+   "id": "pitch_r_2",
+   "expr": "pitch_dia_2 / 2"
+  },
+  {
+   "id": "fr_2",
+   "expr": "outside_r + flange_h_2"
+  },
+  {
+   "id": "fr_3",
+   "expr": "outside_r_2 + flange_h_2"
+  },
+  {
+   "id": "max_bore_r",
+   "expr": "max(1.2, outside_r - 1.6)"
+  },
+  {
+   "id": "ax_r",
+   "expr": "min(4.3, max_bore_r)"
+  },
+  {
+   "id": "max_bore_r_2",
+   "expr": "max(1.2, outside_r_2 - 1.6)"
+  },
+  {
+   "id": "ax_r_2",
+   "expr": "min(4.3, max_bore_r_2)"
+  },
+  {
+   "id": "arm_len_2",
+   "expr": "max(24, min(arm_len, 120))"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2, min(bolt_dia, 10))"
+  },
+  {
+   "id": "base_w",
+   "expr": "max(28, bolt_dia_2 * 4)"
+  },
+  {
+   "id": "t",
+   "expr": "max(4, bolt_dia_2 * 0.9)"
+  },
+  {
+   "id": "boss_h",
+   "expr": "width + 4"
+  },
+  {
+   "id": "step_2",
+   "expr": "arm_len_2 - t"
+  },
+  {
+   "id": "step_3",
+   "expr": "base_w / 2"
+  },
+  {
+   "id": "slot_len_2",
+   "expr": "max(bolt_dia_2 + 4, min(slot_len, arm_len_2 * 0.6))"
+  },
+  {
+   "id": "slot_off",
+   "expr": "step_3 - (bolt_dia_2 + 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "flanges_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "flanges",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flanges_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bottom",
+     "es": "Contorno: parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bot",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bot_outline"
+   },
+   "params": {
+    "height": 1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom",
+     "es": "Parte inferior"
+    }
+   }
+  },
+  {
+   "id": "flanges_join",
+   "type": "union",
+   "inputs": {
+    "a": "flanges",
+    "b": "bot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "top",
+   "type": "translate",
+   "inputs": {
+    "shape": "bot"
+   },
+   "params": {
+    "z": {
+     "expr": "width - 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top",
+     "es": "Parte superior"
+    }
+   }
+  },
+  {
+   "id": "flanges_2",
+   "type": "union",
+   "inputs": {
+    "a": "flanges_join",
+    "b": "top"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "smooth_idler_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "flanges",
+    "if_false": "flanges_2"
+   },
+   "params": {
+    "when": {
+     "expr": "flange_h_2 <= 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Smooth Idler",
+     "es": "Parte de: Polea Lisa"
+    }
+   }
+  },
+  {
+   "id": "axle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4.3
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: axle",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "axle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "axle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: axle",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "axle",
+   "type": "translate",
+   "inputs": {
+    "shape": "axle_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Axle",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "smooth_idler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "smooth_idler_part",
+    "b": "axle"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Smooth Idler",
+     "es": "Corte: Polea Lisa"
+    }
+   }
+  },
+  {
+   "id": "seat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 11
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat",
+     "es": "Contorno: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_outline"
+   },
+   "params": {
+    "height": -7.01
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: seat",
+     "es": "Sin colocar: asiento"
+    }
+   }
+  },
+  {
+   "id": "seat",
+   "type": "translate",
+   "inputs": {
+    "shape": "seat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "width + 0.005"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Seat",
+     "es": "Asiento"
+    }
+   }
+  },
+  {
+   "id": "smooth_idler_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "smooth_idler_cut",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Smooth Idler 2",
+     "es": "Corte: Polea Lisa 2"
+    }
+   }
+  },
+  {
+   "id": "smooth_idler",
+   "type": "select",
+   "inputs": {
+    "if_true": "smooth_idler_cut_2",
+    "if_false": "smooth_idler_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "step > 13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Smooth Idler",
+     "es": "Polea Lisa"
+    }
+   }
+  },
+  {
+   "id": "rim_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "belt_type == 0 ? outside_r : outside_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim",
+     "es": "Contorno: borde"
+    }
+   }
+  },
+  {
+   "id": "rim",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rim",
+     "es": "Borde"
+    }
+   }
+  },
+  {
+   "id": "rim_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "belt_type == 0 ? 0.6 : (belt_type == 1 ? 0.9 : 0.95)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rim 2",
+     "es": "Contorno: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rim_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rim",
+     "es": "Sin colocar: borde"
+    }
+   }
+  },
+  {
+   "id": "rim_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "belt_type == 0 ? pitch_r : pitch_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim",
+     "es": "Parte de: borde"
+    }
+   }
+  },
+  {
+   "id": "rim_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rim_part"
+   },
+   "params": {
+    "count": {
+     "expr": "teeth_2"
+    },
+    "angle": {
+     "expr": "360 / teeth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rim 2",
+     "es": "Sin colocar: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rim_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rim 2",
+     "es": "Parte de: borde 2"
+    }
+   }
+  },
+  {
+   "id": "rim_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rim",
+    "b": "rim_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rim 2",
+     "es": "Borde 2"
+    }
+   }
+  },
+  {
+   "id": "bot_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "belt_type == 0 ? fr_2 : fr_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bottom 2",
+     "es": "Contorno: parte inferior 2"
+    }
+   }
+  },
+  {
+   "id": "bot_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bot_outline_2"
+   },
+   "params": {
+    "height": 1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom 2",
+     "es": "Parte inferior 2"
+    }
+   }
+  },
+  {
+   "id": "flanges_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "rim_2",
+    "b": "bot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 2",
+     "es": "Unión: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "top_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bot_2"
+   },
+   "params": {
+    "z": {
+     "expr": "width - 1.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top 2",
+     "es": "Parte superior 2"
+    }
+   }
+  },
+  {
+   "id": "flanges_3",
+   "type": "union",
+   "inputs": {
+    "a": "flanges_join_2",
+    "b": "top_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "toothed_idler_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "rim_2",
+    "if_false": "flanges_3"
+   },
+   "params": {
+    "when": {
+     "expr": "flange_h_2 <= 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Toothed Idler",
+     "es": "Parte de: Polea Dentada"
+    }
+   }
+  },
+  {
+   "id": "axle_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "belt_type == 0 ? ax_r : ax_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: axle 2",
+     "es": "Contorno: eje 2"
+    }
+   }
+  },
+  {
+   "id": "axle_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "axle_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "width + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: axle 2",
+     "es": "Sin colocar: eje 2"
+    }
+   }
+  },
+  {
+   "id": "axle_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "axle_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Axle 2",
+     "es": "Eje 2"
+    }
+   }
+  },
+  {
+   "id": "toothed_idler_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "toothed_idler_part",
+    "b": "axle_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Toothed Idler",
+     "es": "Corte: Polea Dentada"
+    }
+   }
+  },
+  {
+   "id": "toothed_idler_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "toothed_idler_cut",
+    "b": "seat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Toothed Idler 2",
+     "es": "Corte: Polea Dentada 2"
+    }
+   }
+  },
+  {
+   "id": "toothed_idler",
+   "type": "select",
+   "inputs": {
+    "if_true": "toothed_idler_cut_2",
+    "if_false": "toothed_idler_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "belt_type == 0 ? outside_r > 13 : outside_r_2 > 13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Toothed Idler",
+     "es": "Polea Dentada"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_len_2"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len_2 / 2"
+    },
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "upstand_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "t"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "boss_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upstand",
+     "es": "Sin colocar: reborde"
+    }
+   }
+  },
+  {
+   "id": "upstand",
+   "type": "translate",
+   "inputs": {
+    "shape": "upstand_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "t / 2 + step_2"
+    },
+    "z": {
+     "expr": "boss_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Upstand",
+     "es": "Reborde"
+    }
+   }
+  },
+  {
+   "id": "tensioner_bracket_join",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "upstand"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tensioner Bracket",
+     "es": "Unión: Soporte Tensor"
+    }
+   }
+  },
+  {
+   "id": "web_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "t"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "boss_h * 0.7"
+      }
+     ],
+     [
+      {
+       "expr": "step_2 - boss_h * 0.6"
+      },
+      {
+       "expr": "t"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: web",
+     "es": "Contorno: alma"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "web_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-base_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "tensioner_bracket_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tensioner_bracket_join",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tensioner Bracket 2",
+     "es": "Unión: Soporte Tensor 2"
+    }
+   }
+  },
+  {
+   "id": "stud_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4.3,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stud",
+     "es": "Contorno: espárrago"
+    }
+   }
+  },
+  {
+   "id": "stud_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stud_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "width + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stud",
+     "es": "Sin colocar: espárrago"
+    }
+   }
+  },
+  {
+   "id": "stud",
+   "type": "translate",
+   "inputs": {
+    "shape": "stud_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "boss_h - width / 2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stud",
+     "es": "Espárrago"
+    }
+   }
+  },
+  {
+   "id": "tensioner_bracket_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "tensioner_bracket_join_2",
+    "b": "stud"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tensioner Bracket 3",
+     "es": "Unión: Soporte Tensor 3"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_len_2"
+    },
+    "width": {
+     "expr": "bolt_dia_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len_2 * 0.35"
+    },
+    "y": {
+     "expr": "bolt_dia_2 + 2 - step_3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "tensioner_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tensioner_bracket_join_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tensioner Bracket",
+     "es": "Corte: Soporte Tensor"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len_2 * 0.35"
+    },
+    "y": {
+     "expr": "slot_off"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "tensioner_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "tensioner_bracket_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tensioner Bracket",
+     "es": "Soporte Tensor"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "smooth_idler": "smooth_idler",
+  "toothed_idler": "toothed_idler",
+  "tensioner_bracket": "tensioner_bracket"
+ }
+}

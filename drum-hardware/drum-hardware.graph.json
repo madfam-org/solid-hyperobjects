@@ -1,0 +1,959 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Drum / Cymbal Sleeve & Wingnut"
+ },
+ "parameters": {
+  "thread_std": {
+   "default": "12-24",
+   "map": {
+    "12-24": 0,
+    "M5": 1
+   }
+  },
+  "clearance": {
+   "default": 0.35
+  },
+  "rod_len": {
+   "default": 42.0
+  },
+  "sleeve_len": {
+   "default": 40.0
+  },
+  "post_d": {
+   "default": 6.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "sq_drive": {
+   "default": 7.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 0.8))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "5.49 + 2 * clearance_2"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "hub_r",
+   "expr": "bore_r + wall_2 + 1"
+  },
+  {
+   "id": "thr_major_2",
+   "expr": "5 + 2 * clearance_2"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "thr_major_2 / 2"
+  },
+  {
+   "id": "hub_r_2",
+   "expr": "bore_r_2 + wall_2 + 1"
+  },
+  {
+   "id": "wing_l",
+   "expr": "hub_r + 12"
+  },
+  {
+   "id": "wing_l_2",
+   "expr": "hub_r_2 + 12"
+  },
+  {
+   "id": "step",
+   "expr": "thread_std == 0 ? wing_l * 2 : wing_l_2 * 2"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.4"
+  },
+  {
+   "id": "root_r_2",
+   "expr": "bore_r_2 + 0.4"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.4, bore_r - 0.4232)"
+  },
+  {
+   "id": "crest_r_2",
+   "expr": "max(0.4, bore_r_2 - 0.32000000000000006)"
+  },
+  {
+   "id": "mean_r",
+   "expr": "(root_r + crest_r) / 2"
+  },
+  {
+   "id": "mean_r_2",
+   "expr": "(root_r_2 + crest_r_2) / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "thread_std == 0 ? mean_r : mean_r_2"
+  },
+  {
+   "id": "head_h",
+   "expr": "max(5, wall_2 + 3)"
+  },
+  {
+   "id": "crest_r_3",
+   "expr": "max(1.2, 2.745 - clearance_2)"
+  },
+  {
+   "id": "crest_r_4",
+   "expr": "max(1.2, 2.5 - clearance_2)"
+  },
+  {
+   "id": "rod_len_2",
+   "expr": "max(16, min(rod_len, 80))"
+  },
+  {
+   "id": "root_r_3",
+   "expr": "max(0.4, crest_r_3 - 0.4232)"
+  },
+  {
+   "id": "root_r_4",
+   "expr": "max(0.4, crest_r_4 - 0.32000000000000006)"
+  },
+  {
+   "id": "raw",
+   "expr": "max(1, rod_len_2 / 1.058)"
+  },
+  {
+   "id": "half_int_turns",
+   "expr": "floor(raw) + 0.5"
+  },
+  {
+   "id": "thread_h",
+   "expr": "1.058 * half_int_turns"
+  },
+  {
+   "id": "raw_2",
+   "expr": "max(1, rod_len_2 / 0.8)"
+  },
+  {
+   "id": "half_int_turns_2",
+   "expr": "floor(raw_2) + 0.5"
+  },
+  {
+   "id": "thread_h_2",
+   "expr": "0.8 * half_int_turns_2"
+  },
+  {
+   "id": "mean_r_3",
+   "expr": "(crest_r_3 + root_r_3) / 2"
+  },
+  {
+   "id": "mean_r_4",
+   "expr": "(crest_r_4 + root_r_4) / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "thread_std == 0 ? mean_r_3 : mean_r_4"
+  },
+  {
+   "id": "sq_drive_2",
+   "expr": "max(5, min(sq_drive, 9))"
+  },
+  {
+   "id": "post_d_2",
+   "expr": "max(5, min(post_d, 12.7))"
+  },
+  {
+   "id": "bore_r_3",
+   "expr": "post_d_2 / 2 + 0.3"
+  },
+  {
+   "id": "step_r",
+   "expr": "bore_r_3 + wall_2"
+  },
+  {
+   "id": "flange_r",
+   "expr": "step_r + 5"
+  },
+  {
+   "id": "flange_h",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "sleeve_len_2",
+   "expr": "max(20, min(sleeve_len, 70))"
+  },
+  {
+   "id": "step_h",
+   "expr": "sleeve_len_2 - flange_h"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_std == 0 ? hub_r : hub_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thread_std == 0 ? 10.993 : 11.200000000000001"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "wing_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": 5,
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wing",
+     "es": "Sin colocar: ala"
+    }
+   }
+  },
+  {
+   "id": "wing",
+   "type": "translate",
+   "inputs": {
+    "shape": "wing_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thread_std == 0 ? 5.4965 : 5.6000000000000005"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wing",
+     "es": "Ala"
+    }
+   }
+  },
+  {
+   "id": "wing_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wing"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Wing 2",
+     "es": "Ala 2"
+    }
+   }
+  },
+  {
+   "id": "wingnut_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "wing_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Wingnut",
+     "es": "Unión: Tuerca de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_std == 0 ? bore_r : bore_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thread_std == 0 ? 12.993 : 13.200000000000001"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "wingnut_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wingnut_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wingnut",
+     "es": "Corte: Tuerca de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "thread_std == 0 ? root_r : root_r_2"
+      },
+      {
+       "expr": "thread_std == 0 ? -0.29624000000000006 : -0.22400000000000003"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? crest_r : crest_r_2"
+      },
+      {
+       "expr": "thread_std == 0 ? -0.12696 : -0.096"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? crest_r : crest_r_2"
+      },
+      {
+       "expr": "thread_std == 0 ? 0.12696 : 0.096"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? root_r : root_r_2"
+      },
+      {
+       "expr": "thread_std == 0 ? 0.29624000000000006 : 0.22400000000000003"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "thread_std == 0 ? 1.058 : 0.8"
+    },
+    "height": {
+     "expr": "thread_std == 0 ? 11.109 : 10.8"
+    },
+    "radius": {
+     "expr": "step_2"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "thread_std == 0 ? -0.529 : -0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "wingnut",
+   "type": "union",
+   "inputs": {
+    "a": "wingnut_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Wingnut",
+     "es": "Tuerca de Mariposa"
+    }
+   }
+  },
+  {
+   "id": "head_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_std == 0 ? 5.745 : 5.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head",
+     "es": "Contorno: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "head_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "head"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Head 2",
+     "es": "Cabeza 2"
+    }
+   }
+  },
+  {
+   "id": "core_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "thread_std == 0 ? crest_r_3 : crest_r_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: core",
+     "es": "Contorno: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "core_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "rod_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: core",
+     "es": "Sin colocar: núcleo"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "translate",
+   "inputs": {
+    "shape": "core_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-rod_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "tension_rod_join",
+   "type": "union",
+   "inputs": {
+    "a": "head_2",
+    "b": "core"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tension Rod",
+     "es": "Unión: Varilla de Tensión"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "thread_std == 0 ? crest_r_3 + 0.6 : crest_r_4 + 0.6"
+      },
+      {
+       "expr": "thread_std == 0 ? -0.12696 : -0.096"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? root_r_3 : root_r_4"
+      },
+      {
+       "expr": "thread_std == 0 ? -0.29624000000000006 : -0.22400000000000003"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? root_r_3 : root_r_4"
+      },
+      {
+       "expr": "thread_std == 0 ? 0.29624000000000006 : 0.22400000000000003"
+      }
+     ],
+     [
+      {
+       "expr": "thread_std == 0 ? crest_r_3 + 0.6 : crest_r_4 + 0.6"
+      },
+      {
+       "expr": "thread_std == 0 ? 0.12696 : 0.096"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "thread_std == 0 ? 1.058 : 0.8"
+    },
+    "height": {
+     "expr": "thread_std == 0 ? thread_h + 1.058 : thread_h_2 + 0.8"
+    },
+    "radius": {
+     "expr": "step_3"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "male_thread_groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove"
+   },
+   "params": {
+    "z": {
+     "expr": "thread_std == 0 ? -0.529 : -0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Male thread groove",
+     "es": "Surco macho de rosca"
+    }
+   }
+  },
+  {
+   "id": "groove_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "male_thread_groove"
+   },
+   "params": {
+    "z": {
+     "expr": "-rod_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "tension_rod_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tension_rod_join",
+    "b": "groove_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tension Rod",
+     "es": "Corte: Varilla de Tensión"
+    }
+   }
+  },
+  {
+   "id": "square_socket_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "sq_drive_2"
+    },
+    "d": {
+     "expr": "sq_drive_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: square socket",
+     "es": "Contorno: casquillo cuadrado"
+    }
+   }
+  },
+  {
+   "id": "square_socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "square_socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h - 0.5 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: square socket",
+     "es": "Sin colocar: casquillo cuadrado"
+    }
+   }
+  },
+  {
+   "id": "square_socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "square_socket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "head_h - (head_h - 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Square socket",
+     "es": "Casquillo cuadrado"
+    }
+   }
+  },
+  {
+   "id": "tension_rod",
+   "type": "cut",
+   "inputs": {
+    "a": "tension_rod_cut",
+    "b": "square_socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Tension Rod",
+     "es": "Varilla de Tensión"
+    }
+   }
+  },
+  {
+   "id": "flange_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flange_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: flange",
+     "es": "Contorno: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flange_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "step_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: step",
+     "es": "Contorno: escalón"
+    }
+   }
+  },
+  {
+   "id": "step_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "step_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: step",
+     "es": "Sin colocar: escalón"
+    }
+   }
+  },
+  {
+   "id": "step_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "step_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Step",
+     "es": "Escalón"
+    }
+   }
+  },
+  {
+   "id": "cymbal_sleeve_join",
+   "type": "union",
+   "inputs": {
+    "a": "flange",
+    "b": "step_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Cymbal Sleeve",
+     "es": "Unión: Buje de Platillo"
+    }
+   }
+  },
+  {
+   "id": "cymbal_sleeve_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cymbal_sleeve_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cymbal Sleeve",
+     "es": "Parte de: Buje de Platillo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "sleeve_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "cymbal_sleeve",
+   "type": "cut",
+   "inputs": {
+    "a": "cymbal_sleeve_part",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cymbal Sleeve",
+     "es": "Buje de Platillo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "wingnut": "wingnut",
+  "tension_rod": "tension_rod",
+  "cymbal_sleeve": "cymbal_sleeve"
+ }
+}

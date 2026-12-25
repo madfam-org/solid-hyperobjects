@@ -1,0 +1,762 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Snap Electrode Carrier"
+ },
+ "parameters": {
+  "disc_dia": {
+   "default": 22.0
+  },
+  "disc_t": {
+   "default": 2.4
+  },
+  "stud_shank": {
+   "default": 4.2
+  },
+  "stud_flange": {
+   "default": 10.0
+  },
+  "boss_h": {
+   "default": 2.0
+  },
+  "sew_holes": {
+   "default": 6
+  },
+  "hole_dia": {
+   "default": 1.6
+  }
+ },
+ "derived": [
+  {
+   "id": "disc_dia_2",
+   "expr": "min(disc_dia, 45)"
+  },
+  {
+   "id": "disc_t_2",
+   "expr": "max(1.4, min(disc_t, 5))"
+  },
+  {
+   "id": "stud_flange_2",
+   "expr": "min(stud_flange, 16)"
+  },
+  {
+   "id": "boss_dia",
+   "expr": "stud_flange_2 + 3"
+  },
+  {
+   "id": "boss_h_2",
+   "expr": "max(0.8, min(boss_h, 5))"
+  },
+  {
+   "id": "stud_shank_2",
+   "expr": "max(2, min(stud_shank, 8))"
+  },
+  {
+   "id": "top_z",
+   "expr": "disc_t_2 + boss_h_2"
+  },
+  {
+   "id": "cbore_depth",
+   "expr": "max(0.6, min(boss_h_2 * 0.6, 2))"
+  },
+  {
+   "id": "pocket_dia",
+   "expr": "stud_flange_2 + 4"
+  },
+  {
+   "id": "pocket_depth",
+   "expr": "max(0.3, min(disc_t_2 * 0.35, 1))"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(1, min(hole_dia, 2.5))"
+  },
+  {
+   "id": "sew_holes_2",
+   "expr": "max(4, min(sew_holes, 10))"
+  },
+  {
+   "id": "sew_r",
+   "expr": "(boss_dia / 2 + disc_dia_2 / 2) / 2"
+  },
+  {
+   "id": "ring_od",
+   "expr": "pocket_dia - 0.4"
+  },
+  {
+   "id": "ring_t",
+   "expr": "max(0.8, min(disc_t_2 * 0.5, 1.6))"
+  },
+  {
+   "id": "ring_id",
+   "expr": "stud_flange_2 + 1.2"
+  },
+  {
+   "id": "off",
+   "expr": "disc_dia_2 / 2 + ring_od / 2 + 3"
+  },
+  {
+   "id": "gap",
+   "expr": "max(4, disc_dia_2 * 0.2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: disc",
+     "es": "Parte de: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "disc_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(disc_t_2 * 0.25, 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h_2 + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_t_2 - 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "carrier_join",
+   "type": "union",
+   "inputs": {
+    "a": "disc",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Carrier Disc",
+     "es": "Unión: Disco portador"
+    }
+   }
+  },
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stud_shank_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shank",
+     "es": "Contorno: caña"
+    }
+   }
+  },
+  {
+   "id": "shank_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "top_z + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shank",
+     "es": "Sin colocar: caña"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Shank",
+     "es": "Caña"
+    }
+   }
+  },
+  {
+   "id": "carrier_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "carrier_join",
+    "b": "shank"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Carrier Disc",
+     "es": "Corte: Disco portador"
+    }
+   }
+  },
+  {
+   "id": "cbore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stud_flange_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: counterbore",
+     "es": "Contorno: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cbore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cbore_depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: counterbore",
+     "es": "Sin colocar: caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "cbore",
+   "type": "translate",
+   "inputs": {
+    "shape": "cbore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z - cbore_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Counterbore",
+     "es": "Caja de tornillo"
+    }
+   }
+  },
+  {
+   "id": "carrier_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "carrier_cut",
+    "b": "cbore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Carrier Disc 2",
+     "es": "Corte: Disco portador 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pocket_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "pocket_depth + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "carrier_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "carrier_cut_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Carrier Disc 3",
+     "es": "Corte: Disco portador 3"
+    }
+   }
+  },
+  {
+   "id": "carrier_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Carrier Disc",
+     "es": "Contorno: Disco portador"
+    }
+   }
+  },
+  {
+   "id": "carrier_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "carrier_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(disc_dia_2 / 2 + disc_dia_2 / 2 + (disc_dia_2 / 2 + disc_dia_2 / 2) + (boss_h_2 + 0.6 + (disc_t_2 - 0.6)) + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carrier Disc",
+     "es": "Parte de: Disco portador"
+    }
+   }
+  },
+  {
+   "id": "carrier_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "carrier_part"
+   },
+   "params": {
+    "count": {
+     "expr": "sew_holes_2"
+    },
+    "x": {
+     "expr": "sew_r * cos(6.283185307179586 * i / sew_holes_2 + 3.141592653589793 / sew_holes_2)"
+    },
+    "y": {
+     "expr": "-(sew_r * sin(6.283185307179586 * i / sew_holes_2 + 3.141592653589793 / sew_holes_2))"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carrier Disc",
+     "es": "Sin colocar: Disco portador"
+    }
+   }
+  },
+  {
+   "id": "carrier_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "carrier_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-(disc_dia_2 / 2 + disc_dia_2 / 2 + (disc_dia_2 / 2 + disc_dia_2 / 2) + (boss_h_2 + 0.6 + (disc_t_2 - 0.6)) + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carrier Disc 2",
+     "es": "Sin colocar: Disco portador 2"
+    }
+   }
+  },
+  {
+   "id": "carrier_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "carrier_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carrier Disc 3",
+     "es": "Sin colocar: Disco portador 3"
+    }
+   }
+  },
+  {
+   "id": "carrier_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "carrier_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(-(disc_dia_2 / 2) + disc_dia_2 / 2) / 2"
+    },
+    "y": {
+     "expr": "(-(disc_dia_2 / 2) + disc_dia_2 / 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carrier Disc 2",
+     "es": "Parte de: Disco portador 2"
+    }
+   }
+  },
+  {
+   "id": "carrier",
+   "type": "cut",
+   "inputs": {
+    "a": "carrier_cut_3",
+    "b": "carrier_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Carrier Disc",
+     "es": "Disco portador"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: outer block",
+     "es": "Parte de: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "outer_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(ring_t * 0.3, 0.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bevelled body",
+     "es": "Cuerpo achaflanado"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_id / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_t + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "build_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "carrier_lid_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_ring"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carrier + Ring",
+     "es": "Parte de: Portador y anillo"
+    }
+   }
+  },
+  {
+   "id": "carrier_lid",
+   "type": "union",
+   "inputs": {
+    "a": "carrier",
+    "b": "carrier_lid_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Carrier + Ring",
+     "es": "Portador y anillo"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "carrier"
+   },
+   "params": {
+    "y": {
+     "expr": "disc_dia_2 + gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Electrode Pair Set",
+     "es": "Parte de: Juego de par de electrodos"
+    }
+   }
+  },
+  {
+   "id": "set_join",
+   "type": "union",
+   "inputs": {
+    "a": "carrier_lid",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Electrode Pair Set",
+     "es": "Unión: Juego de par de electrodos"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_ring"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    },
+    "y": {
+     "expr": "disc_dia_2 + gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Electrode Pair Set 2",
+     "es": "Parte de: Juego de par de electrodos 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_join",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Electrode Pair Set",
+     "es": "Juego de par de electrodos"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "carrier": "carrier",
+  "carrier_lid": "carrier_lid",
+  "set": "set"
+ }
+}

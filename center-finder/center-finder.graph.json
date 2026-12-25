@@ -1,0 +1,699 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Center Finder / Marking Gauge"
+ },
+ "parameters": {
+  "stock_max": {
+   "default": 50.0
+  },
+  "thick": {
+   "default": 12.0
+  },
+  "scribe_w": {
+   "default": 1.6
+  },
+  "beam_len": {
+   "default": 90.0
+  },
+  "fence_h": {
+   "default": 30.0
+  },
+  "mortise_gap": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "arm",
+   "expr": "stock_max * 0.9 + 15"
+  },
+  {
+   "id": "leg",
+   "expr": "stock_max * 0.6 + 12"
+  },
+  {
+   "id": "step",
+   "expr": "arm / 2"
+  },
+  {
+   "id": "diag_len",
+   "expr": "arm * 1.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm"
+    },
+    "d": {
+     "expr": "leg"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "leg / 2"
+    },
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg"
+    },
+    "d": {
+     "expr": "arm"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "leg / 2"
+    },
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "center_finder_join",
+   "type": "union",
+   "inputs": {
+    "a": "block",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Center Finder",
+     "es": "Unión: Buscador de Centros"
+    }
+   }
+  },
+  {
+   "id": "block_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm"
+    },
+    "d": {
+     "expr": "arm"
+    },
+    "h": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "(thick + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_3"
+   },
+   "params": {
+    "x": {
+     "expr": "leg"
+    },
+    "y": {
+     "expr": "leg"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "center_finder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "center_finder_join",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Center Finder",
+     "es": "Corte: Buscador de Centros"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "diag_len"
+    },
+    "d": {
+     "expr": "scribe_w"
+    },
+    "h": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(thick + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 45
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 3",
+     "es": "Sin colocar: ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "leg"
+    },
+    "y": {
+     "expr": "leg"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "center_finder_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "center_finder_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Center Finder 2",
+     "es": "Corte: Buscador de Centros 2"
+    }
+   }
+  },
+  {
+   "id": "center_finder",
+   "type": "fillet",
+   "inputs": {
+    "shape": "center_finder_cut_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(thick * 0.3, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Center Finder",
+     "es": "Buscador de Centros"
+    }
+   }
+  },
+  {
+   "id": "block_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "beam_len"
+    },
+    "d": {
+     "expr": "thick + 8"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_len / 2"
+    },
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "thick + 4"
+    },
+    "d": {
+     "expr": "fence_h"
+    },
+    "h": {
+     "expr": "fence_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "fence_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "fence",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_5"
+   },
+   "params": {
+    "z": {
+     "expr": "-fence_h / 2 + thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence",
+     "es": "Cerca"
+    }
+   }
+  },
+  {
+   "id": "marking_gauge_join",
+   "type": "union",
+   "inputs": {
+    "a": "block_4",
+    "b": "fence"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Marking Gauge",
+     "es": "Unión: Gramil"
+    }
+   }
+  },
+  {
+   "id": "block_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "beam_len - 20"
+    },
+    "d": {
+     "expr": "scribe_w"
+    },
+    "h": {
+     "expr": "thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "block_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "(beam_len - 20) / 2"
+    },
+    "z": {
+     "expr": "(thick + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_6"
+   },
+   "params": {
+    "x": 15,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "marking_gauge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "marking_gauge_join",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Marking Gauge",
+     "es": "Corte: Gramil"
+    }
+   }
+  },
+  {
+   "id": "marking_gauge",
+   "type": "fillet",
+   "inputs": {
+    "shape": "marking_gauge_cut"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(thick * 0.25, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Marking Gauge",
+     "es": "Gramil"
+    }
+   }
+  },
+  {
+   "id": "block_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "beam_len"
+    },
+    "d": {
+     "expr": "thick + mortise_gap + 12"
+    },
+    "h": {
+     "expr": "thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 7",
+     "es": "Sin colocar: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "block_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_7"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_len / 2"
+    },
+    "z": {
+     "expr": "thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 7",
+     "es": "Bloque 7"
+    }
+   }
+  },
+  {
+   "id": "mortise_gauge_join",
+   "type": "union",
+   "inputs": {
+    "a": "block_7",
+    "b": "fence"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mortise Gauge",
+     "es": "Unión: Gramil de Mortaja"
+    }
+   }
+  },
+  {
+   "id": "slot_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_6"
+   },
+   "params": {
+    "x": 15,
+    "y": {
+     "expr": "-mortise_gap / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "mortise_gauge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "mortise_gauge_join",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mortise Gauge",
+     "es": "Corte: Gramil de Mortaja"
+    }
+   }
+  },
+  {
+   "id": "slot_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_6"
+   },
+   "params": {
+    "x": 15,
+    "y": {
+     "expr": "mortise_gap / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 4",
+     "es": "Ranura 4"
+    }
+   }
+  },
+  {
+   "id": "mortise_gauge_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "mortise_gauge_cut",
+    "b": "slot_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Mortise Gauge 2",
+     "es": "Corte: Gramil de Mortaja 2"
+    }
+   }
+  },
+  {
+   "id": "mortise_gauge",
+   "type": "fillet",
+   "inputs": {
+    "shape": "mortise_gauge_cut_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(thick * 0.25, 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Mortise Gauge",
+     "es": "Gramil de Mortaja"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "center_finder": "center_finder",
+  "marking_gauge": "marking_gauge",
+  "mortise_gauge": "mortise_gauge"
+ }
+}

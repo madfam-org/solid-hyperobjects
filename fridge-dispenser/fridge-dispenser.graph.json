@@ -1,0 +1,1289 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Fridge Can Dispenser"
+ },
+ "parameters": {
+  "can_dia": {
+   "default": 66
+  },
+  "can_len": {
+   "default": 123
+  },
+  "capacity": {
+   "default": 5
+  },
+  "incline": {
+   "default": 6.0
+  },
+  "clearance": {
+   "default": 2.0
+  },
+  "front_lip": {
+   "default": 12.0
+  },
+  "feed": {
+   "default": "single-lane",
+   "map": {
+    "single-lane": 0,
+    "double-lane": 1,
+    "stacked": 2
+   }
+  },
+  "wall": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 5))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.5, min(clearance, 6))"
+  },
+  {
+   "id": "can_len_2",
+   "expr": "max(50, min(can_len, 200))"
+  },
+  {
+   "id": "lane_w",
+   "expr": "can_len_2 + 2 * clearance_2"
+  },
+  {
+   "id": "total_w",
+   "expr": "2 * lane_w + 3 * wall_2"
+  },
+  {
+   "id": "can_dia_2",
+   "expr": "max(30, min(can_dia, 100))"
+  },
+  {
+   "id": "capacity_2",
+   "expr": "max(2, min(capacity, 12))"
+  },
+  {
+   "id": "depth",
+   "expr": "capacity_2 * (can_dia_2 + 2) + wall_2"
+  },
+  {
+   "id": "incline_2",
+   "expr": "max(2, min(incline, 15))"
+  },
+  {
+   "id": "ramp_rise",
+   "expr": "depth * tan(incline_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "height",
+   "expr": "can_dia_2 + wall_2 + ramp_rise + 6"
+  },
+  {
+   "id": "step",
+   "expr": "height / 2"
+  },
+  {
+   "id": "win_h",
+   "expr": "can_dia_2 + ramp_rise"
+  },
+  {
+   "id": "first_cx",
+   "expr": "-total_w / 2 + wall_2 + lane_w / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "(win_h + 4) / 2"
+  },
+  {
+   "id": "FRONT_Y",
+   "expr": "-depth / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-FRONT_Y"
+  },
+  {
+   "id": "step_4",
+   "expr": "-wall_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "FRONT_Y - can_dia_2 * 0.3"
+  },
+  {
+   "id": "front_lip_2",
+   "expr": "max(4, min(front_lip, can_dia_2 * 0.6))"
+  },
+  {
+   "id": "step_6",
+   "expr": "wall_2 + front_lip_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 + win_h / 2"
+  },
+  {
+   "id": "BACK_Y",
+   "expr": "depth / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "BACK_Y - can_dia_2 * 0.2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_6 + step"
+  },
+  {
+   "id": "total_w_2",
+   "expr": "lane_w + 2 * wall_2"
+  },
+  {
+   "id": "cx",
+   "expr": "first_cx + (lane_w + wall_2)"
+  },
+  {
+   "id": "first_cx_2",
+   "expr": "-total_w_2 / 2 + wall_2 + lane_w / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "feed == 1 ? cx : first_cx_2"
+  },
+  {
+   "id": "step_11",
+   "expr": "min(2, wall_2)"
+  },
+  {
+   "id": "capacity_3",
+   "expr": "min(capacity_2, 3)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "capacity_3 * (can_dia_2 + 2) + wall_2"
+  },
+  {
+   "id": "ramp_rise_2",
+   "expr": "depth_2 * tan(incline_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "height_2",
+   "expr": "can_dia_2 + wall_2 + ramp_rise_2 + 6"
+  },
+  {
+   "id": "step_12",
+   "expr": "height_2 / 2"
+  },
+  {
+   "id": "win_h_2",
+   "expr": "can_dia_2 + ramp_rise_2"
+  },
+  {
+   "id": "FRONT_Y_2",
+   "expr": "-depth_2 / 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_6 + win_h_2 / 2"
+  },
+  {
+   "id": "BACK_Y_2",
+   "expr": "depth_2 / 2"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_6 + step_12"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_w"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "depth + 4"
+    },
+    "h": {
+     "expr": "win_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "incline_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "FRONT_Y"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "inner_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "inner_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane",
+     "es": "Corte: Un Carril"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "can_dia_2 * 1.2"
+    },
+    "h": {
+     "expr": "win_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_cut",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane 2",
+     "es": "Corte: Un Carril 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "can_dia_2 * 1.4"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_cut_2",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane 3",
+     "es": "Corte: Un Carril 3"
+    }
+   }
+  },
+  {
+   "id": "box_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_w_2"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 5",
+     "es": "Sin colocar: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "single_lane_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_lane_cut_3",
+    "if_false": "box_5"
+   },
+   "params": {
+    "when": {
+     "expr": "feed == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single Lane",
+     "es": "Parte de: Un Carril"
+    }
+   }
+  },
+  {
+   "id": "box_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 6",
+     "es": "Caja 6"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 3",
+     "es": "Sin colocar: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inner_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "incline_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 4",
+     "es": "Sin colocar: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "inner_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "FRONT_Y"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inner_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_3"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_part",
+    "b": "inner_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane 4",
+     "es": "Corte: Un Carril 4"
+    }
+   }
+  },
+  {
+   "id": "box_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 7",
+     "es": "Caja 7"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_cut_4",
+    "b": "box_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane 5",
+     "es": "Corte: Un Carril 5"
+    }
+   }
+  },
+  {
+   "id": "box_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 8",
+     "es": "Caja 8"
+    }
+   }
+  },
+  {
+   "id": "single_lane_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_cut_5",
+    "b": "box_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Lane 6",
+     "es": "Corte: Un Carril 6"
+    }
+   }
+  },
+  {
+   "id": "single_lane",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "single_lane_cut_6"
+   },
+   "params": {
+    "edges": "(>Z) and (|X)",
+    "distance": {
+     "expr": "step_11"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Single Lane",
+     "es": "Un Carril"
+    }
+   }
+  },
+  {
+   "id": "box_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 9",
+     "es": "Caja 9"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_9"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 5",
+     "es": "Sin colocar: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inner_blank_5"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "incline_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 6",
+     "es": "Sin colocar: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "inner_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "FRONT_Y"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "inner_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_5"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "double_lane_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "single_lane_cut_3",
+    "b": "inner_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Double Lane",
+     "es": "Corte: Doble Carril"
+    }
+   }
+  },
+  {
+   "id": "box_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 10",
+     "es": "Caja 10"
+    }
+   }
+  },
+  {
+   "id": "double_lane_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "double_lane_cut",
+    "b": "box_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Double Lane 2",
+     "es": "Corte: Doble Carril 2"
+    }
+   }
+  },
+  {
+   "id": "box_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 11",
+     "es": "Caja 11"
+    }
+   }
+  },
+  {
+   "id": "double_lane_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "double_lane_cut_2",
+    "b": "box_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Double Lane 3",
+     "es": "Corte: Doble Carril 3"
+    }
+   }
+  },
+  {
+   "id": "double_lane",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "double_lane_cut_3"
+   },
+   "params": {
+    "edges": "(>Z) and (|X)",
+    "distance": {
+     "expr": "step_11"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Double Lane",
+     "es": "Doble Carril"
+    }
+   }
+  },
+  {
+   "id": "box_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_w_2"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 6",
+     "es": "Sin colocar: caja 6"
+    }
+   }
+  },
+  {
+   "id": "box_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 12",
+     "es": "Caja 12"
+    }
+   }
+  },
+  {
+   "id": "box_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "depth_2 + 4"
+    },
+    "h": {
+     "expr": "win_h_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 7",
+     "es": "Sin colocar: caja 7"
+    }
+   }
+  },
+  {
+   "id": "box_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_7"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx_2"
+    },
+    "z": {
+     "expr": "(win_h_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 13",
+     "es": "Caja 13"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_13"
+   },
+   "params": {
+    "y": {
+     "expr": "-FRONT_Y_2"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 7",
+     "es": "Sin colocar: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "inner_blank_8",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inner_blank_7"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "incline_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 8",
+     "es": "Sin colocar: cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "inner_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank_8"
+   },
+   "params": {
+    "y": {
+     "expr": "FRONT_Y_2"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "inner_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_7"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "compact_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box_12",
+    "b": "inner_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Compact",
+     "es": "Corte: Compacto"
+    }
+   }
+  },
+  {
+   "id": "box_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "can_dia_2 * 1.2"
+    },
+    "h": {
+     "expr": "win_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 8",
+     "es": "Sin colocar: caja 8"
+    }
+   }
+  },
+  {
+   "id": "box_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_8"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx_2"
+    },
+    "y": {
+     "expr": "FRONT_Y_2 - can_dia_2 * 0.3"
+    },
+    "z": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 14",
+     "es": "Caja 14"
+    }
+   }
+  },
+  {
+   "id": "compact_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "compact_cut",
+    "b": "box_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Compact 2",
+     "es": "Corte: Compacto 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lane_w"
+    },
+    "d": {
+     "expr": "can_dia_2 * 1.4"
+    },
+    "h": {
+     "expr": "height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 9",
+     "es": "Sin colocar: caja 9"
+    }
+   }
+  },
+  {
+   "id": "box_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_9"
+   },
+   "params": {
+    "x": {
+     "expr": "first_cx_2"
+    },
+    "y": {
+     "expr": "BACK_Y_2 - can_dia_2 * 0.2"
+    },
+    "z": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 15",
+     "es": "Caja 15"
+    }
+   }
+  },
+  {
+   "id": "compact_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "compact_cut_2",
+    "b": "box_15"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Compact 3",
+     "es": "Corte: Compacto 3"
+    }
+   }
+  },
+  {
+   "id": "compact",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "compact_cut_3"
+   },
+   "params": {
+    "edges": "(>Z) and (|X)",
+    "distance": {
+     "expr": "step_11"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Compact",
+     "es": "Compacto"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "single_lane": "single_lane",
+  "double_lane": "double_lane",
+  "compact": "compact"
+ }
+}

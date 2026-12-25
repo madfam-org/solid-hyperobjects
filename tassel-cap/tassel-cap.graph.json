@@ -1,0 +1,207 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tassel cap"
+ },
+ "parameters": {
+  "size": {
+   "default": 12
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 12"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "6 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "12 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "4.5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "12 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cyl",
+    "b": "cyl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tassel cap",
+     "es": "Corte: Casquillo para borla"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 3",
+     "es": "Contorno: cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "16 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 3",
+     "es": "Cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "model_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "model_cut",
+    "b": "cyl_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tassel cap 2",
+     "es": "Corte: Casquillo para borla 2"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 9.600000000000001 && size <= 14.399999999999999) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tassel cap",
+     "es": "Casquillo para borla"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

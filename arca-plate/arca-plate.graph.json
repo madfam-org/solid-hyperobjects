@@ -1,0 +1,1015 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Arca-Swiss QR Plate"
+ },
+ "parameters": {
+  "plate_w": {
+   "default": 38.0
+  },
+  "flank_ang": {
+   "default": 45.0
+  },
+  "plate_h": {
+   "default": 9.0
+  },
+  "plate_len": {
+   "default": 60.0
+  },
+  "slot_w": {
+   "default": 6.6
+  },
+  "slot_len": {
+   "default": 24.0
+  },
+  "clamp_clear": {
+   "default": 0.35
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "clamp_bolt_d": {
+   "default": 5.2
+  },
+  "leg_h": {
+   "default": 55.0
+  },
+  "leg_len": {
+   "default": 40.0
+  }
+ },
+ "derived": [
+  {
+   "id": "flank_ang_2",
+   "expr": "max(30, min(flank_ang, 55))"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(5, min(plate_h, 16))"
+  },
+  {
+   "id": "flank_dx",
+   "expr": "plate_h_2 * tan(flank_ang_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(28, min(plate_w, 60))"
+  },
+  {
+   "id": "htw",
+   "expr": "plate_w_2 / 2"
+  },
+  {
+   "id": "hbw",
+   "expr": "htw + flank_dx"
+  },
+  {
+   "id": "step",
+   "expr": "-hbw"
+  },
+  {
+   "id": "step_2",
+   "expr": "-htw"
+  },
+  {
+   "id": "plate_len_2",
+   "expr": "max(30, min(plate_len, 140))"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(3, min(slot_w, 10))"
+  },
+  {
+   "id": "slot_len_2",
+   "expr": "max(8, min(slot_len, plate_len_2 - 12))"
+  },
+  {
+   "id": "overall",
+   "expr": "max(slot_w_2 + 0.1, slot_len_2)"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 12))"
+  },
+  {
+   "id": "clamp_clear_2",
+   "expr": "max(0.1, min(clamp_clear, 0.8))"
+  },
+  {
+   "id": "ch_h",
+   "expr": "plate_h_2 + clamp_clear_2"
+  },
+  {
+   "id": "ch_flank_dx",
+   "expr": "ch_h * tan(flank_ang_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "ch_top_w",
+   "expr": "plate_w_2 + 2 * clamp_clear_2"
+  },
+  {
+   "id": "ch_bot_w",
+   "expr": "ch_top_w + 2 * ch_flank_dx"
+  },
+  {
+   "id": "body_w",
+   "expr": "ch_bot_w + 2 * wall_2"
+  },
+  {
+   "id": "body_len",
+   "expr": "min(plate_len_2, 32)"
+  },
+  {
+   "id": "body_h",
+   "expr": "ch_h + wall_2 + 2"
+  },
+  {
+   "id": "htw_2",
+   "expr": "ch_top_w / 2"
+  },
+  {
+   "id": "hbw_2",
+   "expr": "htw_2 + ch_flank_dx"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_w / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - wall_2 * 0.5"
+  },
+  {
+   "id": "clamp_bolt_d_2",
+   "expr": "max(2.5, min(clamp_bolt_d, 8))"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_3 + 1"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 * 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_5"
+  },
+  {
+   "id": "bolt_z",
+   "expr": "ch_h + (body_h - ch_h) * 0.5"
+  },
+  {
+   "id": "hr",
+   "expr": "max(0.5, slot_w_2 / 2)"
+  },
+  {
+   "id": "depth",
+   "expr": "max(2.5, body_h - ch_h - 1)"
+  },
+  {
+   "id": "leg_len_2",
+   "expr": "max(20, min(leg_len, 120))"
+  },
+  {
+   "id": "s_len",
+   "expr": "max(8, min(slot_len_2, leg_len_2 - 10))"
+  },
+  {
+   "id": "overall_2",
+   "expr": "max(slot_w_2 + 0.1, s_len)"
+  },
+  {
+   "id": "d0",
+   "expr": "flank_dx + max(2, flank_dx)"
+  },
+  {
+   "id": "leg_h_2",
+   "expr": "max(20, min(leg_h, 120))"
+  },
+  {
+   "id": "x_shift",
+   "expr": "htw - plate_h_2 * 0.6"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_bar_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate bar",
+     "es": "Contorno: barra de placa"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate bar",
+     "es": "Sin colocar: barra de placa"
+    }
+   }
+  },
+  {
+   "id": "plate_bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate bar",
+     "es": "Barra de placa"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plate_bar"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall"
+    },
+    "width": {
+     "expr": "slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_h_2 - 1.2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2 - (plate_h_2 - 1.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "qr_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "bar",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "QR Plate",
+     "es": "Placa QR"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "body_len"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-hbw_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw_2"
+      },
+      {
+       "expr": "ch_h"
+      }
+     ],
+     [
+      {
+       "expr": "-htw_2"
+      },
+      {
+       "expr": "ch_h"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(body_len + 2) / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(body_len + 2) / 2"
+    },
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "arca_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Arca Clamp",
+     "es": "Corte: Mordaza Arca"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": 1.8,
+    "d": {
+     "expr": "body_len + 2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "ch_h + body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "arca_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "arca_clamp_cut",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Arca Clamp 2",
+     "es": "Corte: Mordaza Arca 2"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.5, clamp_bolt_d_2 / 2)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "arca_clamp_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "arca_clamp_cut_2",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Arca Clamp 3",
+     "es": "Corte: Mordaza Arca 3"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "arca_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "arca_clamp_cut_3",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Arca Clamp",
+     "es": "Mordaza Arca"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate bar 2",
+     "es": "Contorno: barra de placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_bar_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "leg_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate bar 2",
+     "es": "Sin colocar: barra de placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_bar_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "leg_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate bar 2",
+     "es": "Barra de placa 2"
+    }
+   }
+  },
+  {
+   "id": "bar_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "plate_bar_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar 2",
+     "es": "Sin colocar: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall_2"
+    },
+    "width": {
+     "expr": "slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_h_2 - 1.2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2 - (plate_h_2 - 1.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "l_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_2",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: L-Bracket",
+     "es": "Corte: Soporte en L"
+    }
+   }
+  },
+  {
+   "id": "solid_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "d0"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "d0"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "extrude",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "leg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "solid"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "l_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "l_bracket_cut",
+    "b": "leg"
+   },
+   "meta": {
+    "label": {
+     "en": "L-Bracket",
+     "es": "Soporte en L"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "qr_plate": "qr_plate",
+  "arca_clamp": "arca_clamp",
+  "l_bracket": "l_bracket"
+ }
+}

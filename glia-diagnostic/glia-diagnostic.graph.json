@@ -1,0 +1,494 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Glia Diagnostic Tools"
+ },
+ "parameters": {
+  "diaphragm_size_mm": {
+   "default": 44
+  },
+  "speculum_size_mm": {
+   "default": 4
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_d",
+   "expr": "diaphragm_size_mm + 4"
+  },
+  {
+   "id": "x_start",
+   "expr": "outer_d / 2 - 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "head_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head",
+     "es": "Contorno: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline"
+   },
+   "params": {
+    "height": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "chamber_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "diaphragm_size_mm / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: chamber",
+     "es": "Contorno: cámara"
+    }
+   }
+  },
+  {
+   "id": "chamber_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chamber_outline"
+   },
+   "params": {
+    "height": 18.1
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: chamber",
+     "es": "Sin colocar: cámara"
+    }
+   }
+  },
+  {
+   "id": "chamber",
+   "type": "translate",
+   "inputs": {
+    "shape": "chamber_blank"
+   },
+   "params": {
+    "z": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Chamber",
+     "es": "Cámara"
+    }
+   }
+  },
+  {
+   "id": "head_2",
+   "type": "cut",
+   "inputs": {
+    "a": "head",
+    "b": "chamber"
+   },
+   "meta": {
+    "label": {
+     "en": "Head 2",
+     "es": "Cabeza 2"
+    }
+   }
+  },
+  {
+   "id": "connector_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: connector",
+     "es": "Contorno: conector"
+    }
+   }
+  },
+  {
+   "id": "connector_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "connector_outline"
+   },
+   "params": {
+    "height": 22
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: connector",
+     "es": "Sin colocar: conector"
+    }
+   }
+  },
+  {
+   "id": "connector",
+   "type": "translate",
+   "inputs": {
+    "shape": "connector_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_start"
+    },
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Connector",
+     "es": "Conector"
+    }
+   }
+  },
+  {
+   "id": "head_join",
+   "type": "union",
+   "inputs": {
+    "a": "head_2",
+    "b": "connector"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: head",
+     "es": "Unión: cabeza"
+    }
+   }
+  },
+  {
+   "id": "air_hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "air_hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "air_hole_outline"
+   },
+   "params": {
+    "height": -23
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "air_hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "air_hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_d / 2 + 20"
+    },
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "head_3",
+   "type": "cut",
+   "inputs": {
+    "a": "head_join",
+    "b": "air_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Head 3",
+     "es": "Cabeza 3"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_d / 2 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": 2.1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "diaphragm_size_mm / 2 - 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove 2",
+     "es": "Contorno: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline_2"
+   },
+   "params": {
+    "height": 2.1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove 2",
+     "es": "Parte de: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "groove_part",
+    "b": "groove_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "stethoscope",
+   "type": "cut",
+   "inputs": {
+    "a": "head_3",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Stethoscope Head",
+     "es": "Cabezal de Estetoscopio"
+    }
+   }
+  },
+  {
+   "id": "otoscope_blank",
+   "type": "cone",
+   "params": {
+    "r1": 4,
+    "r2": {
+     "expr": "speculum_size_mm / 2"
+    },
+    "h": 30
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Otoscope Speculum",
+     "es": "Sin colocar: Espéculo de Otoscopio"
+    }
+   }
+  },
+  {
+   "id": "otoscope_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "otoscope_blank"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Otoscope Speculum",
+     "es": "Parte de: Espéculo de Otoscopio"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 4.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "otoscope_join",
+   "type": "union",
+   "inputs": {
+    "a": "otoscope_part",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Otoscope Speculum",
+     "es": "Unión: Espéculo de Otoscopio"
+    }
+   }
+  },
+  {
+   "id": "otoscope_blank_2",
+   "type": "cone",
+   "params": {
+    "r1": 3.25,
+    "r2": {
+     "expr": "(speculum_size_mm - 0.8) / 2"
+    },
+    "h": 30.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Otoscope Speculum 2",
+     "es": "Sin colocar: Espéculo de Otoscopio 2"
+    }
+   }
+  },
+  {
+   "id": "otoscope_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "otoscope_blank_2"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Otoscope Speculum 2",
+     "es": "Parte de: Espéculo de Otoscopio 2"
+    }
+   }
+  },
+  {
+   "id": "otoscope",
+   "type": "cut",
+   "inputs": {
+    "a": "otoscope_join",
+    "b": "otoscope_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Otoscope Speculum",
+     "es": "Espéculo de Otoscopio"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stethoscope": "stethoscope",
+  "otoscope": "otoscope"
+ }
+}

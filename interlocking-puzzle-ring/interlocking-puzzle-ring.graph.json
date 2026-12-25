@@ -1,0 +1,211 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Notched ring pair study"
+ },
+ "parameters": {
+  "size": {
+   "default": 20
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 20"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "12 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "10 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "5 * S"
+    },
+    "d": {
+     "expr": "8 * S"
+    },
+    "h": {
+     "expr": "2.2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "11 * S"
+    },
+    "z": {
+     "expr": "3 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "a",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "model_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "a"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Notched ring pair study",
+     "es": "Sin colocar: Estudio de par de anillos con muescas"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "model_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "30 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Notched ring pair study",
+     "es": "Parte de: Estudio de par de anillos con muescas"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "a",
+    "b": "model_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Notched ring pair study",
+     "es": "Estudio de par de anillos con muescas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

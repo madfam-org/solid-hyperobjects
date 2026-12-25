@@ -1,0 +1,255 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Shoe chain anchor"
+ },
+ "parameters": {
+  "size": {
+   "default": 24
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 24"
+  },
+  {
+   "id": "step",
+   "expr": "3 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "24 * S"
+    },
+    "d": {
+     "expr": "14 * S"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "1.5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "16 * S"
+    },
+    "d": {
+     "expr": "3 * S"
+    },
+    "h": {
+     "expr": "7 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(-3) * S"
+    },
+    "z": {
+     "expr": "(-0.5) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shoe chain anchor",
+     "es": "Corte: Anclaje para cadena de calzado"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "4 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "2 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "eye",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "y": {
+     "expr": "9 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye",
+     "es": "Ojal"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "model_cut",
+    "b": "eye"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shoe chain anchor",
+     "es": "Unión: Anclaje para cadena de calzado"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_join"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 19.200000000000003 && size <= 28.799999999999997) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shoe chain anchor",
+     "es": "Anclaje para cadena de calzado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

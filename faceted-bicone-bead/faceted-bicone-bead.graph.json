@@ -1,0 +1,279 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Faceted bicone bead"
+ },
+ "parameters": {
+  "size": {
+   "default": 12
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 12"
+  },
+  {
+   "id": "step",
+   "expr": "6 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "model_outline",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "3 * S"
+    },
+    "sides": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead",
+     "es": "Contorno: Cuenta bicónica facetada"
+    }
+   }
+  },
+  {
+   "id": "model_outline_2",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "12 * S"
+    },
+    "sides": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead 2",
+     "es": "Contorno: Cuenta bicónica facetada 2"
+    }
+   }
+  },
+  {
+   "id": "model_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "model_outline",
+    "upper": "model_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead 3",
+     "es": "Contorno: Cuenta bicónica facetada 3"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "loft",
+   "inputs": {
+    "profile": "model_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Faceted bicone bead",
+     "es": "Parte de: Cuenta bicónica facetada"
+    }
+   }
+  },
+  {
+   "id": "model_outline_4",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "12 * S"
+    },
+    "sides": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead 4",
+     "es": "Contorno: Cuenta bicónica facetada 4"
+    }
+   }
+  },
+  {
+   "id": "model_outline_5",
+   "type": "profile_polygon",
+   "params": {
+    "diameter": {
+     "expr": "3 * S"
+    },
+    "sides": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead 5",
+     "es": "Contorno: Cuenta bicónica facetada 5"
+    }
+   }
+  },
+  {
+   "id": "model_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "model_outline_4",
+    "upper": "model_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step + step - step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Faceted bicone bead 6",
+     "es": "Contorno: Cuenta bicónica facetada 6"
+    }
+   }
+  },
+  {
+   "id": "model_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "model_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Faceted bicone bead",
+     "es": "Sin colocar: Cuenta bicónica facetada"
+    }
+   }
+  },
+  {
+   "id": "model_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "model_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Faceted bicone bead 2",
+     "es": "Parte de: Cuenta bicónica facetada 2"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "model_part",
+    "b": "model_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Faceted bicone bead",
+     "es": "Unión: Cuenta bicónica facetada"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "0.8 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "16 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "model_join",
+    "b": "cyl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Faceted bicone bead",
+     "es": "Corte: Cuenta bicónica facetada"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 9.600000000000001 && size <= 14.399999999999999) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Faceted bicone bead",
+     "es": "Cuenta bicónica facetada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

@@ -1,0 +1,1434 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "DIN Rail Terminal Comb"
+ },
+ "parameters": {
+  "pitch": {
+   "default": 5.2
+  },
+  "poles": {
+   "default": 6
+  },
+  "prong_d": {
+   "default": 2.6
+  },
+  "comb_h": {
+   "default": 10.0
+  },
+  "label_w": {
+   "default": 4.2
+  },
+  "plate_th": {
+   "default": 4.0
+  },
+  "screw_d": {
+   "default": 3.4
+  }
+ },
+ "derived": [
+  {
+   "id": "pitch_2",
+   "expr": "max(3.5, min(pitch, 20))"
+  },
+  {
+   "id": "poles_2",
+   "expr": "max(2, min(poles, 24))"
+  },
+  {
+   "id": "span",
+   "expr": "(poles_2 - 1) * pitch_2"
+  },
+  {
+   "id": "length",
+   "expr": "max(24, span + 8)"
+  },
+  {
+   "id": "plate_th_2",
+   "expr": "max(2.5, min(plate_th, 10))"
+  },
+  {
+   "id": "step",
+   "expr": "plate_th_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "length / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_th_2 - 2 - 3"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_th_2 - 1"
+  },
+  {
+   "id": "comb_h_2",
+   "expr": "max(4, min(comb_h, 40))"
+  },
+  {
+   "id": "step_5",
+   "expr": "plate_th_2 - 0.01"
+  },
+  {
+   "id": "prong_d_2",
+   "expr": "max(1.2, min(prong_d, 4, pitch_2 - 1))"
+  },
+  {
+   "id": "prong_len",
+   "expr": "comb_h_2 * 0.8"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 6))"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(24, span + 10)"
+  },
+  {
+   "id": "step_6",
+   "expr": "length_2 / 2"
+  },
+  {
+   "id": "frame_h",
+   "expr": "max(3, comb_h_2 * 0.5)"
+  },
+  {
+   "id": "label_w_2",
+   "expr": "max(2, min(label_w, pitch_2 - 0.6))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": 43,
+    "d": {
+     "expr": "length"
+    },
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      14.149999999999999,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -7.4
+     ],
+     [
+      17.15,
+      -7.4
+     ],
+     [
+      17.15,
+      0
+     ],
+     [
+      14.149999999999999,
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "clip_back_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "extrude_profile_xz"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clip back",
+     "es": "Unión: respaldo de clip"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.5,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      -10.5,
+      {
+       "expr": "step_3"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 2",
+     "es": "Contorno: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 2",
+     "es": "Sin colocar: perfil 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 2",
+     "es": "Perfil 2"
+    }
+   }
+  },
+  {
+   "id": "relief_blank",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "length + 2"
+    },
+    "h": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief",
+     "es": "Sin colocar: alivio"
+    }
+   }
+  },
+  {
+   "id": "relief",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank"
+   },
+   "params": {
+    "x": -10.5,
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief",
+     "es": "Alivio"
+    }
+   }
+  },
+  {
+   "id": "beam",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_profile_xz_2",
+    "b": "relief"
+   },
+   "meta": {
+    "label": {
+     "en": "Beam",
+     "es": "Viga"
+    }
+   }
+  },
+  {
+   "id": "clip_back",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_join",
+    "b": "beam"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip back",
+     "es": "Respaldo de clip"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": 17.5,
+    "d": {
+     "expr": "span + 6"
+    },
+    "h": {
+     "expr": "comb_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5 + comb_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "feed_comb_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Feed / Jumper Comb",
+     "es": "Unión: Peine de Puente"
+    }
+   }
+  },
+  {
+   "id": "prongs_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "prong_d_2 / 2"
+    },
+    "y": {
+     "expr": "-span / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prong",
+     "es": "Contorno: púa"
+    }
+   }
+  },
+  {
+   "id": "prongs_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prongs_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "prong_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: prong",
+     "es": "Parte de: púa"
+    }
+   }
+  },
+  {
+   "id": "prongs_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "prongs_part"
+   },
+   "params": {
+    "count": {
+     "expr": "poles_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prong",
+     "es": "Sin colocar: púa"
+    }
+   }
+  },
+  {
+   "id": "prongs",
+   "type": "translate",
+   "inputs": {
+    "shape": "prongs_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th_2 + comb_h_2 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong",
+     "es": "Púa"
+    }
+   }
+  },
+  {
+   "id": "feed_comb",
+   "type": "union",
+   "inputs": {
+    "a": "feed_comb_join",
+    "b": "prongs"
+   },
+   "meta": {
+    "label": {
+     "en": "Feed / Jumper Comb",
+     "es": "Peine de Puente"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": 43,
+    "d": 12,
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      14.149999999999999,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -7.4
+     ],
+     [
+      17.15,
+      -7.4
+     ],
+     [
+      17.15,
+      0
+     ],
+     [
+      14.149999999999999,
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 3",
+     "es": "Contorno: perfil 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_3"
+   },
+   "params": {
+    "height": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 3",
+     "es": "Sin colocar: perfil 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_3"
+   },
+   "params": {
+    "y": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 3",
+     "es": "Perfil 3"
+    }
+   }
+  },
+  {
+   "id": "clip_back_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "extrude_profile_xz_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clip back 2",
+     "es": "Unión: respaldo de clip 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.5,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      -10.5,
+      {
+       "expr": "step_3"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 4",
+     "es": "Contorno: perfil 4"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_4"
+   },
+   "params": {
+    "height": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 4",
+     "es": "Sin colocar: perfil 4"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_4"
+   },
+   "params": {
+    "y": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 4",
+     "es": "Perfil 4"
+    }
+   }
+  },
+  {
+   "id": "relief_blank_2",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": 14,
+    "h": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief 2",
+     "es": "Sin colocar: alivio 2"
+    }
+   }
+  },
+  {
+   "id": "relief_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank_2"
+   },
+   "params": {
+    "x": -10.5,
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief 2",
+     "es": "Alivio 2"
+    }
+   }
+  },
+  {
+   "id": "beam_2",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_profile_xz_4",
+    "b": "relief_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Beam 2",
+     "es": "Viga 2"
+    }
+   }
+  },
+  {
+   "id": "clip_back_2",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_join_2",
+    "b": "beam_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip back 2",
+     "es": "Respaldo de clip 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": 41,
+    "d": 12,
+    "h": {
+     "expr": "comb_h_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5 + (comb_h_2 + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "end_bracket_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_2",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: End Stop Bracket",
+     "es": "Unión: Tope de Fin"
+    }
+   }
+  },
+  {
+   "id": "pilot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pilot",
+     "es": "Contorno: guía"
+    }
+   }
+  },
+  {
+   "id": "pilot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pilot_outline"
+   },
+   "params": {
+    "height": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pilot",
+     "es": "Sin colocar: guía"
+    }
+   }
+  },
+  {
+   "id": "pilot",
+   "type": "translate",
+   "inputs": {
+    "shape": "pilot_blank"
+   },
+   "params": {
+    "y": 7,
+    "z": {
+     "expr": "plate_th_2 + comb_h_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pilot",
+     "es": "Guía"
+    }
+   }
+  },
+  {
+   "id": "end_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "end_bracket_join",
+    "b": "pilot"
+   },
+   "meta": {
+    "label": {
+     "en": "End Stop Bracket",
+     "es": "Tope de Fin"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": 43,
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "plate_th_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_5",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      14.149999999999999,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      20.1,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -10
+     ],
+     [
+      14.149999999999999,
+      -7.4
+     ],
+     [
+      17.15,
+      -7.4
+     ],
+     [
+      17.15,
+      0
+     ],
+     [
+      14.149999999999999,
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 5",
+     "es": "Contorno: perfil 5"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 5",
+     "es": "Sin colocar: perfil 5"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 5",
+     "es": "Perfil 5"
+    }
+   }
+  },
+  {
+   "id": "clip_back_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "plate_6",
+    "b": "extrude_profile_xz_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clip back 3",
+     "es": "Unión: respaldo de clip 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_outline_6",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -10.5,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      {
+       "expr": "plate_th_2"
+      }
+     ],
+     [
+      -17.85,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -10
+     ],
+     [
+      -14.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      -8
+     ],
+     [
+      -15.850000000000001,
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      -10.5,
+      {
+       "expr": "step_3"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile 6",
+     "es": "Contorno: perfil 6"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_blank_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_profile_xz_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile 6",
+     "es": "Sin colocar: perfil 6"
+    }
+   }
+  },
+  {
+   "id": "extrude_profile_xz_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_profile_xz_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile 6",
+     "es": "Perfil 6"
+    }
+   }
+  },
+  {
+   "id": "relief_blank_3",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "length_2 + 2"
+    },
+    "h": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: relief 3",
+     "es": "Sin colocar: alivio 3"
+    }
+   }
+  },
+  {
+   "id": "relief_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "relief_blank_3"
+   },
+   "params": {
+    "x": -10.5,
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Relief 3",
+     "es": "Alivio 3"
+    }
+   }
+  },
+  {
+   "id": "beam_3",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_profile_xz_6",
+    "b": "relief_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Beam 3",
+     "es": "Viga 3"
+    }
+   }
+  },
+  {
+   "id": "clip_back_3",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_join_3",
+    "b": "beam_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip back 3",
+     "es": "Respaldo de clip 3"
+    }
+   }
+  },
+  {
+   "id": "frame_blank",
+   "type": "box",
+   "params": {
+    "w": 21,
+    "d": {
+     "expr": "span + 8"
+    },
+    "h": {
+     "expr": "frame_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: frame",
+     "es": "Sin colocar: marco"
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5 + frame_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Frame",
+     "es": "Marco"
+    }
+   }
+  },
+  {
+   "id": "marker_carrier_join",
+   "type": "union",
+   "inputs": {
+    "a": "clip_back_3",
+    "b": "frame"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Marker Carrier",
+     "es": "Unión: Portamarcadores"
+    }
+   }
+  },
+  {
+   "id": "marker_carrier_blank",
+   "type": "box",
+   "params": {
+    "w": 14,
+    "d": {
+     "expr": "label_w_2"
+    },
+    "h": {
+     "expr": "frame_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Marker Carrier",
+     "es": "Sin colocar: Portamarcadores"
+    }
+   }
+  },
+  {
+   "id": "marker_carrier_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "marker_carrier_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-span / 2"
+    },
+    "z": {
+     "expr": "step_4 + (frame_h + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Marker Carrier",
+     "es": "Parte de: Portamarcadores"
+    }
+   }
+  },
+  {
+   "id": "marker_carrier_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "marker_carrier_part"
+   },
+   "params": {
+    "count": {
+     "expr": "poles_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Marker Carrier 2",
+     "es": "Parte de: Portamarcadores 2"
+    }
+   }
+  },
+  {
+   "id": "marker_carrier",
+   "type": "cut",
+   "inputs": {
+    "a": "marker_carrier_join",
+    "b": "marker_carrier_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Marker Carrier",
+     "es": "Portamarcadores"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "feed_comb": "feed_comb",
+  "end_bracket": "end_bracket",
+  "marker_carrier": "marker_carrier"
+ }
+}

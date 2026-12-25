@@ -1,0 +1,1193 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sanding / Router Template"
+ },
+ "parameters": {
+  "radius": {
+   "default": 40.0
+  },
+  "rect_w": {
+   "default": 80.0
+  },
+  "rect_d": {
+   "default": 50.0
+  },
+  "corner_r": {
+   "default": 8.0
+  },
+  "slot_len": {
+   "default": 70.0
+  },
+  "slot_w": {
+   "default": 18.0
+  },
+  "bushing_offset": {
+   "default": 3.0
+  },
+  "plate_t": {
+   "default": 6.0
+  },
+  "border": {
+   "default": 25.0
+  },
+  "mount_holes": {
+   "default": true
+  },
+  "mount_dia": {
+   "default": 4.5
+  }
+ },
+ "derived": [
+  {
+   "id": "off",
+   "expr": "max(0, bushing_offset)"
+  },
+  {
+   "id": "r_open",
+   "expr": "radius + off"
+  },
+  {
+   "id": "step",
+   "expr": "2 * r_open + 2 * border"
+  },
+  {
+   "id": "r",
+   "expr": "min(border * 0.5, 8)"
+  },
+  {
+   "id": "mx",
+   "expr": "step / 2 - border / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "border / 2 - step / 2"
+  },
+  {
+   "id": "ow",
+   "expr": "rect_w + 2 * off"
+  },
+  {
+   "id": "w",
+   "expr": "ow + 2 * border"
+  },
+  {
+   "id": "od",
+   "expr": "rect_d + 2 * off"
+  },
+  {
+   "id": "d",
+   "expr": "od + 2 * border"
+  },
+  {
+   "id": "cr",
+   "expr": "min(corner_r + off, min(ow, od) / 2 - 0.01)"
+  },
+  {
+   "id": "mx_2",
+   "expr": "w / 2 - border / 2"
+  },
+  {
+   "id": "my",
+   "expr": "d / 2 - border / 2"
+  },
+  {
+   "id": "ow_2",
+   "expr": "slot_len + 2 * off"
+  },
+  {
+   "id": "w_2",
+   "expr": "ow_2 + 2 * border"
+  },
+  {
+   "id": "sw",
+   "expr": "slot_w + 2 * off"
+  },
+  {
+   "id": "d_2",
+   "expr": "sw + 2 * border"
+  },
+  {
+   "id": "straight",
+   "expr": "max(0, ow_2 - sw)"
+  },
+  {
+   "id": "mx_3",
+   "expr": "w_2 / 2 - border / 2"
+  },
+  {
+   "id": "my_2",
+   "expr": "d_2 / 2 - border / 2"
+  },
+  {
+   "id": "r_2",
+   "expr": "sw / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "p_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "p",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "p_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_open"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "cut_through",
+   "type": "cut",
+   "inputs": {
+    "a": "p_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Through cut",
+     "es": "Corte pasante"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx"
+    },
+    "y": {
+     "expr": "mx"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "p_3",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_through",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "p_4",
+   "type": "cut",
+   "inputs": {
+    "a": "p_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "y": {
+     "expr": "mx"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "p_5",
+   "type": "cut",
+   "inputs": {
+    "a": "p_4",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2"
+    },
+    "y": {
+     "expr": "step_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "p_6",
+   "type": "cut",
+   "inputs": {
+    "a": "p_5",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "circle_template",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_through",
+    "if_false": "p_6"
+   },
+   "params": {
+    "when": {
+     "expr": "!mount_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Circle Template",
+     "es": "Plantilla Círculo"
+    }
+   }
+  },
+  {
+   "id": "p_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "p_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "p_8",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_7"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "opening_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow"
+    },
+    "d": {
+     "expr": "od"
+    },
+    "h": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: opening",
+     "es": "Parte de: abertura"
+    }
+   }
+  },
+  {
+   "id": "opening_blank",
+   "type": "fillet",
+   "inputs": {
+    "shape": "opening_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "cr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening",
+     "es": "Sin colocar: abertura"
+    }
+   }
+  },
+  {
+   "id": "opening",
+   "type": "translate",
+   "inputs": {
+    "shape": "opening_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opening",
+     "es": "Abertura"
+    }
+   }
+  },
+  {
+   "id": "p_9",
+   "type": "cut",
+   "inputs": {
+    "a": "p_8",
+    "b": "opening"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx_2"
+    },
+    "y": {
+     "expr": "my"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "p_10",
+   "type": "cut",
+   "inputs": {
+    "a": "p_9",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx_2"
+    },
+    "y": {
+     "expr": "border / 2 - d / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "p_11",
+   "type": "cut",
+   "inputs": {
+    "a": "p_10",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "border / 2 - w / 2"
+    },
+    "y": {
+     "expr": "my"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "p_12",
+   "type": "cut",
+   "inputs": {
+    "a": "p_11",
+    "b": "hole_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 10",
+     "es": "Cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "border / 2 - w / 2"
+    },
+    "y": {
+     "expr": "border / 2 - d / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "p_13",
+   "type": "cut",
+   "inputs": {
+    "a": "p_12",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 11",
+     "es": "Cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "rect_template",
+   "type": "select",
+   "inputs": {
+    "if_true": "p_9",
+    "if_false": "p_13"
+   },
+   "params": {
+    "when": {
+     "expr": "!mount_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rectangle Template",
+     "es": "Plantilla Rectángulo"
+    }
+   }
+  },
+  {
+   "id": "p_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_2"
+    },
+    "d": {
+     "expr": "d_2"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "p_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "p_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 12",
+     "es": "Cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "p_15",
+   "type": "fillet",
+   "inputs": {
+    "shape": "p_14"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "straight + sw"
+    },
+    "width": {
+     "expr": "sw"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 2",
+     "es": "Contorno: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cut_through_2",
+   "type": "cut",
+   "inputs": {
+    "a": "p_15",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Through cut 2",
+     "es": "Corte pasante 2"
+    }
+   }
+  },
+  {
+   "id": "hole_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx_3"
+    },
+    "y": {
+     "expr": "my_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 9",
+     "es": "Agujero 9"
+    }
+   }
+  },
+  {
+   "id": "p_16",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_through_2",
+    "b": "hole_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 13",
+     "es": "Cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "hole_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "mx_3"
+    },
+    "y": {
+     "expr": "border / 2 - d_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 10",
+     "es": "Agujero 10"
+    }
+   }
+  },
+  {
+   "id": "p_17",
+   "type": "cut",
+   "inputs": {
+    "a": "p_16",
+    "b": "hole_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 14",
+     "es": "Cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "hole_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "border / 2 - w_2 / 2"
+    },
+    "y": {
+     "expr": "my_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 11",
+     "es": "Agujero 11"
+    }
+   }
+  },
+  {
+   "id": "p_18",
+   "type": "cut",
+   "inputs": {
+    "a": "p_17",
+    "b": "hole_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 15",
+     "es": "Cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "hole_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "border / 2 - w_2 / 2"
+    },
+    "y": {
+     "expr": "border / 2 - d_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 12",
+     "es": "Agujero 12"
+    }
+   }
+  },
+  {
+   "id": "p_19",
+   "type": "cut",
+   "inputs": {
+    "a": "p_18",
+    "b": "hole_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 16",
+     "es": "Cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "build_slot_template",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_through_2",
+    "if_false": "p_19"
+   },
+   "params": {
+    "when": {
+     "expr": "!mount_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter 3",
+     "es": "Contorno: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cut_through_3",
+   "type": "cut",
+   "inputs": {
+    "a": "p_15",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Through cut 3",
+     "es": "Corte pasante 3"
+    }
+   }
+  },
+  {
+   "id": "p_20",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_through_3",
+    "b": "hole_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 17",
+     "es": "Cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "p_21",
+   "type": "cut",
+   "inputs": {
+    "a": "p_20",
+    "b": "hole_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 18",
+     "es": "Cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "p_22",
+   "type": "cut",
+   "inputs": {
+    "a": "p_21",
+    "b": "hole_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 19",
+     "es": "Cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "p_23",
+   "type": "cut",
+   "inputs": {
+    "a": "p_22",
+    "b": "hole_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 20",
+     "es": "Cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "build_slot_template_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cut_through_3",
+    "if_false": "p_23"
+   },
+   "params": {
+    "when": {
+     "expr": "!mount_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_template",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_slot_template",
+    "if_false": "build_slot_template_2"
+   },
+   "params": {
+    "when": {
+     "expr": "straight > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot Template",
+     "es": "Plantilla Ranura"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "circle_template": "circle_template",
+  "rect_template": "rect_template",
+  "slot_template": "slot_template"
+ }
+}

@@ -1,0 +1,367 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Jeans Tack Button"
+ },
+ "parameters": {
+  "head_dia": {
+   "default": 17.0
+  },
+  "head_h": {
+   "default": 5.0
+  },
+  "socket_dia": {
+   "default": 9.0
+  },
+  "socket_h": {
+   "default": 4.0
+  },
+  "tack_dia": {
+   "default": 4.0
+  },
+  "tack_h": {
+   "default": 10.0
+  }
+ },
+ "derived": [
+  {
+   "id": "socket_dia_2",
+   "expr": "max(5, socket_dia)"
+  },
+  {
+   "id": "socket_h_2",
+   "expr": "max(2, min(socket_h, 10))"
+  },
+  {
+   "id": "head_dia_2",
+   "expr": "max(10, min(head_dia, 28))"
+  },
+  {
+   "id": "head_h_2",
+   "expr": "max(2, min(head_h, 10))"
+  },
+  {
+   "id": "tack_dia_2",
+   "expr": "max(2, tack_dia)"
+  },
+  {
+   "id": "tack_h_2",
+   "expr": "max(4, min(tack_h, 20))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "socket_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "head_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "head_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head",
+     "es": "Contorno: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "head_h_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: head",
+     "es": "Sin colocar: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "translate",
+   "inputs": {
+    "shape": "head_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "socket_h_2 - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "head_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "head"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(head_h_2, head_dia_2 * 0.15) * 0.9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Head 2",
+     "es": "Cabeza 2"
+    }
+   }
+  },
+  {
+   "id": "button_join",
+   "type": "union",
+   "inputs": {
+    "a": "socket",
+    "b": "head_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Button",
+     "es": "Unión: Button"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(tack_dia_2 + 0.4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_h_2 + head_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "button",
+   "type": "cut",
+   "inputs": {
+    "a": "button_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Button",
+     "es": "Button"
+    }
+   }
+  },
+  {
+   "id": "head_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tack_dia_2 * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: head 2",
+     "es": "Contorno: cabeza 2"
+    }
+   }
+  },
+  {
+   "id": "head_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "head_outline_2"
+   },
+   "params": {
+    "height": 1.4
+   },
+   "meta": {
+    "label": {
+     "en": "Head 3",
+     "es": "Cabeza 3"
+    }
+   }
+  },
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tack_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shank",
+     "es": "Contorno: caña"
+    }
+   }
+  },
+  {
+   "id": "shank_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tack_h_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shank",
+     "es": "Sin colocar: caña"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "z": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Shank",
+     "es": "Caña"
+    }
+   }
+  },
+  {
+   "id": "tack",
+   "type": "union",
+   "inputs": {
+    "a": "head_3",
+    "b": "shank"
+   },
+   "meta": {
+    "label": {
+     "en": "Tack",
+     "es": "Tack"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "tack"
+   },
+   "params": {
+    "x": {
+     "expr": "head_dia_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Button + Tack",
+     "es": "Parte de: Button + Tack"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "button",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Button + Tack",
+     "es": "Button + Tack"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "button": "button",
+  "tack": "tack"
+ }
+}

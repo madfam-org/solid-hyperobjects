@@ -1,0 +1,607 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Go/No-Go Gauge"
+ },
+ "parameters": {
+  "nominal": {
+   "default": 10.0
+  },
+  "tol_plus": {
+   "default": 0.05
+  },
+  "tol_minus": {
+   "default": 0.0
+  },
+  "pin_len": {
+   "default": 22.0
+  },
+  "blade_h": {
+   "default": 20.0
+  },
+  "frame": {
+   "default": 8.0
+  },
+  "handle_dia": {
+   "default": 16.0
+  },
+  "handle_len": {
+   "default": 45.0
+  },
+  "knurl_flat": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "go_dim",
+   "expr": "nominal + tol_minus"
+  },
+  {
+   "id": "nogo_dim",
+   "expr": "nominal + tol_plus"
+  },
+  {
+   "id": "step",
+   "expr": "nogo_dim < go_dim ? nogo_dim : go_dim"
+  },
+  {
+   "id": "go_r",
+   "expr": "max(0.3, step / 2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "nogo_dim < go_dim ? go_dim : nogo_dim"
+  },
+  {
+   "id": "nogo_r",
+   "expr": "max(0.3, step_2 / 2)"
+  },
+  {
+   "id": "body_w",
+   "expr": "step_2 + 2 * frame + 6"
+  },
+  {
+   "id": "body_h",
+   "expr": "handle_len + 6"
+  },
+  {
+   "id": "throat_depth",
+   "expr": "step + frame + 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "-body_w / 2 + throat_depth / 2 - 0.1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "h",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "handle_dia / 2"
+    },
+    "h": {
+     "expr": "handle_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "slab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "handle_dia"
+    },
+    "d": {
+     "expr": "handle_dia"
+    },
+    "h": {
+     "expr": "handle_len + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "handle_dia / 2 + handle_dia * 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "cut",
+   "inputs": {
+    "a": "h",
+    "b": "slab"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "slab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(handle_dia / 2 + handle_dia * 0.35)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "h_3",
+   "type": "cut",
+   "inputs": {
+    "a": "h_2",
+    "b": "slab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "make_handle",
+   "type": "select",
+   "inputs": {
+    "if_true": "h_3",
+    "if_false": "h"
+   },
+   "params": {
+    "when": {
+     "expr": "knurl_flat"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle",
+     "es": "Mango"
+    }
+   }
+  },
+  {
+   "id": "go_pin_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "go_r"
+    },
+    "h": {
+     "expr": "pin_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "go_pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "go_pin_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "handle_len / 2 + pin_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "plug_gauge_join",
+   "type": "union",
+   "inputs": {
+    "a": "make_handle",
+    "b": "go_pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Plug Gauge",
+     "es": "Unión: Calibre Tapón"
+    }
+   }
+  },
+  {
+   "id": "nogo_pin_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "nogo_r"
+    },
+    "h": {
+     "expr": "pin_len * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin 2",
+     "es": "Sin colocar: pasador 2"
+    }
+   }
+  },
+  {
+   "id": "nogo_pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "nogo_pin_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-handle_len / 2 - pin_len * 0.6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin 2",
+     "es": "Pasador 2"
+    }
+   }
+  },
+  {
+   "id": "plug_gauge_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plug_gauge_join",
+    "b": "nogo_pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Plug Gauge 2",
+     "es": "Unión: Calibre Tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_gauge",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "plug_gauge_join_2"
+   },
+   "params": {
+    "edges": "",
+    "distance": {
+     "expr": "min(0.8, go_r * 0.4)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plug Gauge",
+     "es": "Calibre Tapón"
+    }
+   }
+  },
+  {
+   "id": "go_step_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "blade_h"
+    },
+    "h": {
+     "expr": "pin_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: step",
+     "es": "Sin colocar: escalón"
+    }
+   }
+  },
+  {
+   "id": "go_step",
+   "type": "translate",
+   "inputs": {
+    "shape": "go_step_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "pin_len / 2 + handle_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Step",
+     "es": "Escalón"
+    }
+   }
+  },
+  {
+   "id": "slot_gauge_join",
+   "type": "union",
+   "inputs": {
+    "a": "make_handle",
+    "b": "go_step"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Slot Gauge",
+     "es": "Unión: Calibre de Ranura"
+    }
+   }
+  },
+  {
+   "id": "nogo_step_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "blade_h"
+    },
+    "h": {
+     "expr": "pin_len * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: step 2",
+     "es": "Sin colocar: escalón 2"
+    }
+   }
+  },
+  {
+   "id": "nogo_step",
+   "type": "translate",
+   "inputs": {
+    "shape": "nogo_step_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-handle_len / 2 - pin_len * 0.6 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Step 2",
+     "es": "Escalón 2"
+    }
+   }
+  },
+  {
+   "id": "slot_gauge_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "slot_gauge_join",
+    "b": "nogo_step"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Slot Gauge 2",
+     "es": "Unión: Calibre de Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_gauge",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "slot_gauge_join_2"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "distance": {
+     "expr": "min(0.6, step * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Slot Gauge",
+     "es": "Calibre de Ranura"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "frame"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(4, frame * 0.9)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "go_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "throat_depth"
+    },
+    "d": {
+     "expr": "frame + 2"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "go_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "go_slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "body_w / 2 - throat_depth / 2 + 0.1"
+    },
+    "z": {
+     "expr": "body_h * 0.22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "snap_gauge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "go_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Snap Gauge",
+     "es": "Corte: Calibre de Herradura"
+    }
+   }
+  },
+  {
+   "id": "nogo_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "throat_depth"
+    },
+    "d": {
+     "expr": "frame + 2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "nogo_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "nogo_slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "-body_h * 0.22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "snap_gauge",
+   "type": "cut",
+   "inputs": {
+    "a": "snap_gauge_cut",
+    "b": "nogo_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Snap Gauge",
+     "es": "Calibre de Herradura"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "plug_gauge": "plug_gauge",
+  "slot_gauge": "slot_gauge",
+  "snap_gauge": "snap_gauge"
+ }
+}

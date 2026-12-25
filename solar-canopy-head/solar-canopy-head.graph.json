@@ -1,0 +1,1656 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Solar Canopy Head"
+ },
+ "parameters": {
+  "tilt": {
+   "default": 20
+  },
+  "panel_l": {
+   "default": 350
+  },
+  "panel_w": {
+   "default": 250
+  },
+  "frame_t": {
+   "default": 25
+  },
+  "pipe_od": {
+   "default": 21.3
+  },
+  "bolt_d": {
+   "default": 6
+  },
+  "post_len": {
+   "default": 240
+  },
+  "fit": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "fit_2",
+   "expr": "max(0.1, min(fit, 0.8))"
+  },
+  {
+   "id": "pipe_od_2",
+   "expr": "max(16, min(pipe_od, 34))"
+  },
+  {
+   "id": "step",
+   "expr": "pipe_od_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + fit_2"
+  },
+  {
+   "id": "R_T",
+   "expr": "step_2 + 3"
+  },
+  {
+   "id": "bolt_d_2",
+   "expr": "max(5, min(bolt_d, 8))"
+  },
+  {
+   "id": "D_SADDLE",
+   "expr": "R_T + 10 + 2"
+  },
+  {
+   "id": "tilt_2",
+   "expr": "max(0, min(tilt, 60))"
+  },
+  {
+   "id": "panel_l_2",
+   "expr": "max(200, min(panel_l, 700))"
+  },
+  {
+   "id": "x_end",
+   "expr": "panel_l_2 / 2"
+  },
+  {
+   "id": "x0",
+   "expr": "x_end - 2 - 24"
+  },
+  {
+   "id": "E_PANEL",
+   "expr": "R_T + 2"
+  },
+  {
+   "id": "frame_t_2",
+   "expr": "max(15, min(frame_t, 40))"
+  },
+  {
+   "id": "z_back",
+   "expr": "D_SADDLE + E_PANEL"
+  },
+  {
+   "id": "z_back_2",
+   "expr": "z_back + 0.2"
+  },
+  {
+   "id": "z_hook",
+   "expr": "z_back_2 + frame_t_2 + fit_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "z_hook + 3"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - D_SADDLE"
+  },
+  {
+   "id": "reach",
+   "expr": "x_end - 4"
+  },
+  {
+   "id": "post_len_2",
+   "expr": "max(60, min(post_len, 600))"
+  },
+  {
+   "id": "panel_w_2",
+   "expr": "max(150, min(panel_w, 550))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sleeve_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R_T"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: sleeve",
+     "es": "Contorno: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sleeve_outline"
+   },
+   "params": {
+    "height": 32
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: sleeve",
+     "es": "Sin colocar: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "translate",
+   "inputs": {
+    "shape": "sleeve_blank"
+   },
+   "params": {
+    "z": -30
+   },
+   "meta": {
+    "label": {
+     "en": "Sleeve",
+     "es": "Manguito"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 5,
+    "d": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": 13.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": 8.5,
+    "z": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "sleeve",
+    "b": "plate"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Post cap",
+     "es": "Unión: Tapa del poste"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 10,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod",
+     "es": "Contorno: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline"
+   },
+   "params": {
+    "height": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod",
+     "es": "Sin colocar: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank"
+   },
+   "params": {
+    "x": 6,
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Rod",
+     "es": "Varilla"
+    }
+   }
+  },
+  {
+   "id": "cap_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cap_join",
+    "b": "rod_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Post cap 2",
+     "es": "Unión: Tapa del poste 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "x": -8.5,
+    "z": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "cap_join_2",
+    "b": "plate_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Post cap 3",
+     "es": "Unión: Tapa del poste 3"
+    }
+   }
+  },
+  {
+   "id": "rod_x_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank"
+   },
+   "params": {
+    "x": -11,
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 2",
+     "es": "Varilla 2"
+    }
+   }
+  },
+  {
+   "id": "cap_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "cap_join_3",
+    "b": "rod_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Post cap 4",
+     "es": "Unión: Tapa del poste 4"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": 31
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -31
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cap_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_join_4",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Post cap",
+     "es": "Corte: Tapa del poste"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2 + 0.2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 2",
+     "es": "Contorno: varilla 2"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_2"
+   },
+   "params": {
+    "height": 24
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 2",
+     "es": "Sin colocar: varilla 2"
+    }
+   }
+  },
+  {
+   "id": "rod_x_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_2"
+   },
+   "params": {
+    "x": -12,
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 3",
+     "es": "Varilla 3"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_cut",
+    "b": "rod_x_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Post cap",
+     "es": "Tapa del poste"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": 10,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 3",
+     "es": "Contorno: varilla 3"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_3"
+   },
+   "params": {
+    "height": 11.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 3",
+     "es": "Sin colocar: varilla 3"
+    }
+   }
+  },
+  {
+   "id": "rod_x_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_3"
+   },
+   "params": {
+    "x": -5.6
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 4",
+     "es": "Varilla 4"
+    }
+   }
+  },
+  {
+   "id": "lug_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 11.2,
+    "d": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lug",
+     "es": "Contorno: orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lug_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: lug",
+     "es": "Parte de: orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug",
+   "type": "union",
+   "inputs": {
+    "a": "rod_x_4",
+    "b": "lug_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Lug",
+     "es": "Orejeta"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R_T"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 4",
+     "es": "Contorno: varilla 4"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_4"
+   },
+   "params": {
+    "height": 50
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 4",
+     "es": "Sin colocar: varilla 4"
+    }
+   }
+  },
+  {
+   "id": "rod_x_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_4"
+   },
+   "params": {
+    "x": -25,
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 5",
+     "es": "Varilla 5"
+    }
+   }
+  },
+  {
+   "id": "hinge_block_join",
+   "type": "union",
+   "inputs": {
+    "a": "lug",
+    "b": "rod_x_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hinge block",
+     "es": "Unión: Bloque de bisagra"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 5",
+     "es": "Contorno: varilla 5"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_5"
+   },
+   "params": {
+    "height": 100
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 5",
+     "es": "Sin colocar: varilla 5"
+    }
+   }
+  },
+  {
+   "id": "rod_x_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_5"
+   },
+   "params": {
+    "x": -50,
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 6",
+     "es": "Varilla 6"
+    }
+   }
+  },
+  {
+   "id": "hinge_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "hinge_block_join",
+    "b": "rod_x_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Hinge block",
+     "es": "Corte: Bloque de bisagra"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2 + 0.2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 6",
+     "es": "Contorno: varilla 6"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_6"
+   },
+   "params": {
+    "height": 13.2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 6",
+     "es": "Sin colocar: varilla 6"
+    }
+   }
+  },
+  {
+   "id": "rod_x_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_6"
+   },
+   "params": {
+    "x": -6.6
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 7",
+     "es": "Varilla 7"
+    }
+   }
+  },
+  {
+   "id": "hinge_block_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "hinge_block_cut",
+    "b": "rod_x_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hinge block",
+     "es": "Sin colocar: Bloque de bisagra"
+    }
+   }
+  },
+  {
+   "id": "hinge_block_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hinge_block_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hinge block 2",
+     "es": "Sin colocar: Bloque de bisagra 2"
+    }
+   }
+  },
+  {
+   "id": "hinge_block",
+   "type": "translate",
+   "inputs": {
+    "shape": "hinge_block_blank_2"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Hinge block",
+     "es": "Bloque de bisagra"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "R_T"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 7",
+     "es": "Contorno: varilla 7"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_7"
+   },
+   "params": {
+    "height": 24
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 7",
+     "es": "Sin colocar: varilla 7"
+    }
+   }
+  },
+  {
+   "id": "rod_x_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_7"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 8",
+     "es": "Varilla 8"
+    }
+   }
+  },
+  {
+   "id": "web_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "x_end + fit_2 + 4 - x0"
+    },
+    "d": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: web",
+     "es": "Contorno: alma"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "web_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "E_PANEL"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(x0 + x_end + fit_2 + 4) / 2"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "clamp_east_join",
+   "type": "union",
+   "inputs": {
+    "a": "rod_x_8",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clamp",
+     "es": "Unión: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "upright_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 4,
+    "d": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: upright block",
+     "es": "Contorno: bloque vertical"
+    }
+   }
+  },
+  {
+   "id": "upright_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "upright_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upright block",
+     "es": "Sin colocar: bloque vertical"
+    }
+   }
+  },
+  {
+   "id": "upright",
+   "type": "translate",
+   "inputs": {
+    "shape": "upright_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_end + fit_2 + 2"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "clamp_east_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_east_join",
+    "b": "upright"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clamp 2",
+     "es": "Unión: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "hook_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "6 + fit_2 + 4"
+    },
+    "d": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hook",
+     "es": "Contorno: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hook_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hook",
+     "es": "Sin colocar: gancho"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(x_end - 6 + x_end + fit_2 + 4) / 2"
+    },
+    "z": {
+     "expr": "z_hook"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "clamp_east_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_east_join_2",
+    "b": "hook"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: clamp 3",
+     "es": "Unión: abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 8",
+     "es": "Contorno: varilla 8"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_8"
+   },
+   "params": {
+    "height": 26
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 8",
+     "es": "Sin colocar: varilla 8"
+    }
+   }
+  },
+  {
+   "id": "rod_x_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_8"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 - 1"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 9",
+     "es": "Varilla 9"
+    }
+   }
+  },
+  {
+   "id": "clamp_east_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_east_join_3",
+    "b": "rod_x_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp",
+     "es": "Corte: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "screw_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.1
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "R_T + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + 12"
+    },
+    "z": {
+     "expr": "D_SADDLE - R_T - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "clamp_east",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_east_cut",
+    "b": "screw"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp",
+     "es": "Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "tilted_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "clamp_east"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tilted",
+   "type": "translate",
+   "inputs": {
+    "shape": "tilted_blank"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "west",
+   "type": "reflect",
+   "inputs": {
+    "shape": "clamp_east"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "tilted_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "west"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tilted_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tilted_blank_2"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "clamps",
+   "type": "union",
+   "inputs": {
+    "a": "tilted",
+    "b": "tilted_2"
+   },
+   "meta": {
+    "label": {
+     "en": "End clamps",
+     "es": "Abrazaderas de extremo"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 9",
+     "es": "Contorno: varilla 9"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_9"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 9",
+     "es": "Sin colocar: varilla 9"
+    }
+   }
+  },
+  {
+   "id": "rod_x_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_9"
+   },
+   "params": {
+    "x": {
+     "expr": "4 - x_end"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 10",
+     "es": "Varilla 10"
+    }
+   }
+  },
+  {
+   "id": "rod_x_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step - 2.8"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod 10",
+     "es": "Contorno: varilla 10"
+    }
+   }
+  },
+  {
+   "id": "rod_x_blank_10",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_x_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * reach + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 10",
+     "es": "Sin colocar: varilla 10"
+    }
+   }
+  },
+  {
+   "id": "rod_x_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_x_blank_10"
+   },
+   "params": {
+    "x": {
+     "expr": "4 - x_end - 1"
+    },
+    "z": {
+     "expr": "D_SADDLE"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 11",
+     "es": "Varilla 11"
+    }
+   }
+  },
+  {
+   "id": "crossbar_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "rod_x_10",
+    "b": "rod_x_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cross-bar pipe (reference, not printed)",
+     "es": "Sin colocar: Tubo travesaño (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "crossbar_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "crossbar_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cross-bar pipe (reference, not printed) 2",
+     "es": "Sin colocar: Tubo travesaño (referencia, no se imprime) 2"
+    }
+   }
+  },
+  {
+   "id": "crossbar",
+   "type": "translate",
+   "inputs": {
+    "shape": "crossbar_blank_2"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Cross-bar pipe (reference, not printed)",
+     "es": "Tubo travesaño (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_len_2 - 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tube",
+     "es": "Sin colocar: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-post_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step - 2.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Post pipe (reference, not printed)",
+     "es": "Contorno: Tubo del poste (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Post pipe (reference, not printed)",
+     "es": "Sin colocar: Tubo del poste (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "post_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-post_len_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Post pipe (reference, not printed)",
+     "es": "Parte de: Tubo del poste (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "post_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Post pipe (reference, not printed)",
+     "es": "Tubo del poste (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "panel_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "panel_l_2"
+    },
+    "d": {
+     "expr": "panel_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Solar panel (reference, not printed)",
+     "es": "Contorno: Panel solar (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "panel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "panel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "frame_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Solar panel (reference, not printed)",
+     "es": "Sin colocar: Panel solar (referencia, no se imprime)"
+    }
+   }
+  },
+  {
+   "id": "panel_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_back_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Solar panel (reference, not printed) 2",
+     "es": "Sin colocar: Panel solar (referencia, no se imprime) 2"
+    }
+   }
+  },
+  {
+   "id": "panel_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "panel_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Solar panel (reference, not printed) 3",
+     "es": "Sin colocar: Panel solar (referencia, no se imprime) 3"
+    }
+   }
+  },
+  {
+   "id": "panel",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank_3"
+   },
+   "params": {
+    "z": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Solar panel (reference, not printed)",
+     "es": "Panel solar (referencia, no se imprime)"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cap": "cap",
+  "hinge_block": "hinge_block",
+  "clamps": "clamps",
+  "crossbar": "crossbar",
+  "post": "post",
+  "panel": "panel"
+ }
+}

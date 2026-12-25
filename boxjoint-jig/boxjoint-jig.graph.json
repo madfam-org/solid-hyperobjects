@@ -1,0 +1,849 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Box-Joint Indexing Jig"
+ },
+ "parameters": {
+  "finger_w": {
+   "default": 6.0
+  },
+  "mat_thick": {
+   "default": 12.0
+  },
+  "n_fingers": {
+   "default": 7
+  },
+  "fence_len": {
+   "default": 160.0
+  },
+  "fence_h": {
+   "default": 50.0
+  },
+  "base_t": {
+   "default": 10.0
+  },
+  "bolt_bore": {
+   "default": 5.5
+  },
+  "slot_len": {
+   "default": 30.0
+  }
+ },
+ "derived": [
+  {
+   "id": "n",
+   "expr": "max(2, n_fingers)"
+  },
+  {
+   "id": "span",
+   "expr": "(2 * n - 1) * finger_w"
+  },
+  {
+   "id": "d",
+   "expr": "max(finger_w * 3, 18)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "prism_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "span"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism",
+     "es": "Sin colocar: prisma"
+    }
+   }
+  },
+  {
+   "id": "prism",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism",
+     "es": "Prisma"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w"
+    },
+    "d": {
+     "expr": "d"
+    },
+    "h": {
+     "expr": "mat_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 2",
+     "es": "Sin colocar: prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "mat_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 2",
+     "es": "Prisma 2"
+    }
+   }
+  },
+  {
+   "id": "prism_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-span / 2 + finger_w / 2"
+    },
+    "z": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 3",
+     "es": "Prisma 3"
+    }
+   }
+  },
+  {
+   "id": "index_key_part",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "prism_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "2 * finger_w"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Index Key",
+     "es": "Parte de: Llave Índice"
+    }
+   }
+  },
+  {
+   "id": "index_key_join",
+   "type": "union",
+   "inputs": {
+    "a": "prism",
+    "b": "index_key_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Index Key",
+     "es": "Unión: Llave Índice"
+    }
+   }
+  },
+  {
+   "id": "index_key",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "index_key_join"
+   },
+   "params": {
+    "edges": ">Z and |Y",
+    "distance": {
+     "expr": "min(finger_w * 0.15, 0.8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Index Key",
+     "es": "Llave Índice"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fence_len"
+    },
+    "d": {
+     "expr": "base_t + finger_w"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 3",
+     "es": "Sin colocar: prisma 3"
+    }
+   }
+  },
+  {
+   "id": "prism_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 4",
+     "es": "Prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fence_len"
+    },
+    "d": {
+     "expr": "base_t"
+    },
+    "h": {
+     "expr": "fence_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 4",
+     "es": "Sin colocar: prisma 4"
+    }
+   }
+  },
+  {
+   "id": "prism_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "fence_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 5",
+     "es": "Prisma 5"
+    }
+   }
+  },
+  {
+   "id": "fence",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_5"
+   },
+   "params": {
+    "y": {
+     "expr": "base_t / 2 + finger_w / 2"
+    },
+    "z": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence",
+     "es": "Cerca"
+    }
+   }
+  },
+  {
+   "id": "fence_jig_join",
+   "type": "union",
+   "inputs": {
+    "a": "prism_4",
+    "b": "fence"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fence + Index Pin",
+     "es": "Unión: Tope + Pin Índice"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w"
+    },
+    "d": {
+     "expr": "base_t + finger_w + 2"
+    },
+    "h": {
+     "expr": "mat_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 5",
+     "es": "Sin colocar: prisma 5"
+    }
+   }
+  },
+  {
+   "id": "prism_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "(mat_thick + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 6",
+     "es": "Prisma 6"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_6"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t - mat_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "fence_jig_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fence_jig_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Fence + Index Pin",
+     "es": "Corte: Tope + Pin Índice"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w"
+    },
+    "d": {
+     "expr": "base_t + finger_w"
+    },
+    "h": {
+     "expr": "mat_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 6",
+     "es": "Sin colocar: prisma 6"
+    }
+   }
+  },
+  {
+   "id": "prism_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "mat_thick / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 7",
+     "es": "Prisma 7"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_7"
+   },
+   "params": {
+    "x": {
+     "expr": "2 * finger_w"
+    },
+    "z": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "fence_jig_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "fence_jig_cut",
+    "b": "pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fence + Index Pin 2",
+     "es": "Unión: Tope + Pin Índice 2"
+    }
+   }
+  },
+  {
+   "id": "fence_jig",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fence_jig_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(finger_w * 0.1, 0.6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fence + Index Pin",
+     "es": "Tope + Pin Índice"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "fence_len"
+    },
+    "d": {
+     "expr": "base_t + 2 * finger_w"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 7",
+     "es": "Sin colocar: prisma 7"
+    }
+   }
+  },
+  {
+   "id": "prism_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_7"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 8",
+     "es": "Prisma 8"
+    }
+   }
+  },
+  {
+   "id": "fence_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_5"
+   },
+   "params": {
+    "y": {
+     "expr": "base_t / 2 + finger_w"
+    },
+    "z": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence 2",
+     "es": "Cerca 2"
+    }
+   }
+  },
+  {
+   "id": "adjustable_join",
+   "type": "union",
+   "inputs": {
+    "a": "prism_8",
+    "b": "fence_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Adjustable Carrier",
+     "es": "Unión: Carro Ajustable"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "finger_w"
+    },
+    "d": {
+     "expr": "base_t + 2 * finger_w + 2"
+    },
+    "h": {
+     "expr": "mat_thick + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 8",
+     "es": "Sin colocar: prisma 8"
+    }
+   }
+  },
+  {
+   "id": "prism_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_8"
+   },
+   "params": {
+    "z": {
+     "expr": "(mat_thick + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 9",
+     "es": "Prisma 9"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_9"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t - mat_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "adjustable_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "adjustable_join",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adjustable Carrier",
+     "es": "Corte: Carro Ajustable"
+    }
+   }
+  },
+  {
+   "id": "adj_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "max(slot_len, bolt_bore * 2)"
+    },
+    "width": {
+     "expr": "bolt_bore"
+    },
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "adj_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "adj_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "adj",
+   "type": "translate",
+   "inputs": {
+    "shape": "adj_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 * finger_w"
+    },
+    "y": {
+     "expr": "base_t + 2 * finger_w"
+    },
+    "z": {
+     "expr": "base_t + fence_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "adjustable_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "adjustable_cut",
+    "b": "adj"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Adjustable Carrier 2",
+     "es": "Corte: Carro Ajustable 2"
+    }
+   }
+  },
+  {
+   "id": "prism_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bolt_bore * 3"
+    },
+    "d": {
+     "expr": "base_t + 2 * finger_w"
+    },
+    "h": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prism 9",
+     "es": "Sin colocar: prisma 9"
+    }
+   }
+  },
+  {
+   "id": "prism_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_blank_9"
+   },
+   "params": {
+    "z": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Prism 10",
+     "es": "Prisma 10"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "prism_10"
+   },
+   "params": {
+    "x": {
+     "expr": "2 * finger_w"
+    },
+    "z": {
+     "expr": "base_t + fence_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "adjustable_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "adjustable_cut_2",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Adjustable Carrier 2",
+     "es": "Unión: Carro Ajustable 2"
+    }
+   }
+  },
+  {
+   "id": "bore_y_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_bore / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_y_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_y_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 2 * finger_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_y_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "2 * finger_w"
+    },
+    "y": 1,
+    "z": {
+     "expr": "base_t + fence_h + 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "adjustable",
+   "type": "cut",
+   "inputs": {
+    "a": "adjustable_join_2",
+    "b": "bore_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Adjustable Carrier",
+     "es": "Carro Ajustable"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "index_key": "index_key",
+  "fence_jig": "fence_jig",
+  "adjustable": "adjustable"
+ }
+}

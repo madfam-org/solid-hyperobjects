@@ -1,0 +1,761 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pull Handle"
+ },
+ "parameters": {
+  "grip_d": {
+   "default": 32.0
+  },
+  "flange_h": {
+   "default": 6.0
+  },
+  "flange_t": {
+   "default": 6.0
+  },
+  "grip_l": {
+   "default": 130.0
+  },
+  "cord_d": {
+   "default": 10.0
+  },
+  "pocket": {
+   "default": false
+  },
+  "pocket_l": {
+   "default": 30.0
+  },
+  "pocket_w": {
+   "default": 14.0
+  },
+  "pocket_depth": {
+   "default": 3.0
+  },
+  "bar_l": {
+   "default": 500.0
+  },
+  "bar_bore": {
+   "default": 0.0
+  },
+  "eye_d": {
+   "default": 8.5
+  },
+  "eye_spacing": {
+   "default": 100.0
+  }
+ },
+ "derived": [
+  {
+   "id": "end",
+   "expr": "grip_l / 2 + flange_t"
+  },
+  {
+   "id": "step",
+   "expr": "-end"
+  },
+  {
+   "id": "rb",
+   "expr": "max(cord_d / 2, 1)"
+  },
+  {
+   "id": "RG",
+   "expr": "grip_d / 2"
+  },
+  {
+   "id": "depth",
+   "expr": "min(pocket_depth, RG - rb - 1)"
+  },
+  {
+   "id": "RF",
+   "expr": "RG + max(flange_h, 0)"
+  },
+  {
+   "id": "end_2",
+   "expr": "bar_l / 2 + flange_t"
+  },
+  {
+   "id": "step_2",
+   "expr": "-end_2"
+  },
+  {
+   "id": "bore",
+   "expr": "bar_bore >= 1 ? bar_bore : 0"
+  },
+  {
+   "id": "step_3",
+   "expr": "bore / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "2 * RF + 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "revolve_x_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "rb"
+      }
+     ],
+     [
+      {
+       "expr": "end"
+      },
+      {
+       "expr": "rb"
+      }
+     ],
+     [
+      {
+       "expr": "end"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "RG"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "revolve_x",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_x_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body",
+     "es": "Cuerpo redondo"
+    }
+   }
+  },
+  {
+   "id": "tool_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_l"
+    },
+    "d": {
+     "expr": "pocket_w"
+    },
+    "h": {
+     "expr": "depth + RG"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "translate",
+   "inputs": {
+    "shape": "tool_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "RG - depth + (depth + RG) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_x",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "build_grip",
+   "type": "select",
+   "inputs": {
+    "if_true": "grip",
+    "if_false": "revolve_x"
+   },
+   "params": {
+    "when": {
+     "expr": "pocket"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 2",
+     "es": "Agarre 2"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "rb"
+      }
+     ],
+     [
+      {
+       "expr": "end"
+      },
+      {
+       "expr": "rb"
+      }
+     ],
+     [
+      {
+       "expr": "end"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "grip_l / 2"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "grip_l / 2"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "-(grip_l / 2)"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "-(grip_l / 2)"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "RF"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_2",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_x_outline_2"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body 2",
+     "es": "Cuerpo redondo 2"
+    }
+   }
+  },
+  {
+   "id": "grip_2",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_x_2",
+    "b": "tool"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 3",
+     "es": "Agarre 3"
+    }
+   }
+  },
+  {
+   "id": "build_grip_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "grip_2",
+    "if_false": "revolve_x_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pocket"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 4",
+     "es": "Agarre 4"
+    }
+   }
+  },
+  {
+   "id": "grip_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_grip",
+    "if_false": "build_grip_2"
+   },
+   "params": {
+    "when": {
+     "expr": "RF - RG < 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 5",
+     "es": "Empuñadura 5"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "end_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "end_2"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "RG"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_3",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_x_outline_3"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body 3",
+     "es": "Cuerpo redondo 3"
+    }
+   }
+  },
+  {
+   "id": "eyes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "eye_d / 2"
+    },
+    "x": {
+     "expr": "-eye_spacing / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "eyes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eyes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "eyes_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "eye_d / 2"
+    },
+    "x": {
+     "expr": "eye_spacing / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "eyes_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eyes_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "eyes_blank",
+   "type": "union",
+   "inputs": {
+    "a": "eyes_part",
+    "b": "eyes_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "eyes",
+   "type": "translate",
+   "inputs": {
+    "shape": "eyes_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-RF - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "build_bar",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_x_3",
+    "b": "eyes"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "end_2"
+      },
+      {
+       "expr": "step_3"
+      }
+     ],
+     [
+      {
+       "expr": "end_2"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "bar_l / 2"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "bar_l / 2"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "-(bar_l / 2)"
+      },
+      {
+       "expr": "RG"
+      }
+     ],
+     [
+      {
+       "expr": "-(bar_l / 2)"
+      },
+      {
+       "expr": "RF"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "RF"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 6",
+     "es": "Contorno: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "revolve_x_4",
+   "type": "revolve",
+   "inputs": {
+    "profile": "revolve_x_outline_4"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "x"
+   },
+   "meta": {
+    "label": {
+     "en": "Round body 4",
+     "es": "Cuerpo redondo 4"
+    }
+   }
+  },
+  {
+   "id": "eyes_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "eye_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 7",
+     "es": "Contorno: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "eyes_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eyes_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 3",
+     "es": "Parte de: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "eyes_blank_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "eyes_part_3",
+    "if_false": "eyes_blank"
+   },
+   "params": {
+    "when": {
+     "expr": "eye_spacing < 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "eyes_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "eyes_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-RF - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "build_bar_2",
+   "type": "cut",
+   "inputs": {
+    "a": "revolve_x_4",
+    "b": "eyes_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_bar",
+    "if_false": "build_bar_2"
+   },
+   "params": {
+    "when": {
+     "expr": "RF - RG < 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "grip": "grip_3",
+  "bar": "bar"
+ }
+}

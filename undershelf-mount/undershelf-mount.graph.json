@@ -1,0 +1,972 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Under-Shelf / Under-Desk Mount"
+ },
+ "parameters": {
+  "payload": {
+   "default": "bin",
+   "map": {
+    "bin": 0,
+    "router_cradle": 1,
+    "strip": 2,
+    "hook": 3
+   }
+  },
+  "surface_t": {
+   "default": 25
+  },
+  "grip_len": {
+   "default": 35.0
+  },
+  "clamp_clear": {
+   "default": 0.4
+  },
+  "width": {
+   "default": 70
+  },
+  "wall_t": {
+   "default": 4.0
+  },
+  "screw_dia": {
+   "default": 4.2
+  },
+  "payload_depth": {
+   "default": 60.0
+  },
+  "payload_height": {
+   "default": 45.0
+  }
+ },
+ "derived": [
+  {
+   "id": "width_2",
+   "expr": "max(30, min(width, 250))"
+  },
+  {
+   "id": "wall_t_2",
+   "expr": "max(2.5, min(wall_t, 8))"
+  },
+  {
+   "id": "grip_len_2",
+   "expr": "max(15, min(grip_len, 120))"
+  },
+  {
+   "id": "clamp_clear_2",
+   "expr": "max(0, min(clamp_clear, 1.5))"
+  },
+  {
+   "id": "surface_t_2",
+   "expr": "max(6, min(surface_t, 60))"
+  },
+  {
+   "id": "gap",
+   "expr": "surface_t_2 + clamp_clear_2"
+  },
+  {
+   "id": "payload_depth_2",
+   "expr": "max(20, min(payload_depth, 200))"
+  },
+  {
+   "id": "step",
+   "expr": "payload_depth_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "wall_t_2 / 2"
+  },
+  {
+   "id": "payload_height_2",
+   "expr": "max(15, min(payload_height, 150))"
+  },
+  {
+   "id": "step_3",
+   "expr": "-payload_height_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "-(payload_height_2 / 2)"
+  },
+  {
+   "id": "step_5",
+   "expr": "wall_t_2 * 2.2"
+  },
+  {
+   "id": "r",
+   "expr": "wall_t_2 * 1.2"
+  },
+  {
+   "id": "step_6",
+   "expr": "r * 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "wall_t_2 + r"
+  },
+  {
+   "id": "plate_d",
+   "expr": "max(payload_depth_2, 40)"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 8))"
+  },
+  {
+   "id": "inset",
+   "expr": "max(screw_dia_2 + 4, 8)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "slab_xy_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "grip_len_2 + wall_t_2"
+    },
+    "h": {
+     "expr": "gap + wall_t_2 + wall_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab",
+     "es": "Sin colocar: losa"
+    }
+   }
+  },
+  {
+   "id": "slab_xy",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(-wall_t_2 + grip_len_2) / 2"
+    },
+    "z": {
+     "expr": "(-wall_t_2 + (gap + wall_t_2)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab",
+     "es": "Losa"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2 + 2"
+    },
+    "d": {
+     "expr": "grip_len_2 + 2"
+    },
+    "h": {
+     "expr": "gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 2",
+     "es": "Sin colocar: losa 2"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "grip_len_2 / 2 + 1"
+    },
+    "z": {
+     "expr": "gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 2",
+     "es": "Losa 2"
+    }
+   }
+  },
+  {
+   "id": "edge_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "slab_xy",
+    "b": "slab_xy_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge clamp",
+     "es": "Abrazadera de borde"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "payload_depth_2"
+    },
+    "h": {
+     "expr": "wall_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 3",
+     "es": "Sin colocar: losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "step_3 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 3",
+     "es": "Losa 3"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "wall_t_2"
+    },
+    "h": {
+     "expr": "payload_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 4",
+     "es": "Sin colocar: losa 4"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "payload_depth_2 - step_2"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 4",
+     "es": "Losa 4"
+    }
+   }
+  },
+  {
+   "id": "cradle_payload_join",
+   "type": "union",
+   "inputs": {
+    "a": "slab_xy_3",
+    "b": "slab_xy_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle",
+     "es": "Unión: cuna"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "step_2"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 5",
+     "es": "Losa 5"
+    }
+   }
+  },
+  {
+   "id": "cradle_payload",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_payload_join",
+    "b": "slab_xy_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "payload_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 5",
+     "es": "Sin colocar: losa 5"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 6",
+     "es": "Losa 6"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "payload_depth_2 * 0.5"
+    },
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 6",
+     "es": "Sin colocar: losa 6"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_6"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7 + payload_depth_2 * 0.25"
+    },
+    "z": {
+     "expr": "step_3 + r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 7",
+     "es": "Losa 7"
+    }
+   }
+  },
+  {
+   "id": "hook_payload_join",
+   "type": "union",
+   "inputs": {
+    "a": "slab_xy_6",
+    "b": "slab_xy_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: hook",
+     "es": "Unión: gancho"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "step_6"
+    },
+    "h": {
+     "expr": "r * 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 7",
+     "es": "Sin colocar: losa 7"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_7"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7 + payload_depth_2 * 0.5 - r"
+    },
+    "z": {
+     "expr": "step_3 + r * 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 8",
+     "es": "Losa 8"
+    }
+   }
+  },
+  {
+   "id": "hook_payload",
+   "type": "union",
+   "inputs": {
+    "a": "hook_payload_join",
+    "b": "slab_xy_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "payload_depth_2"
+    },
+    "h": {
+     "expr": "payload_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 8",
+     "es": "Sin colocar: losa 8"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_8"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 9",
+     "es": "Losa 9"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2 - 2 * wall_t_2"
+    },
+    "d": {
+     "expr": "payload_depth_2 - 2 * wall_t_2"
+    },
+    "h": {
+     "expr": "payload_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 9",
+     "es": "Sin colocar: losa 9"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_9"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "-((payload_height_2 - wall_t_2) / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 10",
+     "es": "Losa 10"
+    }
+   }
+  },
+  {
+   "id": "bin_payload_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "slab_xy_9",
+    "b": "slab_xy_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: box",
+     "es": "Corte: caja"
+    }
+   }
+  },
+  {
+   "id": "scallop_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "min(width_2 * 0.3, payload_height_2 * 0.3)"
+    },
+    "h": {
+     "expr": "4 * wall_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: scallop",
+     "es": "Sin colocar: festón"
+    }
+   }
+  },
+  {
+   "id": "scallop_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "scallop_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: scallop 2",
+     "es": "Sin colocar: festón 2"
+    }
+   }
+  },
+  {
+   "id": "scallop",
+   "type": "translate",
+   "inputs": {
+    "shape": "scallop_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-payload_depth_2"
+    },
+    "z": {
+     "expr": "-(payload_height_2 * 0.35)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Scallop",
+     "es": "Festón"
+    }
+   }
+  },
+  {
+   "id": "bin_payload",
+   "type": "cut",
+   "inputs": {
+    "a": "bin_payload_cut",
+    "b": "scallop"
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "clamp_bin_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "hook_payload",
+    "if_false": "bin_payload"
+   },
+   "params": {
+    "when": {
+     "expr": "payload == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Edge Clamp + Payload",
+     "es": "Parte de: Pinza de Borde + Carga"
+    }
+   }
+  },
+  {
+   "id": "clamp_bin_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cradle_payload",
+    "if_false": "clamp_bin_part"
+   },
+   "params": {
+    "when": {
+     "expr": "payload == 1 || payload == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Edge Clamp + Payload 2",
+     "es": "Parte de: Pinza de Borde + Carga 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_bin",
+   "type": "union",
+   "inputs": {
+    "a": "edge_clamp",
+    "b": "clamp_bin_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Clamp + Payload",
+     "es": "Pinza de Borde + Carga"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_blank_10",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "plate_d"
+    },
+    "h": {
+     "expr": "wall_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slab 10",
+     "es": "Sin colocar: losa 10"
+    }
+   }
+  },
+  {
+   "id": "slab_xy_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "slab_xy_blank_10"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_d / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slab 11",
+     "es": "Losa 11"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "h": {
+     "expr": "wall_t_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-width_2 / 2 + inset"
+    },
+    "y": {
+     "expr": "inset"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "cut",
+   "inputs": {
+    "a": "slab_xy_11",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-width_2 / 2 + inset"
+    },
+    "y": {
+     "expr": "plate_d - inset"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "cut",
+   "inputs": {
+    "a": "plate",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "width_2 / 2 - inset"
+    },
+    "y": {
+     "expr": "inset"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "width_2 / 2 - inset"
+    },
+    "y": {
+     "expr": "plate_d - inset"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "screw_cradle",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "clamp_bin_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw Plate + Payload",
+     "es": "Placa Atornillada + Carga"
+    }
+   }
+  },
+  {
+   "id": "edge_hook",
+   "type": "union",
+   "inputs": {
+    "a": "edge_clamp",
+    "b": "hook_payload"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Hook",
+     "es": "Gancho de Borde"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clamp_bin": "clamp_bin",
+  "screw_cradle": "screw_cradle",
+  "edge_hook": "edge_hook"
+ }
+}

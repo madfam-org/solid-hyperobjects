@@ -1,0 +1,2318 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hinged Platform"
+ },
+ "parameters": {
+  "panel_t": {
+   "default": 30.0
+  },
+  "pin_d": {
+   "default": 8.0
+  },
+  "block_w": {
+   "default": 50.0
+  },
+  "lock": {
+   "default": false
+  },
+  "lock_d": {
+   "default": 5.0
+  },
+  "panel_w": {
+   "default": 600.0
+  },
+  "panel_l": {
+   "default": 800.0
+  },
+  "blocks": {
+   "default": 2
+  },
+  "block_inset": {
+   "default": 80.0
+  },
+  "side_gap": {
+   "default": 1.0
+  },
+  "skid_h": {
+   "default": 30.0
+  },
+  "skid_d": {
+   "default": 40.0
+  },
+  "axis_h": {
+   "default": 30.0
+  },
+  "flange_l": {
+   "default": 50.0
+  },
+  "flange_t": {
+   "default": 8.0
+  },
+  "bolt_d": {
+   "default": 6.5
+  },
+  "cored": {
+   "default": false
+  },
+  "skin_t": {
+   "default": 5.0
+  },
+  "rail_w": {
+   "default": 30.0
+  },
+  "rail_start": {
+   "default": 60.0
+  },
+  "rib_t": {
+   "default": 6.0
+  },
+  "rib_pitch": {
+   "default": 80.0
+  },
+  "side_bolts": {
+   "default": 0
+  },
+  "side_bolt_d": {
+   "default": 6.8
+  },
+  "side_bolt_first": {
+   "default": 60.0
+  },
+  "side_bolt_pitch": {
+   "default": 60.0
+  },
+  "side_bolt_z": {
+   "default": 0.0
+  },
+  "side_bolt_l": {
+   "default": 20.0
+  },
+  "pad_screws": {
+   "default": 0
+  },
+  "pad_screw_d": {
+   "default": 6.8
+  },
+  "pad_first": {
+   "default": 40.0
+  },
+  "pad_pitch": {
+   "default": 60.0
+  }
+ },
+ "derived": [
+  {
+   "id": "step",
+   "expr": "cored ? rail_start : panel_l - skid_d"
+  },
+  {
+   "id": "R",
+   "expr": "panel_t / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "-R - skid_h"
+  },
+  {
+   "id": "edge",
+   "expr": "panel_w / 2"
+  },
+  {
+   "id": "notch_w",
+   "expr": "block_w + 2 * side_gap"
+  },
+  {
+   "id": "reach",
+   "expr": "R + side_gap + 1"
+  },
+  {
+   "id": "first",
+   "expr": "-panel_w / 2 + block_inset"
+  },
+  {
+   "id": "step_3",
+   "expr": "(reach - R - 1) / 2"
+  },
+  {
+   "id": "BLOCKS",
+   "expr": "round(blocks)"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, BLOCKS)"
+  },
+  {
+   "id": "step_4",
+   "expr": "(panel_w - 2 * block_inset) / (n - 1)"
+  },
+  {
+   "id": "w",
+   "expr": "panel_w - 2 * rail_w"
+  },
+  {
+   "id": "under",
+   "expr": "panel_l - skid_d - rail_start + 1"
+  },
+  {
+   "id": "n_2",
+   "expr": "max(1, ceil((panel_l - skid_d - (reach + 8) + rib_t) / rib_pitch - 0.000001))"
+  },
+  {
+   "id": "cell",
+   "expr": "(panel_l - skid_d - (reach + 8) + rib_t) / n_2 - rib_t"
+  },
+  {
+   "id": "step_5",
+   "expr": "reach + 8 + cell / 2"
+  },
+  {
+   "id": "depth",
+   "expr": "panel_t - skin_t + 1"
+  },
+  {
+   "id": "step_6",
+   "expr": "-panel_w / 2 - 1"
+  },
+  {
+   "id": "x_end",
+   "expr": "first + notch_w / 2 + 6"
+  },
+  {
+   "id": "LOCK_R",
+   "expr": "(pin_d / 2 + R) / 2"
+  },
+  {
+   "id": "SIDE_BOLTS",
+   "expr": "round(side_bolts)"
+  },
+  {
+   "id": "step_7",
+   "expr": "max(0, SIDE_BOLTS) >= 1"
+  },
+  {
+   "id": "PAD_SCREWS",
+   "expr": "round(pad_screws)"
+  },
+  {
+   "id": "step_8",
+   "expr": "PAD_SCREWS > 0 && skid_h > 0.5"
+  },
+  {
+   "id": "step_9",
+   "expr": "n == 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "-block_w / 2 - 1"
+  },
+  {
+   "id": "by",
+   "expr": "-(R + flange_l) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "extrude_x_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "step"
+       },
+       {
+        "expr": "-R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "step"
+       },
+       {
+        "expr": "step_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "panel_l"
+       },
+       {
+        "expr": "step_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "panel_l"
+       },
+       {
+        "expr": "R"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "R"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "-R"
+       },
+       0
+      ],
+      "to": [
+       0,
+       {
+        "expr": "-R"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_x_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "edge - -panel_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "extrude_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-panel_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "notch_w"
+    },
+    "d": {
+     "expr": "R + 1 + reach"
+    },
+    "h": {
+     "expr": "panel_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "first"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "panel",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_x",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel",
+     "es": "Panel"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "first + step_4"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "panel_2",
+   "type": "cut",
+   "inputs": {
+    "a": "panel",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 2",
+     "es": "Panel 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "under"
+    },
+    "h": {
+     "expr": "skid_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "panel_l - skid_d - under / 2"
+    },
+    "z": {
+     "expr": "-R - (skid_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "panel_3",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_2",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 3",
+     "es": "Panel 3"
+    }
+   }
+  },
+  {
+   "id": "cells_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "cell"
+    },
+    "y": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cell",
+     "es": "Contorno: celda"
+    }
+   }
+  },
+  {
+   "id": "cells_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cells_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cell",
+     "es": "Parte de: celda"
+    }
+   }
+  },
+  {
+   "id": "cells_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cells_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "cell + rib_t"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cell",
+     "es": "Sin colocar: celda"
+    }
+   }
+  },
+  {
+   "id": "cells",
+   "type": "translate",
+   "inputs": {
+    "shape": "cells_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-R - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cell",
+     "es": "Celda"
+    }
+   }
+  },
+  {
+   "id": "core",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_3",
+    "b": "cells"
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "panel_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "core",
+    "if_false": "panel_2"
+   },
+   "params": {
+    "when": {
+     "expr": "cored"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel",
+     "es": "Parte de: Panel"
+    }
+   }
+  },
+  {
+   "id": "hole_x_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(pin_d + 0.4) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_x_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_x_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "edge + 1 - step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_x_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "panel_4",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_part",
+    "b": "hole_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 4",
+     "es": "Panel 4"
+    }
+   }
+  },
+  {
+   "id": "hole_x_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(lock_d + 0.4) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_x_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_x_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "x_end - step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_x_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_x_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "y": {
+     "expr": "LOCK_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "panel_5",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_4",
+    "b": "hole_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 5",
+     "es": "Panel 5"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_5",
+    "if_false": "panel_4"
+   },
+   "params": {
+    "when": {
+     "expr": "lock"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel",
+     "es": "Parte de: panel"
+    }
+   }
+  },
+  {
+   "id": "build_panel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "side_bolt_d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: panel",
+     "es": "Contorno: panel"
+    }
+   }
+  },
+  {
+   "id": "build_panel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_panel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-edge + side_bolt_l - (-edge - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: panel",
+     "es": "Sin colocar: panel"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_panel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-edge - 1"
+    },
+    "y": {
+     "expr": "side_bolt_first"
+    },
+    "z": {
+     "expr": "-side_bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 2",
+     "es": "Parte de: panel 2"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_panel_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "max(0, SIDE_BOLTS)"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "side_bolt_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 3",
+     "es": "Parte de: panel 3"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_part",
+    "b": "build_panel_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel",
+     "es": "Corte: panel"
+    }
+   }
+  },
+  {
+   "id": "build_panel_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "side_bolt_d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: panel 2",
+     "es": "Contorno: panel 2"
+    }
+   }
+  },
+  {
+   "id": "build_panel_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "build_panel_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "edge + 1 - (edge - side_bolt_l)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: panel 2",
+     "es": "Sin colocar: panel 2"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_panel_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "edge - side_bolt_l"
+    },
+    "y": {
+     "expr": "side_bolt_first"
+    },
+    "z": {
+     "expr": "-side_bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 4",
+     "es": "Parte de: panel 4"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_panel_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "max(0, SIDE_BOLTS)"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "side_bolt_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 5",
+     "es": "Parte de: panel 5"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_cut",
+    "b": "build_panel_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel 2",
+     "es": "Corte: panel 2"
+    }
+   }
+  },
+  {
+   "id": "build_panel",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_panel_cut_2",
+    "if_false": "build_panel_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 6",
+     "es": "Panel 6"
+    }
+   }
+  },
+  {
+   "id": "panel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pad_screw_d / 2"
+    },
+    "x": {
+     "expr": "pad_first - edge"
+    },
+    "y": {
+     "expr": "panel_l - skid_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Panel",
+     "es": "Contorno: Panel"
+    }
+   }
+  },
+  {
+   "id": "panel_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "panel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "panel_t + skid_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 2",
+     "es": "Parte de: Panel 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "PAD_SCREWS"
+    },
+    "dx": {
+     "expr": "pad_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 3",
+     "es": "Parte de: Panel 3"
+    }
+   }
+  },
+  {
+   "id": "panel_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pad_screw_d / 2"
+    },
+    "x": {
+     "expr": "edge - pad_first"
+    },
+    "y": {
+     "expr": "panel_l - skid_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Panel 2",
+     "es": "Contorno: Panel 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "panel_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "panel_t + skid_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 4",
+     "es": "Parte de: Panel 4"
+    }
+   }
+  },
+  {
+   "id": "panel_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "PAD_SCREWS"
+    },
+    "dx": {
+     "expr": "-pad_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 5",
+     "es": "Parte de: Panel 5"
+    }
+   }
+  },
+  {
+   "id": "panel_blank",
+   "type": "union",
+   "inputs": {
+    "a": "panel_part_3",
+    "b": "panel_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Panel",
+     "es": "Sin colocar: Panel"
+    }
+   }
+  },
+  {
+   "id": "panel_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 6",
+     "es": "Parte de: Panel 6"
+    }
+   }
+  },
+  {
+   "id": "panel_6",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel",
+    "b": "panel_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 7",
+     "es": "Panel 7"
+    }
+   }
+  },
+  {
+   "id": "panel_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_6",
+    "if_false": "build_panel"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 7",
+     "es": "Parte de: Panel 7"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "first + 2 * step_4"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "panel_7",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_2",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 8",
+     "es": "Panel 8"
+    }
+   }
+  },
+  {
+   "id": "panel_8",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_7",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 9",
+     "es": "Panel 9"
+    }
+   }
+  },
+  {
+   "id": "core_2",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_8",
+    "b": "cells"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 2",
+     "es": "Núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part_8",
+   "type": "select",
+   "inputs": {
+    "if_true": "core_2",
+    "if_false": "panel_7"
+   },
+   "params": {
+    "when": {
+     "expr": "cored"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 8",
+     "es": "Parte de: Panel 8"
+    }
+   }
+  },
+  {
+   "id": "panel_9",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_part_8",
+    "b": "hole_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 10",
+     "es": "Panel 10"
+    }
+   }
+  },
+  {
+   "id": "panel_10",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_9",
+    "b": "hole_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 11",
+     "es": "Panel 11"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_10",
+    "if_false": "panel_9"
+   },
+   "params": {
+    "when": {
+     "expr": "lock"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 6",
+     "es": "Parte de: panel 6"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_part_6",
+    "b": "build_panel_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel 3",
+     "es": "Corte: panel 3"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_cut_3",
+    "b": "build_panel_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel 4",
+     "es": "Corte: panel 4"
+    }
+   }
+  },
+  {
+   "id": "build_panel_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_panel_cut_4",
+    "if_false": "build_panel_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 12",
+     "es": "Panel 12"
+    }
+   }
+  },
+  {
+   "id": "panel_11",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_2",
+    "b": "panel_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 13",
+     "es": "Panel 13"
+    }
+   }
+  },
+  {
+   "id": "panel_part_9",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_11",
+    "if_false": "build_panel_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 9",
+     "es": "Parte de: Panel 9"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "first + 3 * step_4"
+    },
+    "y": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "panel_12",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_7",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 14",
+     "es": "Panel 14"
+    }
+   }
+  },
+  {
+   "id": "panel_13",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_12",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 15",
+     "es": "Panel 15"
+    }
+   }
+  },
+  {
+   "id": "core_3",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_13",
+    "b": "cells"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 3",
+     "es": "Núcleo 3"
+    }
+   }
+  },
+  {
+   "id": "panel_part_10",
+   "type": "select",
+   "inputs": {
+    "if_true": "core_3",
+    "if_false": "panel_12"
+   },
+   "params": {
+    "when": {
+     "expr": "cored"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 10",
+     "es": "Parte de: Panel 10"
+    }
+   }
+  },
+  {
+   "id": "panel_14",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_part_10",
+    "b": "hole_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 16",
+     "es": "Panel 16"
+    }
+   }
+  },
+  {
+   "id": "panel_15",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_14",
+    "b": "hole_x_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 17",
+     "es": "Panel 17"
+    }
+   }
+  },
+  {
+   "id": "build_panel_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_15",
+    "if_false": "panel_14"
+   },
+   "params": {
+    "when": {
+     "expr": "lock"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: panel 7",
+     "es": "Parte de: panel 7"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_part_7",
+    "b": "build_panel_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel 5",
+     "es": "Corte: panel 5"
+    }
+   }
+  },
+  {
+   "id": "build_panel_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_cut_5",
+    "b": "build_panel_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: panel 6",
+     "es": "Corte: panel 6"
+    }
+   }
+  },
+  {
+   "id": "build_panel_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_panel_cut_6",
+    "if_false": "build_panel_part_7"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 18",
+     "es": "Panel 18"
+    }
+   }
+  },
+  {
+   "id": "panel_16",
+   "type": "cut",
+   "inputs": {
+    "a": "build_panel_3",
+    "b": "panel_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 19",
+     "es": "Panel 19"
+    }
+   }
+  },
+  {
+   "id": "panel_part_11",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_16",
+    "if_false": "build_panel_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 11",
+     "es": "Parte de: Panel 11"
+    }
+   }
+  },
+  {
+   "id": "panel_part_12",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_part_9",
+    "if_false": "panel_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "n == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 12",
+     "es": "Parte de: Panel 12"
+    }
+   }
+  },
+  {
+   "id": "panel_part_13",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_part_7",
+    "if_false": "panel_part_12"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 13",
+     "es": "Parte de: Panel 13"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_outline_2",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "panel_l"
+       },
+       {
+        "expr": "-R"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "panel_l"
+       },
+       {
+        "expr": "R"
+       }
+      ]
+     },
+     {
+      "to": [
+       0,
+       {
+        "expr": "R"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "-R"
+       },
+       0
+      ],
+      "to": [
+       0,
+       {
+        "expr": "-R"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_x_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "edge - -panel_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_x_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-panel_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "panel_17",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_x_2",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 20",
+     "es": "Panel 20"
+    }
+   }
+  },
+  {
+   "id": "panel_18",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_17",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 21",
+     "es": "Panel 21"
+    }
+   }
+  },
+  {
+   "id": "panel_19",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_18",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 22",
+     "es": "Panel 22"
+    }
+   }
+  },
+  {
+   "id": "core_4",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_19",
+    "b": "cells"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 4",
+     "es": "Núcleo 4"
+    }
+   }
+  },
+  {
+   "id": "panel_20",
+   "type": "cut",
+   "inputs": {
+    "a": "core_4",
+    "b": "hole_x"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 23",
+     "es": "Panel 23"
+    }
+   }
+  },
+  {
+   "id": "panel_part_14",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_18",
+    "if_false": "panel_20"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Panel 14",
+     "es": "Parte de: Panel 14"
+    }
+   }
+  },
+  {
+   "id": "hole_x_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_9 ? (pin_d + 0.4) / 2 : (lock_d + 0.4) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_x_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_x_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_9 ? edge + 1 - step_6 : x_end - step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_x_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_x_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "y": {
+     "expr": "step_9 ? 0 : LOCK_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "panel_21",
+   "type": "cut",
+   "inputs": {
+    "a": "panel_part_14",
+    "b": "hole_x_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 24",
+     "es": "Panel 24"
+    }
+   }
+  },
+  {
+   "id": "panel_22",
+   "type": "select",
+   "inputs": {
+    "if_true": "panel_part_13",
+    "if_false": "panel_21"
+   },
+   "params": {
+    "when": {
+     "expr": "skid_h > 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Panel 25",
+     "es": "Panel 25"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_outline_3",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "R"
+       },
+       {
+        "expr": "-axis_h"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "R"
+       },
+       0
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "R"
+       }
+      ],
+      "to": [
+       {
+        "expr": "-R"
+       },
+       0
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-R"
+       },
+       {
+        "expr": "-axis_h + flange_t"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-flange_l"
+       },
+       {
+        "expr": "-axis_h + flange_t"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-flange_l"
+       },
+       {
+        "expr": "-axis_h"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "extrude_x_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "block_w / 2 - -block_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "extrude_x_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "extrude_x_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-block_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "hole_x_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(pin_d + 0.4) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "hole_x_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_x_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "block_w / 2 + 1 - step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 4",
+     "es": "Sin colocar: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "hole_x_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_x_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "cut",
+   "inputs": {
+    "a": "extrude_x_3",
+    "b": "hole_x_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "hole_x_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(lock_d + 0.4) / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 5",
+     "es": "Contorno: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "hole_x_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_x_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "block_w / 2 + 1 - step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 5",
+     "es": "Sin colocar: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "hole_x_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_x_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_10"
+    },
+    "z": {
+     "expr": "LOCK_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "hole_x_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "hinge_block_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "block_2",
+    "if_false": "block"
+   },
+   "params": {
+    "when": {
+     "expr": "lock"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hinge Block",
+     "es": "Parte de: Bloque de Bisagra"
+    }
+   }
+  },
+  {
+   "id": "bolts_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d / 2"
+    },
+    "x": {
+     "expr": "-block_w / 4"
+    },
+    "y": {
+     "expr": "by"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "bolts_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolts_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "bolts_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d / 2"
+    },
+    "x": {
+     "expr": "block_w / 4"
+    },
+    "y": {
+     "expr": "by"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 5",
+     "es": "Contorno: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "bolts_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolts_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "bolts_join",
+   "type": "union",
+   "inputs": {
+    "a": "bolts_part",
+    "b": "bolts_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bolts_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d / 2"
+    },
+    "y": {
+     "expr": "by"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 6",
+     "es": "Contorno: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "bolts_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolts_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 3",
+     "es": "Parte de: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "bolts_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "bolts_join",
+    "if_false": "bolts_part_3"
+   },
+   "params": {
+    "when": {
+     "expr": "block_w >= 4 * bolt_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bolts",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolts_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-axis_h - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "hinge_block",
+   "type": "cut",
+   "inputs": {
+    "a": "hinge_block_part",
+    "b": "bolts"
+   },
+   "meta": {
+    "label": {
+     "en": "Hinge Block",
+     "es": "Bloque de Bisagra"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "panel": "panel_22",
+  "hinge_block": "hinge_block"
+ }
+}

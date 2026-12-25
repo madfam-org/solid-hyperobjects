@@ -1,0 +1,1202 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Landing Skid"
+ },
+ "parameters": {
+  "skid_h": {
+   "default": 45.0
+  },
+  "leg_w": {
+   "default": 8.0
+  },
+  "leg_t": {
+   "default": 5.0
+  },
+  "foot_len": {
+   "default": 40.0
+  },
+  "foot_w": {
+   "default": 10.0
+  },
+  "splay": {
+   "default": 12.0
+  },
+  "boom_dia": {
+   "default": 12.0
+  },
+  "clamp_wall": {
+   "default": 3.0
+  },
+  "motor_pattern": {
+   "default": "16x16",
+   "map": {
+    "9x9": 0,
+    "16x16": 1,
+    "19x19": 2
+   }
+  },
+  "tall_extra": {
+   "default": 35.0
+  }
+ },
+ "derived": [
+  {
+   "id": "boom_r",
+   "expr": "max(2, boom_dia / 2)"
+  },
+  {
+   "id": "outer_r",
+   "expr": "boom_r + max(1.5, clamp_wall)"
+  },
+  {
+   "id": "z0",
+   "expr": "-skid_h"
+  },
+  {
+   "id": "splay_2",
+   "expr": "max(0, min(splay, 30))"
+  },
+  {
+   "id": "ang",
+   "expr": "splay_2 * 0.017453292519943295"
+  },
+  {
+   "id": "z_b",
+   "expr": "z0 * cos(ang)"
+  },
+  {
+   "id": "step",
+   "expr": "z_b - leg_t / 2 + leg_t / 2"
+  },
+  {
+   "id": "y_b",
+   "expr": "skid_h * sin(ang)"
+  },
+  {
+   "id": "motor_screw_d",
+   "expr": "motor_pattern == 0 ? 2.4 : 3.4"
+  },
+  {
+   "id": "screw_r",
+   "expr": "max(0.8, motor_screw_d / 2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "motor_pattern == 0 ? 4.5 : (motor_pattern == 1 ? 8 : 9.5)"
+  },
+  {
+   "id": "step_3",
+   "expr": "leg_t / 2 + leg_t / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 - (-(leg_t / 2) + leg_t / 2)"
+  },
+  {
+   "id": "step_5",
+   "expr": "motor_pattern == 1 ? (52 + step_4 + 1) * 2 : (58 + step_4 + 1) * 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "motor_pattern == 0 ? (38 + step_4 + 1) * 2 : step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "motor_pattern == 0 ? -4.5 : (motor_pattern == 1 ? -8 : -9.5)"
+  },
+  {
+   "id": "step_8",
+   "expr": "motor_pattern == 1 ? step_3 - (52 + step_4 + 1) : step_3 - (58 + step_4 + 1)"
+  },
+  {
+   "id": "step_9",
+   "expr": "motor_pattern == 0 ? step_3 - (38 + step_4 + 1) : step_8"
+  },
+  {
+   "id": "z0_2",
+   "expr": "-(skid_h + tall_extra)"
+  },
+  {
+   "id": "z_b_2",
+   "expr": "z0_2 * cos(ang)"
+  },
+  {
+   "id": "step_10",
+   "expr": "z_b_2 - leg_t / 2 + leg_t / 2"
+  },
+  {
+   "id": "y_b_2",
+   "expr": "(skid_h + tall_extra) * sin(ang)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "leg_w * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-leg_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boom_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(leg_w + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(leg_w + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "collar_2",
+   "type": "cut",
+   "inputs": {
+    "a": "collar",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 2",
+     "es": "Collarín 2"
+    }
+   }
+  },
+  {
+   "id": "kerf_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_w * 2 + 2"
+    },
+    "d": 1.2,
+    "h": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: kerf",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "kerf",
+   "type": "translate",
+   "inputs": {
+    "shape": "kerf_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-outer_r / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Kerf",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "collar_3",
+   "type": "cut",
+   "inputs": {
+    "a": "collar_2",
+    "b": "kerf"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar 3",
+     "es": "Collarín 3"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_w"
+    },
+    "d": {
+     "expr": "leg_t"
+    },
+    "h": {
+     "expr": "boom_r + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge",
+     "es": "Sin colocar: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-boom_r / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "clamp_skid_join",
+   "type": "union",
+   "inputs": {
+    "a": "collar_3",
+    "b": "bridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Boom-Clamp Skid",
+     "es": "Unión: Patin de Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_w"
+    },
+    "d": {
+     "expr": "leg_t"
+    },
+    "h": {
+     "expr": "skid_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z0 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "leg"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "splay_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "leg_2",
+    "if_false": "leg"
+   },
+   "params": {
+    "when": {
+     "expr": "splay_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w"
+    },
+    "d": {
+     "expr": "foot_len"
+    },
+    "h": {
+     "expr": "leg_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "foot_w / 2"
+    },
+    "h": {
+     "expr": "leg_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-foot_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "union",
+   "inputs": {
+    "a": "foot",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "foot_len / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "foot_3",
+   "type": "union",
+   "inputs": {
+    "a": "foot_2",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 3",
+     "es": "Pie 3"
+    }
+   }
+  },
+  {
+   "id": "foot_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "foot_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(1.5, foot_w / 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 4",
+     "es": "Pie 4"
+    }
+   }
+  },
+  {
+   "id": "foot_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_4"
+   },
+   "params": {
+    "y": {
+     "expr": "y_b"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 5",
+     "es": "Pie 5"
+    }
+   }
+  },
+  {
+   "id": "leg_and_foot",
+   "type": "union",
+   "inputs": {
+    "a": "leg_3",
+    "b": "foot_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Leg foot",
+     "es": "Pie de pata"
+    }
+   }
+  },
+  {
+   "id": "clamp_skid",
+   "type": "union",
+   "inputs": {
+    "a": "clamp_skid_join",
+    "b": "leg_and_foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Boom-Clamp Skid",
+     "es": "Patin de Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "motor_pattern == 0 ? 19 : (motor_pattern == 1 ? 26 : 29)"
+    },
+    "d": {
+     "expr": "motor_pattern == 0 ? 19 : (motor_pattern == 1 ? 26 : 29)"
+    },
+    "h": {
+     "expr": "leg_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "leg_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    },
+    "x": {
+     "expr": "step_2"
+    },
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate",
+     "es": "Contorno: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate",
+     "es": "Parte de: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    },
+    "x": {
+     "expr": "step_2"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 2",
+     "es": "Contorno: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 2",
+     "es": "Parte de: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_part",
+    "b": "plate_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plate",
+     "es": "Unión: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    },
+    "x": {
+     "expr": "step_7"
+    },
+    "y": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 3",
+     "es": "Contorno: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 3",
+     "es": "Parte de: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_join",
+    "b": "plate_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: plate 2",
+     "es": "Unión: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_r"
+    },
+    "x": {
+     "expr": "step_7"
+    },
+    "y": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: plate 4",
+     "es": "Contorno: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "plate_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 4",
+     "es": "Parte de: placa 4"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_join_2",
+    "b": "plate_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: plate 5",
+     "es": "Parte de: placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "plate_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bolt_skid",
+   "type": "union",
+   "inputs": {
+    "a": "plate_3",
+    "b": "leg_and_foot"
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt-On Skid",
+     "es": "Patin Atornillado"
+    }
+   }
+  },
+  {
+   "id": "leg_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "leg_w"
+    },
+    "d": {
+     "expr": "leg_t"
+    },
+    "h": {
+     "expr": "skid_h + tall_extra"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg 2",
+     "es": "Sin colocar: pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z0_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "leg_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "leg_4"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "splay_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 5",
+     "es": "Pata 5"
+    }
+   }
+  },
+  {
+   "id": "leg_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "leg_5",
+    "if_false": "leg_4"
+   },
+   "params": {
+    "when": {
+     "expr": "splay_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 6",
+     "es": "Pata 6"
+    }
+   }
+  },
+  {
+   "id": "foot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w * 1.2"
+    },
+    "d": {
+     "expr": "foot_len * 1.3"
+    },
+    "h": {
+     "expr": "leg_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot 2",
+     "es": "Sin colocar: pie 2"
+    }
+   }
+  },
+  {
+   "id": "foot_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 6",
+     "es": "Pie 6"
+    }
+   }
+  },
+  {
+   "id": "cap_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "foot_w * 1.2 / 2"
+    },
+    "h": {
+     "expr": "leg_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap 2",
+     "es": "Sin colocar: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-(foot_len * 1.3) / 2"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "foot_7",
+   "type": "union",
+   "inputs": {
+    "a": "foot_6",
+    "b": "cap_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 7",
+     "es": "Pie 7"
+    }
+   }
+  },
+  {
+   "id": "cap_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "foot_len * 1.3 / 2"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 4",
+     "es": "Tapa 4"
+    }
+   }
+  },
+  {
+   "id": "foot_8",
+   "type": "union",
+   "inputs": {
+    "a": "foot_7",
+    "b": "cap_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 8",
+     "es": "Pie 8"
+    }
+   }
+  },
+  {
+   "id": "foot_9",
+   "type": "fillet",
+   "inputs": {
+    "shape": "foot_8"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 9",
+     "es": "Pie 9"
+    }
+   }
+  },
+  {
+   "id": "foot_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_9"
+   },
+   "params": {
+    "y": {
+     "expr": "y_b_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 10",
+     "es": "Pie 10"
+    }
+   }
+  },
+  {
+   "id": "leg_and_foot_2",
+   "type": "union",
+   "inputs": {
+    "a": "leg_6",
+    "b": "foot_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Leg foot 2",
+     "es": "Pie de pata 2"
+    }
+   }
+  },
+  {
+   "id": "tall_gear",
+   "type": "union",
+   "inputs": {
+    "a": "plate_3",
+    "b": "leg_and_foot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tall Gear",
+     "es": "Tren Alto"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clamp_skid": "clamp_skid",
+  "bolt_skid": "bolt_skid",
+  "tall_gear": "tall_gear"
+ }
+}

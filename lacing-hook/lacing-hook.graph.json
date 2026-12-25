@@ -1,0 +1,664 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Lacing Hook"
+ },
+ "parameters": {
+  "hook_count": {
+   "default": 4
+  },
+  "pitch": {
+   "default": 12.0
+  },
+  "cord_dia": {
+   "default": 4.0
+  },
+  "plate_w": {
+   "default": 9.0
+  },
+  "plate_t": {
+   "default": 1.6
+  },
+  "rivet_hole_dia": {
+   "default": 2.5
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w_2",
+   "expr": "max(6, min(plate_w, 14))"
+  },
+  {
+   "id": "rivet_hole_dia_2",
+   "expr": "max(1.5, min(rivet_hole_dia, 4))"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(1.2, min(plate_t, 3))"
+  },
+  {
+   "id": "wire_r",
+   "expr": "max(0.7, min(plate_t_2 * 0.55, plate_w_2 * 0.1))"
+  },
+  {
+   "id": "cord_dia_2",
+   "expr": "max(2, min(cord_dia, 6))"
+  },
+  {
+   "id": "mouth",
+   "expr": "cord_dia_2 + 0.5"
+  },
+  {
+   "id": "r_curl",
+   "expr": "mouth / 2 + wire_r"
+  },
+  {
+   "id": "horn_span",
+   "expr": "2 * r_curl + 2 * wire_r"
+  },
+  {
+   "id": "step",
+   "expr": "horn_span + rivet_hole_dia_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + 3"
+  },
+  {
+   "id": "plate_d",
+   "expr": "max(plate_w_2 * 0.9, step_2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "min(plate_w_2, plate_d)"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 * 0.18"
+  },
+  {
+   "id": "step_5",
+   "expr": "plate_d / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - rivet_hole_dia_2 / 2"
+  },
+  {
+   "id": "rivet_y",
+   "expr": "step_6 - 1.2"
+  },
+  {
+   "id": "stub_top",
+   "expr": "plate_t_2 + max(1.2, cord_dia_2 * 0.55) + r_curl"
+  },
+  {
+   "id": "step_7",
+   "expr": "stub_top + wire_r * 0.8"
+  },
+  {
+   "id": "step_8",
+   "expr": "-plate_d"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 / 2"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 + wire_r"
+  },
+  {
+   "id": "stub_y",
+   "expr": "step_10 + 1"
+  },
+  {
+   "id": "curl_y",
+   "expr": "stub_y + r_curl"
+  },
+  {
+   "id": "box_s",
+   "expr": "(r_curl + wire_r) * 4"
+  },
+  {
+   "id": "step_11",
+   "expr": "box_s / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 + stub_top"
+  },
+  {
+   "id": "tip_r",
+   "expr": "wire_r * 0.82"
+  },
+  {
+   "id": "tip_h",
+   "expr": "max(wire_r * 1.8, cord_dia_2 * 0.5)"
+  },
+  {
+   "id": "tip_y",
+   "expr": "stub_y + 2 * r_curl"
+  },
+  {
+   "id": "step_13",
+   "expr": "stub_top - wire_r * 0.9"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(8, min(pitch, 25))"
+  },
+  {
+   "id": "hook_count_2",
+   "expr": "max(2, min(hook_count, 8))"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - hook_count_2) * pitch_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_d"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step_4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "rivet_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rivet_hole_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rivet",
+     "es": "Contorno: remache"
+    }
+   }
+  },
+  {
+   "id": "rivet_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rivet_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rivet",
+     "es": "Sin colocar: remache"
+    }
+   }
+  },
+  {
+   "id": "rivet",
+   "type": "translate",
+   "inputs": {
+    "shape": "rivet_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "rivet_y"
+    },
+    "z": -2
+   },
+   "meta": {
+    "label": {
+     "en": "Rivet",
+     "es": "Remache"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "rivet"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "stub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wire_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub",
+     "es": "Contorno: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub",
+     "es": "Sin colocar: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "stub_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "stub"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "wire_r * 0.45"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Stub 2",
+     "es": "Muñón 2"
+    }
+   }
+  },
+  {
+   "id": "hook_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_3",
+    "b": "stub_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Single Hook",
+     "es": "Unión: Gancho suelto"
+    }
+   }
+  },
+  {
+   "id": "curl_blank",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "r_curl"
+    },
+    "minor": {
+     "expr": "wire_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: curl",
+     "es": "Sin colocar: rizo"
+    }
+   }
+  },
+  {
+   "id": "curl_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "curl_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: curl 2",
+     "es": "Sin colocar: rizo 2"
+    }
+   }
+  },
+  {
+   "id": "curl",
+   "type": "translate",
+   "inputs": {
+    "shape": "curl_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "curl_y"
+    },
+    "z": {
+     "expr": "stub_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Curl",
+     "es": "Rizo"
+    }
+   }
+  },
+  {
+   "id": "upper_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "box_s"
+    },
+    "d": {
+     "expr": "box_s"
+    },
+    "h": {
+     "expr": "box_s"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: upper cut",
+     "es": "Sin colocar: corte superior"
+    }
+   }
+  },
+  {
+   "id": "upper_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "upper_cut_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "curl_y"
+    },
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Upper cut",
+     "es": "Corte superior"
+    }
+   }
+  },
+  {
+   "id": "curl_2",
+   "type": "cut",
+   "inputs": {
+    "a": "curl",
+    "b": "upper_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Curl 2",
+     "es": "Rizo 2"
+    }
+   }
+  },
+  {
+   "id": "hook_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "hook_join",
+    "b": "curl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Single Hook 2",
+     "es": "Unión: Gancho suelto 2"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "tip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "tip_y"
+    },
+    "z": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "tip_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tip"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "tip_r * 0.45"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tip 2",
+     "es": "Punta 2"
+    }
+   }
+  },
+  {
+   "id": "hook",
+   "type": "union",
+   "inputs": {
+    "a": "hook_join_2",
+    "b": "tip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Single Hook",
+     "es": "Gancho suelto"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook Row",
+     "es": "Parte de: Hilera de ganchos"
+    }
+   }
+  },
+  {
+   "id": "build_hook",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook"
+   },
+   "params": {
+    "x": {
+     "expr": "x0 + pitch_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "build_hook"
+   },
+   "params": {
+    "count": {
+     "expr": "hook_count_2 - 1"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook Row 2",
+     "es": "Parte de: Hilera de ganchos 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook Row",
+     "es": "Hilera de ganchos"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "hook": "hook"
+ }
+}

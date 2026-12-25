@@ -1,0 +1,773 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "TX Tray Mount"
+ },
+ "parameters": {
+  "radio_w": {
+   "default": 160.0
+  },
+  "radio_d": {
+   "default": 45.0
+  },
+  "cradle_h": {
+   "default": 30.0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "radio_clear": {
+   "default": 1.0
+  },
+  "tilt": {
+   "default": 20.0
+  },
+  "strap_loop": {
+   "default": true
+  },
+  "loop_w": {
+   "default": 25.0
+  },
+  "stand_depth": {
+   "default": 70.0
+  },
+  "phone_w": {
+   "default": 78.0
+  },
+  "phone_t": {
+   "default": 12.0
+  }
+ },
+ "derived": [
+  {
+   "id": "pocket_w",
+   "expr": "radio_w + 2 * radio_clear"
+  },
+  {
+   "id": "out_w",
+   "expr": "pocket_w + 2 * wall"
+  },
+  {
+   "id": "pocket_d",
+   "expr": "radio_d + 2 * radio_clear"
+  },
+  {
+   "id": "out_d",
+   "expr": "pocket_d + 2 * wall"
+  },
+  {
+   "id": "floor_t",
+   "expr": "max(2, wall)"
+  },
+  {
+   "id": "loop_th",
+   "expr": "max(3, wall)"
+  },
+  {
+   "id": "step",
+   "expr": "-out_d / 2"
+  },
+  {
+   "id": "y_back",
+   "expr": "step - loop_th / 2"
+  },
+  {
+   "id": "tilt_2",
+   "expr": "max(0, min(tilt, 45))"
+  },
+  {
+   "id": "rise",
+   "expr": "out_d * 0.9"
+  },
+  {
+   "id": "post_h",
+   "expr": "cradle_h + 55"
+  },
+  {
+   "id": "ch_w",
+   "expr": "phone_w + 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "out_w"
+    },
+    "d": {
+     "expr": "out_d"
+    },
+    "h": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cradle_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w"
+    },
+    "d": {
+     "expr": "pocket_d"
+    },
+    "h": {
+     "expr": "cradle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_t + cradle_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cradle"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, wall + 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle 2",
+     "es": "Cuna 2"
+    }
+   }
+  },
+  {
+   "id": "outer_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "loop_w + 2 * loop_th"
+    },
+    "d": {
+     "expr": "loop_th"
+    },
+    "h": {
+     "expr": "14 + 2 * loop_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 2",
+     "es": "Sin colocar: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "y_back"
+    },
+    "z": {
+     "expr": "cradle_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "opening_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "loop_w"
+    },
+    "d": {
+     "expr": "loop_th + 2"
+    },
+    "h": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening",
+     "es": "Sin colocar: abertura"
+    }
+   }
+  },
+  {
+   "id": "opening",
+   "type": "translate",
+   "inputs": {
+    "shape": "opening_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_back"
+    },
+    "z": {
+     "expr": "cradle_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Opening",
+     "es": "Abertura"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "opening"
+   },
+   "meta": {
+    "label": {
+     "en": "Loop",
+     "es": "Lazo"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "loop_w"
+    },
+    "d": {
+     "expr": "loop_th + 1"
+    },
+    "h": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + loop_th / 2"
+    },
+    "z": {
+     "expr": "cradle_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "strap_loop_2",
+   "type": "union",
+   "inputs": {
+    "a": "loop",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Strap loop",
+     "es": "Lazo de correa"
+    }
+   }
+  },
+  {
+   "id": "cradle_3",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_2",
+    "b": "strap_loop_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle 3",
+     "es": "Cuna 3"
+    }
+   }
+  },
+  {
+   "id": "cradle_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "cradle_3",
+    "if_false": "cradle_2"
+   },
+   "params": {
+    "when": {
+     "expr": "strap_loop"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cradle",
+     "es": "Sin colocar: cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cradle_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "-tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle 4",
+     "es": "Cuna 4"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "select",
+   "inputs": {
+    "if_true": "cradle_4",
+    "if_false": "cradle_blank"
+   },
+   "params": {
+    "when": {
+     "expr": "tilt_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hand Tray",
+     "es": "Bandeja de Mano"
+    }
+   }
+  },
+  {
+   "id": "profile_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-stand_depth / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "stand_depth / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "stand_depth / 2"
+      },
+      {
+       "expr": "rise"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: profile",
+     "es": "Contorno: perfil"
+    }
+   }
+  },
+  {
+   "id": "profile_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "profile_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "out_w / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: profile",
+     "es": "Sin colocar: perfil"
+    }
+   }
+  },
+  {
+   "id": "profile",
+   "type": "translate",
+   "inputs": {
+    "shape": "profile_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "out_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Profile",
+     "es": "Perfil"
+    }
+   }
+  },
+  {
+   "id": "wedge",
+   "type": "rotate",
+   "inputs": {
+    "shape": "profile"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge",
+     "es": "Cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge"
+   },
+   "params": {
+    "z": {
+     "expr": "-rise"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge 2",
+     "es": "Cuña 2"
+    }
+   }
+  },
+  {
+   "id": "cradle_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cradle_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "-max(tilt_2, 15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle 5",
+     "es": "Cuna 5"
+    }
+   }
+  },
+  {
+   "id": "desk_stand",
+   "type": "union",
+   "inputs": {
+    "a": "wedge_2",
+    "b": "cradle_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Desk Stand",
+     "es": "Soporte de Escritorio"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "loop_w + 10"
+    },
+    "d": {
+     "expr": "wall * 1.5"
+    },
+    "h": {
+     "expr": "post_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + wall"
+    },
+    "z": {
+     "expr": "post_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "phone_mount_join",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_blank",
+    "b": "post"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Phone Mount",
+     "es": "Unión: Montura con Telefono"
+    }
+   }
+  },
+  {
+   "id": "ch_outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ch_w + 2 * wall"
+    },
+    "d": {
+     "expr": "phone_t + 2 * wall"
+    },
+    "h": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 3",
+     "es": "Sin colocar: bloque exterior 3"
+    }
+   }
+  },
+  {
+   "id": "ch_outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "ch_outer_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + wall + phone_t / 2"
+    },
+    "z": {
+     "expr": "post_h - 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "ch_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ch_w"
+    },
+    "d": {
+     "expr": "phone_t"
+    },
+    "h": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "ch_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "ch_slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + wall + phone_t / 2 + 1"
+    },
+    "z": {
+     "expr": "post_h - 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "cut",
+   "inputs": {
+    "a": "ch_outer",
+    "b": "ch_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "phone_mount_blank",
+   "type": "union",
+   "inputs": {
+    "a": "phone_mount_join",
+    "b": "clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Phone Mount",
+     "es": "Sin colocar: Montura con Telefono"
+    }
+   }
+  },
+  {
+   "id": "phone_mount_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "phone_mount_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "-tilt_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Phone Mount",
+     "es": "Parte de: Montura con Telefono"
+    }
+   }
+  },
+  {
+   "id": "phone_mount",
+   "type": "select",
+   "inputs": {
+    "if_true": "phone_mount_part",
+    "if_false": "phone_mount_blank"
+   },
+   "params": {
+    "when": {
+     "expr": "tilt_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Phone Mount",
+     "es": "Montura con Telefono"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tray": "tray",
+  "desk_stand": "desk_stand",
+  "phone_mount": "phone_mount"
+ }
+}

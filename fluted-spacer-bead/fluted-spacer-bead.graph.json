@@ -1,0 +1,213 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Fluted spacer bead"
+ },
+ "parameters": {
+  "size": {
+   "default": 12
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 12"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "6 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "6 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "6 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "model_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Fluted spacer bead",
+     "es": "Contorno: Separador acanalado"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "model_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "10 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fluted spacer bead",
+     "es": "Parte de: Separador acanalado"
+    }
+   }
+  },
+  {
+   "id": "model_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "model_part"
+   },
+   "params": {
+    "count": 8,
+    "x": {
+     "expr": "6 * cos(i * 3.141592653589793 / 4) * S"
+    },
+    "y": {
+     "expr": "6 * sin(i * 3.141592653589793 / 4) * S"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Fluted spacer bead",
+     "es": "Sin colocar: Separador acanalado"
+    }
+   }
+  },
+  {
+   "id": "model_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "model_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fluted spacer bead 2",
+     "es": "Parte de: Separador acanalado 2"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "model_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Fluted spacer bead",
+     "es": "Corte: Separador acanalado"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 9.600000000000001 && size <= 14.399999999999999) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fluted spacer bead",
+     "es": "Separador acanalado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

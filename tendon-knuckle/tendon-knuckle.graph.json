@@ -1,0 +1,1338 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tendon-Driven Knuckle"
+ },
+ "parameters": {
+  "seg_len": {
+   "default": 26.0
+  },
+  "seg_w": {
+   "default": 18.0
+  },
+  "seg_h": {
+   "default": 16.0
+  },
+  "pin_d": {
+   "default": 3.0
+  },
+  "tendon_d": {
+   "default": 2.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "pulley_d": {
+   "default": 24.0
+  },
+  "shaft_d": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "seg_w_2",
+   "expr": "max(10, min(seg_w, 34))"
+  },
+  {
+   "id": "seg_len_2",
+   "expr": "max(14, min(seg_len, 50))"
+  },
+  {
+   "id": "seg_h_2",
+   "expr": "max(8, min(seg_h, 28))"
+  },
+  {
+   "id": "pin_z",
+   "expr": "seg_h_2 / 2"
+  },
+  {
+   "id": "prong_w",
+   "expr": "seg_w_2 * 0.3"
+  },
+  {
+   "id": "gap",
+   "expr": "seg_w_2 - 2 * prong_w"
+  },
+  {
+   "id": "joint_r",
+   "expr": "seg_h_2 * 0.5"
+  },
+  {
+   "id": "step",
+   "expr": "joint_r * 1.6"
+  },
+  {
+   "id": "half_w",
+   "expr": "seg_w_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "prong_w / 2"
+  },
+  {
+   "id": "px",
+   "expr": "step_2 - half_w"
+  },
+  {
+   "id": "px_2",
+   "expr": "half_w - step_2"
+  },
+  {
+   "id": "pin_d_2",
+   "expr": "max(1.5, min(pin_d, 6))"
+  },
+  {
+   "id": "tendon_d_2",
+   "expr": "max(1, min(tendon_d, 4))"
+  },
+  {
+   "id": "step_3",
+   "expr": "tendon_d_2 / 2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.5, min(wall, 5))"
+  },
+  {
+   "id": "step_4",
+   "expr": "seg_len_2 + 2"
+  },
+  {
+   "id": "notch_w",
+   "expr": "seg_w_2 + 2"
+  },
+  {
+   "id": "pulley_d_2",
+   "expr": "max(12, min(pulley_d, 50))"
+  },
+  {
+   "id": "ro",
+   "expr": "pulley_d_2 / 2"
+  },
+  {
+   "id": "flange_t",
+   "expr": "max(2, pulley_d_2 * 0.08)"
+  },
+  {
+   "id": "waist_r",
+   "expr": "ro * 0.68"
+  },
+  {
+   "id": "waist_h",
+   "expr": "max(3, tendon_d_2 * 2)"
+  },
+  {
+   "id": "shaft_d_2",
+   "expr": "max(3, min(shaft_d, 12))"
+  },
+  {
+   "id": "total_h",
+   "expr": "2 * flange_t + waist_h"
+  },
+  {
+   "id": "hub_r",
+   "expr": "max(shaft_d_2 / 2 + 3, waist_r * 0.5)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "spine_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "seg_w_2"
+    },
+    "d": {
+     "expr": "seg_len_2"
+    },
+    "h": {
+     "expr": "seg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spine",
+     "es": "Sin colocar: lomo"
+    }
+   }
+  },
+  {
+   "id": "spine",
+   "type": "translate",
+   "inputs": {
+    "shape": "spine_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "seg_len_2 / 2"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spine",
+     "es": "Lomo"
+    }
+   }
+  },
+  {
+   "id": "tongue_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "gap"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "seg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tongue",
+     "es": "Sin colocar: lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue",
+   "type": "translate",
+   "inputs": {
+    "shape": "tongue_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "seg_len_2 + step / 2"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue",
+     "es": "Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join",
+   "type": "union",
+   "inputs": {
+    "a": "spine",
+    "b": "tongue"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint",
+     "es": "Unión: Articulacion"
+    }
+   }
+  },
+  {
+   "id": "tongue_tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_z"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tongue tip",
+     "es": "Contorno: punta de lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue_tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tongue_tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tongue tip",
+     "es": "Sin colocar: punta de lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue_tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tongue_tip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gap / 2"
+    },
+    "y": {
+     "expr": "seg_len_2 + step"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue tip",
+     "es": "Punta de lengüeta"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle_join",
+    "b": "tongue_tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint 2",
+     "es": "Unión: Articulacion 2"
+    }
+   }
+  },
+  {
+   "id": "prong_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "prong_w"
+    },
+    "d": {
+     "expr": "step + 0.2"
+    },
+    "h": {
+     "expr": "seg_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prong",
+     "es": "Sin colocar: púa"
+    }
+   }
+  },
+  {
+   "id": "prong",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "px"
+    },
+    "y": {
+     "expr": "-joint_r * 1.6 + (step + 0.2) / 2"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong",
+     "es": "Púa"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle_join_2",
+    "b": "prong"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint 3",
+     "es": "Unión: Articulacion 3"
+    }
+   }
+  },
+  {
+   "id": "prong_tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_z"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: prong tip",
+     "es": "Contorno: punta de púa"
+    }
+   }
+  },
+  {
+   "id": "prong_tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "prong_tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-prong_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: prong tip",
+     "es": "Sin colocar: punta de púa"
+    }
+   }
+  },
+  {
+   "id": "prong_tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_tip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "px + step_2"
+    },
+    "y": {
+     "expr": "-step"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong tip",
+     "es": "Punta de púa"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle_join_3",
+    "b": "prong_tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint 4",
+     "es": "Unión: Articulacion 4"
+    }
+   }
+  },
+  {
+   "id": "prong_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "px_2"
+    },
+    "y": {
+     "expr": "-joint_r * 1.6 + (step + 0.2) / 2"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 2",
+     "es": "Púa 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle_join_4",
+    "b": "prong_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint 5",
+     "es": "Unión: Articulacion 5"
+    }
+   }
+  },
+  {
+   "id": "prong_tip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_tip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "px_2 + step_2"
+    },
+    "y": {
+     "expr": "-step"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong tip 2",
+     "es": "Punta de púa 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "knuckle_join_5",
+    "b": "prong_tip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Knuckle Joint 6",
+     "es": "Unión: Articulacion 6"
+    }
+   }
+  },
+  {
+   "id": "pin_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin bore",
+     "es": "Contorno: hueco de pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(half_w + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin bore",
+     "es": "Sin colocar: hueco de pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(half_w + 2)"
+    },
+    "y": {
+     "expr": "-joint_r * 0.8"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin bore",
+     "es": "Hueco de pasador"
+    }
+   }
+  },
+  {
+   "id": "knuckle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "knuckle_join_6",
+    "b": "pin_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Knuckle Joint",
+     "es": "Corte: Articulacion"
+    }
+   }
+  },
+  {
+   "id": "tongue_pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(half_w + 2)"
+    },
+    "y": {
+     "expr": "seg_len_2 + joint_r * 0.8"
+    },
+    "z": {
+     "expr": "pin_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue pin",
+     "es": "Pasador de lengüeta"
+    }
+   }
+  },
+  {
+   "id": "knuckle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "knuckle_cut",
+    "b": "tongue_pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Knuckle Joint 2",
+     "es": "Corte: Articulacion 2"
+    }
+   }
+  },
+  {
+   "id": "flexor_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "flexor_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flexor_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(seg_len_2 + step + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "flexor",
+   "type": "translate",
+   "inputs": {
+    "shape": "flexor_blank"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "wall_2 + step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "knuckle_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "knuckle_cut_2",
+    "b": "flexor"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Knuckle Joint 3",
+     "es": "Corte: Articulacion 3"
+    }
+   }
+  },
+  {
+   "id": "ext_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tendon_d_2 + 0.8"
+    },
+    "d": {
+     "expr": "step_4"
+    },
+    "h": {
+     "expr": "tendon_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "ext",
+   "type": "translate",
+   "inputs": {
+    "shape": "ext_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-1 + step_4 / 2"
+    },
+    "z": {
+     "expr": "seg_h_2 - tendon_d_2 * 0.7 + step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "knuckle",
+   "type": "cut",
+   "inputs": {
+    "a": "knuckle_cut_3",
+    "b": "ext"
+   },
+   "meta": {
+    "label": {
+     "en": "Knuckle Joint",
+     "es": "Articulacion"
+    }
+   }
+  },
+  {
+   "id": "finger_segment_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spine"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(3, seg_h_2 / 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Finger Segment",
+     "es": "Parte de: Segmento de Dedo"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "wall_2 + step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "finger_segment_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_segment_part",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger Segment",
+     "es": "Corte: Segmento de Dedo"
+    }
+   }
+  },
+  {
+   "id": "chan2",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "y": -1,
+    "z": {
+     "expr": "seg_h_2 - wall_2 - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "finger_segment_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_segment_cut",
+    "b": "chan2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger Segment 2",
+     "es": "Corte: Segmento de Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "notch_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-notch_w / 2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "notch_w / 2"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "seg_h_2 * 0.45"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: notch",
+     "es": "Contorno: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "notch_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "notch_w * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(-seg_len_2 / 2) + notch_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "finger_segment",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_segment_cut_2",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger Segment",
+     "es": "Segmento de Dedo"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tendon Pulley",
+     "es": "Contorno: Polea de Tendon"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tendon_pulley_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tendon Pulley",
+     "es": "Parte de: Polea de Tendon"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "waist_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tendon Pulley 2",
+     "es": "Contorno: Polea de Tendon 2"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tendon_pulley_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "waist_h + 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Tendon Pulley",
+     "es": "Sin colocar: Polea de Tendon"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tendon_pulley_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_t - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tendon Pulley 2",
+     "es": "Parte de: Polea de Tendon 2"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_join",
+   "type": "union",
+   "inputs": {
+    "a": "tendon_pulley_part",
+    "b": "tendon_pulley_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tendon Pulley",
+     "es": "Unión: Polea de Tendon"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Tendon Pulley 3",
+     "es": "Contorno: Polea de Tendon 3"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tendon_pulley_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Tendon Pulley 2",
+     "es": "Sin colocar: Polea de Tendon 2"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tendon_pulley_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_t + waist_h - 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tendon Pulley 3",
+     "es": "Parte de: Polea de Tendon 3"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tendon_pulley_join",
+    "b": "tendon_pulley_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tendon Pulley 2",
+     "es": "Unión: Polea de Tendon 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tendon_pulley_join_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tendon Pulley",
+     "es": "Corte: Polea de Tendon"
+    }
+   }
+  },
+  {
+   "id": "anchor_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.8, step_3)"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: anchor",
+     "es": "Contorno: ancla"
+    }
+   }
+  },
+  {
+   "id": "anchor_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "anchor_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ro + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: anchor",
+     "es": "Sin colocar: ancla"
+    }
+   }
+  },
+  {
+   "id": "anchor",
+   "type": "translate",
+   "inputs": {
+    "shape": "anchor_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - ro"
+    },
+    "z": {
+     "expr": "flange_t + waist_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Anchor",
+     "es": "Ancla"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tendon_pulley_cut",
+    "b": "anchor"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tendon Pulley 2",
+     "es": "Corte: Polea de Tendon 2"
+    }
+   }
+  },
+  {
+   "id": "setscrew_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.4,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: setscrew",
+     "es": "Contorno: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "setscrew_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ro - hub_r * 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: setscrew",
+     "es": "Sin colocar: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew",
+   "type": "translate",
+   "inputs": {
+    "shape": "setscrew_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - ro"
+    },
+    "z": {
+     "expr": "flange_t + waist_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Setscrew",
+     "es": "Prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "setscrew"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Setscrew 2",
+     "es": "Prisionero 2"
+    }
+   }
+  },
+  {
+   "id": "tendon_pulley",
+   "type": "cut",
+   "inputs": {
+    "a": "tendon_pulley_cut_2",
+    "b": "setscrew_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tendon Pulley",
+     "es": "Polea de Tendon"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "knuckle": "knuckle",
+  "finger_segment": "finger_segment",
+  "tendon_pulley": "tendon_pulley"
+ }
+}

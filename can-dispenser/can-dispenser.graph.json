@@ -1,0 +1,1376 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Can Storage Dispenser"
+ },
+ "parameters": {
+  "can_dia": {
+   "default": 66
+  },
+  "can_len": {
+   "default": 122
+  },
+  "capacity": {
+   "default": 5
+  },
+  "clearance": {
+   "default": 2.0
+  },
+  "front_lip": {
+   "default": 14.0
+  },
+  "wall": {
+   "default": 2.6
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "can_dia_2",
+   "expr": "max(30, min(can_dia, 100))"
+  },
+  {
+   "id": "capacity_2",
+   "expr": "max(2, min(capacity, 12))"
+  },
+  {
+   "id": "run_len",
+   "expr": "can_dia_2 * capacity_2 + can_dia_2 * 0.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "run_len + step"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.5, min(clearance, 6))"
+  },
+  {
+   "id": "can_len_2",
+   "expr": "max(50, min(can_len, 200))"
+  },
+  {
+   "id": "lane_inner_w",
+   "expr": "can_len_2 + 2 * clearance_2"
+  },
+  {
+   "id": "total_w",
+   "expr": "lane_inner_w + 3 * wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 * 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 / 2"
+  },
+  {
+   "id": "cradle_r",
+   "expr": "can_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "2 * cradle_r"
+  },
+  {
+   "id": "tier_h",
+   "expr": "step_5 + wall_2"
+  },
+  {
+   "id": "total_h",
+   "expr": "2 * tier_h + wall_2"
+  },
+  {
+   "id": "step_6",
+   "expr": "run_len / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "total_h / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "wall_2 * 1.5"
+  },
+  {
+   "id": "rail_yc",
+   "expr": "lane_inner_w / 2 + wall_2 * 0.25"
+  },
+  {
+   "id": "bot_axis",
+   "expr": "step_3 + cradle_r * 0.65"
+  },
+  {
+   "id": "top_axis",
+   "expr": "tier_h + step_3 + cradle_r * 0.65"
+  },
+  {
+   "id": "front_lip_2",
+   "expr": "max(4, min(front_lip, 40))"
+  },
+  {
+   "id": "step_9",
+   "expr": "tier_h + step_3 + cradle_r * 0.5 / 2"
+  },
+  {
+   "id": "total_w_2",
+   "expr": "lane_inner_w + step"
+  },
+  {
+   "id": "col_h",
+   "expr": "can_dia_2 * capacity_2 + can_dia_2 * 0.4 + wall_2"
+  },
+  {
+   "id": "step_10",
+   "expr": "col_h / 2"
+  },
+  {
+   "id": "depth_x",
+   "expr": "step_5 + step"
+  },
+  {
+   "id": "x_off",
+   "expr": "cradle_r + wall_2 - wall_2 * 0.75"
+  },
+  {
+   "id": "step_11",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "yc",
+   "expr": "lane_inner_w / 2 + step_11"
+  },
+  {
+   "id": "yc_2",
+   "expr": "-yc"
+  },
+  {
+   "id": "gap",
+   "expr": "can_dia_2 + clearance_2"
+  },
+  {
+   "id": "front_x",
+   "expr": "x_off + cradle_r + wall_2 * 0.25"
+  },
+  {
+   "id": "step_12",
+   "expr": "gap + (col_h - gap) / 2"
+  },
+  {
+   "id": "step_13",
+   "expr": "wall_2 * 0.5"
+  },
+  {
+   "id": "run",
+   "expr": "can_dia_2 * min(capacity_2, 6) + can_dia_2 * 0.4"
+  },
+  {
+   "id": "step_14",
+   "expr": "run + step"
+  },
+  {
+   "id": "step_15",
+   "expr": "run / 2"
+  },
+  {
+   "id": "axis_z",
+   "expr": "wall_2 + cradle_r"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "total_w"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": {
+     "expr": "total_w"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack",
+     "es": "Unión: Rack de Estante"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_join",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack 2",
+     "es": "Unión: Rack de Estante 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "step_8"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "rail_yc"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_join_2",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack 3",
+     "es": "Unión: Rack de Estante 3"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "-rail_yc"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_join_3",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack 4",
+     "es": "Unión: Rack de Estante 4"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "run_len + wall_2"
+    },
+    "d": {
+     "expr": "total_w"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "tier_h + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 6",
+     "es": "Caja 6"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_join_4",
+    "b": "box_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack 5",
+     "es": "Unión: Rack de Estante 5"
+    }
+   }
+  },
+  {
+   "id": "cradle_cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cradle cutter",
+     "es": "Contorno: cortador de cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle_cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cradle_cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cradle cutter",
+     "es": "Sin colocar: cortador de cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle_cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cradle_cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_6 + wall_2 + 10)"
+    },
+    "z": {
+     "expr": "bot_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle cutter",
+     "es": "Cortador de cuna"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "shelf_rack_join_5",
+    "b": "cradle_cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shelf Rack",
+     "es": "Corte: Rack de Estante"
+    }
+   }
+  },
+  {
+   "id": "cradle_cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cradle_cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_6 + wall_2 + 10)"
+    },
+    "z": {
+     "expr": "top_axis"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle cutter 2",
+     "es": "Cortador de cuna 2"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "shelf_rack_cut",
+    "b": "cradle_cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shelf Rack 2",
+     "es": "Corte: Rack de Estante 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "total_w"
+    },
+    "h": {
+     "expr": "front_lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 5",
+     "es": "Sin colocar: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6 - wall_2"
+    },
+    "z": {
+     "expr": "step_3 + front_lip_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 7",
+     "es": "Caja 7"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_cut_2",
+    "b": "box_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shelf Rack 6",
+     "es": "Unión: Rack de Estante 6"
+    }
+   }
+  },
+  {
+   "id": "box_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "total_w"
+    },
+    "h": {
+     "expr": "cradle_r * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 6",
+     "es": "Sin colocar: caja 6"
+    }
+   }
+  },
+  {
+   "id": "box_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_6"
+   },
+   "params": {
+    "x": {
+     "expr": "wall_2 - step_6"
+    },
+    "z": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 8",
+     "es": "Caja 8"
+    }
+   }
+  },
+  {
+   "id": "shelf_rack",
+   "type": "union",
+   "inputs": {
+    "a": "shelf_rack_join_6",
+    "b": "box_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Shelf Rack",
+     "es": "Rack de Estante"
+    }
+   }
+  },
+  {
+   "id": "box_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "col_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 7",
+     "es": "Sin colocar: caja 7"
+    }
+   }
+  },
+  {
+   "id": "box_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_7"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 9",
+     "es": "Caja 9"
+    }
+   }
+  },
+  {
+   "id": "box_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "depth_x"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 8",
+     "es": "Sin colocar: caja 8"
+    }
+   }
+  },
+  {
+   "id": "box_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_8"
+   },
+   "params": {
+    "x": {
+     "expr": "x_off"
+    },
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 10",
+     "es": "Caja 10"
+    }
+   }
+  },
+  {
+   "id": "stack_column_join",
+   "type": "union",
+   "inputs": {
+    "a": "box_9",
+    "b": "box_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Column",
+     "es": "Unión: Columna Apilada"
+    }
+   }
+  },
+  {
+   "id": "box_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "depth_x"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "col_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 9",
+     "es": "Sin colocar: caja 9"
+    }
+   }
+  },
+  {
+   "id": "box_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_9"
+   },
+   "params": {
+    "x": {
+     "expr": "x_off"
+    },
+    "y": {
+     "expr": "yc_2"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 11",
+     "es": "Caja 11"
+    }
+   }
+  },
+  {
+   "id": "stack_column_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "stack_column_join",
+    "b": "box_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Column 2",
+     "es": "Unión: Columna Apilada 2"
+    }
+   }
+  },
+  {
+   "id": "box_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_9"
+   },
+   "params": {
+    "x": {
+     "expr": "x_off"
+    },
+    "y": {
+     "expr": "yc"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 12",
+     "es": "Caja 12"
+    }
+   }
+  },
+  {
+   "id": "stack_column_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "stack_column_join_2",
+    "b": "box_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Column 3",
+     "es": "Unión: Columna Apilada 3"
+    }
+   }
+  },
+  {
+   "id": "box_blank_10",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "col_h - gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 10",
+     "es": "Sin colocar: caja 10"
+    }
+   }
+  },
+  {
+   "id": "box_13",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_10"
+   },
+   "params": {
+    "x": {
+     "expr": "front_x"
+    },
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 13",
+     "es": "Caja 13"
+    }
+   }
+  },
+  {
+   "id": "stack_column_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "stack_column_join_3",
+    "b": "box_13"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Column 4",
+     "es": "Unión: Columna Apilada 4"
+    }
+   }
+  },
+  {
+   "id": "box_blank_11",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "front_lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 11",
+     "es": "Sin colocar: caja 11"
+    }
+   }
+  },
+  {
+   "id": "box_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_11"
+   },
+   "params": {
+    "x": {
+     "expr": "front_x"
+    },
+    "z": {
+     "expr": "wall_2 + front_lip_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 14",
+     "es": "Caja 14"
+    }
+   }
+  },
+  {
+   "id": "stack_column_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "stack_column_join_4",
+    "b": "box_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stack Column 5",
+     "es": "Unión: Columna Apilada 5"
+    }
+   }
+  },
+  {
+   "id": "stack_column_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "stack_column_join_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2, step_13)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stack Column",
+     "es": "Parte de: Columna Apilada"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "lane_inner_w"
+    },
+    "h": {
+     "expr": "col_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_off"
+    },
+    "z": {
+     "expr": "wall_2 + step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "stack_column",
+   "type": "cut",
+   "inputs": {
+    "a": "stack_column_part",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Stack Column",
+     "es": "Columna Apilada"
+    }
+   }
+  },
+  {
+   "id": "box_blank_12",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_14"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 12",
+     "es": "Sin colocar: caja 12"
+    }
+   }
+  },
+  {
+   "id": "box_15",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_12"
+   },
+   "params": {
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 15",
+     "es": "Caja 15"
+    }
+   }
+  },
+  {
+   "id": "box_blank_13",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_14"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "tier_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 13",
+     "es": "Sin colocar: caja 13"
+    }
+   }
+  },
+  {
+   "id": "box_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_13"
+   },
+   "params": {
+    "y": {
+     "expr": "yc"
+    },
+    "z": {
+     "expr": "tier_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 16",
+     "es": "Caja 16"
+    }
+   }
+  },
+  {
+   "id": "counter_tray_join",
+   "type": "union",
+   "inputs": {
+    "a": "box_15",
+    "b": "box_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Counter Tray",
+     "es": "Unión: Bandeja de Mostrador"
+    }
+   }
+  },
+  {
+   "id": "box_17",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_13"
+   },
+   "params": {
+    "y": {
+     "expr": "yc_2"
+    },
+    "z": {
+     "expr": "tier_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 17",
+     "es": "Caja 17"
+    }
+   }
+  },
+  {
+   "id": "counter_tray_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "counter_tray_join",
+    "b": "box_17"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Counter Tray 2",
+     "es": "Unión: Bandeja de Mostrador 2"
+    }
+   }
+  },
+  {
+   "id": "box_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_11"
+   },
+   "params": {
+    "x": {
+     "expr": "step_15 - step_13"
+    },
+    "z": {
+     "expr": "wall_2 + front_lip_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 18",
+     "es": "Caja 18"
+    }
+   }
+  },
+  {
+   "id": "counter_tray_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "counter_tray_join_2",
+    "b": "box_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Counter Tray 3",
+     "es": "Unión: Bandeja de Mostrador 3"
+    }
+   }
+  },
+  {
+   "id": "box_blank_14",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3"
+    },
+    "d": {
+     "expr": "total_w_2"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 14",
+     "es": "Sin colocar: caja 14"
+    }
+   }
+  },
+  {
+   "id": "box_19",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_14"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_15"
+    },
+    "z": {
+     "expr": "-wall_2 * 2 + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 19",
+     "es": "Caja 19"
+    }
+   }
+  },
+  {
+   "id": "counter_tray_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "counter_tray_join_3",
+    "b": "box_19"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Counter Tray 4",
+     "es": "Unión: Bandeja de Mostrador 4"
+    }
+   }
+  },
+  {
+   "id": "counter_tray_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "counter_tray_join_4"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": {
+     "expr": "min(1.6, step_13)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Counter Tray",
+     "es": "Parte de: Bandeja de Mostrador"
+    }
+   }
+  },
+  {
+   "id": "trough_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_r"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: trough",
+     "es": "Contorno: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "trough_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14 + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: trough",
+     "es": "Sin colocar: canaleta"
+    }
+   }
+  },
+  {
+   "id": "trough",
+   "type": "translate",
+   "inputs": {
+    "shape": "trough_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_15 + 10)"
+    },
+    "z": {
+     "expr": "axis_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Trough",
+     "es": "Canaleta"
+    }
+   }
+  },
+  {
+   "id": "counter_tray",
+   "type": "cut",
+   "inputs": {
+    "a": "counter_tray_part",
+    "b": "trough"
+   },
+   "meta": {
+    "label": {
+     "en": "Counter Tray",
+     "es": "Bandeja de Mostrador"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "shelf_rack": "shelf_rack",
+  "stack_column": "stack_column",
+  "counter_tray": "counter_tray"
+ }
+}

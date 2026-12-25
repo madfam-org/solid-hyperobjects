@@ -1,0 +1,922 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cam-Lock Latch Set"
+ },
+ "parameters": {
+  "body_d": {
+   "default": 16.0
+  },
+  "plate_t": {
+   "default": 4.0
+  },
+  "cam_clear": {
+   "default": 3.0
+  },
+  "keep_h": {
+   "default": 8.0
+  },
+  "hole_d": {
+   "default": 22.0
+  },
+  "screw_d": {
+   "default": 3.6
+  }
+ },
+ "derived": [
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 6))"
+  },
+  {
+   "id": "body_d_2",
+   "expr": "max(12, min(body_d, 25))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "body_d_2 + 4 * screw_d_2 + 8"
+  },
+  {
+   "id": "plate_len",
+   "expr": "max(38, body_d_2 * 2.5)"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(2.5, min(plate_t, 10))"
+  },
+  {
+   "id": "slot_len",
+   "expr": "plate_len * 0.55"
+  },
+  {
+   "id": "cam_clear_2",
+   "expr": "max(2, min(cam_clear, 6))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "cam_clear_2 + 2"
+  },
+  {
+   "id": "step",
+   "expr": "screw_d_2 * 1.6"
+  },
+  {
+   "id": "sy",
+   "expr": "plate_len / 2 - step"
+  },
+  {
+   "id": "step_2",
+   "expr": "plate_t_2 - screw_d_2"
+  },
+  {
+   "id": "hole_d_2",
+   "expr": "max(body_d_2 + 3, min(hole_d, 40))"
+  },
+  {
+   "id": "keep_h_2",
+   "expr": "max(4, min(keep_h, 20))"
+  },
+  {
+   "id": "barrel_h",
+   "expr": "plate_t_2 + keep_h_2"
+  },
+  {
+   "id": "flange_od",
+   "expr": "hole_d_2 + 2 * screw_d_2 + 4"
+  },
+  {
+   "id": "flange_h",
+   "expr": "max(2.5, plate_t_2 * 0.6)"
+  },
+  {
+   "id": "blk_w",
+   "expr": "plate_w * 0.7"
+  },
+  {
+   "id": "blk_len",
+   "expr": "plate_len * 0.4"
+  },
+  {
+   "id": "sx",
+   "expr": "plate_w / 2 - step"
+  },
+  {
+   "id": "sy_2",
+   "expr": "-plate_len / 2 + step"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_len"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "blk_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "through_slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_len"
+    },
+    "width": {
+     "expr": "slot_w"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: through slot",
+     "es": "Contorno: ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "through_slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "through_slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through slot",
+     "es": "Sin colocar: ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "through_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_slot_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Through slot",
+     "es": "Ranura pasante"
+    }
+   }
+  },
+  {
+   "id": "strike_plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blk_2",
+    "b": "through_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strike Plate",
+     "es": "Corte: Placa de Cierre"
+    }
+   }
+  },
+  {
+   "id": "shank_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shank",
+     "es": "Contorno: caña"
+    }
+   }
+  },
+  {
+   "id": "shank_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shank_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shank",
+     "es": "Sin colocar: caña"
+    }
+   }
+  },
+  {
+   "id": "shank",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "sy"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank",
+     "es": "Caña"
+    }
+   }
+  },
+  {
+   "id": "strike_plate_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "strike_plate_cut",
+    "b": "shank"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strike Plate 2",
+     "es": "Corte: Placa de Cierre 2"
+    }
+   }
+  },
+  {
+   "id": "csink_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "csink_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "csink_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "csink_outline",
+    "upper": "csink_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + (screw_d_2 + 0.5) - step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "csink_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "csink_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend",
+     "es": "Sin colocar: transición"
+    }
+   }
+  },
+  {
+   "id": "csink",
+   "type": "translate",
+   "inputs": {
+    "shape": "csink_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "sy"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "strike_plate_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "strike_plate_cut_2",
+    "b": "csink"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strike Plate 3",
+     "es": "Corte: Placa de Cierre 3"
+    }
+   }
+  },
+  {
+   "id": "shank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step - plate_len / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank 2",
+     "es": "Caña 2"
+    }
+   }
+  },
+  {
+   "id": "strike_plate_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "strike_plate_cut_3",
+    "b": "shank_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strike Plate 4",
+     "es": "Corte: Placa de Cierre 4"
+    }
+   }
+  },
+  {
+   "id": "csink_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "csink_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step - plate_len / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "strike_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "strike_plate_cut_4",
+    "b": "csink_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Strike Plate",
+     "es": "Placa de Cierre"
+    }
+   }
+  },
+  {
+   "id": "barrel_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hole_d_2 / 2"
+    },
+    "h": {
+     "expr": "barrel_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barrel",
+     "es": "Sin colocar: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "translate",
+   "inputs": {
+    "shape": "barrel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "barrel_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "flange_od / 2"
+    },
+    "h": {
+     "expr": "flange_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "barrel_h - flange_h + flange_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "edges": "%circle",
+    "radius": {
+     "expr": "min(1, flange_h * 0.3)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "body_bushing_join",
+   "type": "union",
+   "inputs": {
+    "a": "barrel",
+    "b": "flange_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Body Bushing",
+     "es": "Unión: Buje de Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "barrel_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "body_bushing",
+   "type": "cut",
+   "inputs": {
+    "a": "body_bushing_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Body Bushing",
+     "es": "Buje de Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "blk_w"
+    },
+    "d": {
+     "expr": "blk_len"
+    },
+    "h": {
+     "expr": "keep_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_len * 0.15"
+    },
+    "z": {
+     "expr": "plate_t_2 - 0.01 + keep_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_join",
+   "type": "union",
+   "inputs": {
+    "a": "blk_2",
+    "b": "block"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Keeper Block",
+     "es": "Unión: Bloque Retén"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "keeper_block_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Keeper Block",
+     "es": "Parte de: Bloque Retén"
+    }
+   }
+  },
+  {
+   "id": "ledge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "blk_w * 0.6"
+    },
+    "d": {
+     "expr": "blk_len + 2"
+    },
+    "h": {
+     "expr": "cam_clear_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ledge",
+     "es": "Sin colocar: repisa"
+    }
+   }
+  },
+  {
+   "id": "ledge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_len * 0.15 - blk_len * 0.5"
+    },
+    "z": {
+     "expr": "barrel_h - cam_clear_2 - 1 + (cam_clear_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge",
+     "es": "Repisa"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "keeper_block_part",
+    "b": "ledge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keeper Block",
+     "es": "Corte: Bloque Retén"
+    }
+   }
+  },
+  {
+   "id": "shank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "y": {
+     "expr": "sy_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank 3",
+     "es": "Caña 3"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "keeper_block_cut",
+    "b": "shank_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keeper Block 2",
+     "es": "Corte: Bloque Retén 2"
+    }
+   }
+  },
+  {
+   "id": "csink_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "csink_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "sx"
+    },
+    "y": {
+     "expr": "sy_2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "keeper_block_cut_2",
+    "b": "csink_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keeper Block 3",
+     "es": "Corte: Bloque Retén 3"
+    }
+   }
+  },
+  {
+   "id": "shank_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "shank_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - plate_w / 2"
+    },
+    "y": {
+     "expr": "sy_2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Shank 4",
+     "es": "Caña 4"
+    }
+   }
+  },
+  {
+   "id": "keeper_block_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "keeper_block_cut_3",
+    "b": "shank_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Keeper Block 4",
+     "es": "Corte: Bloque Retén 4"
+    }
+   }
+  },
+  {
+   "id": "csink_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "csink_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - plate_w / 2"
+    },
+    "y": {
+     "expr": "sy_2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "keeper_block",
+   "type": "cut",
+   "inputs": {
+    "a": "keeper_block_cut_4",
+    "b": "csink_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Keeper Block",
+     "es": "Bloque Retén"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "strike_plate": "strike_plate",
+  "body_bushing": "body_bushing",
+  "keeper_block": "keeper_block"
+ }
+}

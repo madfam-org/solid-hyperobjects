@@ -1,0 +1,1039 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Dial Indicator Base"
+ },
+ "parameters": {
+  "stem_dia": {
+   "default": 8.0
+  },
+  "post_height": {
+   "default": 60.0
+  },
+  "base_width": {
+   "default": 60.0
+  },
+  "base_depth": {
+   "default": 45.0
+  },
+  "base_thick": {
+   "default": 14.0
+  },
+  "column_dia": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "off_x",
+   "expr": "base_width / 2 - 9"
+  },
+  {
+   "id": "off_y",
+   "expr": "base_depth / 2 - 9"
+  },
+  {
+   "id": "head_z",
+   "expr": "base_thick / 2 - 2 + post_height"
+  },
+  {
+   "id": "bore_z",
+   "expr": "head_z - 6"
+  },
+  {
+   "id": "pad_z",
+   "expr": "head_z - 22"
+  },
+  {
+   "id": "tower_h",
+   "expr": "post_height * 0.55"
+  },
+  {
+   "id": "top_z",
+   "expr": "base_thick / 2 - 2 + tower_h"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "base_block_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_width"
+    },
+    "d": {
+     "expr": "base_depth"
+    },
+    "h": {
+     "expr": "base_thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block",
+     "es": "Parte de: bloque de base"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base_block_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 2",
+     "es": "Parte de: bloque de base 2"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base_block_part_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 3",
+     "es": "Parte de: bloque de base 3"
+    }
+   }
+  },
+  {
+   "id": "base_block_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.75,
+    "h": {
+     "expr": "base_width / 2 + base_width / 2 + (base_depth / 2 + base_depth / 2) + (base_thick / 2 + base_thick / 2) + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base block",
+     "es": "Sin colocar: bloque de base"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off_x"
+    },
+    "y": {
+     "expr": "off_y"
+    },
+    "z": {
+     "expr": "base_thick / 2 + -(base_width / 2 + base_width / 2 + (base_depth / 2 + base_depth / 2) + (base_thick / 2 + base_thick / 2) + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 4",
+     "es": "Parte de: bloque de base 4"
+    }
+   }
+  },
+  {
+   "id": "base_block_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": 5,
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base block 2",
+     "es": "Sin colocar: bloque de base 2"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off_x"
+    },
+    "y": {
+     "expr": "off_y"
+    },
+    "z": {
+     "expr": "base_thick / 2 + (-2.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 5",
+     "es": "Parte de: bloque de base 5"
+    }
+   }
+  },
+  {
+   "id": "base_block_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_block_part_4",
+    "b": "base_block_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: base block",
+     "es": "Unión: bloque de base"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "9 - base_width / 2"
+    },
+    "y": {
+     "expr": "off_y"
+    },
+    "z": {
+     "expr": "base_thick / 2 + -(base_width / 2 + base_width / 2 + (base_depth / 2 + base_depth / 2) + (base_thick / 2 + base_thick / 2) + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 6",
+     "es": "Parte de: bloque de base 6"
+    }
+   }
+  },
+  {
+   "id": "base_block_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_block_join",
+    "b": "base_block_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: base block 2",
+     "es": "Unión: bloque de base 2"
+    }
+   }
+  },
+  {
+   "id": "base_block_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "9 - base_width / 2"
+    },
+    "y": {
+     "expr": "off_y"
+    },
+    "z": {
+     "expr": "base_thick / 2 + (-2.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base block 7",
+     "es": "Parte de: bloque de base 7"
+    }
+   }
+  },
+  {
+   "id": "base_block_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "base_block_join_2",
+    "b": "base_block_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: base block 3",
+     "es": "Unión: bloque de base 3"
+    }
+   }
+  },
+  {
+   "id": "base_block",
+   "type": "cut",
+   "inputs": {
+    "a": "base_block_part_3",
+    "b": "base_block_join_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Base block",
+     "es": "Bloque de base"
+    }
+   }
+  },
+  {
+   "id": "column_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "column_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: column",
+     "es": "Contorno: columna"
+    }
+   }
+  },
+  {
+   "id": "column_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "column_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "post_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "column",
+   "type": "translate",
+   "inputs": {
+    "shape": "column_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick / 2 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "stem_base_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_block",
+    "b": "column"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stem Column Base",
+     "es": "Unión: Base de Columna"
+    }
+   }
+  },
+  {
+   "id": "head_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "column_dia + 8"
+    },
+    "d": {
+     "expr": "column_dia + 8"
+    },
+    "h": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: head",
+     "es": "Sin colocar: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "translate",
+   "inputs": {
+    "shape": "head_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "head_z - 14 + 10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "stem_base_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "stem_base_join",
+    "b": "head"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Stem Column Base 2",
+     "es": "Unión: Base de Columna 2"
+    }
+   }
+  },
+  {
+   "id": "stem_base_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "stem_base_join_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Stem Column Base",
+     "es": "Parte de: Base de Columna"
+    }
+   }
+  },
+  {
+   "id": "stem_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "stem_dia / 2 + 0.1"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stem bore",
+     "es": "Contorno: hueco de vástago"
+    }
+   }
+  },
+  {
+   "id": "stem_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stem_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * base_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stem bore",
+     "es": "Sin colocar: hueco de vástago"
+    }
+   }
+  },
+  {
+   "id": "stem_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "base_depth"
+    },
+    "z": {
+     "expr": "bore_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem bore",
+     "es": "Hueco de vástago"
+    }
+   }
+  },
+  {
+   "id": "stem_base_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "stem_base_part",
+    "b": "stem_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stem Column Base",
+     "es": "Corte: Base de Columna"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": 2,
+    "d": {
+     "expr": "column_dia + 10"
+    },
+    "h": 30
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bore_z + 15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "stem_base_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "stem_base_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Stem Column Base 2",
+     "es": "Corte: Base de Columna 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.6,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp",
+     "es": "Contorno: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * (column_dia + 10)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clamp",
+     "es": "Sin colocar: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp",
+   "type": "translate",
+   "inputs": {
+    "shape": "clamp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(column_dia + 10)"
+    },
+    "z": {
+     "expr": "bore_z + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp",
+     "es": "Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "stem_base",
+   "type": "cut",
+   "inputs": {
+    "a": "stem_base_cut_2",
+    "b": "clamp"
+   },
+   "meta": {
+    "label": {
+     "en": "Stem Column Base",
+     "es": "Base de Columna"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "column_dia + 14"
+    },
+    "d": 10,
+    "h": {
+     "expr": "post_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick / 2 - 2 + post_height / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "post_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "post"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Post 2",
+     "es": "Poste 2"
+    }
+   }
+  },
+  {
+   "id": "lug_base_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_block",
+    "b": "post_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Lug-Back Base",
+     "es": "Unión: Base por Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "pad_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 11,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad",
+     "es": "Contorno: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pad_outline"
+   },
+   "params": {
+    "height": 12
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "y": 5,
+    "z": {
+     "expr": "pad_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "lug_base_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "lug_base_join",
+    "b": "pad"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Lug-Back Base 2",
+     "es": "Unión: Base por Lengüeta 2"
+    }
+   }
+  },
+  {
+   "id": "lug_hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.5,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lug hole",
+     "es": "Contorno: agujero de orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug_hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lug_hole_outline"
+   },
+   "params": {
+    "height": 40
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lug hole",
+     "es": "Sin colocar: agujero de orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug_hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "lug_hole_blank"
+   },
+   "params": {
+    "y": 20,
+    "z": {
+     "expr": "pad_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lug hole",
+     "es": "Agujero de orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug_base",
+   "type": "cut",
+   "inputs": {
+    "a": "lug_base_join_2",
+    "b": "lug_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Lug-Back Base",
+     "es": "Base por Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tower_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_width * 0.5"
+    },
+    "d": {
+     "expr": "base_depth * 0.55"
+    },
+    "h": {
+     "expr": "tower_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tower",
+     "es": "Sin colocar: torre"
+    }
+   }
+  },
+  {
+   "id": "tower",
+   "type": "translate",
+   "inputs": {
+    "shape": "tower_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_thick / 2 - 2 + tower_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tower",
+     "es": "Torre"
+    }
+   }
+  },
+  {
+   "id": "tower_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tower"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Tower 2",
+     "es": "Torre 2"
+    }
+   }
+  },
+  {
+   "id": "dovetail_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_block",
+    "b": "tower_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Dovetail Holder",
+     "es": "Unión: Soporte Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      -4,
+      {
+       "expr": "top_z + 1"
+      }
+     ],
+     [
+      4,
+      {
+       "expr": "top_z + 1"
+      }
+     ],
+     [
+      5.5,
+      {
+       "expr": "top_z - 7"
+      }
+     ],
+     [
+      -5.5,
+      {
+       "expr": "top_z - 7"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * base_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "base_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "dovetail_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_holder_join",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Dovetail Holder",
+     "es": "Corte: Soporte Cola de Milano"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.6,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp 2",
+     "es": "Contorno: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * base_width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clamp 2",
+     "es": "Sin colocar: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "clamp_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "clamp_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-base_width"
+    },
+    "z": {
+     "expr": "top_z - 3.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp 2",
+     "es": "Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "dovetail_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "dovetail_holder_cut",
+    "b": "clamp_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Dovetail Holder",
+     "es": "Soporte Cola de Milano"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "stem_base": "stem_base",
+  "lug_base": "lug_base",
+  "dovetail_holder": "dovetail_holder"
+ }
+}

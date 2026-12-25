@@ -1,0 +1,995 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Parametric Pipe Fitting"
+ },
+ "parameters": {
+  "pipe_size": {
+   "default": "3/4in",
+   "map": {
+    "1/2in": 0,
+    "3/4in": 1,
+    "1in": 2,
+    "custom": 3
+   }
+  },
+  "pipe_od": {
+   "default": 26.7
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "socket_depth": {
+   "default": 22.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "stop_ring": {
+   "default": true
+  },
+  "elbow_angle": {
+   "default": 90.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 8))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "step",
+   "expr": "pipe_size == 0 || pipe_size == 1 || pipe_size == 2"
+  },
+  {
+   "id": "pipe_od_2",
+   "expr": "max(8, min(step ? 21.3 : pipe_od, 120))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "pipe_od_2 / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "pipe_od_3",
+   "expr": "max(8, min(step ? 26.7 : pipe_od, 120))"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "pipe_od_3 / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r_2",
+   "expr": "bore_r_2 + wall_2"
+  },
+  {
+   "id": "pipe_od_4",
+   "expr": "max(8, min(step ? 33.4 : pipe_od, 120))"
+  },
+  {
+   "id": "bore_r_3",
+   "expr": "pipe_od_4 / 2 + clearance_2"
+  },
+  {
+   "id": "outer_r_3",
+   "expr": "bore_r_3 + wall_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "pipe_size == 1 ? outer_r_2 : outer_r_3"
+  },
+  {
+   "id": "step_3",
+   "expr": "pipe_size == 0 ? outer_r : step_2"
+  },
+  {
+   "id": "web",
+   "expr": "max(2.5, wall_2)"
+  },
+  {
+   "id": "socket_depth_2",
+   "expr": "max(8, min(socket_depth, 80))"
+  },
+  {
+   "id": "total_h",
+   "expr": "2 * socket_depth_2 + web"
+  },
+  {
+   "id": "step_4",
+   "expr": "pipe_size == 1 ? bore_r_2 : bore_r_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "pipe_size == 0 ? bore_r : step_4"
+  },
+  {
+   "id": "chan_r",
+   "expr": "max(1.5, bore_r - wall_2)"
+  },
+  {
+   "id": "chan_r_2",
+   "expr": "max(1.5, bore_r_2 - wall_2)"
+  },
+  {
+   "id": "chan_r_3",
+   "expr": "max(1.5, bore_r_3 - wall_2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "pipe_size == 1 ? chan_r_2 : chan_r_3"
+  },
+  {
+   "id": "step_7",
+   "expr": "pipe_size == 0 ? chan_r : step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "min(wall_2 * 0.8, 2)"
+  },
+  {
+   "id": "stop_r",
+   "expr": "bore_r - step_8"
+  },
+  {
+   "id": "stop_r_2",
+   "expr": "bore_r_2 - step_8"
+  },
+  {
+   "id": "stop_r_3",
+   "expr": "bore_r_3 - step_8"
+  },
+  {
+   "id": "step_9",
+   "expr": "pipe_size == 1 ? stop_r_2 : stop_r_3"
+  },
+  {
+   "id": "step_10",
+   "expr": "pipe_size == 0 ? stop_r : step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "pipe_size == 1 ? socket_depth_2 + outer_r_2 : socket_depth_2 + outer_r_3"
+  },
+  {
+   "id": "step_12",
+   "expr": "pipe_size == 0 ? socket_depth_2 + outer_r : step_11"
+  },
+  {
+   "id": "elbow_angle_2",
+   "expr": "max(15, min(elbow_angle, 165))"
+  },
+  {
+   "id": "lean",
+   "expr": "180 - elbow_angle_2"
+  },
+  {
+   "id": "step_13",
+   "expr": "pipe_size == 1 ? outer_r_2 - 0.5 : outer_r_3 - 0.5"
+  },
+  {
+   "id": "step_14",
+   "expr": "pipe_size == 0 ? outer_r - 0.5 : step_13"
+  },
+  {
+   "id": "reach",
+   "expr": "socket_depth_2 + outer_r + 2"
+  },
+  {
+   "id": "reach_2",
+   "expr": "socket_depth_2 + outer_r_2 + 2"
+  },
+  {
+   "id": "reach_3",
+   "expr": "socket_depth_2 + outer_r_3 + 2"
+  },
+  {
+   "id": "step_15",
+   "expr": "pipe_size == 1 ? reach_2 : reach_3"
+  },
+  {
+   "id": "step_16",
+   "expr": "pipe_size == 0 ? reach : step_15"
+  },
+  {
+   "id": "step_17",
+   "expr": "pipe_size == 1 ? -outer_r_2 : -outer_r_3"
+  },
+  {
+   "id": "step_18",
+   "expr": "pipe_size == 0 ? -outer_r : step_17"
+  },
+  {
+   "id": "mid",
+   "expr": "total_h / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "seat_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: seat ring",
+     "es": "Contorno: anillo de asiento"
+    }
+   }
+  },
+  {
+   "id": "seat_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "seat_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: seat ring",
+     "es": "Parte de: anillo de asiento"
+    }
+   }
+  },
+  {
+   "id": "top_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: top bore",
+     "es": "Contorno: hueco de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "top_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: top bore",
+     "es": "Sin colocar: hueco de parte superior"
+    }
+   }
+  },
+  {
+   "id": "top_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h - socket_depth_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Top bore",
+     "es": "Hueco de parte superior"
+    }
+   }
+  },
+  {
+   "id": "seat_ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "seat_ring_part",
+    "b": "top_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: seat ring",
+     "es": "Corte: anillo de asiento"
+    }
+   }
+  },
+  {
+   "id": "bot_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom bore",
+     "es": "Hueco de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "seat_ring_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "seat_ring_cut",
+    "b": "bot_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: seat ring 2",
+     "es": "Corte: anillo de asiento 2"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "seat_ring_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "seat_ring_cut_2",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: seat ring 3",
+     "es": "Corte: anillo de asiento 3"
+    }
+   }
+  },
+  {
+   "id": "low_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: low block",
+     "es": "Contorno: bloque bajo"
+    }
+   }
+  },
+  {
+   "id": "low_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "low_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "web * 0.5 + 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: low block",
+     "es": "Sin colocar: bloque bajo"
+    }
+   }
+  },
+  {
+   "id": "low",
+   "type": "translate",
+   "inputs": {
+    "shape": "low_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "socket_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "seat_ring_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "seat_ring_cut_3",
+    "b": "low"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: seat ring 4",
+     "es": "Corte: anillo de asiento 4"
+    }
+   }
+  },
+  {
+   "id": "high",
+   "type": "translate",
+   "inputs": {
+    "shape": "low_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h - socket_depth_2 - web * 0.5 - 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "seat_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "seat_ring_cut_4",
+    "b": "high"
+   },
+   "meta": {
+    "label": {
+     "en": "Seat ring",
+     "es": "Anillo de asiento"
+    }
+   }
+  },
+  {
+   "id": "coupler_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "seat_ring",
+    "if_false": "seat_ring_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "stop_ring"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Coupler",
+     "es": "Parte de: Acople"
+    }
+   }
+  },
+  {
+   "id": "coupler",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "coupler_part"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "distance": {
+     "expr": "min(wall_2 * 0.4, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Coupler",
+     "es": "Acople"
+    }
+   }
+  },
+  {
+   "id": "pipe_socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pipe socket",
+     "es": "Contorno: casquillo de tubo"
+    }
+   }
+  },
+  {
+   "id": "pipe_socket",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pipe_socket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pipe socket",
+     "es": "Casquillo de tubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "elbow_join",
+   "type": "union",
+   "inputs": {
+    "a": "pipe_socket",
+    "b": "hub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Elbow",
+     "es": "Unión: Codo"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pipe_socket"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "lean"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "elbow_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "elbow_join",
+    "b": "stub"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Elbow 2",
+     "es": "Unión: Codo 2"
+    }
+   }
+  },
+  {
+   "id": "b1",
+   "type": "translate",
+   "inputs": {
+    "shape": "top_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "elbow_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "elbow_join_2",
+    "b": "b1"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Elbow",
+     "es": "Corte: Codo"
+    }
+   }
+  },
+  {
+   "id": "b2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "b1"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "lean"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "elbow_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "elbow_cut",
+    "b": "b2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Elbow 2",
+     "es": "Corte: Codo 2"
+    }
+   }
+  },
+  {
+   "id": "c1_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "c1_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "c1_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "c1",
+   "type": "translate",
+   "inputs": {
+    "shape": "c1_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "elbow_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "elbow_cut_2",
+    "b": "c1"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Elbow 3",
+     "es": "Corte: Codo 3"
+    }
+   }
+  },
+  {
+   "id": "c2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "c1"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "lean"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "elbow",
+   "type": "cut",
+   "inputs": {
+    "a": "elbow_cut_3",
+    "b": "c2"
+   },
+   "meta": {
+    "label": {
+     "en": "Elbow",
+     "es": "Codo"
+    }
+   }
+  },
+  {
+   "id": "branch_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pipe_socket"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "branch",
+   "type": "translate",
+   "inputs": {
+    "shape": "branch_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "tee_join",
+   "type": "union",
+   "inputs": {
+    "a": "seat_ring_part",
+    "b": "branch"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tee",
+     "es": "Unión: Tee"
+    }
+   }
+  },
+  {
+   "id": "tee_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "tee_join",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tee",
+     "es": "Corte: Tee"
+    }
+   }
+  },
+  {
+   "id": "tee_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tee_cut",
+    "b": "top_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tee 2",
+     "es": "Corte: Tee 2"
+    }
+   }
+  },
+  {
+   "id": "tee_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tee_cut_2",
+    "b": "bot_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tee 3",
+     "es": "Corte: Tee 3"
+    }
+   }
+  },
+  {
+   "id": "br_bore_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "b1"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "br_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "br_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "tee_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "tee_cut_3",
+    "b": "br_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tee 4",
+     "es": "Corte: Tee 4"
+    }
+   }
+  },
+  {
+   "id": "br_chan_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "c1"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel 2",
+     "es": "Sin colocar: canal 2"
+    }
+   }
+  },
+  {
+   "id": "br_chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "br_chan_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "mid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "tee",
+   "type": "cut",
+   "inputs": {
+    "a": "tee_cut_4",
+    "b": "br_chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Tee",
+     "es": "Tee"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "coupler": "coupler",
+  "elbow": "elbow",
+  "tee": "tee"
+ }
+}

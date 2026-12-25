@@ -1,0 +1,1489 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "PneuNet Bending Finger"
+ },
+ "parameters": {
+  "finger_len": {
+   "default": 90.0
+  },
+  "finger_w": {
+   "default": 20.0
+  },
+  "chamber_h": {
+   "default": 14.0
+  },
+  "chamber_pitch": {
+   "default": 8.0
+  },
+  "chamber_gap": {
+   "default": 1.4
+  },
+  "wall": {
+   "default": 1.4
+  },
+  "strain_th": {
+   "default": 3.0
+  },
+  "channel_w": {
+   "default": 3.0
+  },
+  "tube_id": {
+   "default": 3.0
+  },
+  "bore": {
+   "default": 1.8
+  },
+  "root_len": {
+   "default": 16.0
+  },
+  "bolt_dia": {
+   "default": 3.4
+  }
+ },
+ "derived": [
+  {
+   "id": "chamber_pitch_2",
+   "expr": "max(3, min(chamber_pitch, 25))"
+  },
+  {
+   "id": "finger_len_2",
+   "expr": "max(25, min(finger_len, 220))"
+  },
+  {
+   "id": "N_CHAM",
+   "expr": "max(1, floor(finger_len_2 / chamber_pitch_2))"
+  },
+  {
+   "id": "ACTIVE",
+   "expr": "N_CHAM * chamber_pitch_2"
+  },
+  {
+   "id": "root_len_2",
+   "expr": "max(6, min(root_len, 60))"
+  },
+  {
+   "id": "TOTAL_X",
+   "expr": "root_len_2 + ACTIVE"
+  },
+  {
+   "id": "finger_w_2",
+   "expr": "max(8, min(finger_w, 60))"
+  },
+  {
+   "id": "chamber_h_2",
+   "expr": "max(5, min(chamber_h, 40))"
+  },
+  {
+   "id": "strain_th_2",
+   "expr": "max(1.2, min(strain_th, 10))"
+  },
+  {
+   "id": "TOTAL_H",
+   "expr": "strain_th_2 + chamber_h_2"
+  },
+  {
+   "id": "chamber_gap_2",
+   "expr": "max(0.6, min(chamber_gap, 8))"
+  },
+  {
+   "id": "SLOT_X",
+   "expr": "chamber_pitch_2 - chamber_gap_2"
+  },
+  {
+   "id": "SLOT_X_2",
+   "expr": "max(0.8, SLOT_X)"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(0.6, min(wall, 5))"
+  },
+  {
+   "id": "CAV_W",
+   "expr": "finger_w_2 - 2 * wall_2"
+  },
+  {
+   "id": "CAV_W_2",
+   "expr": "max(1, CAV_W)"
+  },
+  {
+   "id": "CAV_H",
+   "expr": "chamber_h_2 - wall_2"
+  },
+  {
+   "id": "CAV_H_2",
+   "expr": "max(0.8, CAV_H)"
+  },
+  {
+   "id": "channel_w_2",
+   "expr": "max(1, min(channel_w, 12))"
+  },
+  {
+   "id": "CHAN_W",
+   "expr": "min(channel_w_2, CAV_W_2 - 0.6)"
+  },
+  {
+   "id": "CHAN_W_2",
+   "expr": "max(0.6, CHAN_W)"
+  },
+  {
+   "id": "CHAN_H",
+   "expr": "min(max(0.8, strain_th_2 * 0.45), strain_th_2 - 0.8)"
+  },
+  {
+   "id": "CHAN_H_2",
+   "expr": "max(0.5, CHAN_H)"
+  },
+  {
+   "id": "step",
+   "expr": "root_len_2 * 0.35 + (TOTAL_X - root_len_2 * 0.35 + 0.5) / 2"
+  },
+  {
+   "id": "z0",
+   "expr": "strain_th_2 - CHAN_H_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "z0 + (CHAN_H_2 + 0.2) / 2"
+  },
+  {
+   "id": "tube_id_2",
+   "expr": "max(1.5, min(tube_id, 10))"
+  },
+  {
+   "id": "bore_2",
+   "expr": "max(0.8, min(bore, 8))"
+  },
+  {
+   "id": "STEM_R",
+   "expr": "max(tube_id_2 / 2, bore_2 / 2 + 0.8)"
+  },
+  {
+   "id": "BARB_R",
+   "expr": "STEM_R + 0.7"
+  },
+  {
+   "id": "zc",
+   "expr": "strain_th_2 - CHAN_H_2 / 2"
+  },
+  {
+   "id": "BORE_R",
+   "expr": "min(bore_2 / 2, CHAN_W_2 / 2 - 0.1, CHAN_H_2 / 2 + 0.2)"
+  },
+  {
+   "id": "BORE_R_2",
+   "expr": "max(0.35, BORE_R)"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(1.5, min(bolt_dia, 8))"
+  },
+  {
+   "id": "BOLT_R",
+   "expr": "min(bolt_dia_2 / 2, root_len_2 / 4 - 0.4, finger_w_2 / 4 - 0.6)"
+  },
+  {
+   "id": "BOLT_R_2",
+   "expr": "max(0.5, BOLT_R)"
+  },
+  {
+   "id": "step_3",
+   "expr": "root_len_2 * 0.3"
+  },
+  {
+   "id": "step_4",
+   "expr": "finger_w_2 * 0.26"
+  },
+  {
+   "id": "step_5",
+   "expr": "root_len_2 * 0.72"
+  },
+  {
+   "id": "step_6",
+   "expr": "finger_w_2 < 4 * BOLT_R_2 + 4"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 ? 0 : step_4"
+  },
+  {
+   "id": "offset_y",
+   "expr": "finger_w_2 * 0.75 + 3"
+  },
+  {
+   "id": "span",
+   "expr": "2 * offset_y + finger_w_2"
+  },
+  {
+   "id": "plate_th",
+   "expr": "max(4, strain_th_2 + 2)"
+  },
+  {
+   "id": "pocket_d",
+   "expr": "max(1, plate_th * 0.5)"
+  },
+  {
+   "id": "orbit_y",
+   "expr": "(finger_w_2 + 8) / 2 - BOLT_R_2 - 1.6"
+  },
+  {
+   "id": "orbit_x",
+   "expr": "(root_len_2 + 8) / 2 - BOLT_R_2 - 1.6"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "finger_blank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "TOTAL_X"
+    },
+    "d": {
+     "expr": "finger_w_2"
+    },
+    "h": {
+     "expr": "TOTAL_H"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank finger",
+     "es": "Sin colocar: dedo en bruto"
+    }
+   }
+  },
+  {
+   "id": "finger_blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "finger_blank_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "TOTAL_X / 2"
+    },
+    "z": {
+     "expr": "TOTAL_H / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blank finger",
+     "es": "Dedo en bruto"
+    }
+   }
+  },
+  {
+   "id": "chamber_cuts_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "SLOT_X_2"
+    },
+    "d": {
+     "expr": "CAV_W_2"
+    },
+    "h": {
+     "expr": "CAV_H_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: chamber",
+     "es": "Sin colocar: cámara"
+    }
+   }
+  },
+  {
+   "id": "chamber_cuts_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "chamber_cuts_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "root_len_2 + chamber_gap_2 / 2 + SLOT_X_2 / 2"
+    },
+    "z": {
+     "expr": "strain_th_2 + CAV_H_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: chamber",
+     "es": "Parte de: cámara"
+    }
+   }
+  },
+  {
+   "id": "chamber_cuts",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "chamber_cuts_part"
+   },
+   "params": {
+    "count": {
+     "expr": "N_CHAM"
+    },
+    "dx": {
+     "expr": "chamber_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Chamber",
+     "es": "Cámara"
+    }
+   }
+  },
+  {
+   "id": "finger_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_blank",
+    "b": "chamber_cuts"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger",
+     "es": "Corte: Dedo"
+    }
+   }
+  },
+  {
+   "id": "channel_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "TOTAL_X - root_len_2 * 0.35 + 0.5"
+    },
+    "d": {
+     "expr": "CHAN_W_2"
+    },
+    "h": {
+     "expr": "CHAN_H_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel cut",
+     "es": "Sin colocar: corte de canal"
+    }
+   }
+  },
+  {
+   "id": "channel_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_cut_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel cut",
+     "es": "Corte de canal"
+    }
+   }
+  },
+  {
+   "id": "finger_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_cut",
+    "b": "channel_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger 2",
+     "es": "Corte: Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "STEM_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inlet barb",
+     "es": "Contorno: arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inlet_barb_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: inlet barb",
+     "es": "Parte de: arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BARB_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge",
+     "es": "Contorno: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "STEM_R"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 2",
+     "es": "Contorno: cresta 2"
+    }
+   }
+  },
+  {
+   "id": "ridge_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "ridge_outline",
+    "upper": "ridge_outline_2"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ridge 3",
+     "es": "Contorno: cresta 3"
+    }
+   }
+  },
+  {
+   "id": "ridge_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "ridge_outline_3"
+   },
+   "params": {
+    "ruled": true
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ridge",
+     "es": "Sin colocar: cresta"
+    }
+   }
+  },
+  {
+   "id": "ridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "z": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge",
+     "es": "Cresta"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_join",
+   "type": "union",
+   "inputs": {
+    "a": "inlet_barb_part",
+    "b": "ridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: inlet barb",
+     "es": "Unión: arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "ridge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ridge_blank"
+   },
+   "params": {
+    "z": 4.4
+   },
+   "meta": {
+    "label": {
+     "en": "Ridge 2",
+     "es": "Cresta 2"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_blank",
+   "type": "union",
+   "inputs": {
+    "a": "inlet_barb_join",
+    "b": "ridge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inlet barb",
+     "es": "Sin colocar: arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "inlet_barb_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inlet barb 2",
+     "es": "Sin colocar: arpón de entrada 2"
+    }
+   }
+  },
+  {
+   "id": "inlet_barb",
+   "type": "translate",
+   "inputs": {
+    "shape": "inlet_barb_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Inlet barb",
+     "es": "Arpón de entrada"
+    }
+   }
+  },
+  {
+   "id": "finger_join",
+   "type": "union",
+   "inputs": {
+    "a": "finger_cut_2",
+    "b": "inlet_barb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger",
+     "es": "Unión: Dedo"
+    }
+   }
+  },
+  {
+   "id": "passage_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BORE_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "passage_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "passage_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "9 + root_len_2 * 0.6 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "passage_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "passage_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "passage",
+   "type": "translate",
+   "inputs": {
+    "shape": "passage_blank_2"
+   },
+   "params": {
+    "x": -10,
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "finger_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_join",
+    "b": "passage"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Finger 3",
+     "es": "Corte: Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "h_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOLT_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "h_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "TOTAL_H + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "h",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "h_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "-finger_w_2 * 0.26"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "h_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "tool",
+   "type": "union",
+   "inputs": {
+    "a": "h_2",
+    "b": "h_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "h_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "-finger_w_2 * 0.26"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "tool_2",
+   "type": "union",
+   "inputs": {
+    "a": "tool",
+    "b": "h_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "tool_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "h",
+    "if_false": "tool_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "h_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_7"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "tool_3",
+   "type": "union",
+   "inputs": {
+    "a": "tool_part",
+    "b": "h_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "finger",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_cut_3",
+    "b": "tool_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger",
+     "es": "Dedo"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "root_len_2"
+    },
+    "d": {
+     "expr": "span"
+    },
+    "h": {
+     "expr": "TOTAL_H"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "root_len_2 / 2"
+    },
+    "z": {
+     "expr": "TOTAL_H / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "h_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 10",
+     "es": "Cuerpo 10"
+    }
+   }
+  },
+  {
+   "id": "tool_4",
+   "type": "union",
+   "inputs": {
+    "a": "h",
+    "b": "h_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 11",
+     "es": "Cuerpo 11"
+    }
+   }
+  },
+  {
+   "id": "build_finger",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_cut_3",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 2",
+     "es": "Dedo 2"
+    }
+   }
+  },
+  {
+   "id": "a",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_finger"
+   },
+   "params": {
+    "y": {
+     "expr": "offset_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 12",
+     "es": "Cuerpo 12"
+    }
+   }
+  },
+  {
+   "id": "finger_pair_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "a"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger Pair",
+     "es": "Unión: Par de Dedos"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_finger"
+   },
+   "params": {
+    "y": {
+     "expr": "-offset_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 13",
+     "es": "Cuerpo 13"
+    }
+   }
+  },
+  {
+   "id": "finger_pair_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "finger_pair_join",
+    "b": "b"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger Pair 2",
+     "es": "Unión: Par de Dedos 2"
+    }
+   }
+  },
+  {
+   "id": "h_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 14",
+     "es": "Cuerpo 14"
+    }
+   }
+  },
+  {
+   "id": "tool_5",
+   "type": "union",
+   "inputs": {
+    "a": "tool_2",
+    "b": "h_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 15",
+     "es": "Cuerpo 15"
+    }
+   }
+  },
+  {
+   "id": "build_finger_2",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_cut_3",
+    "b": "tool_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger 3",
+     "es": "Dedo 3"
+    }
+   }
+  },
+  {
+   "id": "a_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_finger_2"
+   },
+   "params": {
+    "y": {
+     "expr": "offset_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 16",
+     "es": "Cuerpo 16"
+    }
+   }
+  },
+  {
+   "id": "finger_pair_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "a_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger Pair 3",
+     "es": "Unión: Par de Dedos 3"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "build_finger_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-offset_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 17",
+     "es": "Cuerpo 17"
+    }
+   }
+  },
+  {
+   "id": "finger_pair_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "finger_pair_join_3",
+    "b": "b_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Finger Pair 4",
+     "es": "Unión: Par de Dedos 4"
+    }
+   }
+  },
+  {
+   "id": "finger_pair_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "finger_pair_join_2",
+    "if_false": "finger_pair_join_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Finger Pair",
+     "es": "Parte de: Par de Dedos"
+    }
+   }
+  },
+  {
+   "id": "finger_pair",
+   "type": "cut",
+   "inputs": {
+    "a": "finger_pair_part",
+    "b": "tool_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Finger Pair",
+     "es": "Par de Dedos"
+    }
+   }
+  },
+  {
+   "id": "root_flange_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "root_len_2 + 8"
+    },
+    "d": {
+     "expr": "finger_w_2 + 8"
+    },
+    "h": {
+     "expr": "plate_th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Root Flange",
+     "es": "Sin colocar: Brida de Raíz"
+    }
+   }
+  },
+  {
+   "id": "root_flange_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "root_flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Root Flange",
+     "es": "Parte de: Brida de Raíz"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "root_len_2"
+    },
+    "d": {
+     "expr": "finger_w_2"
+    },
+    "h": {
+     "expr": "pocket_d + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_th - pocket_d + (pocket_d + 0.2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "root_flange_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "root_flange_part",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Root Flange",
+     "es": "Corte: Brida de Raíz"
+    }
+   }
+  },
+  {
+   "id": "h_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "BOLT_R_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "h_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "h_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "h_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "1.6 - ((root_len_2 + 8) / 2 - BOLT_R_2)"
+    },
+    "y": {
+     "expr": "1.6 - ((finger_w_2 + 8) / 2 - BOLT_R_2)"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 18",
+     "es": "Cuerpo 18"
+    }
+   }
+  },
+  {
+   "id": "h_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "1.6 - ((root_len_2 + 8) / 2 - BOLT_R_2)"
+    },
+    "y": {
+     "expr": "orbit_y"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 19",
+     "es": "Cuerpo 19"
+    }
+   }
+  },
+  {
+   "id": "tool_6",
+   "type": "union",
+   "inputs": {
+    "a": "h_8",
+    "b": "h_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 20",
+     "es": "Cuerpo 20"
+    }
+   }
+  },
+  {
+   "id": "h_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "orbit_x"
+    },
+    "y": {
+     "expr": "1.6 - ((finger_w_2 + 8) / 2 - BOLT_R_2)"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 21",
+     "es": "Cuerpo 21"
+    }
+   }
+  },
+  {
+   "id": "tool_7",
+   "type": "union",
+   "inputs": {
+    "a": "tool_6",
+    "b": "h_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 22",
+     "es": "Cuerpo 22"
+    }
+   }
+  },
+  {
+   "id": "h_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "h_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "orbit_x"
+    },
+    "y": {
+     "expr": "orbit_y"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 23",
+     "es": "Cuerpo 23"
+    }
+   }
+  },
+  {
+   "id": "tool_8",
+   "type": "union",
+   "inputs": {
+    "a": "tool_7",
+    "b": "h_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 24",
+     "es": "Cuerpo 24"
+    }
+   }
+  },
+  {
+   "id": "root_flange",
+   "type": "cut",
+   "inputs": {
+    "a": "root_flange_cut",
+    "b": "tool_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Root Flange",
+     "es": "Brida de Raíz"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "finger": "finger",
+  "finger_pair": "finger_pair",
+  "root_flange": "root_flange"
+ }
+}

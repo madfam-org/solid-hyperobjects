@@ -1,0 +1,1049 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Pill Organizer"
+ },
+ "parameters": {
+  "days": {
+   "default": "7day",
+   "map": {
+    "7day": 0,
+    "7day_2x": 1,
+    "custom": 2
+   }
+  },
+  "custom_cols": {
+   "default": 4
+  },
+  "custom_rows": {
+   "default": 2
+  },
+  "cell": {
+   "default": 26
+  },
+  "cell_depth": {
+   "default": 18
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "floor": {
+   "default": 2.0
+  },
+  "lid": {
+   "default": "sliding",
+   "map": {
+    "sliding": 0,
+    "individual": 1,
+    "none": 2
+   }
+  },
+  "clearance": {
+   "default": 0.4
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "cell_2",
+   "expr": "max(10, min(cell, 60))"
+  },
+  {
+   "id": "pitch",
+   "expr": "cell_2 + wall_2"
+  },
+  {
+   "id": "custom_cols_2",
+   "expr": "max(1, min(custom_cols, 10))"
+  },
+  {
+   "id": "step_2",
+   "expr": "days == 0 ? 7 : (days == 1 ? 7 : custom_cols_2)"
+  },
+  {
+   "id": "inner_w",
+   "expr": "step_2 * pitch - wall_2"
+  },
+  {
+   "id": "body_w",
+   "expr": "inner_w + step"
+  },
+  {
+   "id": "custom_rows_2",
+   "expr": "max(1, min(custom_rows, 6))"
+  },
+  {
+   "id": "step_3",
+   "expr": "days == 0 ? 1 : (days == 1 ? 2 : custom_rows_2)"
+  },
+  {
+   "id": "inner_d",
+   "expr": "step_3 * pitch - wall_2"
+  },
+  {
+   "id": "body_d",
+   "expr": "inner_d + step"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1.2, min(floor, 6))"
+  },
+  {
+   "id": "cell_depth_2",
+   "expr": "max(6, min(cell_depth, 60))"
+  },
+  {
+   "id": "body_h",
+   "expr": "cell_depth_2 + floor_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "body_h / 2"
+  },
+  {
+   "id": "x0",
+   "expr": "-((step_2 - 1) * pitch) / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "-((step_3 - 1) * pitch) / 2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1))"
+  },
+  {
+   "id": "rail_extra",
+   "expr": "lid != 2 ? 2 * (wall_2 + clearance_2) + 3 : wall_2"
+  },
+  {
+   "id": "body_w_2",
+   "expr": "inner_w + 2 * rail_extra"
+  },
+  {
+   "id": "rail_t",
+   "expr": "wall_2 + clearance_2 + 1.5"
+  },
+  {
+   "id": "step_5",
+   "expr": "body_d / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "rail_t / 2"
+  },
+  {
+   "id": "y",
+   "expr": "step_6 - step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "body_w_2 + 2"
+  },
+  {
+   "id": "groove_h",
+   "expr": "2 + clearance_2"
+  },
+  {
+   "id": "gy",
+   "expr": "y - ((0.8 + clearance_2) / 2 - step_6)"
+  },
+  {
+   "id": "y_2",
+   "expr": "step_5 - step_6"
+  },
+  {
+   "id": "gy_2",
+   "expr": "y_2 - (step_6 - (0.8 + clearance_2) / 2)"
+  },
+  {
+   "id": "step_8",
+   "expr": "body_w_2 - 2 * clearance_2"
+  },
+  {
+   "id": "step_9",
+   "expr": "body_d - 2 * (wall_2 + clearance_2)"
+  },
+  {
+   "id": "step_10",
+   "expr": "step_9 / 2"
+  },
+  {
+   "id": "y_3",
+   "expr": "step_10 + 0.4"
+  },
+  {
+   "id": "y_4",
+   "expr": "-y_3"
+  },
+  {
+   "id": "step_11",
+   "expr": "step_5 + 8 + step_5"
+  },
+  {
+   "id": "outer",
+   "expr": "cell_2 + step"
+  },
+  {
+   "id": "plug_w",
+   "expr": "cell_2 - 2 * clearance_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "body_d"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "rect_pockets_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cell_2"
+    },
+    "d": {
+     "expr": "cell_2"
+    },
+    "h": {
+     "expr": "cell_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rectangle pocket",
+     "es": "Parte de: cavidad de rectángulo"
+    }
+   }
+  },
+  {
+   "id": "rect_pockets_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rect_pockets_part"
+   },
+   "params": {
+    "count": {
+     "expr": "step_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rectangle pocket",
+     "es": "Sin colocar: cavidad de rectángulo"
+    }
+   }
+  },
+  {
+   "id": "rect_pockets_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rect_pockets_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "floor_2 + (cell_depth_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rectangle pocket 2",
+     "es": "Parte de: cavidad de rectángulo 2"
+    }
+   }
+  },
+  {
+   "id": "rect_pockets",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rect_pockets_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "step_3"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Rectangle pocket",
+     "es": "Cavidad de rectángulo"
+    }
+   }
+  },
+  {
+   "id": "tray_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "rect_pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tray",
+     "es": "Corte: Bandeja"
+    }
+   }
+  },
+  {
+   "id": "tray",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_cut"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tray",
+     "es": "Bandeja"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w_2"
+    },
+    "d": {
+     "expr": "body_d"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "tray_lidded_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "rect_pockets"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Tray + Lid",
+     "es": "Corte: Bandeja + Tapa"
+    }
+   }
+  },
+  {
+   "id": "solid_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w_2"
+    },
+    "d": {
+     "expr": "rail_t"
+    },
+    "h": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_7"
+    },
+    "d": {
+     "expr": "0.8 + clearance_2"
+    },
+    "h": {
+     "expr": "groove_h + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "gy"
+    },
+    "z": {
+     "expr": "body_h + 4 - groove_h + (groove_h + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "solid_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_2"
+    },
+    "z": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "groove_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "gy_2"
+    },
+    "z": {
+     "expr": "body_h + 4 - groove_h + (groove_h + 0.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove 2",
+     "es": "Surco 2"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_3",
+    "b": "groove_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "rails",
+   "type": "union",
+   "inputs": {
+    "a": "solid_2",
+    "b": "solid_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "tray_lidded_join",
+   "type": "union",
+   "inputs": {
+    "a": "tray_lidded_cut",
+    "b": "rails"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tray + Lid",
+     "es": "Unión: Bandeja + Tapa"
+    }
+   }
+  },
+  {
+   "id": "block_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": {
+     "expr": "step_9"
+    },
+    "h": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_3"
+   },
+   "params": {
+    "z": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "t_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_8"
+    },
+    "d": 0.8,
+    "h": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "t",
+   "type": "translate",
+   "inputs": {
+    "shape": "t_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_4"
+    },
+    "z": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "t_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "t_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "y_3"
+    },
+    "z": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "tongue",
+   "type": "union",
+   "inputs": {
+    "a": "t",
+    "b": "t_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue",
+     "es": "Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "cover",
+   "type": "union",
+   "inputs": {
+    "a": "block_3",
+    "b": "tongue"
+   },
+   "meta": {
+    "label": {
+     "en": "Cover",
+     "es": "Cubierta"
+    }
+   }
+  },
+  {
+   "id": "slider",
+   "type": "translate",
+   "inputs": {
+    "shape": "cover"
+   },
+   "params": {
+    "y": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slider",
+     "es": "Corredera"
+    }
+   }
+  },
+  {
+   "id": "tray_lidded_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "tray_lidded_join",
+    "b": "slider"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tray + Lid 2",
+     "es": "Unión: Bandeja + Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "tray_lidded_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "tray_lidded_join_2",
+    "if_false": "tray_lidded_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "lid != 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tray + Lid",
+     "es": "Parte de: Bandeja + Tapa"
+    }
+   }
+  },
+  {
+   "id": "tray_lidded",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tray_lidded_part"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "min(1, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tray + Lid",
+     "es": "Bandeja + Tapa"
+    }
+   }
+  },
+  {
+   "id": "block_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer"
+    },
+    "d": {
+     "expr": "outer"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 6",
+     "es": "Sin colocar: bloque 6"
+    }
+   }
+  },
+  {
+   "id": "block_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "block_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "rect_pockets_part"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + (cell_depth_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "single_day_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_4",
+    "b": "block_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Travel Box",
+     "es": "Corte: Caja de Viaje"
+    }
+   }
+  },
+  {
+   "id": "block_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer"
+    },
+    "d": {
+     "expr": "outer"
+    },
+    "h": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 7",
+     "es": "Sin colocar: bloque 7"
+    }
+   }
+  },
+  {
+   "id": "block_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "block_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plug_w"
+    },
+    "d": {
+     "expr": "plug_w"
+    },
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 8",
+     "es": "Sin colocar: bloque 8"
+    }
+   }
+  },
+  {
+   "id": "block_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_6"
+   },
+   "params": {
+    "z": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Block 7",
+     "es": "Bloque 7"
+    }
+   }
+  },
+  {
+   "id": "block_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plug_w - 2 * max(1, wall_2 - 0.6)"
+    },
+    "d": {
+     "expr": "plug_w - 2 * max(1, wall_2 - 0.6)"
+    },
+    "h": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 9",
+     "es": "Sin colocar: bloque 9"
+    }
+   }
+  },
+  {
+   "id": "block_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_7"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Block 8",
+     "es": "Bloque 8"
+    }
+   }
+  },
+  {
+   "id": "plug_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "block_7",
+    "b": "block_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plug",
+     "es": "Sin colocar: tapón"
+    }
+   }
+  },
+  {
+   "id": "plug",
+   "type": "translate",
+   "inputs": {
+    "shape": "plug_blank"
+   },
+   "params": {
+    "z": -5
+   },
+   "meta": {
+    "label": {
+     "en": "Plug",
+     "es": "Tapón"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "union",
+   "inputs": {
+    "a": "block_6",
+    "b": "plug"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap"
+   },
+   "params": {
+    "x": {
+     "expr": "outer + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "single_day",
+   "type": "union",
+   "inputs": {
+    "a": "single_day_cut",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Travel Box",
+     "es": "Caja de Viaje"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tray": "tray",
+  "tray_lidded": "tray_lidded",
+  "single_day": "single_day"
+ }
+}

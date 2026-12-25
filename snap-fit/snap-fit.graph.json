@@ -1,0 +1,1250 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Snap-Fit Cantilever Kit"
+ },
+ "parameters": {
+  "snap_type": {
+   "default": "cantilever",
+   "map": {
+    "cantilever": 0,
+    "annular": 1,
+    "ball_detent": 2
+   }
+  },
+  "beam_len": {
+   "default": 20.0
+  },
+  "beam_thick": {
+   "default": 3.0
+  },
+  "beam_width": {
+   "default": 8.0
+  },
+  "hook_depth": {
+   "default": 1.8
+  },
+  "insert_angle": {
+   "default": 35.0
+  },
+  "clearance": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "bore_dia": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "clearance_2",
+   "expr": "max(0.05, min(clearance, 1))"
+  },
+  {
+   "id": "bore_dia_2",
+   "expr": "max(6, bore_dia)"
+  },
+  {
+   "id": "bore_r",
+   "expr": "bore_dia_2 / 2"
+  },
+  {
+   "id": "shaft_r",
+   "expr": "bore_r - clearance_2"
+  },
+  {
+   "id": "shaft_r_2",
+   "expr": "max(2, shaft_r)"
+  },
+  {
+   "id": "beam_len_2",
+   "expr": "max(6, beam_len)"
+  },
+  {
+   "id": "beam_thick_2",
+   "expr": "max(1.2, beam_thick)"
+  },
+  {
+   "id": "hook_depth_2",
+   "expr": "max(0.4, min(hook_depth, beam_thick_2 * 1.5))"
+  },
+  {
+   "id": "bead_w",
+   "expr": "max(1.5, beam_thick_2)"
+  },
+  {
+   "id": "bead_z",
+   "expr": "beam_len_2 - bead_w - 2"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(1.2, shaft_r_2 * 0.5)"
+  },
+  {
+   "id": "SPINE",
+   "expr": "max(1.2, shaft_r_2 * 0.3)"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "max(0.8, 2 * shaft_r_2 - SPINE)"
+  },
+  {
+   "id": "slot_z0",
+   "expr": "beam_len_2 * 0.3"
+  },
+  {
+   "id": "slot_z1",
+   "expr": "bead_z - 0.5"
+  },
+  {
+   "id": "slot_h",
+   "expr": "max(1, slot_z1 - slot_z0)"
+  },
+  {
+   "id": "step",
+   "expr": "(slot_depth + 1) / 2 + (-shaft_r_2 - 1)"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.5, wall)"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "gap",
+   "expr": "outer_r + shaft_r_2 + 8"
+  },
+  {
+   "id": "base_len",
+   "expr": "max(6, beam_len_2 * 0.35)"
+  },
+  {
+   "id": "beam_width_2",
+   "expr": "max(3, beam_width)"
+  },
+  {
+   "id": "base_h",
+   "expr": "max(wall_2, beam_thick_2)"
+  },
+  {
+   "id": "bump_r",
+   "expr": "min(hook_depth_2 + beam_thick_2 * 0.4, beam_width_2 * 0.45)"
+  },
+  {
+   "id": "overlap",
+   "expr": "min(1, beam_thick_2 * 0.5)"
+  },
+  {
+   "id": "bump_h",
+   "expr": "hook_depth_2 + 1"
+  },
+  {
+   "id": "insert_angle_2",
+   "expr": "max(10, min(insert_angle, 60))"
+  },
+  {
+   "id": "ramp",
+   "expr": "hook_depth_2 / max(0.2, tan(insert_angle_2 * 0.017453292519943295))"
+  },
+  {
+   "id": "ramp_2",
+   "expr": "min(ramp, beam_len_2 * 0.6)"
+  },
+  {
+   "id": "tip",
+   "expr": "beam_len_2 + ramp_2"
+  },
+  {
+   "id": "cw_thick",
+   "expr": "max(wall_2, hook_depth_2 + 1.5)"
+  },
+  {
+   "id": "win_w",
+   "expr": "beam_width_2 + 2 * clearance_2"
+  },
+  {
+   "id": "cw_w",
+   "expr": "win_w + 2 * wall_2"
+  },
+  {
+   "id": "cw_h",
+   "expr": "beam_thick_2 + hook_depth_2 + beam_thick_2 + 4"
+  },
+  {
+   "id": "win_h",
+   "expr": "beam_thick_2 + clearance_2"
+  },
+  {
+   "id": "base_len_2",
+   "expr": "max(5, slot_z0)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "shaft_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shaft",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shaft_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "beam_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "bead_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "shaft_r_2 + hook_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bead",
+     "es": "Contorno: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bead_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bead_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bead",
+     "es": "Sin colocar: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "translate",
+   "inputs": {
+    "shape": "bead_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bead_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "shaft_2",
+   "type": "union",
+   "inputs": {
+    "a": "shaft",
+    "b": "bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 2",
+     "es": "Eje 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_3",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "shaft_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(hook_depth_2, shaft_r_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 3",
+     "es": "Eje 3"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "slot_depth + 1"
+    },
+    "h": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "slot_h / 2 + slot_z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "shaft_4",
+   "type": "cut",
+   "inputs": {
+    "a": "shaft_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 4",
+     "es": "Eje 4"
+    }
+   }
+  },
+  {
+   "id": "shaft_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_4"
+   },
+   "params": {
+    "x": {
+     "expr": "-gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft 5",
+     "es": "Eje 5"
+    }
+   }
+  },
+  {
+   "id": "tube_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tube",
+     "es": "Contorno: tubo"
+    }
+   }
+  },
+  {
+   "id": "tube",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tube_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "beam_len_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube",
+     "es": "Tubo"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "beam_len_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "tube_2",
+   "type": "cut",
+   "inputs": {
+    "a": "tube",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 2",
+     "es": "Tubo 2"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r + hook_depth_2 + clearance_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bead_w + 2 * clearance_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove 2",
+     "es": "Contorno: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "bead_w + 2 * clearance_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove 2",
+     "es": "Parte de: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "groove_part",
+    "b": "groove_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: groove",
+     "es": "Sin colocar: surco"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "translate",
+   "inputs": {
+    "shape": "groove_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bead_z - clearance_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "tube_3",
+   "type": "cut",
+   "inputs": {
+    "a": "tube_2",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 3",
+     "es": "Tubo 3"
+    }
+   }
+  },
+  {
+   "id": "tube_4",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "tube_3"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(hook_depth_2, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 4",
+     "es": "Tubo 4"
+    }
+   }
+  },
+  {
+   "id": "tube_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "tube_4"
+   },
+   "params": {
+    "x": {
+     "expr": "gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tube 5",
+     "es": "Tubo 5"
+    }
+   }
+  },
+  {
+   "id": "annular_snap",
+   "type": "union",
+   "inputs": {
+    "a": "shaft_5",
+    "b": "tube_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Annular Snap",
+     "es": "Encaje Anular"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_len"
+    },
+    "d": {
+     "expr": "beam_width_2 + 2 * wall_2"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-base_len / 2"
+    },
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "bar_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "beam_len_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "beam_len_2"
+      },
+      {
+       "expr": "beam_thick_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "beam_thick_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar",
+     "es": "Contorno: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "beam_width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "beam_width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bump_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bump_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bump",
+     "es": "Contorno: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bump_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bump_h + overlap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bump",
+     "es": "Sin colocar: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump",
+   "type": "translate",
+   "inputs": {
+    "shape": "bump_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_len_2 - bump_r - 1"
+    },
+    "z": {
+     "expr": "beam_thick_2 - overlap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bump",
+     "es": "Bulto"
+    }
+   }
+  },
+  {
+   "id": "bump_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "bump"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(bump_r * 0.6, bump_h * 0.9)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bump 2",
+     "es": "Bulto 2"
+    }
+   }
+  },
+  {
+   "id": "cantilever_beam",
+   "type": "union",
+   "inputs": {
+    "a": "bar",
+    "b": "bump_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Beam",
+     "es": "Viga"
+    }
+   }
+  },
+  {
+   "id": "beam_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "tip"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "tip"
+      },
+      {
+       "expr": "hook_depth_2"
+      }
+     ],
+     [
+      {
+       "expr": "beam_len_2"
+      },
+      {
+       "expr": "hook_depth_2 + beam_thick_2"
+      }
+     ],
+     [
+      {
+       "expr": "beam_len_2"
+      },
+      {
+       "expr": "beam_thick_2"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "beam_thick_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: beam",
+     "es": "Contorno: viga"
+    }
+   }
+  },
+  {
+   "id": "beam",
+   "type": "extrude",
+   "inputs": {
+    "profile": "beam_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "beam_width_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Beam 2",
+     "es": "Viga 2"
+    }
+   }
+  },
+  {
+   "id": "beam_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "beam"
+   },
+   "params": {
+    "y": {
+     "expr": "beam_width_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Beam 3",
+     "es": "Viga 3"
+    }
+   }
+  },
+  {
+   "id": "beam_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "cantilever_beam",
+    "if_false": "beam_2"
+   },
+   "params": {
+    "when": {
+     "expr": "snap_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: beam",
+     "es": "Sin colocar: viga"
+    }
+   }
+  },
+  {
+   "id": "beam_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "beam_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_h - min(0.8, base_h * 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Beam 4",
+     "es": "Viga 4"
+    }
+   }
+  },
+  {
+   "id": "hook_side",
+   "type": "union",
+   "inputs": {
+    "a": "base",
+    "b": "beam_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook side",
+     "es": "Lado de gancho"
+    }
+   }
+  },
+  {
+   "id": "hook_side_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hook_side"
+   },
+   "params": {
+    "y": {
+     "expr": "-(beam_width_2 + wall_2 + 6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hook side 2",
+     "es": "Lado de gancho 2"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cw_thick"
+    },
+    "d": {
+     "expr": "cw_w"
+    },
+    "h": {
+     "expr": "cw_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "cw_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cw_thick + 2"
+    },
+    "d": {
+     "expr": "win_w"
+    },
+    "h": {
+     "expr": "win_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "win_h / 2 + win_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "catch",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_2"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_len_2 + hook_depth_2 + clearance_2 + 2"
+    },
+    "z": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Catch",
+     "es": "Pestillo"
+    }
+   }
+  },
+  {
+   "id": "catch_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "catch"
+   },
+   "params": {
+    "y": {
+     "expr": "beam_width_2 + wall_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Catch 2",
+     "es": "Pestillo 2"
+    }
+   }
+  },
+  {
+   "id": "build_cantilever_pair",
+   "type": "union",
+   "inputs": {
+    "a": "hook_side_2",
+    "b": "catch_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Pair",
+     "es": "Par"
+    }
+   }
+  },
+  {
+   "id": "cantilever_pair",
+   "type": "select",
+   "inputs": {
+    "if_true": "annular_snap",
+    "if_false": "build_cantilever_pair"
+   },
+   "params": {
+    "when": {
+     "expr": "snap_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cantilever Pair",
+     "es": "Par en Voladizo"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_len_2"
+    },
+    "d": {
+     "expr": "beam_width_2 + 2 * wall_2"
+    },
+    "h": {
+     "expr": "base_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-base_len_2 / 2"
+    },
+    "z": {
+     "expr": "base_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "build_test_clip",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "beam_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "test_clip",
+   "type": "select",
+   "inputs": {
+    "if_true": "annular_snap",
+    "if_false": "build_test_clip"
+   },
+   "params": {
+    "when": {
+     "expr": "snap_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Test Clip",
+     "es": "Clip de Prueba"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cantilever_pair": "cantilever_pair",
+  "annular_snap": "annular_snap",
+  "test_clip": "test_clip"
+ }
+}

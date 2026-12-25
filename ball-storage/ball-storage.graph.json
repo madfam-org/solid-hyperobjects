@@ -1,0 +1,1300 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sports Ball Wall Storage"
+ },
+ "parameters": {
+  "ball_dia": {
+   "default": 240
+  },
+  "prongs": {
+   "default": 3
+  },
+  "prong_w": {
+   "default": 16
+  },
+  "prong_t": {
+   "default": 8
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "plate_w": {
+   "default": 90
+  },
+  "screw_dia": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w_2",
+   "expr": "max(50, min(plate_w, 160))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(4, min(wall, 12))"
+  },
+  {
+   "id": "ball_dia_2",
+   "expr": "max(90, min(ball_dia, 300))"
+  },
+  {
+   "id": "ph",
+   "expr": "ball_dia_2 * 0.55"
+  },
+  {
+   "id": "step",
+   "expr": "-wall_2 / 2"
+  },
+  {
+   "id": "r",
+   "expr": "min(6, ph * 0.12)"
+  },
+  {
+   "id": "prong_w_2",
+   "expr": "max(8, min(prong_w, 40))"
+  },
+  {
+   "id": "R",
+   "expr": "ball_dia_2 / 2"
+  },
+  {
+   "id": "cradle_r",
+   "expr": "R * 0.62"
+  },
+  {
+   "id": "prong_t_2",
+   "expr": "max(4, min(prong_t, 16))"
+  },
+  {
+   "id": "at_z",
+   "expr": "ph * 0.35"
+  },
+  {
+   "id": "prongs_2",
+   "expr": "max(2, min(prongs, 5))"
+  },
+  {
+   "id": "step_2",
+   "expr": "prongs_2 == 4"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(3.5, min(screw_dia, 10))"
+  },
+  {
+   "id": "r_2",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "inset",
+   "expr": "max(14, screw_dia_2 + 8)"
+  },
+  {
+   "id": "ph_2",
+   "expr": "ball_dia_2 * 0.5"
+  },
+  {
+   "id": "r_3",
+   "expr": "min(6, ph_2 * 0.12)"
+  },
+  {
+   "id": "ro",
+   "expr": "cradle_r + prong_t_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "cradle_r * 0.75"
+  },
+  {
+   "id": "ph_3",
+   "expr": "ball_dia_2 * 1.05"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "ph"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "ph / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "seg_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "prong_w_2"
+    },
+    "d": {
+     "expr": "cradle_r + 3"
+    },
+    "h": {
+     "expr": "prong_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment",
+     "es": "Sin colocar: segmento"
+    }
+   }
+  },
+  {
+   "id": "seg",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(cradle_r + 3) / 2 + (-3)"
+    },
+    "z": {
+     "expr": "prong_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Segment",
+     "es": "Segmento"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "prong_w_2"
+    },
+    "d": {
+     "expr": "prong_t_2"
+    },
+    "h": {
+     "expr": "cradle_r * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "prong_t_2 / 2 + (cradle_r - prong_t_2)"
+    },
+    "z": {
+     "expr": "cradle_r * 0.5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "prong",
+   "type": "union",
+   "inputs": {
+    "a": "seg",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Prong",
+     "es": "Púa"
+    }
+   }
+  },
+  {
+   "id": "prong_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -30
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 2",
+     "es": "Púa 2"
+    }
+   }
+  },
+  {
+   "id": "prong_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_2"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 3",
+     "es": "Púa 3"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "prong_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder",
+     "es": "Unión: Soporte de Garra"
+    }
+   }
+  },
+  {
+   "id": "prong_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -40
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 4",
+     "es": "Púa 4"
+    }
+   }
+  },
+  {
+   "id": "prong_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_4"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 5",
+     "es": "Púa 5"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "prong_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 2",
+     "es": "Unión: Soporte de Garra 2"
+    }
+   }
+  },
+  {
+   "id": "prong_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 6",
+     "es": "Púa 6"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_join_2",
+    "b": "prong_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 3",
+     "es": "Unión: Soporte de Garra 3"
+    }
+   }
+  },
+  {
+   "id": "prong_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -50
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 7",
+     "es": "Púa 7"
+    }
+   }
+  },
+  {
+   "id": "prong_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_7"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 8",
+     "es": "Púa 8"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "prong_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 4",
+     "es": "Unión: Soporte de Garra 4"
+    }
+   }
+  },
+  {
+   "id": "prong_9",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -18
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 9",
+     "es": "Púa 9"
+    }
+   }
+  },
+  {
+   "id": "prong_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_9"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 10",
+     "es": "Púa 10"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_join_4",
+    "b": "prong_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 5",
+     "es": "Unión: Soporte de Garra 5"
+    }
+   }
+  },
+  {
+   "id": "prong_11",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -55
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 11",
+     "es": "Púa 11"
+    }
+   }
+  },
+  {
+   "id": "prong_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_11"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 12",
+     "es": "Púa 12"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "prong_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 6",
+     "es": "Unión: Soporte de Garra 6"
+    }
+   }
+  },
+  {
+   "id": "prong_13",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -27
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 13",
+     "es": "Púa 13"
+    }
+   }
+  },
+  {
+   "id": "prong_14",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_13"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 14",
+     "es": "Púa 14"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_join_6",
+    "b": "prong_14"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 7",
+     "es": "Unión: Soporte de Garra 7"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_join_7",
+    "b": "prong_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 8",
+     "es": "Unión: Soporte de Garra 8"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "claw_holder_join_5",
+    "if_false": "claw_holder_join_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Claw Holder",
+     "es": "Parte de: Soporte de Garra"
+    }
+   }
+  },
+  {
+   "id": "prong_15",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "step_2 ? 18 : 27"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 15",
+     "es": "Púa 15"
+    }
+   }
+  },
+  {
+   "id": "prong_16",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_15"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 16",
+     "es": "Púa 16"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_part",
+    "b": "prong_16"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 9",
+     "es": "Unión: Soporte de Garra 9"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "claw_holder_join_3",
+    "if_false": "claw_holder_join_9"
+   },
+   "params": {
+    "when": {
+     "expr": "prongs_2 == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Claw Holder 2",
+     "es": "Parte de: Soporte de Garra 2"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "claw_holder_join",
+    "if_false": "claw_holder_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "prongs_2 <= 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Claw Holder 3",
+     "es": "Parte de: Soporte de Garra 3"
+    }
+   }
+  },
+  {
+   "id": "prong_17",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "prongs_2 <= 2 ? 30 : (prongs_2 == 3 ? 40 : (step_2 ? 50 : 55))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 17",
+     "es": "Púa 17"
+    }
+   }
+  },
+  {
+   "id": "prong_18",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_17"
+   },
+   "params": {
+    "z": {
+     "expr": "at_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 18",
+     "es": "Púa 18"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_join_10",
+   "type": "union",
+   "inputs": {
+    "a": "claw_holder_part_3",
+    "b": "prong_18"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Claw Holder 10",
+     "es": "Unión: Soporte de Garra 10"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "claw_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "claw_holder_join_10",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Claw Holder",
+     "es": "Corte: Soporte de Garra"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "ph - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "claw_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "claw_holder_cut",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Claw Holder",
+     "es": "Soporte de Garra"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "ph_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "ph_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_3"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "prong_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cradle_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "prong_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 20
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "ph_2 * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "ring_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ring Holder",
+     "es": "Unión: Soporte de Anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_holder_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Ring Holder",
+     "es": "Corte: Soporte de Anillo"
+    }
+   }
+  },
+  {
+   "id": "cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "ph_2 - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 3",
+     "es": "Cortador 3"
+    }
+   }
+  },
+  {
+   "id": "ring_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_holder_cut",
+    "b": "cutter_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring Holder",
+     "es": "Soporte de Anillo"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "ph_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "ph_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "ring_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "ph_3 * 0.22"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 4",
+     "es": "Anillo 4"
+    }
+   }
+  },
+  {
+   "id": "double_holder_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_6",
+    "b": "ring_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Double Holder",
+     "es": "Unión: Soporte Doble"
+    }
+   }
+  },
+  {
+   "id": "ring_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "ph_3 * 0.66"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 5",
+     "es": "Anillo 5"
+    }
+   }
+  },
+  {
+   "id": "double_holder_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "double_holder_join",
+    "b": "ring_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Double Holder 2",
+     "es": "Unión: Soporte Doble 2"
+    }
+   }
+  },
+  {
+   "id": "double_holder_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "double_holder_join_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Double Holder",
+     "es": "Corte: Soporte Doble"
+    }
+   }
+  },
+  {
+   "id": "cutter_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "ph_3 - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 4",
+     "es": "Cortador 4"
+    }
+   }
+  },
+  {
+   "id": "double_holder",
+   "type": "cut",
+   "inputs": {
+    "a": "double_holder_cut",
+    "b": "cutter_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Double Holder",
+     "es": "Soporte Doble"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "claw_holder": "claw_holder",
+  "ring_holder": "ring_holder",
+  "double_holder": "double_holder"
+ }
+}

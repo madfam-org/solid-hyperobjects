@@ -1,0 +1,1119 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Junction Box Mounting Ears"
+ },
+ "parameters": {
+  "device_pitch": {
+   "default": 83.3
+  },
+  "device_screw": {
+   "default": 3.6
+  },
+  "gang_w": {
+   "default": 50.0
+  },
+  "plate_t": {
+   "default": 4.0
+  },
+  "ring_h": {
+   "default": 16.0
+  },
+  "wall_screw": {
+   "default": 4.5
+  },
+  "ear_w": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "ear_w_2",
+   "expr": "max(16, min(ear_w, 34))"
+  },
+  {
+   "id": "gang_w_2",
+   "expr": "max(40, min(gang_w, 70))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "gang_w_2 + 2 * ear_w_2"
+  },
+  {
+   "id": "device_pitch_2",
+   "expr": "max(60, min(device_pitch, 120))"
+  },
+  {
+   "id": "plate_h",
+   "expr": "device_pitch_2 + 22"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(3, min(plate_t, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "plate_t_2 / 2"
+  },
+  {
+   "id": "opening_w",
+   "expr": "gang_w_2 - 16"
+  },
+  {
+   "id": "opening_h",
+   "expr": "device_pitch_2 - 18"
+  },
+  {
+   "id": "step_2",
+   "expr": "plate_t_2 + 2"
+  },
+  {
+   "id": "device_screw_2",
+   "expr": "max(2.5, min(device_screw, 6))"
+  },
+  {
+   "id": "step_3",
+   "expr": "device_screw_2 / 2"
+  },
+  {
+   "id": "wall_screw_2",
+   "expr": "max(3, min(wall_screw, 7))"
+  },
+  {
+   "id": "ex",
+   "expr": "gang_w_2 / 2 + ear_w_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "-ex"
+  },
+  {
+   "id": "screw_margin",
+   "expr": "step_3 + 7"
+  },
+  {
+   "id": "collar_h",
+   "expr": "device_pitch_2 + 2 * screw_margin"
+  },
+  {
+   "id": "base_h",
+   "expr": "collar_h + 8"
+  },
+  {
+   "id": "ring_h_2",
+   "expr": "max(8, min(ring_h, 30))"
+  },
+  {
+   "id": "step_5",
+   "expr": "ring_h_2 + plate_t_2 + 2"
+  },
+  {
+   "id": "base_h_2",
+   "expr": "collar_h + 4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "plate_h"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "opening_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "opening_w"
+    },
+    "d": {
+     "expr": "opening_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: opening",
+     "es": "Contorno: abertura"
+    }
+   }
+  },
+  {
+   "id": "opening_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "opening_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening",
+     "es": "Sin colocar: abertura"
+    }
+   }
+  },
+  {
+   "id": "opening",
+   "type": "translate",
+   "inputs": {
+    "shape": "opening_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Opening",
+     "es": "Abertura"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "opening"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "bore_z_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_z_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_z_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "device_pitch_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore",
+     "es": "Parte de: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_z",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "bore_z_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-device_pitch_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 2",
+     "es": "Parte de: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z",
+    "b": "bore_z_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "wall_screw_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_z_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ex"
+    },
+    "y": {
+     "expr": "plate_h * 0.3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 3",
+     "es": "Parte de: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_z_3",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_2",
+    "b": "bore_z_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ex"
+    },
+    "y": {
+     "expr": "-plate_h * 0.3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 4",
+     "es": "Parte de: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_z_4",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_3",
+    "b": "bore_z_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "plate_h * 0.3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 5",
+     "es": "Parte de: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_z_5",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_4",
+    "b": "bore_z_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 5",
+     "es": "Hueco 5"
+    }
+   }
+  },
+  {
+   "id": "ear_pair_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "-plate_h * 0.3"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Retrofit Ear Plate",
+     "es": "Parte de: Placa de Orejas Retrofit"
+    }
+   }
+  },
+  {
+   "id": "ear_pair",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_5",
+    "b": "ear_pair_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Retrofit Ear Plate",
+     "es": "Placa de Orejas Retrofit"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "base_h"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "gang_w_2"
+    },
+    "d": {
+     "expr": "collar_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "inner_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "gang_w_2 - 2 * plate_t_2"
+    },
+    "d": {
+     "expr": "collar_h - 2 * plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: inner block",
+     "es": "Contorno: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "inner_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "bore_z_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore",
+     "es": "Unión: hueco"
+    }
+   }
+  },
+  {
+   "id": "window_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "gang_w_2 - 2 * plate_t_2 - 2"
+    },
+    "d": {
+     "expr": "collar_h - 2 * plate_t_2 - 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "window_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "bore_z_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_join",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bore",
+     "es": "Corte: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_z_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_z_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_z_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "device_pitch_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 6",
+     "es": "Parte de: hueco 6"
+    }
+   }
+  },
+  {
+   "id": "bore_z_6",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_cut",
+    "b": "bore_z_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 6",
+     "es": "Hueco 6"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "-device_pitch_2 / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 7",
+     "es": "Parte de: hueco 7"
+    }
+   }
+  },
+  {
+   "id": "bore_z_7",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_6",
+    "b": "bore_z_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 7",
+     "es": "Hueco 7"
+    }
+   }
+  },
+  {
+   "id": "bore_z_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ex"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 8",
+     "es": "Parte de: hueco 8"
+    }
+   }
+  },
+  {
+   "id": "bore_z_8",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_7",
+    "b": "bore_z_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 8",
+     "es": "Hueco 8"
+    }
+   }
+  },
+  {
+   "id": "box_standoff_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Box Standoff Frame",
+     "es": "Parte de: Marco Separador de Caja"
+    }
+   }
+  },
+  {
+   "id": "box_standoff",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_8",
+    "b": "box_standoff_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Box Standoff Frame",
+     "es": "Marco Separador de Caja"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "base_h_2"
+    },
+    "h": {
+     "expr": "plate_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "base_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 6,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 4",
+     "es": "Base 4"
+    }
+   }
+  },
+  {
+   "id": "bore_z_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_4",
+    "b": "outer"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: bore 2",
+     "es": "Unión: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "opening_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "opening_w"
+    },
+    "d": {
+     "expr": "opening_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: opening 2",
+     "es": "Contorno: abertura 2"
+    }
+   }
+  },
+  {
+   "id": "opening_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "opening_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: opening 2",
+     "es": "Sin colocar: abertura 2"
+    }
+   }
+  },
+  {
+   "id": "opening_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "opening_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Opening 2",
+     "es": "Abertura 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_join_2",
+    "b": "opening_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bore 2",
+     "es": "Corte: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_z_9",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_cut_2",
+    "b": "bore_z_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 9",
+     "es": "Hueco 9"
+    }
+   }
+  },
+  {
+   "id": "bore_z_10",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_9",
+    "b": "bore_z_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 10",
+     "es": "Hueco 10"
+    }
+   }
+  },
+  {
+   "id": "bore_z_11",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_10",
+    "b": "bore_z_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 11",
+     "es": "Hueco 11"
+    }
+   }
+  },
+  {
+   "id": "mud_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "bore_z_11",
+    "b": "box_standoff_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Raised Mud Ring",
+     "es": "Anillo Elevado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ear_pair": "ear_pair",
+  "box_standoff": "box_standoff",
+  "mud_ring": "mud_ring"
+ }
+}

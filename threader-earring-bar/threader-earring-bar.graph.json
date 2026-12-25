@@ -1,0 +1,229 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Threader earring bar"
+ },
+ "parameters": {
+  "size": {
+   "default": 28
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 28"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * S"
+    },
+    "d": {
+     "expr": "2 * S"
+    },
+    "h": {
+     "expr": "28 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "14 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_ellipse",
+   "params": {
+    "rx": {
+     "expr": "2 * S"
+    },
+    "ry": {
+     "expr": "2 * S * section"
+    },
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "tip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "S * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "S"
+    },
+    "z": {
+     "expr": "29 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "box",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Threader earring bar",
+     "es": "Unión: Barra para arete de hilo"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_ellipse",
+   "params": {
+    "rx": {
+     "expr": "0.8 * S"
+    },
+    "ry": {
+     "expr": "0.8 * S * section"
+    },
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "3 * S * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "3 * S"
+    },
+    "z": {
+     "expr": "29 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "model_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Threader earring bar",
+     "es": "Corte: Barra para arete de hilo"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "require",
+   "inputs": {
+    "shape": "model_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "!(!(size >= 22.400000000000002 && size <= 33.6) || section > 1.15)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Threader earring bar",
+     "es": "Barra para arete de hilo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

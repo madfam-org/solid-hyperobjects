@@ -1,0 +1,371 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Magnetic Clasp"
+ },
+ "parameters": {
+  "disc_dia": {
+   "default": 18.0
+  },
+  "disc_h": {
+   "default": 4.0
+  },
+  "magnet_dia": {
+   "default": 10.0
+  },
+  "magnet_h": {
+   "default": 2.0
+  },
+  "sew_holes": {
+   "default": 4
+  }
+ },
+ "derived": [
+  {
+   "id": "disc_dia_2",
+   "expr": "max(10, min(disc_dia, 40))"
+  },
+  {
+   "id": "step",
+   "expr": "disc_dia_2 / 2"
+  },
+  {
+   "id": "disc_h_2",
+   "expr": "max(2.5, min(disc_h, 10))"
+  },
+  {
+   "id": "magnet_dia_2",
+   "expr": "max(4, magnet_dia)"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(1, magnet_h)"
+  },
+  {
+   "id": "r",
+   "expr": "(step + magnet_dia_2 / 2) / 2"
+  },
+  {
+   "id": "sew_holes_2",
+   "expr": "max(0, min(sew_holes, 8))"
+  },
+  {
+   "id": "gap",
+   "expr": "disc_dia_2 * 0.4"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "disc_h_2 * 0.25"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "magnet_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "magnet_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "1.5 * disc_h_2 - magnet_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "half_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.1
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Half",
+     "es": "Contorno: Half"
+    }
+   }
+  },
+  {
+   "id": "half_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "half_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Half",
+     "es": "Sin colocar: Half"
+    }
+   }
+  },
+  {
+   "id": "half_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Half",
+     "es": "Parte de: Half"
+    }
+   }
+  },
+  {
+   "id": "half_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "half_part"
+   },
+   "params": {
+    "count": {
+     "expr": "sew_holes_2"
+    },
+    "angle": {
+     "expr": "360 / (sew_holes_2 == 0 ? 1 : sew_holes_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Half 2",
+     "es": "Sin colocar: Half 2"
+    }
+   }
+  },
+  {
+   "id": "half_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_h_2 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Half 2",
+     "es": "Parte de: Half 2"
+    }
+   }
+  },
+  {
+   "id": "half_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_3",
+    "b": "half_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Half",
+     "es": "Corte: Half"
+    }
+   }
+  },
+  {
+   "id": "half",
+   "type": "select",
+   "inputs": {
+    "if_true": "half_cut",
+    "if_false": "disc_3"
+   },
+   "params": {
+    "when": {
+     "expr": "sew_holes_2 >= 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Half",
+     "es": "Half"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "half"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step + gap / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Both Halves",
+     "es": "Parte de: Both Halves"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "half"
+   },
+   "params": {
+    "x": {
+     "expr": "step + gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Both Halves 2",
+     "es": "Parte de: Both Halves 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Both Halves",
+     "es": "Both Halves"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "half": "half"
+ }
+}

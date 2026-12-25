@@ -1,0 +1,1084 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Rain Gauge Funnel"
+ },
+ "parameters": {
+  "aperture": {
+   "default": 100.0
+  },
+  "rim_t": {
+   "default": 0.8
+  },
+  "cone_angle": {
+   "default": 55.0
+  },
+  "throat_dia": {
+   "default": 12.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "neck_standard": {
+   "default": "PCO-1881",
+   "map": {
+    "PCO-1881": 0,
+    "PCO-1810": 1,
+    "28-410": 2,
+    "38-400": 3
+   }
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "skirt_len": {
+   "default": 16.0
+  },
+  "post_dia": {
+   "default": 25.0
+  },
+  "bottle_dia": {
+   "default": 65.0
+  }
+ },
+ "derived": [
+  {
+   "id": "throat_dia_2",
+   "expr": "max(5, min(throat_dia, 30))"
+  },
+  {
+   "id": "th_r",
+   "expr": "max(2.5, throat_dia_2 / 2)"
+  },
+  {
+   "id": "rim_t_2",
+   "expr": "max(0.4, min(rim_t, 3))"
+  },
+  {
+   "id": "rim_half",
+   "expr": "rim_t_2 / 2"
+  },
+  {
+   "id": "aperture_2",
+   "expr": "max(50, min(aperture, 200))"
+  },
+  {
+   "id": "ap_r",
+   "expr": "aperture_2 / 2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "19 + clearance_2"
+  },
+  {
+   "id": "skirt_out_r",
+   "expr": "bore_r + wall_2"
+  },
+  {
+   "id": "ap_r_2",
+   "expr": "max(ap_r, skirt_out_r + 3)"
+  },
+  {
+   "id": "step",
+   "expr": "neck_standard == 1 ? ap_r - rim_half : ap_r_2 - rim_half"
+  },
+  {
+   "id": "step_2",
+   "expr": "neck_standard == 0 ? ap_r - rim_half : step"
+  },
+  {
+   "id": "cone_angle_2",
+   "expr": "max(25, min(cone_angle, 75))"
+  },
+  {
+   "id": "cone_h",
+   "expr": "max(6, (ap_r - th_r) * tan(cone_angle_2 * 0.017453292519943295))"
+  },
+  {
+   "id": "cone_h_2",
+   "expr": "max(6, (ap_r_2 - th_r) * tan(cone_angle_2 * 0.017453292519943295))"
+  },
+  {
+   "id": "step_3",
+   "expr": "neck_standard == 1 ? cone_h : cone_h_2"
+  },
+  {
+   "id": "step_4",
+   "expr": "neck_standard == 0 ? cone_h : step_3"
+  },
+  {
+   "id": "step_5",
+   "expr": "neck_standard == 1 ? ap_r + rim_half : ap_r_2 + rim_half"
+  },
+  {
+   "id": "step_6",
+   "expr": "neck_standard == 0 ? ap_r + rim_half : step_5"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "13.7 + clearance_2"
+  },
+  {
+   "id": "skirt_out_r_2",
+   "expr": "bore_r_2 + wall_2"
+  },
+  {
+   "id": "bore_r_3",
+   "expr": "14 + clearance_2"
+  },
+  {
+   "id": "skirt_out_r_3",
+   "expr": "bore_r_3 + wall_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "neck_standard == 1 ? skirt_out_r_2 : (neck_standard == 2 ? skirt_out_r_3 : skirt_out_r)"
+  },
+  {
+   "id": "step_8",
+   "expr": "neck_standard == 0 ? skirt_out_r_2 : step_7"
+  },
+  {
+   "id": "skirt_len_2",
+   "expr": "max(8, min(skirt_len, 40))"
+  },
+  {
+   "id": "step_9",
+   "expr": "-skirt_len_2"
+  },
+  {
+   "id": "overlap",
+   "expr": "min(0.6, wall_2 * 0.35)"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r_2 + overlap"
+  },
+  {
+   "id": "root_r_2",
+   "expr": "bore_r_3 + overlap"
+  },
+  {
+   "id": "root_r_3",
+   "expr": "bore_r + overlap"
+  },
+  {
+   "id": "step_10",
+   "expr": "neck_standard == 1 ? root_r : (neck_standard == 2 ? root_r_2 : root_r_3)"
+  },
+  {
+   "id": "step_11",
+   "expr": "neck_standard == 0 ? root_r : step_10"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r_2 - 0.8640000000000001)"
+  },
+  {
+   "id": "thr_depth",
+   "expr": "min(1.0176, wall_2 * 0.6)"
+  },
+  {
+   "id": "crest_r_2",
+   "expr": "max(0.5, bore_r_3 - thr_depth)"
+  },
+  {
+   "id": "thr_depth_2",
+   "expr": "min(1.344, wall_2 * 0.6)"
+  },
+  {
+   "id": "crest_r_3",
+   "expr": "max(0.5, bore_r - thr_depth_2)"
+  },
+  {
+   "id": "step_12",
+   "expr": "neck_standard == 1 ? crest_r : (neck_standard == 2 ? crest_r_2 : crest_r_3)"
+  },
+  {
+   "id": "step_13",
+   "expr": "neck_standard == 0 ? crest_r : step_12"
+  },
+  {
+   "id": "thread_h",
+   "expr": "min(skirt_len_2 - 1.908, 6.36)"
+  },
+  {
+   "id": "thread_h_2",
+   "expr": "min(skirt_len_2 - 2.52, 7.3500000000000005)"
+  },
+  {
+   "id": "out_r",
+   "expr": "th_r + wall_2"
+  },
+  {
+   "id": "height",
+   "expr": "max(8, th_r * 2.4)"
+  },
+  {
+   "id": "lip_h",
+   "expr": "max(1.2, wall_2 * 0.8)"
+  },
+  {
+   "id": "lip_depth",
+   "expr": "min(th_r * 0.45, wall_2 * 1.5)"
+  },
+  {
+   "id": "lip_r",
+   "expr": "max(1.2, th_r - lip_depth)"
+  },
+  {
+   "id": "lip_land",
+   "expr": "max(0, th_r - lip_r)"
+  },
+  {
+   "id": "fr",
+   "expr": "min(0.8, wall_2 * 0.3, lip_land * 0.35, lip_h * 0.35)"
+  },
+  {
+   "id": "post_dia_2",
+   "expr": "max(10, min(post_dia, 80))"
+  },
+  {
+   "id": "post_r",
+   "expr": "post_dia_2 / 2"
+  },
+  {
+   "id": "web",
+   "expr": "max(3, wall_2 * 1.5)"
+  },
+  {
+   "id": "x_post",
+   "expr": "-(web / 2 + post_r + wall_2)"
+  },
+  {
+   "id": "x_min",
+   "expr": "x_post - post_r - wall_2"
+  },
+  {
+   "id": "bottle_dia_2",
+   "expr": "max(40, min(bottle_dia, 120))"
+  },
+  {
+   "id": "bot_r",
+   "expr": "bottle_dia_2 / 2"
+  },
+  {
+   "id": "x_bot",
+   "expr": "web / 2 + bot_r + wall_2"
+  },
+  {
+   "id": "x_max",
+   "expr": "x_bot + bot_r + wall_2"
+  },
+  {
+   "id": "slab_w",
+   "expr": "x_max - x_min"
+  },
+  {
+   "id": "half_y",
+   "expr": "max(post_r, bot_r) + wall_2"
+  },
+  {
+   "id": "depth",
+   "expr": "max(20, min(bot_r, 45))"
+  },
+  {
+   "id": "step_14",
+   "expr": "x_min + x_max"
+  },
+  {
+   "id": "cx",
+   "expr": "step_14 / 2"
+  },
+  {
+   "id": "step_15",
+   "expr": "depth + 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "slab_w + 4 * max(post_r, bot_r)"
+  },
+  {
+   "id": "reach",
+   "expr": "step_16 + 20"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "max(1.5, post_r * 1.1)"
+  },
+  {
+   "id": "step_17",
+   "expr": "reach / 2"
+  },
+  {
+   "id": "step_18",
+   "expr": "x_post - step_17"
+  },
+  {
+   "id": "mouth_b",
+   "expr": "max(1.5, bot_r * 1.05)"
+  },
+  {
+   "id": "step_19",
+   "expr": "x_bot + step_17"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "funnel_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "th_r"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "step_4"
+      }
+     ],
+     [
+      {
+       "expr": "th_r + wall_2 * 1.6"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_8"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "step_8"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "neck_standard == 0 ? bore_r_2 : (neck_standard == 1 ? bore_r_2 : (neck_standard == 2 ? bore_r_3 : bore_r))"
+      },
+      {
+       "expr": "step_9"
+      }
+     ],
+     [
+      {
+       "expr": "neck_standard == 0 ? bore_r_2 : (neck_standard == 1 ? bore_r_2 : (neck_standard == 2 ? bore_r_3 : bore_r))"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Calibrated Funnel",
+     "es": "Contorno: Embudo Calibrado"
+    }
+   }
+  },
+  {
+   "id": "funnel_part",
+   "type": "revolve",
+   "inputs": {
+    "profile": "funnel_outline"
+   },
+   "params": {
+    "angle": 360,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Calibrated Funnel",
+     "es": "Parte de: Embudo Calibrado"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_11"
+      },
+      {
+       "expr": "neck_standard == 0 ? -0.8640000000000001 : (neck_standard == 1 ? -0.8640000000000001 : (neck_standard == 2 ? -1.0176 : -1.344))"
+      }
+     ],
+     [
+      {
+       "expr": "step_13"
+      },
+      {
+       "expr": "neck_standard == 0 ? -0.37800000000000006 : (neck_standard == 1 ? -0.37800000000000006 : (neck_standard == 2 ? -0.44520000000000004 : -0.5880000000000001))"
+      }
+     ],
+     [
+      {
+       "expr": "step_13"
+      },
+      {
+       "expr": "neck_standard == 0 ? 0.37800000000000006 : (neck_standard == 1 ? 0.37800000000000006 : (neck_standard == 2 ? 0.44520000000000004 : 0.5880000000000001))"
+      }
+     ],
+     [
+      {
+       "expr": "step_11"
+      },
+      {
+       "expr": "neck_standard == 0 ? 0.8640000000000001 : (neck_standard == 1 ? 0.8640000000000001 : (neck_standard == 2 ? 1.0176 : 1.344))"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "neck_standard == 0 ? 2.7 : (neck_standard == 1 ? 2.7 : (neck_standard == 2 ? 3.18 : 4.2))"
+    },
+    "height": {
+     "expr": "neck_standard == 0 ? 4.050000000000001 : (neck_standard == 1 ? 5.4 : (neck_standard == 2 ? thread_h : thread_h_2))"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": {
+     "expr": "neck_standard == 0 ? 1.35 : (neck_standard == 1 ? 1.35 : (neck_standard == 2 ? 1.59 : 2.1))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "female_thread"
+   },
+   "params": {
+    "z": {
+     "expr": "neck_standard == 0 ? step_9 + 1.08 : (neck_standard == 1 ? step_9 + 1.08 : (neck_standard == 2 ? step_9 + 1.2720000000000002 : step_9 + 1.6800000000000002))"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "funnel",
+   "type": "union",
+   "inputs": {
+    "a": "funnel_part",
+    "b": "rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Calibrated Funnel",
+     "es": "Embudo Calibrado"
+    }
+   }
+  },
+  {
+   "id": "splash_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Splash Insert",
+     "es": "Contorno: Inserto"
+    }
+   }
+  },
+  {
+   "id": "splash_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "splash_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Splash Insert",
+     "es": "Parte de: Inserto"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "th_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "height + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "splash_ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "splash_ring_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Splash Insert",
+     "es": "Corte: Inserto"
+    }
+   }
+  },
+  {
+   "id": "lip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "out_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lip",
+     "es": "Contorno: labio"
+    }
+   }
+  },
+  {
+   "id": "lip_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: lip",
+     "es": "Parte de: labio"
+    }
+   }
+  },
+  {
+   "id": "lip_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lip 2",
+     "es": "Contorno: labio 2"
+    }
+   }
+  },
+  {
+   "id": "lip_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lip_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: lip 2",
+     "es": "Parte de: labio 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "lip_part",
+    "b": "lip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "height - lip_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "splash_ring_join",
+   "type": "union",
+   "inputs": {
+    "a": "splash_ring_cut",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Splash Insert",
+     "es": "Unión: Inserto"
+    }
+   }
+  },
+  {
+   "id": "splash_ring",
+   "type": "fillet",
+   "inputs": {
+    "shape": "splash_ring_join"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "fr"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Splash Insert",
+     "es": "Inserto"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slab_w"
+    },
+    "d": {
+     "expr": "2 * half_y"
+    },
+    "h": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Post Clip",
+     "es": "Sin colocar: Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "mount_clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "z": {
+     "expr": "depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Post Clip",
+     "es": "Parte de: Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "mount_clip_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, wall_2 * 2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Post Clip 2",
+     "es": "Parte de: Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "post_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "post_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: post bore",
+     "es": "Contorno: hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "post_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post bore",
+     "es": "Sin colocar: hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "post_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_post"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Post bore",
+     "es": "Hueco de poste"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_clip_part_2",
+    "b": "post_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Post Clip",
+     "es": "Corte: Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach"
+    },
+    "d": {
+     "expr": "mouth_w"
+    },
+    "h": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_18"
+    },
+    "z": {
+     "expr": "-1 + step_15 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_clip_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Post Clip 2",
+     "es": "Corte: Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "bot_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bot_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bottom bore",
+     "es": "Contorno: hueco de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bot_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bot_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bottom bore",
+     "es": "Sin colocar: hueco de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "bot_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bot_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_bot"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bottom bore",
+     "es": "Hueco de parte inferior"
+    }
+   }
+  },
+  {
+   "id": "mount_clip_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_clip_cut_2",
+    "b": "bot_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Post Clip 3",
+     "es": "Corte: Abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "slot_b_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "reach"
+    },
+    "d": {
+     "expr": "mouth_b"
+    },
+    "h": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_b",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_19"
+    },
+    "z": {
+     "expr": "-1 + step_15 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "mount_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "mount_clip_cut_3",
+    "b": "slot_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Post Clip",
+     "es": "Abrazadera"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "funnel": "funnel",
+  "splash_ring": "splash_ring",
+  "mount_clip": "mount_clip"
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hook clasp set"
+ },
+ "parameters": {
+  "size": {
+   "default": 18
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 18"
+  },
+  {
+   "id": "step",
+   "expr": "2 * S * section"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "6 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "4 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "9 * S"
+    },
+    "d": {
+     "expr": "7 * S"
+    },
+    "h": {
+     "expr": "6 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "5 * S"
+    },
+    "z": {
+     "expr": "S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "a_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "2.5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 4",
+     "es": "Contorno: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 4",
+     "es": "Parte de: anillo 4"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "eye",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(-7) * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Eye",
+     "es": "Ojal"
+    }
+   }
+  },
+  {
+   "id": "a",
+   "type": "union",
+   "inputs": {
+    "a": "a_cut",
+    "b": "eye"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "5 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 5",
+     "es": "Contorno: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 5",
+     "es": "Parte de: anillo 5"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "3 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 6",
+     "es": "Contorno: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 6",
+     "es": "Parte de: anillo 6"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_5",
+    "b": "ring_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_3"
+   },
+   "params": {
+    "x": {
+     "expr": "22 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hook clasp set",
+     "es": "Parte de: Cierre de gancho"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "a",
+    "b": "model_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook clasp set",
+     "es": "Cierre de gancho"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

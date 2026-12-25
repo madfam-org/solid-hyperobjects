@@ -1,0 +1,748 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Index Carriage"
+ },
+ "parameters": {
+  "column_w": {
+   "default": 50.0
+  },
+  "column_d": {
+   "default": 50.0
+  },
+  "slide_clr": {
+   "default": 0.5
+  },
+  "sleeve_wall": {
+   "default": 6.0
+  },
+  "sleeve_h": {
+   "default": 100.0
+  },
+  "pin_d": {
+   "default": 10.0
+  },
+  "boss_l": {
+   "default": 18.0
+  },
+  "boss_d": {
+   "default": 0.0
+  },
+  "boss_bore": {
+   "default": 0.0
+  },
+  "ear_h": {
+   "default": 50.0
+  },
+  "ear_t": {
+   "default": 8.0
+  },
+  "yoke_gap": {
+   "default": 28.0
+  },
+  "ear_reach": {
+   "default": 34.0
+  },
+  "pivot_d": {
+   "default": 8.0
+  },
+  "swivel_d": {
+   "default": 16.0
+  },
+  "swivel_fit": {
+   "default": 0.2
+  },
+  "swivel_reach": {
+   "default": 20.0
+  },
+  "swivel_wall": {
+   "default": 5.0
+  },
+  "lug_h": {
+   "default": 20.0
+  }
+ },
+ "derived": [
+  {
+   "id": "OPEN_W",
+   "expr": "column_w + 2 * slide_clr"
+  },
+  {
+   "id": "SLEEVE_W",
+   "expr": "OPEN_W + 2 * sleeve_wall"
+  },
+  {
+   "id": "OPEN_D",
+   "expr": "column_d + 2 * slide_clr"
+  },
+  {
+   "id": "SLEEVE_D",
+   "expr": "OPEN_D + 2 * sleeve_wall"
+  },
+  {
+   "id": "BOSS_D",
+   "expr": "boss_d > 0 ? boss_d : pin_d + 12"
+  },
+  {
+   "id": "FRONT",
+   "expr": "SLEEVE_D / 2"
+  },
+  {
+   "id": "SEAT",
+   "expr": "FRONT - sleeve_wall / 2"
+  },
+  {
+   "id": "step",
+   "expr": "FRONT + boss_l"
+  },
+  {
+   "id": "BOSS_Z",
+   "expr": "sleeve_h / 2 - 3 - BOSS_D / 2"
+  },
+  {
+   "id": "PIN_BORE",
+   "expr": "boss_bore > 0 ? boss_bore : pin_d + 0.4"
+  },
+  {
+   "id": "half",
+   "expr": "ear_h / 2"
+  },
+  {
+   "id": "z0",
+   "expr": "-sleeve_h / 2 + 3"
+  },
+  {
+   "id": "EAR_Z",
+   "expr": "z0 + half"
+  },
+  {
+   "id": "dist",
+   "expr": "hypot(ear_reach, half)"
+  },
+  {
+   "id": "eye_r",
+   "expr": "pivot_d / 2 + 6"
+  },
+  {
+   "id": "theta",
+   "expr": "atan2(half, -ear_reach) - acos(min(1, eye_r / dist))"
+  },
+  {
+   "id": "cy",
+   "expr": "FRONT + ear_reach"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(swivel_d + swivel_fit) / 2"
+  },
+  {
+   "id": "eye_r_2",
+   "expr": "bore_r + swivel_wall"
+  },
+  {
+   "id": "cy_2",
+   "expr": "FRONT + swivel_reach"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sleeve_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "SLEEVE_W"
+    },
+    "d": {
+     "expr": "SLEEVE_D"
+    },
+    "h": {
+     "expr": "sleeve_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: sleeve",
+     "es": "Parte de: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve_part_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "OPEN_W"
+    },
+    "d": {
+     "expr": "OPEN_D"
+    },
+    "h": {
+     "expr": "sleeve_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: sleeve 2",
+     "es": "Parte de: manguito 2"
+    }
+   }
+  },
+  {
+   "id": "sleeve_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "sleeve_part",
+    "b": "sleeve_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: sleeve",
+     "es": "Corte: manguito"
+    }
+   }
+  },
+  {
+   "id": "cyl_y_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "BOSS_D / 2"
+    },
+    "h": {
+     "expr": "step - SEAT"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_y_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_y_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 2",
+     "es": "Sin colocar: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_y_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(SEAT + step) / 2"
+    },
+    "z": {
+     "expr": "BOSS_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "sleeve_join",
+   "type": "union",
+   "inputs": {
+    "a": "sleeve_cut",
+    "b": "cyl_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: sleeve",
+     "es": "Unión: manguito"
+    }
+   }
+  },
+  {
+   "id": "cyl_y_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "PIN_BORE / 2"
+    },
+    "h": {
+     "expr": "step + 1 - (FRONT - sleeve_wall - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 3",
+     "es": "Sin colocar: cilindro 3"
+    }
+   }
+  },
+  {
+   "id": "cyl_y_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cyl_y_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 4",
+     "es": "Sin colocar: cilindro 4"
+    }
+   }
+  },
+  {
+   "id": "cyl_y_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_y_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "(FRONT - sleeve_wall - 1 + (step + 1)) / 2"
+    },
+    "z": {
+     "expr": "BOSS_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "cut",
+   "inputs": {
+    "a": "sleeve_join",
+    "b": "cyl_y_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Sleeve",
+     "es": "Manguito"
+    }
+   }
+  },
+  {
+   "id": "ear_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "SEAT"
+       },
+       {
+        "expr": "EAR_Z + half"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "FRONT"
+       },
+       {
+        "expr": "EAR_Z + half"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "cy + eye_r * cos(theta)"
+       },
+       {
+        "expr": "EAR_Z + eye_r * sin(theta)"
+       }
+      ]
+     },
+     {
+      "via": [
+       {
+        "expr": "cy + eye_r"
+       },
+       {
+        "expr": "EAR_Z"
+       }
+      ],
+      "to": [
+       {
+        "expr": "cy + eye_r * cos(theta)"
+       },
+       {
+        "expr": "EAR_Z - eye_r * sin(theta)"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "FRONT"
+       },
+       {
+        "expr": "EAR_Z - half"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "SEAT"
+       },
+       {
+        "expr": "EAR_Z - half"
+       }
+      ]
+     }
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ear",
+     "es": "Contorno: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ear_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ear_t / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(yoke_gap + ear_t) / 2 - ear_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "carriage_join",
+   "type": "union",
+   "inputs": {
+    "a": "sleeve",
+    "b": "ear"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Carriage with Yoke",
+     "es": "Unión: Corredera con Horquilla"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(yoke_gap + ear_t) / 2 - ear_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "carriage_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "carriage_join",
+    "b": "ear_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Carriage with Yoke 2",
+     "es": "Unión: Corredera con Horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "pivot_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "pivot_d / 2"
+    },
+    "h": {
+     "expr": "yoke_gap + 2 * ear_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder 5",
+     "es": "Sin colocar: cilindro 5"
+    }
+   }
+  },
+  {
+   "id": "pivot_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pivot_blank"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pivot",
+   "type": "translate",
+   "inputs": {
+    "shape": "pivot_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "EAR_Z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "carriage",
+   "type": "cut",
+   "inputs": {
+    "a": "carriage_join_2",
+    "b": "pivot"
+   },
+   "meta": {
+    "label": {
+     "en": "Carriage with Yoke",
+     "es": "Corredera con Horquilla"
+    }
+   }
+  },
+  {
+   "id": "lug_outline",
+   "type": "profile_path",
+   "params": {
+    "segments": [
+     {
+      "to": [
+       {
+        "expr": "-eye_r_2"
+       },
+       {
+        "expr": "cy_2"
+       }
+      ]
+     },
+     {
+      "via": [
+       0,
+       {
+        "expr": "cy_2 + eye_r_2"
+       }
+      ],
+      "to": [
+       {
+        "expr": "eye_r_2"
+       },
+       {
+        "expr": "cy_2"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "eye_r_2"
+       },
+       {
+        "expr": "SEAT"
+       }
+      ]
+     },
+     {
+      "to": [
+       {
+        "expr": "-eye_r_2"
+       },
+       {
+        "expr": "SEAT"
+       }
+      ]
+     }
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lug",
+     "es": "Contorno: orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lug_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "lug_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lug",
+     "es": "Sin colocar: orejeta"
+    }
+   }
+  },
+  {
+   "id": "lug",
+   "type": "translate",
+   "inputs": {
+    "shape": "lug_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lug",
+     "es": "Orejeta"
+    }
+   }
+  },
+  {
+   "id": "carriage_swivel_join",
+   "type": "union",
+   "inputs": {
+    "a": "sleeve",
+    "b": "lug"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Carriage with Swivel Lug",
+     "es": "Unión: Corredera con Oreja Giratoria"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "h": {
+     "expr": "lug_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "cy_2"
+    },
+    "z": {
+     "expr": "z0 + lug_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "carriage_swivel",
+   "type": "cut",
+   "inputs": {
+    "a": "carriage_swivel_join",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Carriage with Swivel Lug",
+     "es": "Corredera con Oreja Giratoria"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "carriage": "carriage",
+  "carriage_swivel": "carriage_swivel"
+ }
+}

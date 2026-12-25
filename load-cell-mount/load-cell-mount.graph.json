@@ -1,0 +1,1917 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Load Cell Mount"
+ },
+ "parameters": {
+  "beam_l": {
+   "default": 80.0
+  },
+  "beam_w": {
+   "default": 12.7
+  },
+  "end_bolts": {
+   "default": 2
+  },
+  "lip_h": {
+   "default": 0.0
+  },
+  "hole_pitch": {
+   "default": 15.0
+  },
+  "end_margin": {
+   "default": 5.0
+  },
+  "fixed_bolt_d": {
+   "default": 5.5
+  },
+  "riser_h": {
+   "default": 6.0
+  },
+  "stop_gap": {
+   "default": 1.0
+  },
+  "base_t": {
+   "default": 8.0
+  },
+  "base_margin": {
+   "default": 14.0
+  },
+  "mount_bolt_d": {
+   "default": 5.5
+  },
+  "live_pitch": {
+   "default": 15.0
+  },
+  "live_margin": {
+   "default": 5.0
+  },
+  "live_bolt_d": {
+   "default": 5.5
+  },
+  "pad_t": {
+   "default": 5.0
+  },
+  "yoke_gap": {
+   "default": 18.0
+  },
+  "ear_t": {
+   "default": 5.0
+  },
+  "axle_d": {
+   "default": 8.0
+  },
+  "axle_h": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "length",
+   "expr": "beam_l + 2 * base_margin"
+  },
+  {
+   "id": "width",
+   "expr": "beam_w + 2 * base_margin"
+  },
+  {
+   "id": "END_BOLTS",
+   "expr": "round(end_bolts)"
+  },
+  {
+   "id": "step",
+   "expr": "END_BOLTS < 2 ? 0 : hole_pitch"
+  },
+  {
+   "id": "SEAT_L",
+   "expr": "2 * end_margin + step"
+  },
+  {
+   "id": "slot_w",
+   "expr": "beam_w + 0.3"
+  },
+  {
+   "id": "seat_h",
+   "expr": "riser_h + lip_h + 1"
+  },
+  {
+   "id": "seat_x",
+   "expr": "-beam_l / 2 + SEAT_L / 2"
+  },
+  {
+   "id": "top",
+   "expr": "base_t + riser_h"
+  },
+  {
+   "id": "pad_w",
+   "expr": "beam_w + 2"
+  },
+  {
+   "id": "stop_l",
+   "expr": "max(end_margin, 4)"
+  },
+  {
+   "id": "stop_h",
+   "expr": "riser_h - stop_gap"
+  },
+  {
+   "id": "step_2",
+   "expr": "top + 1 - (-1)"
+  },
+  {
+   "id": "head_d",
+   "expr": "min(1.8 * fixed_bolt_d, beam_w + 1)"
+  },
+  {
+   "id": "head_d_2",
+   "expr": "min(head_d, step - 1)"
+  },
+  {
+   "id": "head_depth",
+   "expr": "min(fixed_bolt_d, base_t - 2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "head_depth - (-1)"
+  },
+  {
+   "id": "ei",
+   "expr": "yoke_gap / 2"
+  },
+  {
+   "id": "eo",
+   "expr": "ei + ear_t"
+  },
+  {
+   "id": "hp",
+   "expr": "max(beam_w / 2, eo)"
+  },
+  {
+   "id": "li",
+   "expr": "beam_w / 2 + 0.15"
+  },
+  {
+   "id": "hp_2",
+   "expr": "max(hp, li + 2.5)"
+  },
+  {
+   "id": "step_4",
+   "expr": "-hp_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "-li"
+  },
+  {
+   "id": "top_2",
+   "expr": "axle_h + axle_d / 2 + max(4, axle_d / 2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "-eo"
+  },
+  {
+   "id": "step_7",
+   "expr": "END_BOLTS < 2 ? 0 : live_pitch"
+  },
+  {
+   "id": "PAD_L",
+   "expr": "2 * live_margin + step_7"
+  },
+  {
+   "id": "step_8",
+   "expr": "-hp"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "SEAT_L"
+    },
+    "d": {
+     "expr": "slot_w + 5"
+    },
+    "h": {
+     "expr": "seat_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "seat_x"
+    },
+    "z": {
+     "expr": "base_t - 1 + seat_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "union",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "SEAT_L + 2"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "lip_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "seat_x"
+    },
+    "z": {
+     "expr": "top + (lip_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "SEAT_L"
+    },
+    "d": {
+     "expr": "pad_w"
+    },
+    "h": {
+     "expr": "riser_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "x": {
+     "expr": "seat_x"
+    },
+    "z": {
+     "expr": "base_t - 1 + (riser_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "union",
+   "inputs": {
+    "a": "box",
+    "b": "box_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "base_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "base_2",
+    "if_false": "base_3"
+   },
+   "params": {
+    "when": {
+     "expr": "lip_h > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base",
+     "es": "Parte de: Base"
+    }
+   }
+  },
+  {
+   "id": "box_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "stop_l"
+    },
+    "d": {
+     "expr": "pad_w"
+    },
+    "h": {
+     "expr": "stop_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 5",
+     "es": "Sin colocar: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "beam_l / 2 - stop_l / 2"
+    },
+    "z": {
+     "expr": "base_t - 1 + (stop_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "base_4",
+   "type": "union",
+   "inputs": {
+    "a": "base_part",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 4",
+     "es": "Base 4"
+    }
+   }
+  },
+  {
+   "id": "base_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "base_4",
+    "if_false": "base_part"
+   },
+   "params": {
+    "when": {
+     "expr": "stop_h >= 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base 2",
+     "es": "Parte de: Base 2"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fixed_bolt_d / 2"
+    },
+    "x": {
+     "expr": "seat_x - step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fixed_bolt_d / 2"
+    },
+    "x": {
+     "expr": "seat_x + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_part",
+    "b": "holes_z_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "base_5",
+   "type": "cut",
+   "inputs": {
+    "a": "base_part_2",
+    "b": "holes_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 5",
+     "es": "Base 5"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "head_d_2 / 2"
+    },
+    "x": {
+     "expr": "seat_x - step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 3",
+     "es": "Parte de: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "head_d_2 / 2"
+    },
+    "x": {
+     "expr": "seat_x + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 4",
+     "es": "Parte de: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_part_3",
+    "b": "holes_z_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "base_6",
+   "type": "cut",
+   "inputs": {
+    "a": "base_5",
+    "b": "holes_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 6",
+     "es": "Base 6"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fixed_bolt_d / 2"
+    },
+    "x": {
+     "expr": "seat_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 5",
+     "es": "Contorno: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_z_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "base_7",
+   "type": "cut",
+   "inputs": {
+    "a": "base_part_2",
+    "b": "holes_z_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 7",
+     "es": "Base 7"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "head_d / 2"
+    },
+    "x": {
+     "expr": "seat_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 6",
+     "es": "Contorno: agujero 6"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_6"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 4",
+     "es": "Sin colocar: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "holes_z_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank_4"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "base_8",
+   "type": "cut",
+   "inputs": {
+    "a": "base_7",
+    "b": "holes_z_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 8",
+     "es": "Base 8"
+    }
+   }
+  },
+  {
+   "id": "base_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "base_6",
+    "if_false": "base_8"
+   },
+   "params": {
+    "when": {
+     "expr": "step > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Base 3",
+     "es": "Parte de: Base 3"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "base_margin / 2 - length / 2"
+    },
+    "y": {
+     "expr": "base_margin / 2 - width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 7",
+     "es": "Contorno: agujero 7"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_7"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 5",
+     "es": "Parte de: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "base_margin / 2 - length / 2"
+    },
+    "y": {
+     "expr": "width / 2 - base_margin / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 8",
+     "es": "Contorno: agujero 8"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 6",
+     "es": "Parte de: agujero 6"
+    }
+   }
+  },
+  {
+   "id": "holes_z_join",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_part_5",
+    "b": "holes_z_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: hole",
+     "es": "Unión: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_9",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "length / 2 - base_margin / 2"
+    },
+    "y": {
+     "expr": "base_margin / 2 - width / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 9",
+     "es": "Contorno: agujero 9"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_9"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 7",
+     "es": "Parte de: agujero 7"
+    }
+   }
+  },
+  {
+   "id": "holes_z_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_join",
+    "b": "holes_z_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: hole 2",
+     "es": "Unión: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_10",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_bolt_d / 2"
+    },
+    "x": {
+     "expr": "length / 2 - base_margin / 2"
+    },
+    "y": {
+     "expr": "width / 2 - base_margin / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 10",
+     "es": "Contorno: agujero 10"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_10"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 8",
+     "es": "Parte de: agujero 8"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank_5",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_join_2",
+    "b": "holes_z_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 5",
+     "es": "Sin colocar: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "holes_z_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank_5"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "base_9",
+   "type": "cut",
+   "inputs": {
+    "a": "base_part_3",
+    "b": "holes_z_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 9",
+     "es": "Base 9"
+    }
+   }
+  },
+  {
+   "id": "bracket_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_4"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "li"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "li"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "hp_2"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "hp_2"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_4"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bracket",
+     "es": "Contorno: escuadra"
+    }
+   }
+  },
+  {
+   "id": "bracket_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bracket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "PAD_L"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket",
+     "es": "Parte de: escuadra"
+    }
+   }
+  },
+  {
+   "id": "bracket_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_4"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "step_5"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "li"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "li"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "hp_2"
+      },
+      {
+       "expr": "-lip_h"
+      }
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "top_2"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bracket 2",
+     "es": "Contorno: escuadra 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bracket_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "PAD_L"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket 2",
+     "es": "Parte de: escuadra 2"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_part",
+    "if_false": "bracket_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "hp_2 - eo > 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket 3",
+     "es": "Parte de: escuadra 3"
+    }
+   }
+  },
+  {
+   "id": "bracket_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_8"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hp"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hp"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "step_8"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bracket 3",
+     "es": "Contorno: escuadra 3"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bracket_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "PAD_L"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket 4",
+     "es": "Parte de: escuadra 4"
+    }
+   }
+  },
+  {
+   "id": "bracket_outline_4",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step_8"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hp"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "eo"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "pad_t"
+      }
+     ],
+     [
+      {
+       "expr": "-ei"
+      },
+      {
+       "expr": "top_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_6"
+      },
+      {
+       "expr": "top_2"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bracket 4",
+     "es": "Contorno: escuadra 4"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bracket_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "PAD_L"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket 5",
+     "es": "Parte de: escuadra 5"
+    }
+   }
+  },
+  {
+   "id": "bracket_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_part_4",
+    "if_false": "bracket_part_5"
+   },
+   "params": {
+    "when": {
+     "expr": "hp - eo > 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bracket 6",
+     "es": "Parte de: escuadra 6"
+    }
+   }
+  },
+  {
+   "id": "bracket_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "bracket_part_3",
+    "if_false": "bracket_part_6"
+   },
+   "params": {
+    "when": {
+     "expr": "lip_h > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bracket",
+     "es": "Sin colocar: escuadra"
+    }
+   }
+  },
+  {
+   "id": "bracket",
+   "type": "translate",
+   "inputs": {
+    "shape": "bracket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-PAD_L / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket",
+     "es": "Escuadra"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_11",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "live_bolt_d / 2"
+    },
+    "x": {
+     "expr": "-(step_7 / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 11",
+     "es": "Contorno: agujero 11"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_9",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_11"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 9",
+     "es": "Parte de: agujero 9"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_12",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "live_bolt_d / 2"
+    },
+    "x": {
+     "expr": "step_7 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 12",
+     "es": "Contorno: agujero 12"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_10",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_12"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 10",
+     "es": "Parte de: agujero 10"
+    }
+   }
+  },
+  {
+   "id": "holes_z_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "holes_z_part_9",
+    "b": "holes_z_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: hole 3",
+     "es": "Unión: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "holes_z_outline_13",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "live_bolt_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 13",
+     "es": "Contorno: agujero 13"
+    }
+   }
+  },
+  {
+   "id": "holes_z_part_11",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_z_outline_13"
+   },
+   "params": {
+    "height": {
+     "expr": "pad_t + 1 - (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 11",
+     "es": "Parte de: agujero 11"
+    }
+   }
+  },
+  {
+   "id": "holes_z_blank_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "holes_z_join_3",
+    "if_false": "holes_z_part_11"
+   },
+   "params": {
+    "when": {
+     "expr": "step_7 > 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 6",
+     "es": "Sin colocar: agujero 6"
+    }
+   }
+  },
+  {
+   "id": "holes_z_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_z_blank_6"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "bracket_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bracket",
+    "b": "holes_z_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Bracket 2",
+     "es": "Escuadra 2"
+    }
+   }
+  },
+  {
+   "id": "axle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "axle_d / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: axle",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "axle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "axle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * eo + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: axle",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "axle",
+   "type": "translate",
+   "inputs": {
+    "shape": "axle_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "eo + 1"
+    },
+    "z": {
+     "expr": "axle_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Axle",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "load_bracket",
+   "type": "cut",
+   "inputs": {
+    "a": "bracket_2",
+    "b": "axle"
+   },
+   "meta": {
+    "label": {
+     "en": "Load Bracket",
+     "es": "Soporte de Carga"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "base": "base_9",
+  "load_bracket": "load_bracket"
+ }
+}

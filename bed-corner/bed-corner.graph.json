@@ -1,0 +1,1004 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Raised-Bed Corner Bracket"
+ },
+ "parameters": {
+  "board_t": {
+   "default": 38.0
+  },
+  "board_w": {
+   "default": 140.0
+  },
+  "slot_depth": {
+   "default": 60.0
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "clearance": {
+   "default": 0.6
+  },
+  "corner_r": {
+   "default": 5.0
+  },
+  "screw_dia": {
+   "default": 4.5
+  },
+  "stack_lug": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 14))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.2, min(clearance, 1.5))"
+  },
+  {
+   "id": "board_t_2",
+   "expr": "max(12, min(board_t, 90))"
+  },
+  {
+   "id": "slot_t",
+   "expr": "board_t_2 + 2 * clearance_2"
+  },
+  {
+   "id": "arm_thick",
+   "expr": "slot_t + 2 * wall_2"
+  },
+  {
+   "id": "board_w_2",
+   "expr": "max(60, min(board_w, 300))"
+  },
+  {
+   "id": "step",
+   "expr": "arm_thick / 2 + -arm_thick / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "board_w_2 / 2"
+  },
+  {
+   "id": "slot_depth_2",
+   "expr": "max(25, min(slot_depth, 150))"
+  },
+  {
+   "id": "arm_len",
+   "expr": "slot_depth_2 + wall_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "board_w_2 + 2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2.5, min(screw_dia, 8))"
+  },
+  {
+   "id": "xs",
+   "expr": "arm_len * 0.55"
+  },
+  {
+   "id": "step_4",
+   "expr": "arm_thick / 2 + 2"
+  },
+  {
+   "id": "z1",
+   "expr": "board_w_2 * 0.3"
+  },
+  {
+   "id": "z2",
+   "expr": "board_w_2 * 0.7"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(0, min(corner_r, 12))"
+  },
+  {
+   "id": "step_5",
+   "expr": "min(corner_r_2, wall_2 * 0.8, arm_thick * 0.2)"
+  },
+  {
+   "id": "step_6",
+   "expr": "corner_r_2 > 0.3"
+  },
+  {
+   "id": "lug_r",
+   "expr": "max(4, wall_2 * 0.7)"
+  },
+  {
+   "id": "run_len",
+   "expr": "2 * arm_len"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "post_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_thick"
+    },
+    "d": {
+     "expr": "arm_thick"
+    },
+    "h": {
+     "expr": "board_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: post",
+     "es": "Sin colocar: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_len"
+    },
+    "d": {
+     "expr": "arm_thick"
+    },
+    "h": {
+     "expr": "board_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_len"
+    },
+    "d": {
+     "expr": "slot_t"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm_len / 2 + wall_2"
+    },
+    "z": {
+     "expr": "step_3 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "post",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "arm_y",
+   "type": "rotate",
+   "inputs": {
+    "shape": "block_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "solid_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join",
+    "b": "arm_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 2",
+     "es": "Unión: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_thick + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "xs"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "z1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "xs"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "z2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "solid_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_thick + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "xs"
+    },
+    "z": {
+     "expr": "z1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "solid_3",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_2",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "xs"
+    },
+    "z": {
+     "expr": "z2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "solid_4",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "solid_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "solid_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step_5"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "corner_90",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_5",
+    "if_false": "solid_4"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "90° Corner",
+     "es": "Esquina 90°"
+    }
+   }
+  },
+  {
+   "id": "spigot_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lug_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: spigot",
+     "es": "Contorno: espiga"
+    }
+   }
+  },
+  {
+   "id": "spigot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spigot_outline"
+   },
+   "params": {
+    "height": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spigot",
+     "es": "Sin colocar: espiga"
+    }
+   }
+  },
+  {
+   "id": "spigot",
+   "type": "translate",
+   "inputs": {
+    "shape": "spigot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "board_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spigot",
+     "es": "Espiga"
+    }
+   }
+  },
+  {
+   "id": "solid_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "solid_4",
+    "b": "spigot"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 3",
+     "es": "Unión: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "socket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lug_r + 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: socket",
+     "es": "Contorno: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "socket_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: socket",
+     "es": "Sin colocar: casquillo"
+    }
+   }
+  },
+  {
+   "id": "socket",
+   "type": "translate",
+   "inputs": {
+    "shape": "socket_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Socket",
+     "es": "Casquillo"
+    }
+   }
+  },
+  {
+   "id": "solid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join_3",
+    "b": "socket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_cut",
+    "if_false": "solid_4"
+   },
+   "params": {
+    "when": {
+     "expr": "stack_lug"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "solid_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "solid_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step_5"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "corner_tall",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_6",
+    "if_false": "solid_part"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tall Corner",
+     "es": "Esquina Alta"
+    }
+   }
+  },
+  {
+   "id": "run_block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "run_len"
+    },
+    "d": {
+     "expr": "arm_thick"
+    },
+    "h": {
+     "expr": "board_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "run_block",
+   "type": "translate",
+   "inputs": {
+    "shape": "run_block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "run_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "run_len - 2 * wall_2"
+    },
+    "d": {
+     "expr": "slot_t"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "run_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "run_slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "run",
+   "type": "cut",
+   "inputs": {
+    "a": "run_block",
+    "b": "run_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "solid_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "run",
+    "b": "arm_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body 4",
+     "es": "Unión: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "solid_7",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join_4",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "solid_8",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_7",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-arm_len * 0.55"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "board_w_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "solid_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_8",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 2",
+     "es": "Corte: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "xs"
+    },
+    "y": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "board_w_2 * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "solid_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_cut_2",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 3",
+     "es": "Corte: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "solid_9",
+   "type": "fillet",
+   "inputs": {
+    "shape": "solid_cut_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "step_5"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 3",
+     "es": "Cuerpo redondeado 3"
+    }
+   }
+  },
+  {
+   "id": "tee_join",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid_9",
+    "if_false": "solid_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tee Join",
+     "es": "Unión en Te"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "corner_90": "corner_90",
+  "corner_tall": "corner_tall",
+  "tee_join": "tee_join"
+ }
+}

@@ -1,0 +1,1036 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Magnetic Coupling Hub"
+ },
+ "parameters": {
+  "hub_d": {
+   "default": 36.0
+  },
+  "hub_h": {
+   "default": 16.0
+  },
+  "shaft_dia": {
+   "default": 6.0
+  },
+  "bore_type": {
+   "default": "D-flat",
+   "map": {
+    "round": 0,
+    "D-flat": 1
+   }
+  },
+  "flat_depth": {
+   "default": 0.5
+  },
+  "setscrew_dia": {
+   "default": 3.2
+  },
+  "n_magnets": {
+   "default": 6
+  },
+  "magnet_d": {
+   "default": 8.0
+  },
+  "magnet_h": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "hub_d_2",
+   "expr": "max(18, min(hub_d, 80))"
+  },
+  {
+   "id": "ro",
+   "expr": "hub_d_2 / 2"
+  },
+  {
+   "id": "hub_h_2",
+   "expr": "max(6, min(hub_h, 30))"
+  },
+  {
+   "id": "magnet_d_2",
+   "expr": "max(3, min(magnet_d, 16))"
+  },
+  {
+   "id": "step",
+   "expr": "magnet_d_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + 0.15"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(1.5, min(magnet_h, 8))"
+  },
+  {
+   "id": "depth",
+   "expr": "hub_h_2 - (hub_h_2 - magnet_h_2 - 0.3)"
+  },
+  {
+   "id": "magnet_bc",
+   "expr": "max(step + 1, ro - step - 2)"
+  },
+  {
+   "id": "n_magnets_2",
+   "expr": "max(2, min(n_magnets, 12))"
+  },
+  {
+   "id": "step_3",
+   "expr": "360 / n_magnets_2"
+  },
+  {
+   "id": "shaft_dia_2",
+   "expr": "max(2, min(shaft_dia, 12))"
+  },
+  {
+   "id": "step_4",
+   "expr": "shaft_dia_2 / 2"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "min(hub_h_2 - magnet_h_2 - 1.5, hub_h_2 * 0.7)"
+  },
+  {
+   "id": "bore_depth_2",
+   "expr": "max(3, bore_depth)"
+  },
+  {
+   "id": "flat_depth_2",
+   "expr": "max(0, min(flat_depth, 3))"
+  },
+  {
+   "id": "off",
+   "expr": "shaft_dia_2 - flat_depth_2"
+  },
+  {
+   "id": "setscrew_dia_2",
+   "expr": "max(2, min(setscrew_dia, 5))"
+  },
+  {
+   "id": "ss_z",
+   "expr": "bore_depth_2 * 0.5"
+  },
+  {
+   "id": "disc_h",
+   "expr": "max(magnet_h_2 + 2, hub_h_2 * 0.4)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "disc_h - (disc_h - magnet_h_2 - 0.3)"
+  },
+  {
+   "id": "step_5",
+   "expr": "disc_h + 1"
+  },
+  {
+   "id": "base_t",
+   "expr": "magnet_h_2 + 2.5"
+  },
+  {
+   "id": "depth_3",
+   "expr": "base_t - (base_t - magnet_h_2 - 0.3)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "magnet_ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet ring",
+     "es": "Contorno: anillo de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring",
+     "es": "Parte de: anillo de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "magnet_ring_part"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.5, ro * 0.1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 2",
+     "es": "Parte de: anillo de imán 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet ring 2",
+     "es": "Contorno: anillo de imán 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "depth + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring",
+     "es": "Sin colocar: anillo de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "magnet_bc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 3",
+     "es": "Parte de: anillo de imán 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "magnet_ring_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n_magnets_2"
+    },
+    "angle": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring 2",
+     "es": "Sin colocar: anillo de imán 2"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "hub_h_2 - magnet_h_2 - 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 4",
+     "es": "Parte de: anillo de imán 4"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_part_2",
+    "b": "magnet_ring_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet ring",
+     "es": "Anillo de imán"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "dflat",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "shaft_dia_2"
+    },
+    "d": {
+     "expr": "shaft_dia_2 * 1.5"
+    },
+    "h": {
+     "expr": "bore_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    },
+    "z": {
+     "expr": "-0.5 + (bore_depth_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dflat_2",
+   "type": "cut",
+   "inputs": {
+    "a": "dflat",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "coupling_hub_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "dflat",
+    "if_false": "dflat_2"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type != 1 || flat_depth_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Coupling Hub",
+     "es": "Parte de: Cubo de Acoplamiento"
+    }
+   }
+  },
+  {
+   "id": "ss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "setscrew_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "ss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ro - step_4 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "ss",
+   "type": "translate",
+   "inputs": {
+    "shape": "ss_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "1 - ro"
+    },
+    "z": {
+     "expr": "ss_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "coupling_hub",
+   "type": "cut",
+   "inputs": {
+    "a": "coupling_hub_part",
+    "b": "ss"
+   },
+   "meta": {
+    "label": {
+     "en": "Coupling Hub",
+     "es": "Cubo de Acoplamiento"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet ring 3",
+     "es": "Contorno: anillo de imán 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 5",
+     "es": "Parte de: anillo de imán 5"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "magnet_ring_part_5"
+   },
+   "params": {
+    "edges": ">Z or <Z",
+    "radius": {
+     "expr": "min(1, disc_h * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 6",
+     "es": "Parte de: anillo de imán 6"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet ring 4",
+     "es": "Contorno: anillo de imán 4"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_ring_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring 3",
+     "es": "Sin colocar: anillo de imán 3"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "magnet_bc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 7",
+     "es": "Parte de: anillo de imán 7"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "magnet_ring_part_7"
+   },
+   "params": {
+    "count": {
+     "expr": "n_magnets_2"
+    },
+    "angle": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring 4",
+     "es": "Sin colocar: anillo de imán 4"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "disc_h - magnet_h_2 - 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 8",
+     "es": "Parte de: anillo de imán 8"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_part_6",
+    "b": "magnet_ring_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet ring 2",
+     "es": "Anillo de imán 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "dflat_3",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "flat_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "shaft_dia_2"
+    },
+    "d": {
+     "expr": "shaft_dia_2 * 1.5"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block 2",
+     "es": "Sin colocar: bloque plano 2"
+    }
+   }
+  },
+  {
+   "id": "flat_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "off"
+    },
+    "z": {
+     "expr": "-0.5 + step_5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "dflat_4",
+   "type": "cut",
+   "inputs": {
+    "a": "dflat_3",
+    "b": "flat_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "disc_rotor",
+   "type": "select",
+   "inputs": {
+    "if_true": "dflat_3",
+    "if_false": "dflat_4"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_type != 1 || flat_depth_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet Disc",
+     "es": "Disco de Imanes"
+    }
+   }
+  },
+  {
+   "id": "recess_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ro - 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: recess",
+     "es": "Contorno: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "recess_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "hub_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: recess",
+     "es": "Sin colocar: rebaje"
+    }
+   }
+  },
+  {
+   "id": "recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "recess_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Recess",
+     "es": "Rebaje"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_part",
+    "b": "recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: magnet ring",
+     "es": "Corte: anillo de imán"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: magnet ring 5",
+     "es": "Contorno: anillo de imán 5"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "magnet_ring_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_3 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring 5",
+     "es": "Sin colocar: anillo de imán 5"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "magnet_bc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 9",
+     "es": "Parte de: anillo de imán 9"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_blank_6",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "magnet_ring_part_9"
+   },
+   "params": {
+    "count": {
+     "expr": "n_magnets_2"
+    },
+    "angle": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: magnet ring 6",
+     "es": "Sin colocar: anillo de imán 6"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_part_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "magnet_ring_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t - magnet_h_2 - 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: magnet ring 10",
+     "es": "Parte de: anillo de imán 10"
+    }
+   }
+  },
+  {
+   "id": "magnet_ring_3",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_cut",
+    "b": "magnet_ring_part_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnet ring 3",
+     "es": "Anillo de imán 3"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "cup_shell",
+   "type": "cut",
+   "inputs": {
+    "a": "magnet_ring_3",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cup Shell",
+     "es": "Carcasa de Copa"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "coupling_hub": "coupling_hub",
+  "disc_rotor": "disc_rotor",
+  "cup_shell": "cup_shell"
+ }
+}

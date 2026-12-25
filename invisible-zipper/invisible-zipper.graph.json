@@ -1,0 +1,809 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Invisible Zipper"
+ },
+ "parameters": {
+  "zip_length": {
+   "default": 200
+  },
+  "tape_width": {
+   "default": 7.0
+  },
+  "tape_thick": {
+   "default": 1.2
+  },
+  "coil_dia": {
+   "default": 2.5
+  },
+  "pull_length": {
+   "default": 25
+  },
+  "gap": {
+   "default": 0.35
+  }
+ },
+ "derived": [
+  {
+   "id": "tape_width_2",
+   "expr": "max(5, min(tape_width, 15))"
+  },
+  {
+   "id": "tape_thick_2",
+   "expr": "max(0.8, min(tape_thick, 2.5))"
+  },
+  {
+   "id": "zip_length_2",
+   "expr": "max(60, min(zip_length, 600))"
+  },
+  {
+   "id": "coil_dia_2",
+   "expr": "max(1.5, min(coil_dia, 4))"
+  },
+  {
+   "id": "coil_r",
+   "expr": "coil_dia_2 / 2"
+  },
+  {
+   "id": "overlap",
+   "expr": "min(coil_r * 0.5, tape_thick_2 * 0.6)"
+  },
+  {
+   "id": "bead_y",
+   "expr": "overlap - (tape_thick_2 / 2 + coil_r)"
+  },
+  {
+   "id": "gap_2",
+   "expr": "max(0.1, min(gap, 1))"
+  },
+  {
+   "id": "shift",
+   "expr": "coil_r + gap_2 / 2"
+  },
+  {
+   "id": "step",
+   "expr": "gap_2 * 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "coil_dia_2 * 2 + step"
+  },
+  {
+   "id": "sl_w",
+   "expr": "step_2 + 3"
+  },
+  {
+   "id": "sl_d",
+   "expr": "coil_dia_2 + tape_thick_2 + 2"
+  },
+  {
+   "id": "sl_h",
+   "expr": "max(coil_dia_2 * 3.2, 8)"
+  },
+  {
+   "id": "step_3",
+   "expr": "sl_h * 0.62"
+  },
+  {
+   "id": "slot_d",
+   "expr": "tape_thick_2 + step"
+  },
+  {
+   "id": "bar_t",
+   "expr": "max(1.2, coil_dia_2 * 0.45)"
+  },
+  {
+   "id": "pull_length_2",
+   "expr": "max(10, min(pull_length, 40))"
+  },
+  {
+   "id": "ring_r",
+   "expr": "max(2, pull_length_2 * 0.22)"
+  },
+  {
+   "id": "bar_len",
+   "expr": "max(2, pull_length_2 - ring_r * 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "(bar_len + sl_h * 0.12) / 2 + (sl_h - sl_h * 0.12)"
+  },
+  {
+   "id": "ring_t",
+   "expr": "max(0.9, bar_t * 0.7)"
+  },
+  {
+   "id": "ring_z",
+   "expr": "sl_h + bar_len + ring_r"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tape_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tape_width_2"
+    },
+    "d": {
+     "expr": "tape_thick_2"
+    },
+    "h": {
+     "expr": "zip_length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "tape",
+   "type": "translate",
+   "inputs": {
+    "shape": "tape_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "tape_width_2 / 2"
+    },
+    "z": {
+     "expr": "zip_length_2 / 2 + zip_length_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "tape_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "tape"
+   },
+   "params": {
+    "edges": "(|Z) and (>X)",
+    "radius": {
+     "expr": "min(tape_thick_2 * 0.35, 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "bead_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "coil_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bead",
+     "es": "Contorno: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bead_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "zip_length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bead",
+     "es": "Sin colocar: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "translate",
+   "inputs": {
+    "shape": "bead_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "bead_y"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bead"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": {
+     "expr": "coil_r * 0.35"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bead 2",
+     "es": "Cuenta 2"
+    }
+   }
+  },
+  {
+   "id": "half",
+   "type": "union",
+   "inputs": {
+    "a": "tape_2",
+    "b": "bead_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Half",
+     "es": "Mitad"
+    }
+   }
+  },
+  {
+   "id": "tape_left",
+   "type": "translate",
+   "inputs": {
+    "shape": "half"
+   },
+   "params": {
+    "x": {
+     "expr": "shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Left Tape + Coil",
+     "es": "Cinta con espiral izquierda"
+    }
+   }
+  },
+  {
+   "id": "half_2",
+   "type": "reflect",
+   "inputs": {
+    "shape": "half"
+   },
+   "params": {
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Half 2",
+     "es": "Mitad 2"
+    }
+   }
+  },
+  {
+   "id": "tape_right",
+   "type": "translate",
+   "inputs": {
+    "shape": "half_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Right Tape + Coil",
+     "es": "Cinta con espiral derecha"
+    }
+   }
+  },
+  {
+   "id": "lower_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "sl_w"
+    },
+    "d": {
+     "expr": "sl_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lower block",
+     "es": "Contorno: bloque inferior"
+    }
+   }
+  },
+  {
+   "id": "lower_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "sl_w * 0.82"
+    },
+    "d": {
+     "expr": "sl_d * 0.86"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lower block 2",
+     "es": "Contorno: bloque inferior 2"
+    }
+   }
+  },
+  {
+   "id": "lower_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "lower_outline",
+    "upper": "lower_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lower block 3",
+     "es": "Contorno: bloque inferior 3"
+    }
+   }
+  },
+  {
+   "id": "lower",
+   "type": "loft",
+   "inputs": {
+    "profile": "lower_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Blend",
+     "es": "Transición"
+    }
+   }
+  },
+  {
+   "id": "upper_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "sl_w * 0.82"
+    },
+    "d": {
+     "expr": "sl_d * 0.86"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: upper block",
+     "es": "Contorno: bloque superior"
+    }
+   }
+  },
+  {
+   "id": "upper_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "sl_w * 0.42"
+    },
+    "d": {
+     "expr": "sl_d * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: upper block 2",
+     "es": "Contorno: bloque superior 2"
+    }
+   }
+  },
+  {
+   "id": "upper_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "upper_outline",
+    "upper": "upper_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + sl_h * 0.38 - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: upper block 3",
+     "es": "Contorno: bloque superior 3"
+    }
+   }
+  },
+  {
+   "id": "upper_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "upper_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blend",
+     "es": "Sin colocar: transición"
+    }
+   }
+  },
+  {
+   "id": "upper",
+   "type": "translate",
+   "inputs": {
+    "shape": "upper_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "slider_join",
+   "type": "union",
+   "inputs": {
+    "a": "lower",
+    "b": "upper"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Slider + Pull Ring",
+     "es": "Unión: Deslizador con anillo de tirador"
+    }
+   }
+  },
+  {
+   "id": "slider_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slider_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "sl_d * 0.16"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Slider + Pull Ring",
+     "es": "Parte de: Deslizador con anillo de tirador"
+    }
+   }
+  },
+  {
+   "id": "entry_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "sl_w * 2"
+    },
+    "d": {
+     "expr": "slot_d"
+    },
+    "h": {
+     "expr": "sl_h * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: entry",
+     "es": "Sin colocar: entrada"
+    }
+   }
+  },
+  {
+   "id": "entry",
+   "type": "translate",
+   "inputs": {
+    "shape": "entry_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "coil_dia_2 * 0.35"
+    },
+    "z": {
+     "expr": "sl_h * 0.55 / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Entry",
+     "es": "Entrada"
+    }
+   }
+  },
+  {
+   "id": "slider_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "slider_part",
+    "b": "entry"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slider + Pull Ring",
+     "es": "Corte: Deslizador con anillo de tirador"
+    }
+   }
+  },
+  {
+   "id": "exit_slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "slot_d"
+    },
+    "h": {
+     "expr": "sl_h * 0.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: exit slot",
+     "es": "Sin colocar: ranura de salida"
+    }
+   }
+  },
+  {
+   "id": "exit_slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "exit_slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "coil_dia_2 * 0.35"
+    },
+    "z": {
+     "expr": "sl_h * 0.8 / 2 + sl_h * 0.45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Exit slot",
+     "es": "Ranura de salida"
+    }
+   }
+  },
+  {
+   "id": "slider_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "slider_cut",
+    "b": "exit_slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slider + Pull Ring 2",
+     "es": "Corte: Deslizador con anillo de tirador 2"
+    }
+   }
+  },
+  {
+   "id": "coil_chan_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "coil_dia_2 + step"
+    },
+    "h": {
+     "expr": "sl_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: coil channel",
+     "es": "Sin colocar: canal de bobina"
+    }
+   }
+  },
+  {
+   "id": "coil_chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "coil_chan_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(coil_dia_2 * 0.15)"
+    },
+    "z": {
+     "expr": "(sl_h + 4) / 2 + (-2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Coil channel",
+     "es": "Canal de bobina"
+    }
+   }
+  },
+  {
+   "id": "slider_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "slider_cut_2",
+    "b": "coil_chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Slider + Pull Ring 3",
+     "es": "Corte: Deslizador con anillo de tirador 3"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_t * 2.2"
+    },
+    "d": {
+     "expr": "bar_t"
+    },
+    "h": {
+     "expr": "bar_len + sl_h * 0.12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "slider_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "slider_cut_3",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Slider + Pull Ring 2",
+     "es": "Unión: Deslizador con anillo de tirador 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "ring_r"
+    },
+    "minor": {
+     "expr": "ring_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "ring_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "slider",
+   "type": "union",
+   "inputs": {
+    "a": "slider_join_2",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Slider + Pull Ring",
+     "es": "Deslizador con anillo de tirador"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "tape_left": "tape_left",
+  "tape_right": "tape_right",
+  "slider": "slider"
+ }
+}

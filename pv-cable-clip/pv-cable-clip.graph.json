@@ -1,0 +1,1107 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "PV Cable Clip"
+ },
+ "parameters": {
+  "cable_dia": {
+   "default": 6.5
+  },
+  "cable_count": {
+   "default": 2
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "mouth": {
+   "default": 0.7
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "depth": {
+   "default": 14.0
+  },
+  "lip_t": {
+   "default": 2.0
+  },
+  "jaw_depth": {
+   "default": 12.0
+  },
+  "screw_dia": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "lip_t_2",
+   "expr": "max(1, min(lip_t, 6))"
+  },
+  {
+   "id": "jaw_gap",
+   "expr": "lip_t_2 + 2 * clearance_2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "jaw_w",
+   "expr": "step + jaw_gap"
+  },
+  {
+   "id": "cable_dia_2",
+   "expr": "max(3, min(cable_dia, 12))"
+  },
+  {
+   "id": "bore_r",
+   "expr": "cable_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "2 * bore_r"
+  },
+  {
+   "id": "web",
+   "expr": "max(1.2, wall_2 * 0.6)"
+  },
+  {
+   "id": "channel_pitch",
+   "expr": "step_2 + web"
+  },
+  {
+   "id": "cable_count_2",
+   "expr": "max(1, min(cable_count, 4))"
+  },
+  {
+   "id": "step_3",
+   "expr": "(cable_count_2 - 1) * channel_pitch + step_2"
+  },
+  {
+   "id": "bank_w",
+   "expr": "step_3 + step"
+  },
+  {
+   "id": "body_w",
+   "expr": "max(jaw_w, bank_w)"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(6, min(depth, 40))"
+  },
+  {
+   "id": "jaw_depth_2",
+   "expr": "max(5, min(jaw_depth, 30))"
+  },
+  {
+   "id": "jaw_h",
+   "expr": "jaw_depth_2 + wall_2"
+  },
+  {
+   "id": "overlap",
+   "expr": "min(1.5, wall_2 * 0.6)"
+  },
+  {
+   "id": "bank_h",
+   "expr": "step_2 + step"
+  },
+  {
+   "id": "step_4",
+   "expr": "jaw_h - overlap + (bank_h + overlap) / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "depth_2 + 2"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - cable_count_2) * channel_pitch / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "1 - -depth_2 / 2"
+  },
+  {
+   "id": "cz",
+   "expr": "jaw_h + wall_2 + bore_r"
+  },
+  {
+   "id": "mouth_2",
+   "expr": "max(0.45, min(mouth, 0.9))"
+  },
+  {
+   "id": "mw",
+   "expr": "max(0.8, step_2 * mouth_2)"
+  },
+  {
+   "id": "reach",
+   "expr": "4 * bore_r + wall_2 + 10"
+  },
+  {
+   "id": "step_7",
+   "expr": "reach / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "cz + step_7"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(2, min(screw_dia, 8))"
+  },
+  {
+   "id": "pad",
+   "expr": "screw_dia_2 / 2 + 3"
+  },
+  {
+   "id": "base_w",
+   "expr": "bank_w + 2 * (2 * pad)"
+  },
+  {
+   "id": "base_t",
+   "expr": "max(2.4, wall_2)"
+  },
+  {
+   "id": "step_9",
+   "expr": "bank_w / 2"
+  },
+  {
+   "id": "cx",
+   "expr": "step_9 + pad"
+  },
+  {
+   "id": "cx_2",
+   "expr": "-cx"
+  },
+  {
+   "id": "cz_2",
+   "expr": "base_t + wall_2 + bore_r"
+  },
+  {
+   "id": "step_10",
+   "expr": "cz_2 + step_7"
+  },
+  {
+   "id": "body_h",
+   "expr": "4 * bore_r + step + web"
+  },
+  {
+   "id": "z_low",
+   "expr": "wall_2 + bore_r"
+  },
+  {
+   "id": "z0",
+   "expr": "z_low - reach"
+  },
+  {
+   "id": "step_11",
+   "expr": "z0 + step_7"
+  },
+  {
+   "id": "z_high",
+   "expr": "z_low + step_2 + web"
+  },
+  {
+   "id": "step_12",
+   "expr": "z_high + step_7"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "jaw_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "jaw_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: jaw",
+     "es": "Sin colocar: mordaza"
+    }
+   }
+  },
+  {
+   "id": "jaw",
+   "type": "translate",
+   "inputs": {
+    "shape": "jaw_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "jaw_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw",
+     "es": "Mordaza"
+    }
+   }
+  },
+  {
+   "id": "jaw_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "jaw"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Jaw 2",
+     "es": "Mordaza 2"
+    }
+   }
+  },
+  {
+   "id": "bank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "bank_h + overlap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bank",
+     "es": "Sin colocar: banco"
+    }
+   }
+  },
+  {
+   "id": "bank",
+   "type": "translate",
+   "inputs": {
+    "shape": "bank_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bank",
+     "es": "Banco"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "jaw_2",
+    "b": "bank"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Frame-Lip Clip",
+     "es": "Unión: Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "throat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "jaw_gap"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "jaw_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: throat",
+     "es": "Sin colocar: garganta"
+    }
+   }
+  },
+  {
+   "id": "throat",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (jaw_depth_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Throat",
+     "es": "Garganta"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_clip_join",
+    "b": "throat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame-Lip Clip",
+     "es": "Corte: Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Frame-Lip Clip",
+     "es": "Contorno: Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "frame_clip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Frame-Lip Clip",
+     "es": "Sin colocar: Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "cz"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame-Lip Clip",
+     "es": "Parte de: Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "frame_clip_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cable_count_2"
+    },
+    "dx": {
+     "expr": "channel_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame-Lip Clip 2",
+     "es": "Parte de: Clip de Labio 2"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_clip_cut",
+    "b": "frame_clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame-Lip Clip 2",
+     "es": "Corte: Clip de Labio 2"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mw"
+    },
+    "d": {
+     "expr": "step_5"
+    },
+    "h": {
+     "expr": "reach"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Frame-Lip Clip 2",
+     "es": "Sin colocar: Clip de Labio 2"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame-Lip Clip 3",
+     "es": "Parte de: Clip de Labio 3"
+    }
+   }
+  },
+  {
+   "id": "frame_clip_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "frame_clip_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cable_count_2"
+    },
+    "dx": {
+     "expr": "channel_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame-Lip Clip 4",
+     "es": "Parte de: Clip de Labio 4"
+    }
+   }
+  },
+  {
+   "id": "frame_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_clip_cut_2",
+    "b": "frame_clip_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Frame-Lip Clip",
+     "es": "Clip de Labio"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "bank_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bank_w"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "bank_h + 1.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bank 2",
+     "es": "Sin colocar: banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bank_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "base_t - 1.2 + (bank_h + 1.2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 2",
+     "es": "Banco 2"
+    }
+   }
+  },
+  {
+   "id": "bank_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bank_2"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bank 3",
+     "es": "Banco 3"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_2",
+    "b": "bank_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rail Saddle",
+     "es": "Unión: Silleta de Riel"
+    }
+   }
+  },
+  {
+   "id": "scr_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw",
+     "es": "Contorno: tornillo"
+    }
+   }
+  },
+  {
+   "id": "scr_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "scr_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "base_t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw",
+     "es": "Sin colocar: tornillo"
+    }
+   }
+  },
+  {
+   "id": "scr",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw",
+     "es": "Tornillo"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_clip_join",
+    "b": "scr"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Saddle",
+     "es": "Corte: Silleta de Riel"
+    }
+   }
+  },
+  {
+   "id": "scr_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "scr_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Screw 2",
+     "es": "Tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_clip_cut",
+    "b": "scr_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Saddle 2",
+     "es": "Corte: Silleta de Riel 2"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "cz_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Saddle",
+     "es": "Parte de: Silleta de Riel"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rail_clip_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cable_count_2"
+    },
+    "dx": {
+     "expr": "channel_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Saddle 2",
+     "es": "Parte de: Silleta de Riel 2"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_clip_cut_2",
+    "b": "rail_clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rail Saddle 3",
+     "es": "Corte: Silleta de Riel 3"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Saddle 3",
+     "es": "Parte de: Silleta de Riel 3"
+    }
+   }
+  },
+  {
+   "id": "rail_clip_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "rail_clip_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cable_count_2"
+    },
+    "dx": {
+     "expr": "channel_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rail Saddle 4",
+     "es": "Parte de: Silleta de Riel 4"
+    }
+   }
+  },
+  {
+   "id": "rail_clip",
+   "type": "cut",
+   "inputs": {
+    "a": "rail_clip_cut_3",
+    "b": "rail_clip_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Rail Saddle",
+     "es": "Silleta de Riel"
+    }
+   }
+  },
+  {
+   "id": "cut_channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bank_h"
+    },
+    "d": {
+     "expr": "depth_2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut channel",
+     "es": "Sin colocar: canal de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_channel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cut_channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut channel",
+     "es": "Parte de: canal de corte"
+    }
+   }
+  },
+  {
+   "id": "cut_channel_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cut_channel_part"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(2, wall_2 * 0.7)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cut channel 2",
+     "es": "Parte de: canal de corte 2"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "z_low"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "cut_channel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_channel_part_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: cut channel",
+     "es": "Corte: canal de corte"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "cut_channel",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_channel_cut",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut channel",
+     "es": "Canal de corte"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6"
+    },
+    "z": {
+     "expr": "z_high"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "twin_bundle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cut_channel",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Twin Bundler",
+     "es": "Corte: Agrupador Gemelo"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_clip_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_12"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "twin_bundle",
+   "type": "cut",
+   "inputs": {
+    "a": "twin_bundle_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Twin Bundler",
+     "es": "Agrupador Gemelo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "frame_clip": "frame_clip",
+  "rail_clip": "rail_clip",
+  "twin_bundle": "twin_bundle"
+ }
+}

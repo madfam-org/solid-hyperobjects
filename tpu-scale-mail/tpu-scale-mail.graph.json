@@ -1,0 +1,712 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "TPU Scale Mail"
+ },
+ "parameters": {
+  "rows": {
+   "default": 7
+  },
+  "cols": {
+   "default": 6
+  },
+  "scale_w": {
+   "default": 20.0
+  },
+  "scale_h": {
+   "default": 26.0
+  },
+  "scale_t": {
+   "default": 2.0
+  },
+  "overlap": {
+   "default": 0.45
+  },
+  "neck_w": {
+   "default": 5.0
+  },
+  "back_t": {
+   "default": 0.8
+  }
+ },
+ "derived": [
+  {
+   "id": "scale_w_2",
+   "expr": "max(8, min(scale_w, 60))"
+  },
+  {
+   "id": "step",
+   "expr": "-scale_w_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "scale_w_2 / 2"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 40))"
+  },
+  {
+   "id": "scale_h_2",
+   "expr": "max(8, min(scale_h, 80))"
+  },
+  {
+   "id": "step_3",
+   "expr": "-scale_h_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "scale_h_2 / 2"
+  },
+  {
+   "id": "overlap_2",
+   "expr": "max(0, min(overlap, 0.7))"
+  },
+  {
+   "id": "row_pitch",
+   "expr": "scale_h_2 * (1 - overlap_2)"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 40))"
+  },
+  {
+   "id": "scale_t_2",
+   "expr": "max(1, min(scale_t, 8))"
+  },
+  {
+   "id": "back_t_2",
+   "expr": "max(0.4, min(back_t, scale_t_2 - 0.2))"
+  },
+  {
+   "id": "step_5",
+   "expr": "back_t_2 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "back_t_2 + scale_t_2 / 2"
+  },
+  {
+   "id": "neck_w_2",
+   "expr": "max(1, min(neck_w, scale_w_2))"
+  },
+  {
+   "id": "step_7",
+   "expr": "scale_h_2 * 0.32"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "backing_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "(cols_2 - 1) * scale_w_2 + step_2 + step_2 - step"
+    },
+    "d": {
+     "expr": "(rows_2 - 1) * row_pitch + step_4 - step_3"
+    },
+    "h": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "backing",
+   "type": "translate",
+   "inputs": {
+    "shape": "backing_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(step + ((cols_2 - 1) * scale_w_2 + step_2 + step_2)) / 2"
+    },
+    "y": {
+     "expr": "(step_3 + ((rows_2 - 1) * row_pitch + step_4)) / 2"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "panel_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "scale_w_2"
+    },
+    "d": {
+     "expr": "scale_h_2"
+    },
+    "h": {
+     "expr": "scale_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel",
+     "es": "Parte de: Panel de escamas"
+    }
+   }
+  },
+  {
+   "id": "panel_part_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "panel_part"
+   },
+   "params": {
+    "edges": "|Z and <Y",
+    "distance": {
+     "expr": "min(scale_w_2, scale_h_2) * 0.28"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 2",
+     "es": "Parte de: Panel de escamas 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "scale_w_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 3",
+     "es": "Parte de: Panel de escamas 3"
+    }
+   }
+  },
+  {
+   "id": "panel_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "panel_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "x": {
+     "expr": "i % 2 ? step_2 : 0"
+    },
+    "y": {
+     "expr": "i * row_pitch"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Scale Panel",
+     "es": "Sin colocar: Panel de escamas"
+    }
+   }
+  },
+  {
+   "id": "panel_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 4",
+     "es": "Parte de: Panel de escamas 4"
+    }
+   }
+  },
+  {
+   "id": "panel_join",
+   "type": "union",
+   "inputs": {
+    "a": "backing",
+    "b": "panel_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Scale Panel",
+     "es": "Unión: Panel de escamas"
+    }
+   }
+  },
+  {
+   "id": "panel_part_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "neck_w_2"
+    },
+    "d": {
+     "expr": "scale_h_2 * 0.25"
+    },
+    "h": {
+     "expr": "scale_t_2 * 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 5",
+     "es": "Parte de: Panel de escamas 5"
+    }
+   }
+  },
+  {
+   "id": "panel_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "scale_w_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 6",
+     "es": "Parte de: Panel de escamas 6"
+    }
+   }
+  },
+  {
+   "id": "panel_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "panel_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "x": {
+     "expr": "i % 2 ? step_2 : 0"
+    },
+    "y": {
+     "expr": "i * row_pitch"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Scale Panel 2",
+     "es": "Sin colocar: Panel de escamas 2"
+    }
+   }
+  },
+  {
+   "id": "panel_part_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale Panel 7",
+     "es": "Parte de: Panel de escamas 7"
+    }
+   }
+  },
+  {
+   "id": "panel",
+   "type": "union",
+   "inputs": {
+    "a": "panel_join",
+    "b": "panel_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Scale Panel",
+     "es": "Panel de escamas"
+    }
+   }
+  },
+  {
+   "id": "backing_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * scale_w_2 + step_2 + step_2 - step"
+    },
+    "d": {
+     "expr": "2 * row_pitch + step_4 - step_3"
+    },
+    "h": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "backing_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "backing_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(step + (2 * scale_w_2 + step_2 + step_2)) / 2"
+    },
+    "y": {
+     "expr": "(step_3 + (2 * row_pitch + step_4)) / 2"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "swatch_part",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_2"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "scale_w_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch",
+     "es": "Parte de: Muestra"
+    }
+   }
+  },
+  {
+   "id": "swatch_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "swatch_part"
+   },
+   "params": {
+    "count": 3,
+    "x": {
+     "expr": "i % 2 ? step_2 : 0"
+    },
+    "y": {
+     "expr": "i * row_pitch"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Swatch",
+     "es": "Sin colocar: Muestra"
+    }
+   }
+  },
+  {
+   "id": "swatch_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "swatch_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch 2",
+     "es": "Parte de: Muestra 2"
+    }
+   }
+  },
+  {
+   "id": "swatch_join",
+   "type": "union",
+   "inputs": {
+    "a": "backing_2",
+    "b": "swatch_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Swatch",
+     "es": "Unión: Muestra"
+    }
+   }
+  },
+  {
+   "id": "swatch_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "panel_part_5"
+   },
+   "params": {
+    "count": 3,
+    "dx": {
+     "expr": "scale_w_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch 3",
+     "es": "Parte de: Muestra 3"
+    }
+   }
+  },
+  {
+   "id": "swatch_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "swatch_part_3"
+   },
+   "params": {
+    "count": 3,
+    "x": {
+     "expr": "i % 2 ? step_2 : 0"
+    },
+    "y": {
+     "expr": "i * row_pitch"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Swatch 2",
+     "es": "Sin colocar: Muestra 2"
+    }
+   }
+  },
+  {
+   "id": "swatch_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "swatch_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Swatch 4",
+     "es": "Parte de: Muestra 4"
+    }
+   }
+  },
+  {
+   "id": "swatch",
+   "type": "union",
+   "inputs": {
+    "a": "swatch_join",
+    "b": "swatch_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Swatch",
+     "es": "Muestra"
+    }
+   }
+  },
+  {
+   "id": "backing_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2 + step_2 - step"
+    },
+    "d": {
+     "expr": "step_4 - step_3"
+    },
+    "h": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "backing_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "backing_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(step + (step_2 + step_2)) / 2"
+    },
+    "y": {
+     "expr": "(step_3 + step_4) / 2"
+    },
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "scale_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_part"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Scale",
+     "es": "Parte de: Escama"
+    }
+   }
+  },
+  {
+   "id": "scale",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "scale_part"
+   },
+   "params": {
+    "edges": "|Z and <Y",
+    "distance": {
+     "expr": "min(scale_w_2, scale_h_2) * 0.28"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bevelled body",
+     "es": "Cuerpo achaflanado"
+    }
+   }
+  },
+  {
+   "id": "scale_join",
+   "type": "union",
+   "inputs": {
+    "a": "backing_3",
+    "b": "scale"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Scale",
+     "es": "Unión: Escama"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "panel_part_5"
+   },
+   "params": {
+    "y": {
+     "expr": "step_7"
+    },
+    "z": {
+     "expr": "back_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "scale_2",
+   "type": "union",
+   "inputs": {
+    "a": "scale_join",
+    "b": "neck"
+   },
+   "meta": {
+    "label": {
+     "en": "Scale",
+     "es": "Escama"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "panel": "panel",
+  "swatch": "swatch",
+  "scale": "scale_2"
+ }
+}

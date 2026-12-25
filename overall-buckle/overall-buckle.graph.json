@@ -1,0 +1,568 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Overall Buckle"
+ },
+ "parameters": {
+  "strap_w": {
+   "default": 30.0
+  },
+  "frame_h": {
+   "default": 40.0
+  },
+  "wire_t": {
+   "default": 4.0
+  },
+  "depth": {
+   "default": 5.0
+  },
+  "button_dia": {
+   "default": 17.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wire_t_2",
+   "expr": "max(2.5, min(wire_t, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wire_t_2"
+  },
+  {
+   "id": "strap_w_2",
+   "expr": "max(15, min(strap_w, 60))"
+  },
+  {
+   "id": "frame_w",
+   "expr": "strap_w_2 + step"
+  },
+  {
+   "id": "frame_h_2",
+   "expr": "max(20, min(frame_h, 90))"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(3, min(depth, 10))"
+  },
+  {
+   "id": "step_2",
+   "expr": "depth_2 / 2"
+  },
+  {
+   "id": "slot_h",
+   "expr": "(frame_h_2 - step - wire_t_2) / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "depth_2 + 2"
+  },
+  {
+   "id": "button_dia_2",
+   "expr": "max(10, min(button_dia, 28))"
+  },
+  {
+   "id": "step_4",
+   "expr": "frame_h_2 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "frame_w"
+    },
+    "d": {
+     "expr": "frame_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "wire_t_2 * 0.8"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strap_w_2"
+    },
+    "d": {
+     "expr": "slot_h"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wire_t_2 / 2 + slot_h / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "outer_3",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(wire_t_2 / 2 + slot_h / 2)"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "outer_4",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_3",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "catch_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "button_dia_2 + step"
+    },
+    "d": {
+     "expr": "frame_h_2 * 0.44"
+    },
+    "h": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: catch",
+     "es": "Sin colocar: pestillo"
+    }
+   }
+  },
+  {
+   "id": "catch",
+   "type": "translate",
+   "inputs": {
+    "shape": "catch_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(step_4 + frame_h_2 * 0.22)"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Catch",
+     "es": "Pestillo"
+    }
+   }
+  },
+  {
+   "id": "keyhole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "button_dia_2 / 2 + 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: keyhole",
+     "es": "Contorno: ojo de llave"
+    }
+   }
+  },
+  {
+   "id": "keyhole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "keyhole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: keyhole",
+     "es": "Sin colocar: ojo de llave"
+    }
+   }
+  },
+  {
+   "id": "keyhole",
+   "type": "translate",
+   "inputs": {
+    "shape": "keyhole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(step_4 + frame_h_2 * 0.16)"
+    },
+    "z": {
+     "expr": "step_2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Keyhole",
+     "es": "Ojo de llave"
+    }
+   }
+  },
+  {
+   "id": "catch_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "catch",
+    "b": "keyhole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: catch",
+     "es": "Corte: pestillo"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "button_dia_2 * 0.5"
+    },
+    "d": {
+     "expr": "frame_h_2 * 0.3"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-(step_4 + frame_h_2 * 0.3)"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 3",
+     "es": "Ranura 3"
+    }
+   }
+  },
+  {
+   "id": "catch_2",
+   "type": "cut",
+   "inputs": {
+    "a": "catch_cut",
+    "b": "slot_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Catch 2",
+     "es": "Pestillo 2"
+    }
+   }
+  },
+  {
+   "id": "buckle",
+   "type": "union",
+   "inputs": {
+    "a": "outer_4",
+    "b": "catch_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Buckle",
+     "es": "Buckle"
+    }
+   }
+  },
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "button_dia_2 * 0.28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: post",
+     "es": "Contorno: poste"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "button_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 0.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": 2.8
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "depth_2 * 0.4"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "button",
+   "type": "union",
+   "inputs": {
+    "a": "post",
+    "b": "disc_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Button",
+     "es": "Button"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "button"
+   },
+   "params": {
+    "x": {
+     "expr": "frame_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Buckle + Button",
+     "es": "Parte de: Buckle + Button"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "buckle",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Buckle + Button",
+     "es": "Buckle + Button"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "buckle": "buckle",
+  "button": "button"
+ }
+}

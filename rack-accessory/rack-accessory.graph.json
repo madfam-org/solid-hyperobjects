@@ -1,0 +1,708 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Roof-Rack / Crossbar Accessory"
+ },
+ "parameters": {
+  "bar_w": {
+   "default": 31.75
+  },
+  "bar_h": {
+   "default": 22.2
+  },
+  "saddle_w": {
+   "default": 50.0
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "bolt_d": {
+   "default": 6.4
+  },
+  "acc_slot_w": {
+   "default": 8.0
+  },
+  "plat_h": {
+   "default": 8.0
+  },
+  "clearance": {
+   "default": 0.4
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 12))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.2))"
+  },
+  {
+   "id": "bar_w_2",
+   "expr": "max(15, min(bar_w, 95))"
+  },
+  {
+   "id": "chan_w",
+   "expr": "bar_w_2 + 2 * clearance_2"
+  },
+  {
+   "id": "block_w",
+   "expr": "chan_w + 2 * wall_2"
+  },
+  {
+   "id": "saddle_w_2",
+   "expr": "max(25, min(saddle_w, 90))"
+  },
+  {
+   "id": "plat_h_2",
+   "expr": "max(4, min(plat_h, 20))"
+  },
+  {
+   "id": "bar_h_2",
+   "expr": "max(12, min(bar_h, 45))"
+  },
+  {
+   "id": "chan_h",
+   "expr": "bar_h_2 + clearance_2"
+  },
+  {
+   "id": "block_h",
+   "expr": "chan_h + wall_2 + plat_h_2"
+  },
+  {
+   "id": "bolt_d_2",
+   "expr": "max(3, min(bolt_d, 10))"
+  },
+  {
+   "id": "bolt_z",
+   "expr": "chan_h * 0.5 + wall_2 * 0.2"
+  },
+  {
+   "id": "acc_slot_w_2",
+   "expr": "max(4, min(acc_slot_w, 14))"
+  },
+  {
+   "id": "r",
+   "expr": "max(bar_w_2, bar_h_2) / 2 + clearance_2"
+  },
+  {
+   "id": "chan_w_2",
+   "expr": "2 * r"
+  },
+  {
+   "id": "block_w_2",
+   "expr": "chan_w_2 + 2 * wall_2"
+  },
+  {
+   "id": "block_h_2",
+   "expr": "chan_w_2 + wall_2 + plat_h_2"
+  },
+  {
+   "id": "bolt_z_2",
+   "expr": "chan_w_2 * 0.5 + wall_2 * 0.2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "square_clamp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w"
+    },
+    "d": {
+     "expr": "saddle_w_2"
+    },
+    "h": {
+     "expr": "block_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Square-Bar Saddle",
+     "es": "Sin colocar: Sillín Barra Cuadrada"
+    }
+   }
+  },
+  {
+   "id": "square_clamp_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "square_clamp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Square-Bar Saddle",
+     "es": "Parte de: Sillín Barra Cuadrada"
+    }
+   }
+  },
+  {
+   "id": "square_clamp_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "square_clamp_part"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(4, wall_2 * 0.8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Square-Bar Saddle 2",
+     "es": "Parte de: Sillín Barra Cuadrada 2"
+    }
+   }
+  },
+  {
+   "id": "chan_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "chan_w"
+    },
+    "d": {
+     "expr": "saddle_w_2 + 2"
+    },
+    "h": {
+     "expr": "chan_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "chan",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (chan_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "square_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "square_clamp_part_2",
+    "b": "chan"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Square-Bar Saddle",
+     "es": "Corte: Sillín Barra Cuadrada"
+    }
+   }
+  },
+  {
+   "id": "side_bolts_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: side",
+     "es": "Contorno: lado"
+    }
+   }
+  },
+  {
+   "id": "side_bolts_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "side_bolts_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(block_w / 2 + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: side",
+     "es": "Sin colocar: lado"
+    }
+   }
+  },
+  {
+   "id": "side_bolts",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_bolts_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(block_w / 2 + 2)"
+    },
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side",
+     "es": "Lado"
+    }
+   }
+  },
+  {
+   "id": "square_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "square_clamp_cut",
+    "b": "side_bolts"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Square-Bar Saddle 2",
+     "es": "Corte: Sillín Barra Cuadrada 2"
+    }
+   }
+  },
+  {
+   "id": "slot_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "saddle_w_2 * 0.7"
+    },
+    "width": {
+     "expr": "acc_slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plat_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h - plat_h_2 * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "square_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "square_clamp_cut_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Square-Bar Saddle",
+     "es": "Sillín Barra Cuadrada"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "block_w_2"
+    },
+    "d": {
+     "expr": "saddle_w_2"
+    },
+    "h": {
+     "expr": "block_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Round-Bar Saddle",
+     "es": "Sin colocar: Sillín Barra Redonda"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "round_clamp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Round-Bar Saddle",
+     "es": "Parte de: Sillín Barra Redonda"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "round_clamp_part"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(4, wall_2 * 0.8)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Round-Bar Saddle 2",
+     "es": "Parte de: Sillín Barra Redonda 2"
+    }
+   }
+  },
+  {
+   "id": "chan_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "chan_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "chan_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "(saddle_w_2 / 2 + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel 2",
+     "es": "Sin colocar: canal 2"
+    }
+   }
+  },
+  {
+   "id": "chan_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "chan_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "saddle_w_2 / 2 + 2"
+    },
+    "z": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "round_clamp_part_2",
+    "b": "chan_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Round-Bar Saddle",
+     "es": "Corte: Sillín Barra Redonda"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r * 1.3"
+    },
+    "d": {
+     "expr": "saddle_w_2 + 2"
+    },
+    "h": {
+     "expr": "r + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (r + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "round_clamp_cut",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Round-Bar Saddle 2",
+     "es": "Corte: Sillín Barra Redonda 2"
+    }
+   }
+  },
+  {
+   "id": "side_bolts_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: side 2",
+     "es": "Contorno: lado 2"
+    }
+   }
+  },
+  {
+   "id": "side_bolts_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "side_bolts_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "(block_w_2 / 2 + 2) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: side 2",
+     "es": "Sin colocar: lado 2"
+    }
+   }
+  },
+  {
+   "id": "side_bolts_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "side_bolts_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-(block_w_2 / 2 + 2)"
+    },
+    "z": {
+     "expr": "bolt_z_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Side 2",
+     "es": "Lado 2"
+    }
+   }
+  },
+  {
+   "id": "round_clamp_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "round_clamp_cut_2",
+    "b": "side_bolts_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Round-Bar Saddle 3",
+     "es": "Corte: Sillín Barra Redonda 3"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "block_h_2 - plat_h_2 * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "round_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "round_clamp_cut_3",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Round-Bar Saddle",
+     "es": "Sillín Barra Redonda"
+    }
+   }
+  },
+  {
+   "id": "chan_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "chan"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": {
+     "expr": "min(chan_h * 0.3, chan_w * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 3",
+     "es": "Canal 3"
+    }
+   }
+  },
+  {
+   "id": "aero_saddle_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "square_clamp_part_2",
+    "b": "chan_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Aero-Bar Saddle",
+     "es": "Corte: Sillín Barra Aero"
+    }
+   }
+  },
+  {
+   "id": "aero_saddle_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "aero_saddle_cut",
+    "b": "side_bolts"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Aero-Bar Saddle 2",
+     "es": "Corte: Sillín Barra Aero 2"
+    }
+   }
+  },
+  {
+   "id": "aero_saddle",
+   "type": "cut",
+   "inputs": {
+    "a": "aero_saddle_cut_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Aero-Bar Saddle",
+     "es": "Sillín Barra Aero"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "square_clamp": "square_clamp",
+  "round_clamp": "round_clamp",
+  "aero_saddle": "aero_saddle"
+ }
+}

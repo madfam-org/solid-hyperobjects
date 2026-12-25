@@ -1,0 +1,930 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Solar Panel Mount"
+ },
+ "parameters": {
+  "edge_t": {
+   "default": 35.0
+  },
+  "grip_depth": {
+   "default": 14.0
+  },
+  "fit": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "bolt_dia": {
+   "default": 5.0
+  },
+  "leg_len": {
+   "default": 120.0
+  },
+  "tilt_angle": {
+   "default": 30.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 12))"
+  },
+  {
+   "id": "grip_depth_2",
+   "expr": "max(6, min(grip_depth, 30))"
+  },
+  {
+   "id": "total_x",
+   "expr": "grip_depth_2 + wall_2"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0, min(fit, 1))"
+  },
+  {
+   "id": "edge_t_2",
+   "expr": "max(15, min(edge_t, 50))"
+  },
+  {
+   "id": "slot_t",
+   "expr": "edge_t_2 + fit_2"
+  },
+  {
+   "id": "cap_w",
+   "expr": "slot_t + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "total_x / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "grip_depth_2 + 1"
+  },
+  {
+   "id": "step_3",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "bolt_dia_2",
+   "expr": "max(2.5, min(bolt_dia, 10))"
+  },
+  {
+   "id": "step_4",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "max(bolt_dia_2, 5)"
+  },
+  {
+   "id": "sy",
+   "expr": "20 - step_5"
+  },
+  {
+   "id": "sy_2",
+   "expr": "23 - step_5"
+  },
+  {
+   "id": "strut_w",
+   "expr": "wall_2 * 2.2"
+  },
+  {
+   "id": "leg_len_2",
+   "expr": "max(50, min(leg_len, 260))"
+  },
+  {
+   "id": "tilt_angle_2",
+   "expr": "max(5, min(tilt_angle, 60))"
+  },
+  {
+   "id": "rad",
+   "expr": "tilt_angle_2 * 0.017453292519943295"
+  },
+  {
+   "id": "top_x",
+   "expr": "-leg_len_2 * cos(rad)"
+  },
+  {
+   "id": "top_z",
+   "expr": "leg_len_2 * sin(rad)"
+  },
+  {
+   "id": "step_h",
+   "expr": "edge_t_2 + wall_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_x"
+    },
+    "d": 46,
+    "h": {
+     "expr": "cap_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "cap_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": 48,
+    "h": {
+     "expr": "slot_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 / 2 + wall_2"
+    },
+    "z": {
+     "expr": "slot_t / 2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "edge_grip",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge grip",
+     "es": "Agarre de borde"
+    }
+   }
+  },
+  {
+   "id": "grip_x",
+   "type": "translate",
+   "inputs": {
+    "shape": "edge_grip"
+   },
+   "params": {
+    "y": 23
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_y_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "edge_grip"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: grip",
+     "es": "Sin colocar: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_y",
+   "type": "translate",
+   "inputs": {
+    "shape": "grip_y_blank"
+   },
+   "params": {
+    "x": 23
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 2",
+     "es": "Agarre 2"
+    }
+   }
+  },
+  {
+   "id": "corner",
+   "type": "union",
+   "inputs": {
+    "a": "grip_x",
+    "b": "grip_y"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner",
+     "es": "Esquina"
+    }
+   }
+  },
+  {
+   "id": "foot_blank",
+   "type": "box",
+   "params": {
+    "w": 40,
+    "d": 40,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot",
+     "es": "Sin colocar: pie"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bolt_dia_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5 - 20"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "cut",
+   "inputs": {
+    "a": "foot",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "sy"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "foot_3",
+   "type": "cut",
+   "inputs": {
+    "a": "foot_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 3",
+     "es": "Pie 3"
+    }
+   }
+  },
+  {
+   "id": "foot_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_3"
+   },
+   "params": {
+    "x": 14.72,
+    "y": 14.72
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 4",
+     "es": "Pie 4"
+    }
+   }
+  },
+  {
+   "id": "corner_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "corner",
+    "b": "foot_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner Bracket",
+     "es": "Soporte de Esquina"
+    }
+   }
+  },
+  {
+   "id": "foot_blank_2",
+   "type": "box",
+   "params": {
+    "w": 40,
+    "d": 46,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: foot 2",
+     "es": "Sin colocar: pie 2"
+    }
+   }
+  },
+  {
+   "id": "foot_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "foot_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 5",
+     "es": "Pie 5"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_5 - 23"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "foot_6",
+   "type": "cut",
+   "inputs": {
+    "a": "foot_5",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 6",
+     "es": "Pie 6"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "sy_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "foot_7",
+   "type": "cut",
+   "inputs": {
+    "a": "foot_6",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 7",
+     "es": "Pie 7"
+    }
+   }
+  },
+  {
+   "id": "strut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strut_w"
+    },
+    "d": {
+     "expr": "strut_w"
+    },
+    "h": {
+     "expr": "leg_len_2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "strut",
+   "type": "translate",
+   "inputs": {
+    "shape": "strut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(leg_len_2 + wall_2) / 2 - wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "strut_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "strut"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "tilt_angle_2 - 90"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "tilt_leg_join",
+   "type": "union",
+   "inputs": {
+    "a": "foot_7",
+    "b": "strut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tilt Leg",
+     "es": "Unión: Pata de Inclinación"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_x"
+    },
+    "d": 40,
+    "h": {
+     "expr": "cap_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "cap_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": 42,
+    "h": {
+     "expr": "slot_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_2 / 2 + wall_2"
+    },
+    "z": {
+     "expr": "slot_t / 2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "edge_grip_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge grip 2",
+     "es": "Agarre de borde 2"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "rotate",
+   "inputs": {
+    "shape": "edge_grip_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "clip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip"
+   },
+   "params": {
+    "x": {
+     "expr": "top_x"
+    },
+    "z": {
+     "expr": "top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip 2",
+     "es": "Clip 2"
+    }
+   }
+  },
+  {
+   "id": "tilt_leg",
+   "type": "union",
+   "inputs": {
+    "a": "tilt_leg_join",
+    "b": "clip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tilt Leg",
+     "es": "Pata de Inclinación"
+    }
+   }
+  },
+  {
+   "id": "web_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": 40,
+    "h": {
+     "expr": "step_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: web",
+     "es": "Sin colocar: alma"
+    }
+   }
+  },
+  {
+   "id": "web",
+   "type": "translate",
+   "inputs": {
+    "shape": "web_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-20 + step_3"
+    },
+    "z": {
+     "expr": "step_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Web",
+     "es": "Alma"
+    }
+   }
+  },
+  {
+   "id": "z_bracket_join",
+   "type": "union",
+   "inputs": {
+    "a": "foot_3",
+    "b": "web"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Z-Bracket",
+     "es": "Unión: Soporte Z"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "total_x"
+    },
+    "d": 40,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step + (-20)"
+    },
+    "z": {
+     "expr": "step_3 + (step_h - wall_2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "z_bracket_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "z_bracket_join",
+    "b": "flange"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Z-Bracket 2",
+     "es": "Unión: Soporte Z 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": 40,
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 + (-20 + total_x - wall_2)"
+    },
+    "z": {
+     "expr": "step_4 / 2 + (step_h - wall_2 - step_4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "z_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "z_bracket_join_2",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Z-Bracket",
+     "es": "Soporte Z"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "corner_bracket": "corner_bracket",
+  "tilt_leg": "tilt_leg",
+  "z_bracket": "z_bracket"
+ }
+}

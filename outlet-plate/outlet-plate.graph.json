@@ -1,0 +1,1156 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Outlet / Switch Plate"
+ },
+ "parameters": {
+  "device": {
+   "default": "duplex",
+   "map": {
+    "duplex": 0,
+    "toggle": 1,
+    "rocker": 2,
+    "round": 3
+   }
+  },
+  "thickness": {
+   "default": 3.0
+  },
+  "oversize": {
+   "default": 0.0
+  },
+  "corner_r": {
+   "default": 5.0
+  },
+  "eu_dia": {
+   "default": 55.0
+  },
+  "countersink": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "oversize_2",
+   "expr": "max(0, min(oversize, 20))"
+  },
+  {
+   "id": "w",
+   "expr": "69.85 + oversize_2"
+  },
+  {
+   "id": "h",
+   "expr": "114.3 + oversize_2"
+  },
+  {
+   "id": "thickness_2",
+   "expr": "max(1.6, min(thickness, 8))"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(0, min(corner_r, 10))"
+  },
+  {
+   "id": "step",
+   "expr": "thickness_2 + 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "-1 + step / 2"
+  },
+  {
+   "id": "cs_depth",
+   "expr": "min(1.8, thickness_2 * 0.6)"
+  },
+  {
+   "id": "step_3",
+   "expr": "thickness_2 - cs_depth"
+  },
+  {
+   "id": "eu_dia_2",
+   "expr": "max(20, min(eu_dia, 75))"
+  },
+  {
+   "id": "win_r",
+   "expr": "min(eu_dia_2, 68) / 2"
+  },
+  {
+   "id": "win_r_2",
+   "expr": "max(6, win_r)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "b_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "h"
+    },
+    "h": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "b",
+   "type": "translate",
+   "inputs": {
+    "shape": "b_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "thickness_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "b_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "b"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "corner_r_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "b_2",
+    "if_false": "b"
+   },
+   "params": {
+    "when": {
+     "expr": "corner_r_2 > 0.1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": 9.5,
+    "d": 21,
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blank",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window",
+     "es": "Corte: ventana"
+    }
+   }
+  },
+  {
+   "id": "win_blank",
+   "type": "box",
+   "params": {
+    "w": 26.4,
+    "d": 66.7,
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "win",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "win_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "win"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Window 2",
+     "es": "Ventana 2"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "blank",
+    "b": "win_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window 2",
+     "es": "Corte: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 17.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "blank",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window 3",
+     "es": "Corte: ventana 3"
+    }
+   }
+  },
+  {
+   "id": "lobe_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 17.45
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lobe",
+     "es": "Contorno: lóbulo"
+    }
+   }
+  },
+  {
+   "id": "lobe_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lobe_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lobe",
+     "es": "Sin colocar: lóbulo"
+    }
+   }
+  },
+  {
+   "id": "lobe",
+   "type": "translate",
+   "inputs": {
+    "shape": "lobe_blank"
+   },
+   "params": {
+    "y": -17.45,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Lobe",
+     "es": "Lóbulo"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "blank",
+    "b": "lobe"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window 4",
+     "es": "Corte: ventana 4"
+    }
+   }
+  },
+  {
+   "id": "lobe_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "lobe_blank"
+   },
+   "params": {
+    "y": 17.45,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Lobe 2",
+     "es": "Lóbulo 2"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "device_window_cut_4",
+    "b": "lobe_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window 5",
+     "es": "Corte: ventana 5"
+    }
+   }
+  },
+  {
+   "id": "bridge_blank",
+   "type": "box",
+   "params": {
+    "w": 26,
+    "d": 34.9,
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bridge",
+     "es": "Sin colocar: puente"
+    }
+   }
+  },
+  {
+   "id": "bridge",
+   "type": "translate",
+   "inputs": {
+    "shape": "bridge_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge",
+     "es": "Puente"
+    }
+   }
+  },
+  {
+   "id": "device_window_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "device_window_cut_5",
+    "b": "bridge"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: window 6",
+     "es": "Corte: ventana 6"
+    }
+   }
+  },
+  {
+   "id": "device_window_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "device_window_cut_3",
+    "if_false": "device_window_cut_6"
+   },
+   "params": {
+    "when": {
+     "expr": "device == 3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: window",
+     "es": "Parte de: ventana"
+    }
+   }
+  },
+  {
+   "id": "device_window_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "device_window_cut_2",
+    "if_false": "device_window_part"
+   },
+   "params": {
+    "when": {
+     "expr": "device == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: window 2",
+     "es": "Parte de: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "device_window",
+   "type": "select",
+   "inputs": {
+    "if_true": "device_window_cut",
+    "if_false": "device_window_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "device == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window 3",
+     "es": "Ventana 3"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": -41.67,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "single_gang_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "device_window",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single-Gang Plate",
+     "es": "Corte: Placa de Un Módulo"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 3.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + (cs_depth + 0.5) - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "y": -41.67,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "single_gang_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "single_gang_cut",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single-Gang Plate 2",
+     "es": "Corte: Placa de Un Módulo 2"
+    }
+   }
+  },
+  {
+   "id": "single_gang_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_gang_cut_2",
+    "if_false": "single_gang_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single-Gang Plate",
+     "es": "Parte de: Placa de Un Módulo"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": 41.67,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "single_gang_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "single_gang_part",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single-Gang Plate 3",
+     "es": "Corte: Placa de Un Módulo 3"
+    }
+   }
+  },
+  {
+   "id": "cone_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "y": 41.67,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 2",
+     "es": "Cono 2"
+    }
+   }
+  },
+  {
+   "id": "single_gang_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "single_gang_cut_3",
+    "b": "cone_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single-Gang Plate 4",
+     "es": "Corte: Placa de Un Módulo 4"
+    }
+   }
+  },
+  {
+   "id": "single_gang",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_gang_cut_4",
+    "if_false": "single_gang_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Single-Gang Plate",
+     "es": "Placa de Un Módulo"
+    }
+   }
+  },
+  {
+   "id": "blank_plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blank",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Blank Plate",
+     "es": "Corte: Tapa Ciega"
+    }
+   }
+  },
+  {
+   "id": "blank_plate_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_plate_cut",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Blank Plate 2",
+     "es": "Corte: Tapa Ciega 2"
+    }
+   }
+  },
+  {
+   "id": "blank_plate_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "blank_plate_cut_2",
+    "if_false": "blank_plate_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blank Plate",
+     "es": "Parte de: Tapa Ciega"
+    }
+   }
+  },
+  {
+   "id": "blank_plate_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_plate_part",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Blank Plate 3",
+     "es": "Corte: Tapa Ciega 3"
+    }
+   }
+  },
+  {
+   "id": "blank_plate_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_plate_cut_3",
+    "b": "cone_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Blank Plate 4",
+     "es": "Corte: Tapa Ciega 4"
+    }
+   }
+  },
+  {
+   "id": "blank_plate",
+   "type": "select",
+   "inputs": {
+    "if_true": "blank_plate_cut_4",
+    "if_false": "blank_plate_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Blank Plate",
+     "es": "Tapa Ciega"
+    }
+   }
+  },
+  {
+   "id": "eu_round_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 41.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: EU Round Cover",
+     "es": "Contorno: Cubierta Redonda"
+    }
+   }
+  },
+  {
+   "id": "eu_round_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "eu_round_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "thickness_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: EU Round Cover",
+     "es": "Parte de: Cubierta Redonda"
+    }
+   }
+  },
+  {
+   "id": "win_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "win_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: window",
+     "es": "Contorno: ventana"
+    }
+   }
+  },
+  {
+   "id": "win_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "win_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 2",
+     "es": "Sin colocar: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "win_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "win_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Window 4",
+     "es": "Ventana 4"
+    }
+   }
+  },
+  {
+   "id": "eu_round_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "eu_round_part",
+    "b": "win_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: EU Round Cover",
+     "es": "Corte: Cubierta Redonda"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": -30,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "eu_round_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "eu_round_cut",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: EU Round Cover 2",
+     "es": "Corte: Cubierta Redonda 2"
+    }
+   }
+  },
+  {
+   "id": "cone_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "y": -30,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 3",
+     "es": "Cono 3"
+    }
+   }
+  },
+  {
+   "id": "eu_round_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "eu_round_cut_2",
+    "b": "cone_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: EU Round Cover 3",
+     "es": "Corte: Cubierta Redonda 3"
+    }
+   }
+  },
+  {
+   "id": "eu_round_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "eu_round_cut_3",
+    "if_false": "eu_round_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: EU Round Cover 2",
+     "es": "Parte de: Cubierta Redonda 2"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "y": 30,
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "eu_round_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "eu_round_part_2",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: EU Round Cover 4",
+     "es": "Corte: Cubierta Redonda 4"
+    }
+   }
+  },
+  {
+   "id": "cone_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "y": 30,
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 4",
+     "es": "Cono 4"
+    }
+   }
+  },
+  {
+   "id": "eu_round_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "eu_round_cut_4",
+    "b": "cone_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: EU Round Cover 5",
+     "es": "Corte: Cubierta Redonda 5"
+    }
+   }
+  },
+  {
+   "id": "eu_round",
+   "type": "select",
+   "inputs": {
+    "if_true": "eu_round_cut_5",
+    "if_false": "eu_round_cut_4"
+   },
+   "params": {
+    "when": {
+     "expr": "countersink"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "EU Round Cover",
+     "es": "Cubierta Redonda"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "single_gang": "single_gang",
+  "blank_plate": "blank_plate",
+  "eu_round": "eu_round"
+ }
+}

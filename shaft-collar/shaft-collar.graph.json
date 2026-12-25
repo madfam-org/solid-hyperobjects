@@ -1,0 +1,572 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Keyed Shaft Collar"
+ },
+ "parameters": {
+  "bore_d": {
+   "default": 8.0
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "collar_h": {
+   "default": 10.0
+  },
+  "set_d": {
+   "default": 4.3
+  },
+  "flange_ext": {
+   "default": 6.0
+  },
+  "flange_t": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 10))"
+  },
+  {
+   "id": "bore_d_2",
+   "expr": "max(6, min(bore_d, 12))"
+  },
+  {
+   "id": "collar_od",
+   "expr": "bore_d_2 + 2 * wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "collar_od / 2"
+  },
+  {
+   "id": "collar_h_2",
+   "expr": "max(5, min(collar_h, 25))"
+  },
+  {
+   "id": "bolt_z",
+   "expr": "collar_h_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "collar_h_2 + 1"
+  },
+  {
+   "id": "set_d_2",
+   "expr": "max(2.5, min(set_d, wall_2 - 0.8, collar_h_2 - 2, 6))"
+  },
+  {
+   "id": "step_3",
+   "expr": "step + 1"
+  },
+  {
+   "id": "flange_ext_2",
+   "expr": "max(3, min(flange_ext, 20))"
+  },
+  {
+   "id": "flange_od",
+   "expr": "collar_od + 2 * flange_ext_2"
+  },
+  {
+   "id": "flange_t_2",
+   "expr": "max(2, min(flange_t, collar_h_2 - 1))"
+  },
+  {
+   "id": "set_z",
+   "expr": "flange_t_2 + (collar_h_2 - flange_t_2) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blank_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "collar_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blank cylinder",
+     "es": "Sin colocar: cilindro en bruto"
+    }
+   }
+  },
+  {
+   "id": "blank",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "blank_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blank"
+   },
+   "params": {
+    "edges": "%circle",
+    "radius": {
+     "expr": "min(0.8, wall_2 * 0.15)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "blank_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "radial_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "set_d_2 / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: radial bore",
+     "es": "Contorno: hueco radial"
+    }
+   }
+  },
+  {
+   "id": "radial_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "radial_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: radial bore",
+     "es": "Sin colocar: hueco radial"
+    }
+   }
+  },
+  {
+   "id": "radial_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "radial_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3"
+    },
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Radial bore",
+     "es": "Hueco radial"
+    }
+   }
+  },
+  {
+   "id": "setscrew_collar",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "radial_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Setscrew Collar",
+     "es": "Collar de Prisionero"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_3"
+    },
+    "d": 1.6,
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "collar_od / 4"
+    },
+    "z": {
+     "expr": "-0.5 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "clamp_collar_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Clamp Collar",
+     "es": "Corte: Collar de Apriete"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "set_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step - wall_2 * 0.5"
+    },
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "bolt_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "clamp_collar",
+   "type": "cut",
+   "inputs": {
+    "a": "clamp_collar_cut",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp Collar",
+     "es": "Collar de Apriete"
+    }
+   }
+  },
+  {
+   "id": "flange_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "flange_od / 2"
+    },
+    "h": {
+     "expr": "flange_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flange",
+     "es": "Sin colocar: brida"
+    }
+   }
+  },
+  {
+   "id": "flange",
+   "type": "translate",
+   "inputs": {
+    "shape": "flange_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "flange_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flange",
+     "es": "Brida"
+    }
+   }
+  },
+  {
+   "id": "flange_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "flange"
+   },
+   "params": {
+    "edges": "%circle",
+    "radius": {
+     "expr": "min(1, flange_t_2 * 0.3)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 2",
+     "es": "Brida 2"
+    }
+   }
+  },
+  {
+   "id": "fbore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "fbore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "fbore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "flange_t_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "fbore",
+   "type": "translate",
+   "inputs": {
+    "shape": "fbore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "flange_3",
+   "type": "cut",
+   "inputs": {
+    "a": "flange_2",
+    "b": "fbore"
+   },
+   "meta": {
+    "label": {
+     "en": "Flange 3",
+     "es": "Brida 3"
+    }
+   }
+  },
+  {
+   "id": "shaft_stop_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring",
+    "b": "flange_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shaft Stop",
+     "es": "Unión: Tope de Eje"
+    }
+   }
+  },
+  {
+   "id": "radial_bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "radial_bore_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3"
+    },
+    "z": {
+     "expr": "set_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Radial bore 2",
+     "es": "Hueco radial 2"
+    }
+   }
+  },
+  {
+   "id": "shaft_stop",
+   "type": "cut",
+   "inputs": {
+    "a": "shaft_stop_join",
+    "b": "radial_bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft Stop",
+     "es": "Tope de Eje"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "setscrew_collar": "setscrew_collar",
+  "clamp_collar": "clamp_collar",
+  "shaft_stop": "shaft_stop"
+ }
+}

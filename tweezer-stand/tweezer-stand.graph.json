@@ -1,0 +1,903 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tweezers / Probe Stand"
+ },
+ "parameters": {
+  "slot_count": {
+   "default": 6
+  },
+  "slot_length": {
+   "default": 10.0
+  },
+  "slot_width": {
+   "default": 3.0
+  },
+  "slot_pitch": {
+   "default": 14.0
+  },
+  "body_height": {
+   "default": 40.0
+  },
+  "wall": {
+   "default": 5.0
+  },
+  "rake_angle": {
+   "default": 20.0
+  }
+ },
+ "derived": [
+  {
+   "id": "n",
+   "expr": "max(2, slot_count)"
+  },
+  {
+   "id": "length",
+   "expr": "slot_pitch * n + 2 * wall"
+  },
+  {
+   "id": "depth",
+   "expr": "slot_length + 2 * wall + 6"
+  },
+  {
+   "id": "top_z",
+   "expr": "body_height / 2"
+  },
+  {
+   "id": "ang",
+   "expr": "max(5, min(40, rake_angle))"
+  },
+  {
+   "id": "x0",
+   "expr": "-slot_pitch * (n - 1) / 2"
+  },
+  {
+   "id": "rim",
+   "expr": "max(wall, 4)"
+  },
+  {
+   "id": "n_2",
+   "expr": "max(3, slot_count)"
+  },
+  {
+   "id": "circ_needed",
+   "expr": "slot_pitch * n_2"
+  },
+  {
+   "id": "radius",
+   "expr": "max(circ_needed / 6.283185307179586 + slot_length / 2 + rim, slot_length + wall + 12)"
+  },
+  {
+   "id": "height",
+   "expr": "body_height * 0.7"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "height * 0.6"
+  },
+  {
+   "id": "slot_r",
+   "expr": "radius - rim - slot_length / 2"
+  },
+  {
+   "id": "top_z_2",
+   "expr": "height / 2"
+  },
+  {
+   "id": "well_r",
+   "expr": "min(radius * 0.35, slot_r - slot_length / 2 - 4)"
+  },
+  {
+   "id": "step",
+   "expr": "2 * well_r"
+  },
+  {
+   "id": "step_2",
+   "expr": "step / 2"
+  },
+  {
+   "id": "rail_thick",
+   "expr": "slot_width + 2 * wall"
+  },
+  {
+   "id": "foot_depth",
+   "expr": "rail_thick + 24"
+  },
+  {
+   "id": "step_3",
+   "expr": "foot_depth / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "length / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + step_4 + (step_3 + step_3) + (max(4, top_z + (2 + top_z)) - (-4))"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 + 1"
+  },
+  {
+   "id": "ox",
+   "expr": "step_4 - 6"
+  },
+  {
+   "id": "oy",
+   "expr": "step_3 - 5"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "angled_stand_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wedge Stand",
+     "es": "Parte de: Soporte en Cuña"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "angled_stand_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wedge Stand 2",
+     "es": "Parte de: Soporte en Cuña 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length * 2"
+    },
+    "d": {
+     "expr": "depth * 2"
+    },
+    "h": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "ang"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 3",
+     "es": "Sin colocar: cortador 3"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "angled_stand_part_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Wedge Stand",
+     "es": "Corte: Soporte en Cuña"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_length"
+    },
+    "width": {
+     "expr": "slot_width"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Wedge Stand",
+     "es": "Contorno: Soporte en Cuña"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "angled_stand_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Wedge Stand",
+     "es": "Sin colocar: Soporte en Cuña"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "angled_stand_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "top_z - slot_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wedge Stand 3",
+     "es": "Parte de: Soporte en Cuña 3"
+    }
+   }
+  },
+  {
+   "id": "angled_stand_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "angled_stand_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "slot_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Wedge Stand 4",
+     "es": "Parte de: Soporte en Cuña 4"
+    }
+   }
+  },
+  {
+   "id": "angled_stand",
+   "type": "cut",
+   "inputs": {
+    "a": "angled_stand_cut",
+    "b": "angled_stand_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge Stand",
+     "es": "Soporte en Cuña"
+    }
+   }
+  },
+  {
+   "id": "carousel_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "radius"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carousel",
+     "es": "Parte de: Carrusel"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "carousel_part"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carousel 2",
+     "es": "Parte de: Carrusel 2"
+    }
+   }
+  },
+  {
+   "id": "carousel_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "slot_length"
+    },
+    "width": {
+     "expr": "slot_width"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Carousel",
+     "es": "Contorno: Carrusel"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "carousel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "slot_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carousel",
+     "es": "Sin colocar: Carrusel"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "slot_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carousel 3",
+     "es": "Parte de: Carrusel 3"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "carousel_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n_2"
+    },
+    "angle": {
+     "expr": "360 / n_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carousel 2",
+     "es": "Sin colocar: Carrusel 2"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z_2 - slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carousel 4",
+     "es": "Parte de: Carrusel 4"
+    }
+   }
+  },
+  {
+   "id": "carousel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "carousel_part_2",
+    "b": "carousel_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Carousel",
+     "es": "Corte: Carrusel"
+    }
+   }
+  },
+  {
+   "id": "carousel_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Carousel 3",
+     "es": "Sin colocar: Carrusel 3"
+    }
+   }
+  },
+  {
+   "id": "carousel_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "carousel_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "top_z_2 + -slot_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Carousel 5",
+     "es": "Parte de: Carrusel 5"
+    }
+   }
+  },
+  {
+   "id": "carousel",
+   "type": "cut",
+   "inputs": {
+    "a": "carousel_cut",
+    "b": "carousel_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Carousel",
+     "es": "Carrusel"
+    }
+   }
+  },
+  {
+   "id": "foot",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "foot_depth"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "foot_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "foot"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "rail_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "rail_thick"
+    },
+    "h": {
+     "expr": "body_height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rail",
+     "es": "Sin colocar: riel"
+    }
+   }
+  },
+  {
+   "id": "rail",
+   "type": "translate",
+   "inputs": {
+    "shape": "rail_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "2 + top_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rail",
+     "es": "Riel"
+    }
+   }
+  },
+  {
+   "id": "rail_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rail"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Rail 2",
+     "es": "Riel 2"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_join",
+   "type": "union",
+   "inputs": {
+    "a": "foot_2",
+    "b": "rail_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Probe Rail",
+     "es": "Unión: Riel de Sondas"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "slot_width / 2"
+    },
+    "h": {
+     "expr": "slot_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail",
+     "es": "Sin colocar: Riel de Sondas"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "probe_rail_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "max(4, top_z + (2 + top_z)) + -slot_length / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Probe Rail",
+     "es": "Parte de: Riel de Sondas"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "probe_rail_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "slot_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Probe Rail 2",
+     "es": "Parte de: Riel de Sondas 2"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "probe_rail_join",
+    "b": "probe_rail_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Probe Rail",
+     "es": "Corte: Riel de Sondas"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": 2,
+    "h": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail 2",
+     "es": "Sin colocar: Riel de Sondas 2"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "probe_rail_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail 3",
+     "es": "Sin colocar: Riel de Sondas 3"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "probe_rail_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail 4",
+     "es": "Sin colocar: Riel de Sondas 4"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "probe_rail_blank_4"
+   },
+   "params": {
+    "z": -4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Probe Rail 3",
+     "es": "Parte de: Riel de Sondas 3"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "probe_rail_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "6 - step_4"
+    },
+    "y": {
+     "expr": "oy"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail 5",
+     "es": "Sin colocar: Riel de Sondas 5"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_blank_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "probe_rail_blank_5"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Probe Rail 6",
+     "es": "Sin colocar: Riel de Sondas 6"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "probe_rail_blank_6"
+   },
+   "params": {
+    "z": -4
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Probe Rail 4",
+     "es": "Parte de: Riel de Sondas 4"
+    }
+   }
+  },
+  {
+   "id": "probe_rail_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "probe_rail_part_3",
+    "b": "probe_rail_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Probe Rail 2",
+     "es": "Unión: Riel de Sondas 2"
+    }
+   }
+  },
+  {
+   "id": "probe_rail",
+   "type": "cut",
+   "inputs": {
+    "a": "probe_rail_cut",
+    "b": "probe_rail_join_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Probe Rail",
+     "es": "Riel de Sondas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "angled_stand": "angled_stand",
+  "carousel": "carousel",
+  "probe_rail": "probe_rail"
+ }
+}

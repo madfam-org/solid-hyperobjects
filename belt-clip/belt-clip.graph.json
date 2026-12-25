@@ -1,0 +1,1062 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Belt Clip & Holster"
+ },
+ "parameters": {
+  "belt_w": {
+   "default": 38
+  },
+  "belt_t": {
+   "default": 4.0
+  },
+  "loop_clear": {
+   "default": 1.5
+  },
+  "clip_reach": {
+   "default": 46
+  },
+  "clip_clear": {
+   "default": 0.6
+  },
+  "pocket_w": {
+   "default": 62
+  },
+  "pocket_d": {
+   "default": 16
+  },
+  "pocket_h": {
+   "default": 90
+  },
+  "wall": {
+   "default": 3.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "belt_w_2",
+   "expr": "max(15, min(belt_w, 75))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "belt_w_2 + step"
+  },
+  {
+   "id": "clip_reach_2",
+   "expr": "max(20, min(clip_reach, 80))"
+  },
+  {
+   "id": "plate_h",
+   "expr": "clip_reach_2 + belt_w_2 * 0.4"
+  },
+  {
+   "id": "tongue_t",
+   "expr": "max(1.6, wall_2 - 1)"
+  },
+  {
+   "id": "belt_t_2",
+   "expr": "max(1.5, min(belt_t, 8))"
+  },
+  {
+   "id": "gap",
+   "expr": "belt_t_2 + clip_clear"
+  },
+  {
+   "id": "step_2",
+   "expr": "tongue_t / 2"
+  },
+  {
+   "id": "tongue_x",
+   "expr": "gap + step_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "plate_h - clip_reach_2"
+  },
+  {
+   "id": "pocket_w_2",
+   "expr": "max(20, min(pocket_w, 140))"
+  },
+  {
+   "id": "outer_w",
+   "expr": "pocket_w_2 + step"
+  },
+  {
+   "id": "pocket_d_2",
+   "expr": "max(6, min(pocket_d, 60))"
+  },
+  {
+   "id": "outer_d",
+   "expr": "pocket_d_2 + step"
+  },
+  {
+   "id": "pocket_h_2",
+   "expr": "max(25, min(pocket_h, 200))"
+  },
+  {
+   "id": "outer_h",
+   "expr": "pocket_h_2 + wall_2"
+  },
+  {
+   "id": "tunnel",
+   "expr": "belt_t_2 + loop_clear"
+  },
+  {
+   "id": "back_y",
+   "expr": "-outer_d / 2"
+  },
+  {
+   "id": "cheek_y0",
+   "expr": "back_y - tunnel - wall_2"
+  },
+  {
+   "id": "cheek_depth",
+   "expr": "back_y + wall_2 - cheek_y0"
+  },
+  {
+   "id": "step_4",
+   "expr": "cheek_depth / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "cheek_y0 + step_4"
+  },
+  {
+   "id": "step_6",
+   "expr": "plate_w / 2"
+  },
+  {
+   "id": "loop_z",
+   "expr": "outer_h * 0.62"
+  },
+  {
+   "id": "z0",
+   "expr": "loop_z - step_6"
+  },
+  {
+   "id": "step_7",
+   "expr": "z0 + step_6"
+  },
+  {
+   "id": "loop_y",
+   "expr": "back_y - tunnel - wall_2 / 2"
+  },
+  {
+   "id": "w",
+   "expr": "belt_w_2 + loop_clear"
+  },
+  {
+   "id": "step_8",
+   "expr": "z0 - 3 + (plate_w + 6) / 2"
+  },
+  {
+   "id": "depth",
+   "expr": "tunnel + step"
+  },
+  {
+   "id": "r",
+   "expr": "min(tunnel / 2 - 0.01, 2)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "plate_w"
+    },
+    "h": {
+     "expr": "plate_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|X",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "root_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "gap + tongue_t"
+    },
+    "d": {
+     "expr": "belt_w_2"
+    },
+    "h": {
+     "expr": "tongue_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: root",
+     "es": "Sin colocar: raíz"
+    }
+   }
+  },
+  {
+   "id": "root",
+   "type": "translate",
+   "inputs": {
+    "shape": "root_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gap / 2"
+    },
+    "z": {
+     "expr": "plate_h - tongue_t + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Root",
+     "es": "Raíz"
+    }
+   }
+  },
+  {
+   "id": "clip_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "root"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Clip",
+     "es": "Unión: Clip de Cinturón"
+    }
+   }
+  },
+  {
+   "id": "tongue_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tongue_t"
+    },
+    "d": {
+     "expr": "belt_w_2"
+    },
+    "h": {
+     "expr": "clip_reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tongue",
+     "es": "Sin colocar: lengüeta"
+    }
+   }
+  },
+  {
+   "id": "tongue",
+   "type": "translate",
+   "inputs": {
+    "shape": "tongue_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "tongue_x"
+    },
+    "z": {
+     "expr": "step_3 + clip_reach_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tongue",
+     "es": "Lengüeta"
+    }
+   }
+  },
+  {
+   "id": "clip_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join",
+    "b": "tongue"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Clip 2",
+     "es": "Unión: Clip de Cinturón 2"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "gap"
+    },
+    "d": {
+     "expr": "belt_w_2"
+    },
+    "h": {
+     "expr": "tongue_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gap / 2 + step_2"
+    },
+    "z": {
+     "expr": "step_3 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "clip_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join_2",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Belt Clip 3",
+     "es": "Unión: Clip de Cinturón 3"
+    }
+   }
+  },
+  {
+   "id": "clip_blank",
+   "type": "box",
+   "params": {
+    "w": 1.4,
+    "d": {
+     "expr": "belt_w_2 * 0.9"
+    },
+    "h": 1.6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Belt Clip",
+     "es": "Sin colocar: Clip de Cinturón"
+    }
+   }
+  },
+  {
+   "id": "clip_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "gap - 0.4"
+    },
+    "z": {
+     "expr": "step_3 + 0.25 * clip_reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Belt Clip",
+     "es": "Parte de: Clip de Cinturón"
+    }
+   }
+  },
+  {
+   "id": "clip_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "clip_part"
+   },
+   "params": {
+    "count": 3,
+    "dx": 0,
+    "dy": 0,
+    "dz": {
+     "expr": "0.22 * clip_reach_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Belt Clip 2",
+     "es": "Parte de: Clip de Cinturón 2"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "union",
+   "inputs": {
+    "a": "clip_join_3",
+    "b": "clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Belt Clip",
+     "es": "Clip de Cinturón"
+    }
+   }
+  },
+  {
+   "id": "wp_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "wp",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wp_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2 * 1.5, 6)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pocket_w_2"
+    },
+    "d": {
+     "expr": "pocket_d_2"
+    },
+    "h": {
+     "expr": "pocket_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + (pocket_h_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cavity"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(pocket_d_2 * 0.25, 4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "holster_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_2",
+    "b": "cavity_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Holster",
+     "es": "Corte: Funda"
+    }
+   }
+  },
+  {
+   "id": "cheek_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "cheek_depth"
+    },
+    "h": {
+     "expr": "plate_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cheek",
+     "es": "Sin colocar: mejilla"
+    }
+   }
+  },
+  {
+   "id": "cheek",
+   "type": "translate",
+   "inputs": {
+    "shape": "cheek_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(belt_w_2 / 2 + wall_2 / 2)"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cheek",
+     "es": "Mejilla"
+    }
+   }
+  },
+  {
+   "id": "holster_join",
+   "type": "union",
+   "inputs": {
+    "a": "holster_cut",
+    "b": "cheek"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Holster",
+     "es": "Unión: Funda"
+    }
+   }
+  },
+  {
+   "id": "cheek_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cheek_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "belt_w_2 / 2 + wall_2 / 2"
+    },
+    "y": {
+     "expr": "step_5"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cheek 2",
+     "es": "Mejilla 2"
+    }
+   }
+  },
+  {
+   "id": "holster_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "holster_join",
+    "b": "cheek_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Holster 2",
+     "es": "Unión: Funda 2"
+    }
+   }
+  },
+  {
+   "id": "loop_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "plate_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: loop",
+     "es": "Sin colocar: lazo"
+    }
+   }
+  },
+  {
+   "id": "loop",
+   "type": "translate",
+   "inputs": {
+    "shape": "loop_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "loop_y"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Loop",
+     "es": "Lazo"
+    }
+   }
+  },
+  {
+   "id": "holster_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "holster_join_2",
+    "b": "loop"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Holster 3",
+     "es": "Unión: Funda 3"
+    }
+   }
+  },
+  {
+   "id": "tunnel_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w"
+    },
+    "d": {
+     "expr": "tunnel"
+    },
+    "h": {
+     "expr": "plate_w + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cut",
+     "es": "Sin colocar: corte"
+    }
+   }
+  },
+  {
+   "id": "tunnel_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "tunnel_cut_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "back_y - tunnel / 2"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    }
+   }
+  },
+  {
+   "id": "holster",
+   "type": "cut",
+   "inputs": {
+    "a": "holster_join_3",
+    "b": "tunnel_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Holster",
+     "es": "Funda"
+    }
+   }
+  },
+  {
+   "id": "wp_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "depth"
+    },
+    "d": {
+     "expr": "plate_w"
+    },
+    "h": {
+     "expr": "plate_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "wp_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wp_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "wp_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "wp_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(wall_2, 2.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tunnel"
+    },
+    "d": {
+     "expr": "w"
+    },
+    "h": {
+     "expr": "plate_w + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "slot"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "belt_loop_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "wp_4",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Belt Loop",
+     "es": "Corte: Presilla"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2.1,
+    "h": {
+     "expr": "depth + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6 + -plate_w * 0.28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "belt_loop_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "belt_loop_cut",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Belt Loop 2",
+     "es": "Corte: Presilla 2"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_6 + plate_w * 0.28"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "belt_loop",
+   "type": "cut",
+   "inputs": {
+    "a": "belt_loop_cut_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Belt Loop",
+     "es": "Presilla"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip",
+  "holster": "holster",
+  "belt_loop": "belt_loop"
+ }
+}

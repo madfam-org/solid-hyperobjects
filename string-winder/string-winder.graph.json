@@ -1,0 +1,976 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "String Winder / Peg Aid"
+ },
+ "parameters": {
+  "button_w": {
+   "default": 16.0
+  },
+  "socket_dep": {
+   "default": 10.0
+  },
+  "fit_clear": {
+   "default": 0.4
+  },
+  "handle_len": {
+   "default": 70.0
+  },
+  "pin_slot": {
+   "default": 5.5
+  },
+  "wall": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 8))"
+  },
+  {
+   "id": "fit_clear_2",
+   "expr": "max(0, min(fit_clear, 1))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * fit_clear_2"
+  },
+  {
+   "id": "button_w_2",
+   "expr": "max(10, min(button_w, 24))"
+  },
+  {
+   "id": "sock_w",
+   "expr": "button_w_2 + step"
+  },
+  {
+   "id": "boss_r",
+   "expr": "sock_w / 2 + wall_2"
+  },
+  {
+   "id": "socket_dep_2",
+   "expr": "max(5, min(socket_dep, 18))"
+  },
+  {
+   "id": "boss_h",
+   "expr": "socket_dep_2 + wall_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "socket_dep_2 + 1"
+  },
+  {
+   "id": "handle_len_2",
+   "expr": "max(35, min(handle_len, 120))"
+  },
+  {
+   "id": "grip_r",
+   "expr": "max(6, wall_2 + 3)"
+  },
+  {
+   "id": "pin_slot_2",
+   "expr": "max(3, min(pin_slot, 9))"
+  },
+  {
+   "id": "length",
+   "expr": "handle_len_2 + 20"
+  },
+  {
+   "id": "th",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "knob_r",
+   "expr": "boss_r + 14"
+  },
+  {
+   "id": "iw",
+   "expr": "max(10, button_w_2 - 4) + step"
+  },
+  {
+   "id": "x",
+   "expr": "knob_r * 0.45"
+  },
+  {
+   "id": "x_2",
+   "expr": "x * (-0.4999999999999998)"
+  },
+  {
+   "id": "y",
+   "expr": "x * 0.8660254037844388"
+  },
+  {
+   "id": "iw_2",
+   "expr": "min(24, button_w_2 + 4) + step"
+  },
+  {
+   "id": "x_3",
+   "expr": "x * (-0.5000000000000004)"
+  },
+  {
+   "id": "y_2",
+   "expr": "x * (-0.8660254037844384)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "sock_w"
+    },
+    "width": {
+     "expr": "sock_w * 0.72"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "boss_2",
+   "type": "cut",
+   "inputs": {
+    "a": "boss",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 2",
+     "es": "Resalte 2"
+    }
+   }
+  },
+  {
+   "id": "boss_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "boss_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 1.2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Boss 3",
+     "es": "Resalte 3"
+    }
+   }
+  },
+  {
+   "id": "handle_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "handle_len_2"
+    },
+    "width": {
+     "expr": "grip_r * 1.6"
+    },
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: handle",
+     "es": "Contorno: mango"
+    }
+   }
+  },
+  {
+   "id": "handle_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "handle_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "grip_r * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: handle",
+     "es": "Sin colocar: mango"
+    }
+   }
+  },
+  {
+   "id": "handle",
+   "type": "translate",
+   "inputs": {
+    "shape": "handle_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "boss_r - wall_2 + handle_len_2 / 2"
+    },
+    "y": {
+     "expr": "grip_r"
+    },
+    "z": {
+     "expr": "boss_h * 0.4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Handle",
+     "es": "Mango"
+    }
+   }
+  },
+  {
+   "id": "peg_winder_join",
+   "type": "union",
+   "inputs": {
+    "a": "boss_3",
+    "b": "handle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Peg Winder",
+     "es": "Unión: Enrollador de Clavijas"
+    }
+   }
+  },
+  {
+   "id": "notch_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "pin_slot_2"
+    },
+    "width": {
+     "expr": "pin_slot_2 * 0.7"
+    },
+    "angle": 0,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: notch",
+     "es": "Contorno: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "notch_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-wall_2 * 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: notch",
+     "es": "Sin colocar: muesca"
+    }
+   }
+  },
+  {
+   "id": "notch",
+   "type": "translate",
+   "inputs": {
+    "shape": "notch_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-boss_r"
+    },
+    "z": {
+     "expr": "boss_h * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Notch",
+     "es": "Muesca"
+    }
+   }
+  },
+  {
+   "id": "peg_winder",
+   "type": "cut",
+   "inputs": {
+    "a": "peg_winder_join",
+    "b": "notch"
+   },
+   "meta": {
+    "label": {
+     "en": "Peg Winder",
+     "es": "Enrollador de Clavijas"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": 20,
+    "h": {
+     "expr": "th"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "th / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "fork_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "pin_slot_2 * 3"
+    },
+    "width": {
+     "expr": "pin_slot_2"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: fork",
+     "es": "Contorno: horquilla"
+    }
+   }
+  },
+  {
+   "id": "fork_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "fork_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fork",
+     "es": "Sin colocar: horquilla"
+    }
+   }
+  },
+  {
+   "id": "fork",
+   "type": "translate",
+   "inputs": {
+    "shape": "fork_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-length / 2 + pin_slot_2 * 1.4"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Fork",
+     "es": "Horquilla"
+    }
+   }
+  },
+  {
+   "id": "pin_puller_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "fork"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bridge-Pin Puller",
+     "es": "Corte: Extractor de Pines"
+    }
+   }
+  },
+  {
+   "id": "bump_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bump",
+     "es": "Contorno: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bump_outline"
+   },
+   "params": {
+    "height": -3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bump",
+     "es": "Sin colocar: bulto"
+    }
+   }
+  },
+  {
+   "id": "bump",
+   "type": "translate",
+   "inputs": {
+    "shape": "bump_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-length / 2 + pin_slot_2 * 3.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bump",
+     "es": "Bulto"
+    }
+   }
+  },
+  {
+   "id": "pin_puller_join",
+   "type": "union",
+   "inputs": {
+    "a": "pin_puller_cut",
+    "b": "bump"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Bridge-Pin Puller",
+     "es": "Unión: Extractor de Pines"
+    }
+   }
+  },
+  {
+   "id": "grip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip",
+     "es": "Contorno: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "th + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: grip",
+     "es": "Sin colocar: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "type": "translate",
+   "inputs": {
+    "shape": "grip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "length / 2 - 12"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "pin_puller",
+   "type": "cut",
+   "inputs": {
+    "a": "pin_puller_join",
+    "b": "grip"
+   },
+   "meta": {
+    "label": {
+     "en": "Bridge-Pin Puller",
+     "es": "Extractor de Pines"
+    }
+   }
+  },
+  {
+   "id": "knob_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "knob_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: knob",
+     "es": "Contorno: perilla"
+    }
+   }
+  },
+  {
+   "id": "knob",
+   "type": "extrude",
+   "inputs": {
+    "profile": "knob_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Knob",
+     "es": "Perilla"
+    }
+   }
+  },
+  {
+   "id": "knob_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "knob"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Knob 2",
+     "es": "Perilla 2"
+    }
+   }
+  },
+  {
+   "id": "flutes_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 1.6,
+    "d": 4.5
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "flutes_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flutes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "boss_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "flutes_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "flutes_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "knob_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "flutes_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "flutes_part"
+   },
+   "params": {
+    "count": 16,
+    "angle": 22.5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "flutes",
+   "type": "translate",
+   "inputs": {
+    "shape": "flutes_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "knob_3",
+   "type": "cut",
+   "inputs": {
+    "a": "knob_2",
+    "b": "flutes"
+   },
+   "meta": {
+    "label": {
+     "en": "Knob 3",
+     "es": "Perilla 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "iw"
+    },
+    "width": {
+     "expr": "iw * 0.72"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket 2",
+     "es": "Contorno: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "multi_socket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "knob_3",
+    "b": "pocket_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Multi-Socket Knob",
+     "es": "Corte: Pomo Multi-Casquillo"
+    }
+   }
+  },
+  {
+   "id": "pocket_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "y": {
+     "expr": "y"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 3",
+     "es": "Cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "multi_socket_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_socket_cut",
+    "b": "pocket_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Multi-Socket Knob 2",
+     "es": "Corte: Pomo Multi-Casquillo 2"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline_3",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "iw_2"
+    },
+    "width": {
+     "expr": "iw_2 * 0.72"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket 3",
+     "es": "Contorno: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket 3",
+     "es": "Sin colocar: cavidad 3"
+    }
+   }
+  },
+  {
+   "id": "pocket_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "y": {
+     "expr": "y_2"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket 4",
+     "es": "Cavidad 4"
+    }
+   }
+  },
+  {
+   "id": "multi_socket",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_socket_cut_2",
+    "b": "pocket_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Multi-Socket Knob",
+     "es": "Pomo Multi-Casquillo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "peg_winder": "peg_winder",
+  "pin_puller": "pin_puller",
+  "multi_socket": "multi_socket"
+ }
+}

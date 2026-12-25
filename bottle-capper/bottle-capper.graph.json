@@ -1,0 +1,869 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Homebrew Crown-Cap Seat"
+ },
+ "parameters": {
+  "cap_dia": {
+   "default": 32.1
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "bell_h": {
+   "default": 32.0
+  },
+  "neck_dia": {
+   "default": 28.0
+  },
+  "seat_depth": {
+   "default": 5.0
+  },
+  "grip_knurl": {
+   "default": true
+  },
+  "count": {
+   "default": 6
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2.5, min(wall, 8))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0.1, min(clearance, 1))"
+  },
+  {
+   "id": "cap_dia_2",
+   "expr": "max(24, min(cap_dia, 40))"
+  },
+  {
+   "id": "outer_d",
+   "expr": "cap_dia_2 + 2 * clearance_2 + step"
+  },
+  {
+   "id": "r",
+   "expr": "outer_d / 2"
+  },
+  {
+   "id": "bell_h_2",
+   "expr": "max(18, min(bell_h, 60))"
+  },
+  {
+   "id": "cap_r",
+   "expr": "cap_dia_2 / 2 + clearance_2"
+  },
+  {
+   "id": "neck_dia_2",
+   "expr": "max(20, min(neck_dia, 40))"
+  },
+  {
+   "id": "neck_bore_r",
+   "expr": "neck_dia_2 / 2 + clearance_2 + 0.6"
+  },
+  {
+   "id": "neck_bore_h",
+   "expr": "bell_h_2 - wall_2"
+  },
+  {
+   "id": "ch",
+   "expr": "min(1.6, wall_2 * 0.5)"
+  },
+  {
+   "id": "body_d",
+   "expr": "cap_dia_2 + 4 * wall_2 + 8"
+  },
+  {
+   "id": "seat_depth_2",
+   "expr": "max(2.5, min(seat_depth, 9))"
+  },
+  {
+   "id": "loc_floor_z",
+   "expr": "3 + seat_depth_2"
+  },
+  {
+   "id": "body_h",
+   "expr": "loc_floor_z + 8"
+  },
+  {
+   "id": "loc_r",
+   "expr": "neck_dia_2 / 2 + clearance_2 + 1"
+  },
+  {
+   "id": "cell",
+   "expr": "cap_dia_2 + 2 * clearance_2 + 3"
+  },
+  {
+   "id": "count_2",
+   "expr": "max(2, min(count, 8))"
+  },
+  {
+   "id": "tray_w",
+   "expr": "count_2 * cell + step"
+  },
+  {
+   "id": "rows",
+   "expr": "max(2, count_2 - 2)"
+  },
+  {
+   "id": "tray_d",
+   "expr": "rows * cell + step"
+  },
+  {
+   "id": "tray_h",
+   "expr": "6 + wall_2 + 1"
+  },
+  {
+   "id": "recess_depth",
+   "expr": "tray_h - wall_2"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - count_2) * cell / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rows) * cell / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "solid_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bell_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "pocket_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pocket",
+     "es": "Contorno: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pocket_outline"
+   },
+   "params": {
+    "height": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pocket",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "pocket",
+   "type": "translate",
+   "inputs": {
+    "shape": "pocket_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Pocket",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "solid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part",
+    "b": "pocket"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "neck_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "neck_bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: neck bore",
+     "es": "Contorno: hueco de cuello"
+    }
+   }
+  },
+  {
+   "id": "neck_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "neck_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "neck_bore_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck bore",
+     "es": "Sin colocar: hueco de cuello"
+    }
+   }
+  },
+  {
+   "id": "neck_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_bore_blank"
+   },
+   "params": {
+    "z": 6.5
+   },
+   "meta": {
+    "label": {
+     "en": "Neck bore",
+     "es": "Hueco de cuello"
+    }
+   }
+  },
+  {
+   "id": "solid_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_cut",
+    "b": "neck_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 2",
+     "es": "Corte: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "chamfer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r + ch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: chamfer",
+     "es": "Contorno: chaflán"
+    }
+   }
+  },
+  {
+   "id": "chamfer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: chamfer 2",
+     "es": "Contorno: chaflán 2"
+    }
+   }
+  },
+  {
+   "id": "chamfer_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "chamfer_outline",
+    "upper": "chamfer_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ch"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: chamfer 3",
+     "es": "Contorno: chaflán 3"
+    }
+   }
+  },
+  {
+   "id": "chamfer_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "chamfer_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: chamfer",
+     "es": "Sin colocar: chaflán"
+    }
+   }
+  },
+  {
+   "id": "chamfer",
+   "type": "translate",
+   "inputs": {
+    "shape": "chamfer_blank"
+   },
+   "params": {
+    "z": -0.01
+   },
+   "meta": {
+    "label": {
+     "en": "Chamfer",
+     "es": "Chaflán"
+    }
+   }
+  },
+  {
+   "id": "solid_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_cut_2",
+    "b": "chamfer"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 3",
+     "es": "Corte: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.8,
+    "d": 2.4000000000000004
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bell_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 20,
+    "angle": 18
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_cut_3",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cap_bell",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid",
+    "if_false": "solid_cut_3"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_knurl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Capper Bell",
+     "es": "Campana Capsuladora"
+    }
+   }
+  },
+  {
+   "id": "bench_seat_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Bench Seat",
+     "es": "Contorno: Base de Banco"
+    }
+   }
+  },
+  {
+   "id": "bench_seat_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bench_seat_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bench Seat",
+     "es": "Parte de: Base de Banco"
+    }
+   }
+  },
+  {
+   "id": "loc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "loc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "loc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "loc_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "loc",
+   "type": "translate",
+   "inputs": {
+    "shape": "loc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "loc_floor_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bench_seat_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bench_seat_part",
+    "b": "loc"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bench Seat",
+     "es": "Corte: Base de Banco"
+    }
+   }
+  },
+  {
+   "id": "cap_recess_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap recess",
+     "es": "Contorno: rebaje de tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_recess_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_recess_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap recess",
+     "es": "Sin colocar: rebaje de tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_recess",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_recess_blank"
+   },
+   "params": {
+    "z": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Cap recess",
+     "es": "Rebaje de tapa"
+    }
+   }
+  },
+  {
+   "id": "bench_seat_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bench_seat_cut",
+    "b": "cap_recess"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bench Seat 2",
+     "es": "Corte: Base de Banco 2"
+    }
+   }
+  },
+  {
+   "id": "bench_seat",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bench_seat_cut_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bench Seat",
+     "es": "Base de Banco"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tray_w"
+    },
+    "d": {
+     "expr": "tray_d"
+    },
+    "h": {
+     "expr": "tray_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cap Organizer",
+     "es": "Sin colocar: Organizador de Chapas"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_organizer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "tray_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cap Organizer",
+     "es": "Parte de: Organizador de Chapas"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap_organizer_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(4, wall_2 + 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cap Organizer 2",
+     "es": "Parte de: Organizador de Chapas 2"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Cap Organizer",
+     "es": "Contorno: Organizador de Chapas"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_organizer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "recess_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cap Organizer 3",
+     "es": "Parte de: Organizador de Chapas 3"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cap_organizer_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "rows"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "cell"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cap Organizer 2",
+     "es": "Sin colocar: Organizador de Chapas 2"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_organizer_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "wall_2 - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cap Organizer 4",
+     "es": "Parte de: Organizador de Chapas 4"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cap_organizer_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "count_2"
+    },
+    "dx": {
+     "expr": "cell"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cap Organizer 5",
+     "es": "Parte de: Organizador de Chapas 5"
+    }
+   }
+  },
+  {
+   "id": "cap_organizer",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_organizer_part_2",
+    "b": "cap_organizer_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap Organizer",
+     "es": "Organizador de Chapas"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cap_bell": "cap_bell",
+  "bench_seat": "bench_seat",
+  "cap_organizer": "cap_organizer"
+ }
+}

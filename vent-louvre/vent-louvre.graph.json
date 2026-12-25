@@ -1,0 +1,871 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Vent Louvre"
+ },
+ "parameters": {
+  "open_w": {
+   "default": 80.0
+  },
+  "open_h": {
+   "default": 50.0
+  },
+  "frame_w": {
+   "default": 5.0
+  },
+  "depth": {
+   "default": 10.0
+  },
+  "blade_count": {
+   "default": 6
+  },
+  "blade_angle": {
+   "default": 35.0
+  },
+  "blade_thick": {
+   "default": 2.0
+  },
+  "rim_lip": {
+   "default": 2.0
+  },
+  "hood_len": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "frame_w_2",
+   "expr": "max(2, frame_w)"
+  },
+  {
+   "id": "open_w_2",
+   "expr": "max(20, open_w)"
+  },
+  {
+   "id": "ow",
+   "expr": "open_w_2 + 2 * frame_w_2"
+  },
+  {
+   "id": "open_h_2",
+   "expr": "max(15, open_h)"
+  },
+  {
+   "id": "oh",
+   "expr": "open_h_2 + 2 * frame_w_2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(4, depth)"
+  },
+  {
+   "id": "blade_thick_2",
+   "expr": "max(1, min(blade_thick, depth_2 - 1))"
+  },
+  {
+   "id": "pitch",
+   "expr": "open_h_2 / blade_count"
+  },
+  {
+   "id": "blade_len_y",
+   "expr": "pitch + blade_thick_2"
+  },
+  {
+   "id": "ang",
+   "expr": "max(0, min(blade_angle, 75))"
+  },
+  {
+   "id": "hood",
+   "expr": "max(6, hood_len)"
+  },
+  {
+   "id": "n",
+   "expr": "max(blade_count, 8)"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "open_h_2 / n"
+  },
+  {
+   "id": "blade_len_y_2",
+   "expr": "pitch_2 + max(1, blade_thick_2 * 0.8)"
+  },
+  {
+   "id": "ang_2",
+   "expr": "max(0, min(blade_angle, 8, 75))"
+  },
+  {
+   "id": "step",
+   "expr": "open_w_2 / 3"
+  },
+  {
+   "id": "x",
+   "expr": "-open_w_2 / 2 + step"
+  },
+  {
+   "id": "x_2",
+   "expr": "-open_w_2 / 2 + 2 * step"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow"
+    },
+    "d": {
+     "expr": "oh"
+    },
+    "h": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "window_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2"
+    },
+    "d": {
+     "expr": "open_h_2"
+    },
+    "h": {
+     "expr": "depth_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window",
+     "es": "Sin colocar: ventana"
+    }
+   }
+  },
+  {
+   "id": "window",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (depth_2 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window",
+     "es": "Ventana"
+    }
+   }
+  },
+  {
+   "id": "rect_frame",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "window"
+   },
+   "meta": {
+    "label": {
+     "en": "Rectangle frame",
+     "es": "Marco de rectángulo"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2 + 4"
+    },
+    "d": {
+     "expr": "blade_len_y"
+    },
+    "h": {
+     "expr": "blade_thick_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blade bank",
+     "es": "Sin colocar: banco de hoja"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "blade_bank_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "ang"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blade bank 2",
+     "es": "Sin colocar: banco de hoja 2"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "blade_bank_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "-open_h_2 / 2 + 0.5 * pitch"
+    },
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade bank",
+     "es": "Parte de: banco de hoja"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "blade_bank_part"
+   },
+   "params": {
+    "count": {
+     "expr": "blade_count"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade bank 2",
+     "es": "Parte de: banco de hoja 2"
+    }
+   }
+  },
+  {
+   "id": "clip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2"
+    },
+    "d": {
+     "expr": "open_h_2"
+    },
+    "h": {
+     "expr": "depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clip",
+     "es": "Sin colocar: clip"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.5 + (depth_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "blade_bank",
+   "type": "intersect",
+   "inputs": {
+    "a": "blade_bank_part_2",
+    "b": "clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Blade bank",
+     "es": "Banco de hoja"
+    }
+   }
+  },
+  {
+   "id": "louvre_insert_join",
+   "type": "union",
+   "inputs": {
+    "a": "rect_frame",
+    "b": "blade_bank"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Louvre Insert",
+     "es": "Unión: Inserto de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "outer_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow + 2 * rim_lip"
+    },
+    "d": {
+     "expr": "oh + 2 * rim_lip"
+    },
+    "h": {
+     "expr": "rim_lip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 2",
+     "es": "Sin colocar: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "rim_lip / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "window_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2"
+    },
+    "d": {
+     "expr": "open_h_2"
+    },
+    "h": {
+     "expr": "rim_lip + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: window 2",
+     "es": "Sin colocar: ventana 2"
+    }
+   }
+  },
+  {
+   "id": "window_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "window_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + (rim_lip + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Window 2",
+     "es": "Ventana 2"
+    }
+   }
+  },
+  {
+   "id": "rect_frame_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "window_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Rectangle frame 2",
+     "es": "Marco de rectángulo 2"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "rect_frame_2"
+   },
+   "params": {
+    "z": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "louvre_insert_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "louvre_insert_join",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Louvre Insert 2",
+     "es": "Unión: Inserto de Rejilla 2"
+    }
+   }
+  },
+  {
+   "id": "louvre_insert",
+   "type": "select",
+   "inputs": {
+    "if_true": "louvre_insert_join_2",
+    "if_false": "louvre_insert_join"
+   },
+   "params": {
+    "when": {
+     "expr": "rim_lip > 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Louvre Insert",
+     "es": "Inserto de Rejilla"
+    }
+   }
+  },
+  {
+   "id": "outer_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "ow"
+    },
+    "d": {
+     "expr": "oh"
+    },
+    "h": {
+     "expr": "hood"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 3",
+     "es": "Sin colocar: bloque exterior 3"
+    }
+   }
+  },
+  {
+   "id": "outer_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "depth_2 + hood / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inner_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2"
+    },
+    "d": {
+     "expr": "oh"
+    },
+    "h": {
+     "expr": "hood + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: inner block",
+     "es": "Sin colocar: bloque interior"
+    }
+   }
+  },
+  {
+   "id": "inner",
+   "type": "translate",
+   "inputs": {
+    "shape": "inner_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-frame_w_2"
+    },
+    "z": {
+     "expr": "depth_2 - 1 + (hood + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "hood_walls",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_3",
+    "b": "inner"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall",
+     "es": "Pared"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2"
+    },
+    "d": {
+     "expr": "frame_w_2 * 3"
+    },
+    "h": {
+     "expr": "hood"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-oh / 2"
+    },
+    "z": {
+     "expr": "depth_2 + hood / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "hood_walls_2",
+   "type": "cut",
+   "inputs": {
+    "a": "hood_walls",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Wall 2",
+     "es": "Pared 2"
+    }
+   }
+  },
+  {
+   "id": "deflector",
+   "type": "union",
+   "inputs": {
+    "a": "louvre_insert",
+    "b": "hood_walls_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Deflector",
+     "es": "Deflector"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "open_w_2 + 4"
+    },
+    "d": {
+     "expr": "blade_len_y_2"
+    },
+    "h": {
+     "expr": "max(1, blade_thick_2 * 0.8)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blade bank 3",
+     "es": "Sin colocar: banco de hoja 3"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "blade_bank_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": {
+     "expr": "ang_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: blade bank 4",
+     "es": "Sin colocar: banco de hoja 4"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "blade_bank_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "-open_h_2 / 2 + 0.5 * pitch_2"
+    },
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade bank 3",
+     "es": "Parte de: banco de hoja 3"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "blade_bank_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: blade bank 4",
+     "es": "Parte de: banco de hoja 4"
+    }
+   }
+  },
+  {
+   "id": "blade_bank_2",
+   "type": "intersect",
+   "inputs": {
+    "a": "blade_bank_part_4",
+    "b": "clip"
+   },
+   "meta": {
+    "label": {
+     "en": "Blade bank 2",
+     "es": "Banco de hoja 2"
+    }
+   }
+  },
+  {
+   "id": "grille_join",
+   "type": "union",
+   "inputs": {
+    "a": "rect_frame",
+    "b": "blade_bank_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Grille",
+     "es": "Unión: Rejilla"
+    }
+   }
+  },
+  {
+   "id": "rib_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(1, blade_thick_2)"
+    },
+    "d": {
+     "expr": "open_h_2"
+    },
+    "h": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rib",
+     "es": "Sin colocar: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "grille_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "grille_join",
+    "b": "rib"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Grille 2",
+     "es": "Unión: Rejilla 2"
+    }
+   }
+  },
+  {
+   "id": "rib_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "depth_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rib 2",
+     "es": "Nervio 2"
+    }
+   }
+  },
+  {
+   "id": "grille",
+   "type": "union",
+   "inputs": {
+    "a": "grille_join_2",
+    "b": "rib_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Grille",
+     "es": "Rejilla"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "louvre_insert": "louvre_insert",
+  "deflector": "deflector",
+  "grille": "grille"
+ }
+}

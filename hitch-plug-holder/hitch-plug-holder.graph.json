@@ -1,0 +1,1780 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Hitch Plug Holder"
+ },
+ "parameters": {
+  "plug": {
+   "default": "4-pin flat",
+   "map": {
+    "4-pin flat": 0,
+    "7-pin round": 1
+   }
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.6
+  },
+  "socket_depth": {
+   "default": 0.0
+  },
+  "bracket_h": {
+   "default": 34.0
+  },
+  "bolt_dia": {
+   "default": 6.5
+  },
+  "tether_hole": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, wall)"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, clearance)"
+  },
+  {
+   "id": "bw",
+   "expr": "24 + 2 * clearance_2"
+  },
+  {
+   "id": "foot_w",
+   "expr": "bw + 2 * wall_2"
+  },
+  {
+   "id": "bh",
+   "expr": "10 + 2 * clearance_2"
+  },
+  {
+   "id": "foot_h",
+   "expr": "bh + 2 * wall_2"
+  },
+  {
+   "id": "depth",
+   "expr": "socket_depth <= 0 ? 22 : max(6, socket_depth)"
+  },
+  {
+   "id": "body_r",
+   "expr": "22 + clearance_2"
+  },
+  {
+   "id": "outer_r",
+   "expr": "body_r + wall_2"
+  },
+  {
+   "id": "depth_2",
+   "expr": "socket_depth <= 0 ? 28 : max(6, socket_depth)"
+  },
+  {
+   "id": "bw_plate",
+   "expr": "max(foot_w, 2 * bolt_dia + 16)"
+  },
+  {
+   "id": "foot_w_2",
+   "expr": "2 * outer_r"
+  },
+  {
+   "id": "plate_t",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "step",
+   "expr": "max(bracket_h, depth + 6)"
+  },
+  {
+   "id": "step_2",
+   "expr": "max(bracket_h, depth_2 + 6)"
+  },
+  {
+   "id": "plate_yc",
+   "expr": "-foot_h / 2 - wall_2 / 2 + 2"
+  },
+  {
+   "id": "plate_yc_2",
+   "expr": "-foot_w_2 / 2 - wall_2 / 2 + 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "plug == 0 ? plate_yc : plate_yc_2"
+  },
+  {
+   "id": "r",
+   "expr": "max(0.5, bolt_dia / 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_t + 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "max(r + 3, 6)"
+  },
+  {
+   "id": "step_6",
+   "expr": "foot_w_2 / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "plug == 0 ? step_5 - bw_plate / 2 : step_5 - step_6"
+  },
+  {
+   "id": "step_8",
+   "expr": "plate_t / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "plug == 0 ? 1 - (plate_yc - step_8) : 1 - (plate_yc_2 - step_8)"
+  },
+  {
+   "id": "hz",
+   "expr": "step - step_5"
+  },
+  {
+   "id": "hz_2",
+   "expr": "step_2 - step_5"
+  },
+  {
+   "id": "step_10",
+   "expr": "plug == 0 ? hz : hz_2"
+  },
+  {
+   "id": "hx",
+   "expr": "bw_plate / 2 - step_5"
+  },
+  {
+   "id": "hx_2",
+   "expr": "step_6 - step_5"
+  },
+  {
+   "id": "step_11",
+   "expr": "plug == 0 ? hx : hx_2"
+  },
+  {
+   "id": "fl",
+   "expr": "max(1.2, wall_2)"
+  },
+  {
+   "id": "cap_depth",
+   "expr": "max(6, depth * 0.45)"
+  },
+  {
+   "id": "cap_depth_2",
+   "expr": "max(6, depth_2 * 0.45)"
+  },
+  {
+   "id": "hy",
+   "expr": "(foot_h + 12) / 2 - step_5"
+  },
+  {
+   "id": "hx_3",
+   "expr": "(foot_w + 20) / 2 - step_5"
+  },
+  {
+   "id": "hy_2",
+   "expr": "(foot_w_2 + 12) / 2 - step_5"
+  },
+  {
+   "id": "hx_4",
+   "expr": "(foot_w_2 + 20) / 2 - step_5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w"
+    },
+    "d": {
+     "expr": "foot_h"
+    },
+    "h": {
+     "expr": "depth + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(depth + wall_2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "outer_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body",
+     "es": "Cuerpo redondeado"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bw"
+    },
+    "d": {
+     "expr": "bh"
+    },
+    "h": {
+     "expr": "depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + (depth + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "plug_cup",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug cup",
+     "es": "Copa de tapón"
+    }
+   }
+  },
+  {
+   "id": "outer_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block",
+     "es": "Contorno: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block",
+     "es": "Bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "plug_cup_2",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_3",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug cup 2",
+     "es": "Copa de tapón 2"
+    }
+   }
+  },
+  {
+   "id": "plug_holder_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "plug_cup",
+    "if_false": "plug_cup_2"
+   },
+   "params": {
+    "when": {
+     "expr": "plug == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Plug Holder",
+     "es": "Parte de: Soporte de Enchufe"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plug == 0 ? bw_plate : foot_w_2"
+    },
+    "d": {
+     "expr": "plate_t"
+    },
+    "h": {
+     "expr": "plug == 0 ? step : step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "plug == 0 ? step / 2 : step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(3, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_7"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_11"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "plug_holder",
+   "type": "union",
+   "inputs": {
+    "a": "plug_holder_part",
+    "b": "plate_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug Holder",
+     "es": "Soporte de Enchufe"
+    }
+   }
+  },
+  {
+   "id": "outer_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w"
+    },
+    "d": {
+     "expr": "foot_h"
+    },
+    "h": {
+     "expr": "cap_depth + fl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block 2",
+     "es": "Sin colocar: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(cap_depth + fl) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "outer_5",
+   "type": "fillet",
+   "inputs": {
+    "shape": "outer_4"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(2.5, wall_2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded body 2",
+     "es": "Cuerpo redondeado 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bw"
+    },
+    "d": {
+     "expr": "bh"
+    },
+    "h": {
+     "expr": "cap_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "fl + (cap_depth + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "plug_cup_3",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_5",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug cup 3",
+     "es": "Copa de tapón 3"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": 10,
+    "d": {
+     "expr": "min(foot_h, 14)"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_w / 2 + 3"
+    },
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "union",
+   "inputs": {
+    "a": "plug_cup_3",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.2
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 2",
+     "es": "Contorno: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 2",
+     "es": "Sin colocar: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "hole_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_w / 2 + 6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 3",
+     "es": "Agujero 3"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "cut",
+   "inputs": {
+    "a": "cap",
+    "b": "hole_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "build_dust_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "cap_2",
+    "if_false": "plug_cup_3"
+   },
+   "params": {
+    "when": {
+     "expr": "tether_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dust cap",
+     "es": "Tapa de polvo"
+    }
+   }
+  },
+  {
+   "id": "outer_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: outer block 2",
+     "es": "Contorno: bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "outer_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "outer_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_depth_2 + fl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outer block 2",
+     "es": "Bloque exterior 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 4",
+     "es": "Sin colocar: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "fl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "plug_cup_4",
+   "type": "cut",
+   "inputs": {
+    "a": "outer_6",
+    "b": "bore_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Plug cup 4",
+     "es": "Copa de tapón 4"
+    }
+   }
+  },
+  {
+   "id": "tab_blank_2",
+   "type": "box",
+   "params": {
+    "w": 10,
+    "d": 14,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab 2",
+     "es": "Sin colocar: pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6 + 3"
+    },
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "union",
+   "inputs": {
+    "a": "plug_cup_4",
+    "b": "tab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_6 + 6"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 4",
+     "es": "Agujero 4"
+    }
+   }
+  },
+  {
+   "id": "cap_4",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_3",
+    "b": "hole_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 4",
+     "es": "Tapa 4"
+    }
+   }
+  },
+  {
+   "id": "build_dust_cap_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "cap_4",
+    "if_false": "plug_cup_4"
+   },
+   "params": {
+    "when": {
+     "expr": "tether_hole"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dust cap 2",
+     "es": "Tapa de polvo 2"
+    }
+   }
+  },
+  {
+   "id": "dust_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "build_dust_cap",
+    "if_false": "build_dust_cap_2"
+   },
+   "params": {
+    "when": {
+     "expr": "plug == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Dust Cap",
+     "es": "Tapa Antipolvo"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w + 20"
+    },
+    "d": {
+     "expr": "foot_h + 12"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "pass_hole_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bw"
+    },
+    "d": {
+     "expr": "bh"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 3",
+     "es": "Sin colocar: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "pass_hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "pass_hole_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-1 + step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 5",
+     "es": "Agujero 5"
+    }
+   }
+  },
+  {
+   "id": "plate_7",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_6",
+    "b": "pass_hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 7",
+     "es": "Placa 7"
+    }
+   }
+  },
+  {
+   "id": "hole_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 3",
+     "es": "Contorno: agujero 3"
+    }
+   }
+  },
+  {
+   "id": "hole_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 4",
+     "es": "Sin colocar: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "hole_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 - (foot_w + 20) / 2"
+    },
+    "y": {
+     "expr": "step_5 - (foot_h + 12) / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 6",
+     "es": "Agujero 6"
+    }
+   }
+  },
+  {
+   "id": "plate_8",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_7",
+    "b": "hole_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 8",
+     "es": "Placa 8"
+    }
+   }
+  },
+  {
+   "id": "hole_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 - (foot_w + 20) / 2"
+    },
+    "y": {
+     "expr": "hy"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 7",
+     "es": "Agujero 7"
+    }
+   }
+  },
+  {
+   "id": "plate_9",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_8",
+    "b": "hole_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 9",
+     "es": "Placa 9"
+    }
+   }
+  },
+  {
+   "id": "hole_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_3"
+    },
+    "y": {
+     "expr": "step_5 - (foot_h + 12) / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 8",
+     "es": "Agujero 8"
+    }
+   }
+  },
+  {
+   "id": "plate_10",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_9",
+    "b": "hole_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 10",
+     "es": "Placa 10"
+    }
+   }
+  },
+  {
+   "id": "hole_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_3"
+    },
+    "y": {
+     "expr": "hy"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 9",
+     "es": "Agujero 9"
+    }
+   }
+  },
+  {
+   "id": "plate_11",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_10",
+    "b": "hole_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 11",
+     "es": "Placa 11"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "foot_w_2 + 20"
+    },
+    "d": {
+     "expr": "foot_w_2 + 12"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 12",
+     "es": "Placa 12"
+    }
+   }
+  },
+  {
+   "id": "plate_13",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_12"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 13",
+     "es": "Placa 13"
+    }
+   }
+  },
+  {
+   "id": "pass_hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole 4",
+     "es": "Contorno: agujero 4"
+    }
+   }
+  },
+  {
+   "id": "pass_hole_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pass_hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole 5",
+     "es": "Sin colocar: agujero 5"
+    }
+   }
+  },
+  {
+   "id": "pass_hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pass_hole_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 10",
+     "es": "Agujero 10"
+    }
+   }
+  },
+  {
+   "id": "plate_14",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_13",
+    "b": "pass_hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 14",
+     "es": "Placa 14"
+    }
+   }
+  },
+  {
+   "id": "hole_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 - (foot_w_2 + 20) / 2"
+    },
+    "y": {
+     "expr": "step_5 - (foot_w_2 + 12) / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 11",
+     "es": "Agujero 11"
+    }
+   }
+  },
+  {
+   "id": "plate_15",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_14",
+    "b": "hole_9"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 15",
+     "es": "Placa 15"
+    }
+   }
+  },
+  {
+   "id": "hole_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_5 - (foot_w_2 + 20) / 2"
+    },
+    "y": {
+     "expr": "hy_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 12",
+     "es": "Agujero 12"
+    }
+   }
+  },
+  {
+   "id": "plate_16",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_15",
+    "b": "hole_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 16",
+     "es": "Placa 16"
+    }
+   }
+  },
+  {
+   "id": "hole_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_4"
+    },
+    "y": {
+     "expr": "step_5 - (foot_w_2 + 12) / 2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 13",
+     "es": "Agujero 13"
+    }
+   }
+  },
+  {
+   "id": "plate_17",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_16",
+    "b": "hole_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 17",
+     "es": "Placa 17"
+    }
+   }
+  },
+  {
+   "id": "hole_12",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "hx_4"
+    },
+    "y": {
+     "expr": "hy_2"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 14",
+     "es": "Agujero 14"
+    }
+   }
+  },
+  {
+   "id": "plate_18",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_17",
+    "b": "hole_12"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 18",
+     "es": "Placa 18"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "max(6, depth_2 * 0.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar bore",
+     "es": "Contorno: hueco de collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar bore",
+     "es": "Sin colocar: hueco de collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar bore",
+     "es": "Hueco de collarín"
+    }
+   }
+  },
+  {
+   "id": "plate_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "collar",
+    "b": "collar_bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: plate",
+     "es": "Corte: placa"
+    }
+   }
+  },
+  {
+   "id": "plate_19",
+   "type": "union",
+   "inputs": {
+    "a": "plate_18",
+    "b": "plate_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 19",
+     "es": "Placa 19"
+    }
+   }
+  },
+  {
+   "id": "socket_mount",
+   "type": "select",
+   "inputs": {
+    "if_true": "plate_11",
+    "if_false": "plate_19"
+   },
+   "params": {
+    "when": {
+     "expr": "plug == 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Socket Mount",
+     "es": "Montaje de Toma"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "plug_holder": "plug_holder",
+  "dust_cap": "dust_cap",
+  "socket_mount": "socket_mount"
+ }
+}

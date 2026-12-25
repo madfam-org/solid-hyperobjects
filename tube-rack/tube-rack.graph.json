@@ -1,0 +1,1429 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Test-Tube / Vial Rack"
+ },
+ "parameters": {
+  "tube_dia": {
+   "default": 16
+  },
+  "clearance": {
+   "default": 0.8
+  },
+  "well_depth": {
+   "default": 30
+  },
+  "cols": {
+   "default": 6
+  },
+  "rows": {
+   "default": 4
+  },
+  "well_pitch": {
+   "default": 0
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "floor": {
+   "default": 3.0
+  },
+  "feet": {
+   "default": true
+  },
+  "drain": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 12))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 3))"
+  },
+  {
+   "id": "tube_dia_2",
+   "expr": "max(5, min(tube_dia, 60))"
+  },
+  {
+   "id": "bore_dia",
+   "expr": "tube_dia_2 + 2 * clearance_2"
+  },
+  {
+   "id": "pitch",
+   "expr": "well_pitch > 0 ? well_pitch : bore_dia + wall_2"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(pitch, bore_dia + 1.2)"
+  },
+  {
+   "id": "cols_2",
+   "expr": "max(1, min(cols, 16))"
+  },
+  {
+   "id": "step",
+   "expr": "cols_2 * pitch_2"
+  },
+  {
+   "id": "body_w",
+   "expr": "step + wall_2"
+  },
+  {
+   "id": "rows_2",
+   "expr": "max(1, min(rows, 12))"
+  },
+  {
+   "id": "step_2",
+   "expr": "rows_2 * pitch_2"
+  },
+  {
+   "id": "body_d",
+   "expr": "step_2 + wall_2"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(2, min(floor, 12))"
+  },
+  {
+   "id": "well_depth_2",
+   "expr": "max(5, min(well_depth, 120))"
+  },
+  {
+   "id": "body_h",
+   "expr": "well_depth_2 + floor_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "bore_dia / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "(cols_2 - 1) * pitch_2"
+  },
+  {
+   "id": "step_5",
+   "expr": "-step_4"
+  },
+  {
+   "id": "x0",
+   "expr": "step_5 / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "(rows_2 - 1) * pitch_2"
+  },
+  {
+   "id": "step_7",
+   "expr": "-step_6"
+  },
+  {
+   "id": "y0",
+   "expr": "step_7 / 2"
+  },
+  {
+   "id": "fr",
+   "expr": "max(3, wall_2)"
+  },
+  {
+   "id": "step_8",
+   "expr": "body_w / 2"
+  },
+  {
+   "id": "step_9",
+   "expr": "step_8 - fr"
+  },
+  {
+   "id": "step_10",
+   "expr": "1 - step_9"
+  },
+  {
+   "id": "step_11",
+   "expr": "body_d / 2"
+  },
+  {
+   "id": "step_12",
+   "expr": "step_11 - fr"
+  },
+  {
+   "id": "step_13",
+   "expr": "1 - step_12"
+  },
+  {
+   "id": "ix",
+   "expr": "step_9 - 1"
+  },
+  {
+   "id": "iy",
+   "expr": "step_12 - 1"
+  },
+  {
+   "id": "step_14",
+   "expr": "min(1.2, wall_2 * 0.3)"
+  },
+  {
+   "id": "body_d_2",
+   "expr": "pitch_2 + wall_2"
+  },
+  {
+   "id": "step_15",
+   "expr": "body_d_2 / 2"
+  },
+  {
+   "id": "step_16",
+   "expr": "step_15 - fr"
+  },
+  {
+   "id": "step_17",
+   "expr": "1 - step_16"
+  },
+  {
+   "id": "iy_2",
+   "expr": "step_16 - 1"
+  },
+  {
+   "id": "step_18",
+   "expr": "iy_2 <= 0"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "body_d"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_array_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_array_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "well_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore",
+     "es": "Parte de: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 2",
+     "es": "Parte de: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_array_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_array",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_array_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "rack_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "bore_array"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rack",
+     "es": "Corte: Gradilla"
+    }
+   }
+  },
+  {
+   "id": "bore_array_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.5,
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_array_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 3",
+     "es": "Parte de: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 4",
+     "es": "Parte de: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_array_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_array_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_array_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "rack_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rack_cut",
+    "b": "bore_array_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Rack 2",
+     "es": "Corte: Gradilla 2"
+    }
+   }
+  },
+  {
+   "id": "rack_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "rack_cut_2",
+    "if_false": "rack_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "drain"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rack",
+     "es": "Parte de: Gradilla"
+    }
+   }
+  },
+  {
+   "id": "pads_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad",
+     "es": "Contorno: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad",
+     "es": "Parte de: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "ix"
+    },
+    "y": {
+     "expr": "step_13"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 2",
+     "es": "Contorno: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_2"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 2",
+     "es": "Parte de: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_join",
+   "type": "union",
+   "inputs": {
+    "a": "pads_part",
+    "b": "pads_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pad",
+     "es": "Unión: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "iy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 3",
+     "es": "Contorno: almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pads_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_3"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 3",
+     "es": "Parte de: almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pads_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "pads_join",
+    "b": "pads_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pad 2",
+     "es": "Unión: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "ix"
+    },
+    "y": {
+     "expr": "iy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 4",
+     "es": "Contorno: almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "pads_part_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_4"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 4",
+     "es": "Parte de: almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "pads_blank",
+   "type": "union",
+   "inputs": {
+    "a": "pads_join_2",
+    "b": "pads_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pads",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank"
+   },
+   "params": {
+    "z": -3
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "rack_part",
+    "b": "pads"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Rack",
+     "es": "Unión: Gradilla"
+    }
+   }
+  },
+  {
+   "id": "rack_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "rack_join",
+    "if_false": "rack_part"
+   },
+   "params": {
+    "when": {
+     "expr": "feet"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Rack 2",
+     "es": "Parte de: Gradilla 2"
+    }
+   }
+  },
+  {
+   "id": "rack",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rack_part_2"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "step_14"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Rack",
+     "es": "Gradilla"
+    }
+   }
+  },
+  {
+   "id": "bore_array_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 3",
+     "es": "Contorno: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_array_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 5",
+     "es": "Parte de: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_6",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 6",
+     "es": "Parte de: hueco 6"
+    }
+   }
+  },
+  {
+   "id": "bore_array_blank_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_6"
+   },
+   "params": {
+    "count": {
+     "expr": "rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 3",
+     "es": "Sin colocar: hueco 3"
+    }
+   }
+  },
+  {
+   "id": "bore_array_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_array_blank_3"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "rack_drain_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block",
+    "b": "bore_array_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Drain Rack",
+     "es": "Corte: Gradilla de Drenaje"
+    }
+   }
+  },
+  {
+   "id": "rack_drain_join",
+   "type": "union",
+   "inputs": {
+    "a": "rack_drain_cut",
+    "b": "pads"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Drain Rack",
+     "es": "Unión: Gradilla de Drenaje"
+    }
+   }
+  },
+  {
+   "id": "rack_drain_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "rack_drain_join",
+    "if_false": "rack_drain_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "feet"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Drain Rack",
+     "es": "Parte de: Gradilla de Drenaje"
+    }
+   }
+  },
+  {
+   "id": "rack_drain",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rack_drain_part"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "step_14"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Drain Rack",
+     "es": "Gradilla de Drenaje"
+    }
+   }
+  },
+  {
+   "id": "block_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "body_w"
+    },
+    "d": {
+     "expr": "body_d_2"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "bore_array_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_3"
+    },
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 4",
+     "es": "Contorno: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_array_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "well_depth_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 7",
+     "es": "Parte de: hueco 7"
+    }
+   }
+  },
+  {
+   "id": "bore_array_blank_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_7"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 4",
+     "es": "Sin colocar: hueco 4"
+    }
+   }
+  },
+  {
+   "id": "bore_array_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_array_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "single_row_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "block_2",
+    "b": "bore_array_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Row",
+     "es": "Corte: Fila Única"
+    }
+   }
+  },
+  {
+   "id": "bore_array_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.5,
+    "x": {
+     "expr": "x0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 5",
+     "es": "Contorno: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_array_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_array_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bore 8",
+     "es": "Parte de: hueco 8"
+    }
+   }
+  },
+  {
+   "id": "bore_array_blank_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bore_array_part_8"
+   },
+   "params": {
+    "count": {
+     "expr": "cols_2"
+    },
+    "dx": {
+     "expr": "pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 5",
+     "es": "Sin colocar: hueco 5"
+    }
+   }
+  },
+  {
+   "id": "bore_array_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_array_blank_5"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 5",
+     "es": "Hueco 5"
+    }
+   }
+  },
+  {
+   "id": "single_row_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "single_row_cut",
+    "b": "bore_array_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Single Row 2",
+     "es": "Corte: Fila Única 2"
+    }
+   }
+  },
+  {
+   "id": "single_row_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_row_cut_2",
+    "if_false": "single_row_cut"
+   },
+   "params": {
+    "when": {
+     "expr": "drain"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single Row",
+     "es": "Parte de: Fila Única"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 5",
+     "es": "Contorno: almohadilla 5"
+    }
+   }
+  },
+  {
+   "id": "pads_part_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_5"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 5",
+     "es": "Parte de: almohadilla 5"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_6",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "ix"
+    },
+    "y": {
+     "expr": "step_17"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 6",
+     "es": "Contorno: almohadilla 6"
+    }
+   }
+  },
+  {
+   "id": "pads_part_6",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_6"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 6",
+     "es": "Parte de: almohadilla 6"
+    }
+   }
+  },
+  {
+   "id": "pads_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "pads_part_5",
+    "b": "pads_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pad 3",
+     "es": "Unión: almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "step_10"
+    },
+    "y": {
+     "expr": "iy_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 7",
+     "es": "Contorno: almohadilla 7"
+    }
+   }
+  },
+  {
+   "id": "pads_part_7",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_7"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 7",
+     "es": "Parte de: almohadilla 7"
+    }
+   }
+  },
+  {
+   "id": "pads_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "pads_join_3",
+    "b": "pads_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: pad 4",
+     "es": "Unión: almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "pads_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "fr"
+    },
+    "x": {
+     "expr": "ix"
+    },
+    "y": {
+     "expr": "iy_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pad 8",
+     "es": "Contorno: almohadilla 8"
+    }
+   }
+  },
+  {
+   "id": "pads_part_8",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pads_outline_8"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: pad 8",
+     "es": "Parte de: almohadilla 8"
+    }
+   }
+  },
+  {
+   "id": "pads_blank_2",
+   "type": "union",
+   "inputs": {
+    "a": "pads_join_4",
+    "b": "pads_part_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad 2",
+     "es": "Sin colocar: almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pads_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "pads_blank_2"
+   },
+   "params": {
+    "z": -3
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "single_row_join",
+   "type": "union",
+   "inputs": {
+    "a": "single_row_part",
+    "b": "pads_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Single Row",
+     "es": "Unión: Fila Única"
+    }
+   }
+  },
+  {
+   "id": "single_row_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_row_join",
+    "if_false": "single_row_part"
+   },
+   "params": {
+    "when": {
+     "expr": "feet"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single Row 2",
+     "es": "Parte de: Fila Única 2"
+    }
+   }
+  },
+  {
+   "id": "single_row_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "single_row_part",
+    "if_false": "single_row_part_2"
+   },
+   "params": {
+    "when": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Single Row 3",
+     "es": "Parte de: Fila Única 3"
+    }
+   }
+  },
+  {
+   "id": "single_row",
+   "type": "fillet",
+   "inputs": {
+    "shape": "single_row_part_3"
+   },
+   "params": {
+    "edges": "(>Z) and (|Z)",
+    "radius": {
+     "expr": "step_14"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Single Row",
+     "es": "Fila Única"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rack": "rack",
+  "rack_drain": "rack_drain",
+  "single_row": "single_row"
+ }
+}

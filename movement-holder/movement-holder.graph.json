@@ -1,0 +1,672 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Watchmaker Movement Holder"
+ },
+ "parameters": {
+  "movement_dia": {
+   "default": 25.6
+  },
+  "movement_height": {
+   "default": 4.6
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "base_height": {
+   "default": 10.0
+  },
+  "stem_relief_dia": {
+   "default": 6.0
+  },
+  "station_count": {
+   "default": 3
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_dia",
+   "expr": "max(movement_dia + 2 * wall, movement_dia + 8)"
+  },
+  {
+   "id": "total_h",
+   "expr": "base_height + movement_height + 1"
+  },
+  {
+   "id": "pocket_dia",
+   "expr": "movement_dia + 0.3"
+  },
+  {
+   "id": "seat_depth",
+   "expr": "movement_height + 1"
+  },
+  {
+   "id": "step",
+   "expr": "total_h / 2"
+  },
+  {
+   "id": "relief_depth",
+   "expr": "total_h - seat_depth - 2"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, station_count)"
+  },
+  {
+   "id": "pitch",
+   "expr": "outer_dia + 4"
+  },
+  {
+   "id": "length",
+   "expr": "pitch * n + 6"
+  },
+  {
+   "id": "depth",
+   "expr": "outer_dia + 10"
+  },
+  {
+   "id": "x0",
+   "expr": "-pitch * (n - 1) / 2"
+  },
+  {
+   "id": "od",
+   "expr": "outer_dia + 6"
+  },
+  {
+   "id": "step_2",
+   "expr": "od / 2"
+  },
+  {
+   "id": "ring_h",
+   "expr": "movement_height + 3"
+  },
+  {
+   "id": "bore",
+   "expr": "movement_dia + 0.4"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + step_2 + (step_2 + step_2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + (ring_h / 2 + ring_h / 2)"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + 1"
+  },
+  {
+   "id": "step_6",
+   "expr": "-step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "ring_h / 2 + step_7"
+  },
+  {
+   "id": "wall_thk",
+   "expr": "(od - bore) / 2"
+  },
+  {
+   "id": "notch_len",
+   "expr": "wall_thk * 0.6"
+  },
+  {
+   "id": "notch_mid_r",
+   "expr": "step_2 - notch_len / 2 + 0.5"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "movement_cup_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "outer_dia / 2"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Movement Cup",
+     "es": "Parte de: Copa de Movimiento"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "movement_cup_part"
+   },
+   "params": {
+    "edges": "|Z or %CIRCLE",
+    "radius": 1.2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Movement Cup 2",
+     "es": "Parte de: Copa de Movimiento 2"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "pocket_dia / 2"
+    },
+    "h": {
+     "expr": "seat_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Movement Cup",
+     "es": "Sin colocar: Copa de Movimiento"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "movement_cup_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step + -seat_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Movement Cup 3",
+     "es": "Parte de: Copa de Movimiento 3"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "movement_cup_part_2",
+    "b": "movement_cup_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Movement Cup",
+     "es": "Corte: Copa de Movimiento"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "stem_relief_dia / 2"
+    },
+    "h": {
+     "expr": "relief_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Movement Cup 2",
+     "es": "Sin colocar: Copa de Movimiento 2"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "movement_cup_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(2 - (total_h - seat_depth)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Movement Cup 3",
+     "es": "Sin colocar: Copa de Movimiento 3"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "movement_cup_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Movement Cup 4",
+     "es": "Sin colocar: Copa de Movimiento 4"
+    }
+   }
+  },
+  {
+   "id": "movement_cup_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "movement_cup_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "-step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Movement Cup 4",
+     "es": "Parte de: Copa de Movimiento 4"
+    }
+   }
+  },
+  {
+   "id": "movement_cup",
+   "type": "cut",
+   "inputs": {
+    "a": "movement_cup_cut",
+    "b": "movement_cup_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Movement Cup",
+     "es": "Copa de Movimiento"
+    }
+   }
+  },
+  {
+   "id": "multi_station_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Servicing Tray",
+     "es": "Parte de: Bandeja de Servicio"
+    }
+   }
+  },
+  {
+   "id": "multi_station_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "multi_station_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Servicing Tray 2",
+     "es": "Parte de: Bandeja de Servicio 2"
+    }
+   }
+  },
+  {
+   "id": "multi_station_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "multi_station_part_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Servicing Tray 3",
+     "es": "Parte de: Bandeja de Servicio 3"
+    }
+   }
+  },
+  {
+   "id": "multi_station_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "movement_cup_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "step + -seat_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Servicing Tray 4",
+     "es": "Parte de: Bandeja de Servicio 4"
+    }
+   }
+  },
+  {
+   "id": "multi_station_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "multi_station_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Servicing Tray 5",
+     "es": "Parte de: Bandeja de Servicio 5"
+    }
+   }
+  },
+  {
+   "id": "multi_station_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_station_part_3",
+    "b": "multi_station_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Servicing Tray",
+     "es": "Corte: Bandeja de Servicio"
+    }
+   }
+  },
+  {
+   "id": "scoop_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "length - 8"
+    },
+    "width": 9,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: scoop",
+     "es": "Contorno: cuchara"
+    }
+   }
+  },
+  {
+   "id": "scoop_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "scoop_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seat_depth / 2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: scoop",
+     "es": "Sin colocar: cuchara"
+    }
+   }
+  },
+  {
+   "id": "scoop",
+   "type": "translate",
+   "inputs": {
+    "shape": "scoop_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-depth / 2"
+    },
+    "z": {
+     "expr": "step - seat_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Scoop",
+     "es": "Cuchara"
+    }
+   }
+  },
+  {
+   "id": "multi_station",
+   "type": "cut",
+   "inputs": {
+    "a": "multi_station_cut",
+    "b": "scoop"
+   },
+   "meta": {
+    "label": {
+     "en": "Servicing Tray",
+     "es": "Bandeja de Servicio"
+    }
+   }
+  },
+  {
+   "id": "case_ring_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Casing Ring",
+     "es": "Parte de: Anillo de Encaje"
+    }
+   }
+  },
+  {
+   "id": "case_ring_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "case_ring_part"
+   },
+   "params": {
+    "edges": "|Z or %CIRCLE",
+    "radius": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Casing Ring 2",
+     "es": "Parte de: Anillo de Encaje 2"
+    }
+   }
+  },
+  {
+   "id": "case_ring_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore / 2"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Casing Ring",
+     "es": "Sin colocar: Anillo de Encaje"
+    }
+   }
+  },
+  {
+   "id": "case_ring_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_ring_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Casing Ring 3",
+     "es": "Parte de: Anillo de Encaje 3"
+    }
+   }
+  },
+  {
+   "id": "case_ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "case_ring_part_2",
+    "b": "case_ring_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Casing Ring",
+     "es": "Corte: Anillo de Encaje"
+    }
+   }
+  },
+  {
+   "id": "case_ring_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "notch_len"
+    },
+    "width": 3,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Casing Ring",
+     "es": "Contorno: Anillo de Encaje"
+    }
+   }
+  },
+  {
+   "id": "case_ring_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "case_ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h + 4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Casing Ring 2",
+     "es": "Sin colocar: Anillo de Encaje 2"
+    }
+   }
+  },
+  {
+   "id": "case_ring_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_ring_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "notch_mid_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Casing Ring 4",
+     "es": "Parte de: Anillo de Encaje 4"
+    }
+   }
+  },
+  {
+   "id": "case_ring_blank_3",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "case_ring_part_4"
+   },
+   "params": {
+    "count": 3,
+    "angle": 120
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Casing Ring 3",
+     "es": "Sin colocar: Anillo de Encaje 3"
+    }
+   }
+  },
+  {
+   "id": "case_ring_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "case_ring_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "-(ring_h + 4) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Casing Ring 5",
+     "es": "Parte de: Anillo de Encaje 5"
+    }
+   }
+  },
+  {
+   "id": "case_ring",
+   "type": "cut",
+   "inputs": {
+    "a": "case_ring_cut",
+    "b": "case_ring_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Casing Ring",
+     "es": "Anillo de Encaje"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "movement_cup": "movement_cup",
+  "multi_station": "multi_station",
+  "case_ring": "case_ring"
+ }
+}

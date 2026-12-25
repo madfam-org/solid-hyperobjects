@@ -1,0 +1,1128 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Geodesic / Strut Hub Connector"
+ },
+ "parameters": {
+  "hub_style": {
+   "default": "radial_flat",
+   "map": {
+    "radial_flat": 0,
+    "cone": 1,
+    "custom_5v": 2
+   }
+  },
+  "strut_dia": {
+   "default": 12.0
+  },
+  "struts": {
+   "default": 5
+  },
+  "socket_depth": {
+   "default": 22.0
+  },
+  "socket_wall": {
+   "default": 3.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "cone_angle": {
+   "default": 25.0
+  },
+  "pin_holes": {
+   "default": true
+  },
+  "pin_dia": {
+   "default": 3.5
+  },
+  "anchor_dia": {
+   "default": 70.0
+  },
+  "anchor_thick": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "socket_wall_2",
+   "expr": "max(1.5, socket_wall)"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1.5))"
+  },
+  {
+   "id": "strut_dia_2",
+   "expr": "max(3, strut_dia)"
+  },
+  {
+   "id": "bore_dia",
+   "expr": "strut_dia_2 + clearance_2"
+  },
+  {
+   "id": "socket_outer_dia",
+   "expr": "bore_dia + 2 * socket_wall_2"
+  },
+  {
+   "id": "struts_2",
+   "expr": "max(2, min(hub_style == 2 ? 5 : struts, 12))"
+  },
+  {
+   "id": "arm_r",
+   "expr": "socket_outer_dia / 2"
+  },
+  {
+   "id": "min_ring_r",
+   "expr": "arm_r / max(0.15, sin(3.141592653589793 / struts_2))"
+  },
+  {
+   "id": "min_ring_r_2",
+   "expr": "arm_r * 1.6"
+  },
+  {
+   "id": "step",
+   "expr": "struts_2 >= 3 ? min_ring_r : min_ring_r_2"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + 2"
+  },
+  {
+   "id": "body_r",
+   "expr": "max(socket_outer_dia * 0.85 + 6, step_2)"
+  },
+  {
+   "id": "body_dia",
+   "expr": "2 * body_r"
+  },
+  {
+   "id": "body_h",
+   "expr": "body_dia * 0.6"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_r * 0.85"
+  },
+  {
+   "id": "step_4",
+   "expr": "max(0.5, step_3)"
+  },
+  {
+   "id": "step_5",
+   "expr": "body_h / 2"
+  },
+  {
+   "id": "rise_deg",
+   "expr": "max(0, min(hub_style == 2 ? 12 : cone_angle, 80))"
+  },
+  {
+   "id": "step_6",
+   "expr": "body_r * tan(min(hub_style == 1 || hub_style == 2 ? rise_deg : 0, 80) * 0.017453292519943295)"
+  },
+  {
+   "id": "cap_h",
+   "expr": "step_6 * 0.15"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_5 + cap_h"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_7 - step_5"
+  },
+  {
+   "id": "step_9",
+   "expr": "cap_h > 0.05"
+  },
+  {
+   "id": "embed",
+   "expr": "arm_r + 4"
+  },
+  {
+   "id": "overlap",
+   "expr": "body_r + embed"
+  },
+  {
+   "id": "socket_depth_2",
+   "expr": "max(6, socket_depth)"
+  },
+  {
+   "id": "arm_len",
+   "expr": "socket_depth_2 + socket_wall_2 + overlap"
+  },
+  {
+   "id": "pin_dia_2",
+   "expr": "max(1, min(pin_dia, strut_dia_2 * 0.8))"
+  },
+  {
+   "id": "pin_z",
+   "expr": "arm_len - socket_depth_2 * 0.5"
+  },
+  {
+   "id": "step_10",
+   "expr": "-overlap"
+  },
+  {
+   "id": "step_11",
+   "expr": "360 / struts_2"
+  },
+  {
+   "id": "step_12",
+   "expr": "body_r * tan(min(rise_deg, 80) * 0.017453292519943295)"
+  },
+  {
+   "id": "cap_h_2",
+   "expr": "step_12 * 0.15"
+  },
+  {
+   "id": "step_13",
+   "expr": "step_5 + cap_h_2"
+  },
+  {
+   "id": "step_14",
+   "expr": "step_13 - step_5"
+  },
+  {
+   "id": "step_15",
+   "expr": "cap_h_2 > 0.05"
+  },
+  {
+   "id": "rise_deg_2",
+   "expr": "hub_style != 0 ? max(45, hub_style == 2 ? 12 : cone_angle) : 90"
+  },
+  {
+   "id": "step_16",
+   "expr": "body_r * tan(min(rise_deg_2, 80) * 0.017453292519943295)"
+  },
+  {
+   "id": "cap_h_3",
+   "expr": "step_16 * 0.15"
+  },
+  {
+   "id": "step_17",
+   "expr": "step_5 + cap_h_3"
+  },
+  {
+   "id": "step_18",
+   "expr": "step_17 - step_5"
+  },
+  {
+   "id": "base_t",
+   "expr": "max(2, anchor_thick)"
+  },
+  {
+   "id": "step_19",
+   "expr": "-body_h"
+  },
+  {
+   "id": "step_20",
+   "expr": "step_19 / 2"
+  },
+  {
+   "id": "base_top",
+   "expr": "step_20 + 0.5"
+  },
+  {
+   "id": "ring_r",
+   "expr": "anchor_dia / 2 - 6"
+  },
+  {
+   "id": "n_pegs",
+   "expr": "max(3, min(struts_2, 6))"
+  },
+  {
+   "id": "step_21",
+   "expr": "base_top + 1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "core",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    },
+    "h": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Core",
+     "es": "Núcleo"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 2",
+     "es": "Contorno: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline",
+    "upper": "cap_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 3",
+     "es": "Contorno: tapa 3"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "core_2",
+   "type": "union",
+   "inputs": {
+    "a": "core",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 2",
+     "es": "Núcleo 2"
+    }
+   }
+  },
+  {
+   "id": "central_body",
+   "type": "select",
+   "inputs": {
+    "if_true": "core_2",
+    "if_false": "core"
+   },
+   "params": {
+    "when": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Central body",
+     "es": "Cuerpo central"
+    }
+   }
+  },
+  {
+   "id": "rod_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "arm_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rod",
+     "es": "Contorno: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rod_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "arm_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod",
+     "es": "Varilla"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-socket_depth_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "arm_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "rod_2",
+   "type": "cut",
+   "inputs": {
+    "a": "rod",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 2",
+     "es": "Varilla 2"
+    }
+   }
+  },
+  {
+   "id": "pin_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: pin",
+     "es": "Contorno: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "socket_outer_dia * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pin",
+     "es": "Sin colocar: pasador"
+    }
+   }
+  },
+  {
+   "id": "pin",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pin_z"
+    },
+    "y": {
+     "expr": "socket_outer_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pin",
+     "es": "Pasador"
+    }
+   }
+  },
+  {
+   "id": "rod_3",
+   "type": "cut",
+   "inputs": {
+    "a": "rod_2",
+    "b": "pin"
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 3",
+     "es": "Varilla 3"
+    }
+   }
+  },
+  {
+   "id": "rod_blank",
+   "type": "select",
+   "inputs": {
+    "if_true": "rod_3",
+    "if_false": "rod_2"
+   },
+   "params": {
+    "when": {
+     "expr": "pin_holes"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod",
+     "es": "Sin colocar: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_10"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 4",
+     "es": "Varilla 4"
+    }
+   }
+  },
+  {
+   "id": "rod_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_4"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "90 - (hub_style == 1 || hub_style == 2 ? rise_deg : 0)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 5",
+     "es": "Varilla 5"
+    }
+   }
+  },
+  {
+   "id": "flat_hub_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rod_5"
+   },
+   "params": {
+    "count": {
+     "expr": "struts_2"
+    },
+    "angle": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Flat Hub",
+     "es": "Parte de: Cubo Plano"
+    }
+   }
+  },
+  {
+   "id": "flat_hub",
+   "type": "union",
+   "inputs": {
+    "a": "central_body",
+    "b": "flat_hub_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Flat Hub",
+     "es": "Cubo Plano"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 4",
+     "es": "Contorno: tapa 4"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 5",
+     "es": "Contorno: tapa 5"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline_4",
+    "upper": "cap_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_14"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 6",
+     "es": "Contorno: tapa 6"
+    }
+   }
+  },
+  {
+   "id": "cap_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap 2",
+     "es": "Sin colocar: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "core_3",
+   "type": "union",
+   "inputs": {
+    "a": "core",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 3",
+     "es": "Núcleo 3"
+    }
+   }
+  },
+  {
+   "id": "central_body_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "core_3",
+    "if_false": "core"
+   },
+   "params": {
+    "when": {
+     "expr": "step_15"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Central body 2",
+     "es": "Cuerpo central 2"
+    }
+   }
+  },
+  {
+   "id": "rod_6",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_4"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "90 - rise_deg"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 6",
+     "es": "Varilla 6"
+    }
+   }
+  },
+  {
+   "id": "dome_hub_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rod_6"
+   },
+   "params": {
+    "count": {
+     "expr": "struts_2"
+    },
+    "angle": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Dome Hub",
+     "es": "Parte de: Cubo de Domo"
+    }
+   }
+  },
+  {
+   "id": "dome_hub",
+   "type": "union",
+   "inputs": {
+    "a": "central_body_2",
+    "b": "dome_hub_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Dome Hub",
+     "es": "Cubo de Domo"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "body_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 7",
+     "es": "Contorno: tapa 7"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 8",
+     "es": "Contorno: tapa 8"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_9",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cap_outline_7",
+    "upper": "cap_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "step_18"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 9",
+     "es": "Contorno: tapa 9"
+    }
+   }
+  },
+  {
+   "id": "cap_blank_3",
+   "type": "loft",
+   "inputs": {
+    "profile": "cap_outline_9"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap 3",
+     "es": "Sin colocar: tapa 3"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "core_4",
+   "type": "union",
+   "inputs": {
+    "a": "core",
+    "b": "cap_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Core 4",
+     "es": "Núcleo 4"
+    }
+   }
+  },
+  {
+   "id": "rod_7",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_4"
+   },
+   "params": {
+    "axis": "y",
+    "angle": {
+     "expr": "90 - rise_deg_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 7",
+     "es": "Varilla 7"
+    }
+   }
+  },
+  {
+   "id": "ground_anchor_part",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "rod_7"
+   },
+   "params": {
+    "count": {
+     "expr": "struts_2"
+    },
+    "angle": {
+     "expr": "step_11"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ground Anchor",
+     "es": "Parte de: Anclaje al Suelo"
+    }
+   }
+  },
+  {
+   "id": "ground_anchor_join",
+   "type": "union",
+   "inputs": {
+    "a": "core_4",
+    "b": "ground_anchor_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ground Anchor",
+     "es": "Unión: Anclaje al Suelo"
+    }
+   }
+  },
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "anchor_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-base_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "base_top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "pegs_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: peg",
+     "es": "Contorno: clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pegs_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-(base_t + 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg",
+     "es": "Sin colocar: clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "pegs_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: peg",
+     "es": "Parte de: clavija"
+    }
+   }
+  },
+  {
+   "id": "pegs_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "pegs_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_pegs"
+    },
+    "angle": {
+     "expr": "360 / n_pegs"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: peg 2",
+     "es": "Sin colocar: clavija 2"
+    }
+   }
+  },
+  {
+   "id": "pegs",
+   "type": "translate",
+   "inputs": {
+    "shape": "pegs_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_21"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Peg",
+     "es": "Clavija"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "base",
+    "b": "pegs"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "ground_anchor",
+   "type": "union",
+   "inputs": {
+    "a": "ground_anchor_join",
+    "b": "base_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ground Anchor",
+     "es": "Anclaje al Suelo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "flat_hub": "flat_hub",
+  "dome_hub": "dome_hub",
+  "ground_anchor": "ground_anchor"
+ }
+}

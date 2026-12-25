@@ -1,0 +1,1041 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Water Filter / Straw Adapter"
+ },
+ "parameters": {
+  "thread_d": {
+   "default": 28.0
+  },
+  "pitch": {
+   "default": 2.7
+  },
+  "turns": {
+   "default": 3.5
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "cap_h": {
+   "default": 15.0
+  },
+  "straw_d": {
+   "default": 8.0
+  },
+  "barb_d": {
+   "default": 10.0
+  },
+  "fit": {
+   "default": 0.3
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 4.5))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "thread_d_2",
+   "expr": "max(20, min(thread_d, 40))"
+  },
+  {
+   "id": "cap_od",
+   "expr": "thread_d_2 + step + 1.6"
+  },
+  {
+   "id": "cap_h_2",
+   "expr": "max(9, min(cap_h, 24))"
+  },
+  {
+   "id": "radius",
+   "expr": "thread_d_2 / 2"
+  },
+  {
+   "id": "pitch_2",
+   "expr": "max(2, min(pitch, 3.5))"
+  },
+  {
+   "id": "depth",
+   "expr": "pitch_2 * 0.5"
+  },
+  {
+   "id": "turns_2",
+   "expr": "max(2, min(turns, 5))"
+  },
+  {
+   "id": "height",
+   "expr": "pitch_2 * turns_2"
+  },
+  {
+   "id": "straw_d_2",
+   "expr": "max(4, min(straw_d, 16))"
+  },
+  {
+   "id": "spout_od",
+   "expr": "straw_d_2 + step"
+  },
+  {
+   "id": "z0",
+   "expr": "cap_h_2 - 0.01"
+  },
+  {
+   "id": "fit_2",
+   "expr": "max(0.1, min(fit, 0.8))"
+  },
+  {
+   "id": "tip_od",
+   "expr": "straw_d_2 * 0.8 + 1.2"
+  },
+  {
+   "id": "barb_d_2",
+   "expr": "max(6, min(barb_d, 20))"
+  },
+  {
+   "id": "stem_od",
+   "expr": "barb_d_2 - 1.5"
+  },
+  {
+   "id": "step_2",
+   "expr": "stem_od / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "z0 + 6"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(barb_d_2 - step) / 2"
+  },
+  {
+   "id": "bore_r_2",
+   "expr": "max(1.5, bore_r)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "screw_cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw cap",
+     "es": "Contorno: tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_cap_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw cap",
+     "es": "Parte de: tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "screw_cap_part"
+   },
+   "params": {
+    "edges": "",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.4)"
+    },
+    "faces": ">Z",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw cap 2",
+     "es": "Parte de: tapa de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "radius"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 - wall_2 + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_cap_part_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw cap",
+     "es": "Corte: tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "thread_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "0.6 + radius"
+      },
+      {
+       "expr": "-pitch_2 * 0.5"
+      }
+     ],
+     [
+      {
+       "expr": "0.6 + radius"
+      },
+      {
+       "expr": "depth"
+      }
+     ],
+     [
+      {
+       "expr": "-depth + radius"
+      },
+      0
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: thread",
+     "es": "Contorno: rosca"
+    }
+   }
+  },
+  {
+   "id": "thread",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "thread_outline"
+   },
+   "params": {
+    "pitch": {
+     "expr": "pitch_2"
+    },
+    "height": {
+     "expr": "height"
+    },
+    "radius": {
+     "expr": "radius"
+    },
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Thread",
+     "es": "Rosca"
+    }
+   }
+  },
+  {
+   "id": "internal_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "thread"
+   },
+   "params": {
+    "z": 1.5
+   },
+   "meta": {
+    "label": {
+     "en": "Thread 2",
+     "es": "Rosca 2"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "screw_cap_cut",
+    "b": "internal_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw cap",
+     "es": "Unión: tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": 0.9
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: screw cap 2",
+     "es": "Contorno: tapa de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "screw_cap_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: screw cap",
+     "es": "Sin colocar: tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "screw_cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw cap 3",
+     "es": "Parte de: tapa de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "screw_cap_part_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "screw_cap_part_3"
+   },
+   "params": {
+    "count": 12,
+    "angle": 30
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: screw cap 4",
+     "es": "Parte de: tapa de tornillo 4"
+    }
+   }
+  },
+  {
+   "id": "screw_cap",
+   "type": "union",
+   "inputs": {
+    "a": "screw_cap_join",
+    "b": "screw_cap_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw cap",
+     "es": "Tapa de tornillo"
+    }
+   }
+  },
+  {
+   "id": "spout_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "spout_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: spout",
+     "es": "Contorno: pico"
+    }
+   }
+  },
+  {
+   "id": "spout_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "spout_outline"
+   },
+   "params": {
+    "height": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: spout",
+     "es": "Sin colocar: pico"
+    }
+   }
+  },
+  {
+   "id": "spout",
+   "type": "translate",
+   "inputs": {
+    "shape": "spout_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Spout",
+     "es": "Pico"
+    }
+   }
+  },
+  {
+   "id": "spout_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "spout"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.5, wall_2 * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Spout 2",
+     "es": "Pico 2"
+    }
+   }
+  },
+  {
+   "id": "straw_adapter_join",
+   "type": "union",
+   "inputs": {
+    "a": "screw_cap",
+    "b": "spout_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Filter Straw Cap",
+     "es": "Unión: Tapa Porta-Pajilla"
+    }
+   }
+  },
+  {
+   "id": "through_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(straw_d_2 + fit_2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: through block",
+     "es": "Contorno: bloque pasante"
+    }
+   }
+  },
+  {
+   "id": "through_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "through_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 + 16 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through block",
+     "es": "Sin colocar: bloque pasante"
+    }
+   }
+  },
+  {
+   "id": "through",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "straw_adapter",
+   "type": "cut",
+   "inputs": {
+    "a": "straw_adapter_join",
+    "b": "through"
+   },
+   "meta": {
+    "label": {
+     "en": "Filter Straw Cap",
+     "es": "Tapa Porta-Pajilla"
+    }
+   }
+  },
+  {
+   "id": "nipple_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "spout_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nipple",
+     "es": "Contorno: niple"
+    }
+   }
+  },
+  {
+   "id": "nipple_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_od / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nipple 2",
+     "es": "Contorno: niple 2"
+    }
+   }
+  },
+  {
+   "id": "nipple_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nipple_outline",
+    "upper": "nipple_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "z0 + 14 - z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nipple 3",
+     "es": "Contorno: niple 3"
+    }
+   }
+  },
+  {
+   "id": "nipple_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "nipple_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nipple",
+     "es": "Sin colocar: niple"
+    }
+   }
+  },
+  {
+   "id": "nipple",
+   "type": "translate",
+   "inputs": {
+    "shape": "nipple_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nipple",
+     "es": "Niple"
+    }
+   }
+  },
+  {
+   "id": "bottle_cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "screw_cap",
+    "b": "nipple"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sport Bite-Valve Cap",
+     "es": "Unión: Tapa de Válvula Deportiva"
+    }
+   }
+  },
+  {
+   "id": "through_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(2, straw_d_2 * 0.55)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: through block 2",
+     "es": "Contorno: bloque pasante 2"
+    }
+   }
+  },
+  {
+   "id": "through_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "through_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 + 14 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through block 2",
+     "es": "Sin colocar: bloque pasante 2"
+    }
+   }
+  },
+  {
+   "id": "through_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_blank_2"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bottle_cap",
+   "type": "cut",
+   "inputs": {
+    "a": "bottle_cap_join",
+    "b": "through_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Sport Bite-Valve Cap",
+     "es": "Tapa de Válvula Deportiva"
+    }
+   }
+  },
+  {
+   "id": "seg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment",
+     "es": "Contorno: segmento"
+    }
+   }
+  },
+  {
+   "id": "seg_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment 2",
+     "es": "Contorno: segmento 2"
+    }
+   }
+  },
+  {
+   "id": "seg_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "seg_outline",
+    "upper": "seg_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 - z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment 3",
+     "es": "Contorno: segmento 3"
+    }
+   }
+  },
+  {
+   "id": "seg_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "seg_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment",
+     "es": "Sin colocar: segmento"
+    }
+   }
+  },
+  {
+   "id": "seg",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Segment",
+     "es": "Segmento"
+    }
+   }
+  },
+  {
+   "id": "inline_coupler_join",
+   "type": "union",
+   "inputs": {
+    "a": "screw_cap",
+    "b": "seg"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Hose Coupler",
+     "es": "Unión: Acoplador de Manguera"
+    }
+   }
+  },
+  {
+   "id": "seg_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "barb_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment 4",
+     "es": "Contorno: segmento 4"
+    }
+   }
+  },
+  {
+   "id": "seg_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment 5",
+     "es": "Contorno: segmento 5"
+    }
+   }
+  },
+  {
+   "id": "seg_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "seg_outline_4",
+    "upper": "seg_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "step_3 + 6 - step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: segment 6",
+     "es": "Contorno: segmento 6"
+    }
+   }
+  },
+  {
+   "id": "seg_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "seg_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: segment 2",
+     "es": "Sin colocar: segmento 2"
+    }
+   }
+  },
+  {
+   "id": "seg_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "seg_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Segment 2",
+     "es": "Segmento 2"
+    }
+   }
+  },
+  {
+   "id": "inline_coupler_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "inline_coupler_join",
+    "b": "seg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Hose Coupler 2",
+     "es": "Unión: Acoplador de Manguera 2"
+    }
+   }
+  },
+  {
+   "id": "stem_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stem",
+     "es": "Contorno: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stem_outline"
+   },
+   "params": {
+    "height": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stem",
+     "es": "Sin colocar: vástago"
+    }
+   }
+  },
+  {
+   "id": "stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 + 6 - 0.01"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stem",
+     "es": "Vástago"
+    }
+   }
+  },
+  {
+   "id": "inline_coupler_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "inline_coupler_join_2",
+    "b": "stem"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Inline Hose Coupler 3",
+     "es": "Unión: Acoplador de Manguera 3"
+    }
+   }
+  },
+  {
+   "id": "through_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: through block 3",
+     "es": "Contorno: bloque pasante 3"
+    }
+   }
+  },
+  {
+   "id": "through_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "through_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "cap_h_2 + 12 + 3 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: through block 3",
+     "es": "Sin colocar: bloque pasante 3"
+    }
+   }
+  },
+  {
+   "id": "through_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "through_blank_3"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "inline_coupler",
+   "type": "cut",
+   "inputs": {
+    "a": "inline_coupler_join_3",
+    "b": "through_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Inline Hose Coupler",
+     "es": "Acoplador de Manguera"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "straw_adapter": "straw_adapter",
+  "bottle_cap": "bottle_cap",
+  "inline_coupler": "inline_coupler"
+ }
+}

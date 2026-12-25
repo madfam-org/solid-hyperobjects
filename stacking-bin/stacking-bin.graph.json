@@ -1,0 +1,994 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Stackable Tray / Sorting Bin"
+ },
+ "parameters": {
+  "inner_w": {
+   "default": 90
+  },
+  "inner_d": {
+   "default": 120
+  },
+  "inner_h": {
+   "default": 70
+  },
+  "front_cut": {
+   "default": 35
+  },
+  "label": {
+   "default": true
+  },
+  "lip": {
+   "default": 4.0
+  },
+  "lip_clear": {
+   "default": 0.4
+  },
+  "wall": {
+   "default": 2.0
+  },
+  "dividers": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_w",
+   "expr": "inner_w + 2 * wall"
+  },
+  {
+   "id": "outer_d",
+   "expr": "inner_d + 2 * wall"
+  },
+  {
+   "id": "outer_h",
+   "expr": "inner_h + wall"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(1, wall)"
+  },
+  {
+   "id": "front_cut_2",
+   "expr": "max(0, min(front_cut, inner_h - 2))"
+  },
+  {
+   "id": "FRONT_Y",
+   "expr": "-outer_d / 2"
+  },
+  {
+   "id": "step",
+   "expr": "FRONT_Y + wall_2"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(0, min(lip, wall_2 * 3))"
+  },
+  {
+   "id": "step_2",
+   "expr": "lip_2 + 0.5"
+  },
+  {
+   "id": "step_3",
+   "expr": "step_2 + 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "lip_2 + 1"
+  },
+  {
+   "id": "lip_w",
+   "expr": "inner_w - 2 * lip_clear"
+  },
+  {
+   "id": "lip_d",
+   "expr": "inner_d - 2 * lip_clear"
+  },
+  {
+   "id": "rec_out",
+   "expr": "inner_w - 1.2"
+  },
+  {
+   "id": "rec_out_d",
+   "expr": "inner_d - 1.2"
+  },
+  {
+   "id": "rec_h",
+   "expr": "max(0.2, min(lip_2 + lip_clear, wall_2 - 0.8))"
+  },
+  {
+   "id": "lip_wall",
+   "expr": "max(1.2, wall_2 - 0.4)"
+  },
+  {
+   "id": "slot_w",
+   "expr": "inner_w * 0.8"
+  },
+  {
+   "id": "depth",
+   "expr": "min(wall_2 - 0.8, 1)"
+  },
+  {
+   "id": "slot_h",
+   "expr": "min(front_cut_2 - 3, 14)"
+  },
+  {
+   "id": "dividers_2",
+   "expr": "max(0, min(dividers, 2))"
+  },
+  {
+   "id": "step_5",
+   "expr": "inner_w / (dividers_2 + 1)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "box_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 2",
+     "es": "Sin colocar: caja 2"
+    }
+   }
+  },
+  {
+   "id": "box_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + (inner_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 2",
+     "es": "Caja 2"
+    }
+   }
+  },
+  {
+   "id": "shell",
+   "type": "cut",
+   "inputs": {
+    "a": "box",
+    "b": "box_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Shell",
+     "es": "Cáscara"
+    }
+   }
+  },
+  {
+   "id": "box_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "wall_2 * 2"
+    },
+    "h": {
+     "expr": "outer_h - front_cut_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 3",
+     "es": "Sin colocar: caja 3"
+    }
+   }
+  },
+  {
+   "id": "box_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "front_cut_2 + (outer_h - front_cut_2 + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 3",
+     "es": "Caja 3"
+    }
+   }
+  },
+  {
+   "id": "open_front_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "shell",
+    "b": "box_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: open front",
+     "es": "Corte: frente abierto"
+    }
+   }
+  },
+  {
+   "id": "wedge_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "FRONT_Y - 1"
+      },
+      {
+       "expr": "wall_2"
+      }
+     ],
+     [
+      {
+       "expr": "step + 0.01"
+      },
+      {
+       "expr": "front_cut_2"
+      }
+     ],
+     [
+      {
+       "expr": "FRONT_Y - 1"
+      },
+      {
+       "expr": "front_cut_2 + 1"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: wedge",
+     "es": "Contorno: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "wedge_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "inner_w / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: wedge",
+     "es": "Sin colocar: cuña"
+    }
+   }
+  },
+  {
+   "id": "wedge",
+   "type": "translate",
+   "inputs": {
+    "shape": "wedge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(inner_w / 2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wedge",
+     "es": "Cuña"
+    }
+   }
+  },
+  {
+   "id": "open_front",
+   "type": "cut",
+   "inputs": {
+    "a": "open_front_cut",
+    "b": "wedge"
+   },
+   "meta": {
+    "label": {
+     "en": "Open front",
+     "es": "Frente abierto"
+    }
+   }
+  },
+  {
+   "id": "box_blank_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 4",
+     "es": "Sin colocar: caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h - 0.5 + step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 4",
+     "es": "Caja 4"
+    }
+   }
+  },
+  {
+   "id": "box_blank_5",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 5",
+     "es": "Sin colocar: caja 5"
+    }
+   }
+  },
+  {
+   "id": "box_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_5"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h - 0.5 - 1 + step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 5",
+     "es": "Caja 5"
+    }
+   }
+  },
+  {
+   "id": "ring_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box_4",
+    "b": "box_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: ring",
+     "es": "Corte: anillo"
+    }
+   }
+  },
+  {
+   "id": "box_blank_6",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w + 2"
+    },
+    "d": {
+     "expr": "outer_d + 2"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 6",
+     "es": "Sin colocar: caja 6"
+    }
+   }
+  },
+  {
+   "id": "box_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h + step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 6",
+     "es": "Caja 6"
+    }
+   }
+  },
+  {
+   "id": "box_blank_7",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_w"
+    },
+    "d": {
+     "expr": "lip_d"
+    },
+    "h": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 7",
+     "es": "Sin colocar: caja 7"
+    }
+   }
+  },
+  {
+   "id": "box_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_7"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h + step_4 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 7",
+     "es": "Caja 7"
+    }
+   }
+  },
+  {
+   "id": "ring_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "box_6",
+    "b": "box_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: ring 2",
+     "es": "Corte: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_cut",
+    "b": "ring_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "box_blank_8",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w + 2"
+    },
+    "d": {
+     "expr": "wall_2 * 2.5"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 8",
+     "es": "Sin colocar: caja 8"
+    }
+   }
+  },
+  {
+   "id": "box_8",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_8"
+   },
+   "params": {
+    "y": {
+     "expr": "step"
+    },
+    "z": {
+     "expr": "outer_h - 0.5 - 1 + step_3 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 8",
+     "es": "Caja 8"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "box_8"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "stacking_lip_join",
+   "type": "union",
+   "inputs": {
+    "a": "open_front",
+    "b": "ring_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: lip",
+     "es": "Unión: labio"
+    }
+   }
+  },
+  {
+   "id": "box_blank_9",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "rec_out"
+    },
+    "d": {
+     "expr": "rec_out_d"
+    },
+    "h": {
+     "expr": "rec_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 9",
+     "es": "Sin colocar: caja 9"
+    }
+   }
+  },
+  {
+   "id": "box_9",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_9"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.01 + rec_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 9",
+     "es": "Caja 9"
+    }
+   }
+  },
+  {
+   "id": "box_blank_10",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(0.2, rec_out - 2 * (lip_wall + lip_clear))"
+    },
+    "d": {
+     "expr": "max(0.2, rec_out_d - 2 * (lip_wall + lip_clear))"
+    },
+    "h": {
+     "expr": "rec_h + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 10",
+     "es": "Sin colocar: caja 10"
+    }
+   }
+  },
+  {
+   "id": "box_10",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_10"
+   },
+   "params": {
+    "z": {
+     "expr": "-0.01 + (rec_h + 1) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 10",
+     "es": "Caja 10"
+    }
+   }
+  },
+  {
+   "id": "stacking_lip_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "box_9",
+    "b": "box_10"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: lip",
+     "es": "Corte: labio"
+    }
+   }
+  },
+  {
+   "id": "stacking_lip",
+   "type": "cut",
+   "inputs": {
+    "a": "stacking_lip_join",
+    "b": "stacking_lip_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "label_slot",
+   "type": "select",
+   "inputs": {
+    "if_true": "open_front",
+    "if_false": "stacking_lip"
+   },
+   "params": {
+    "when": {
+     "expr": "lip_2 <= 0.05"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Label slot",
+     "es": "Ranura de etiqueta"
+    }
+   }
+  },
+  {
+   "id": "box_blank_11",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w"
+    },
+    "d": {
+     "expr": "depth + 0.5"
+    },
+    "h": {
+     "expr": "slot_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box 11",
+     "es": "Sin colocar: caja 11"
+    }
+   }
+  },
+  {
+   "id": "box_11",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank_11"
+   },
+   "params": {
+    "y": {
+     "expr": "FRONT_Y - depth / 2 + 0.25"
+    },
+    "z": {
+     "expr": "2 + slot_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box 11",
+     "es": "Caja 11"
+    }
+   }
+  },
+  {
+   "id": "label_slot_2",
+   "type": "cut",
+   "inputs": {
+    "a": "label_slot",
+    "b": "box_11"
+   },
+   "meta": {
+    "label": {
+     "en": "Label slot 2",
+     "es": "Ranura de etiqueta 2"
+    }
+   }
+  },
+  {
+   "id": "add_dividers_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "label_slot",
+    "if_false": "label_slot_2"
+   },
+   "params": {
+    "when": {
+     "expr": "depth <= 0.2 || slot_h <= 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "add_dividers",
+   "type": "select",
+   "inputs": {
+    "if_true": "label_slot",
+    "if_false": "add_dividers_part"
+   },
+   "params": {
+    "when": {
+     "expr": "!label || front_cut_2 < 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bin",
+   "type": "fillet",
+   "inputs": {
+    "shape": "add_dividers"
+   },
+   "params": {
+    "edges": "(|Z) and (>Y)",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bin",
+     "es": "Contenedor"
+    }
+   }
+  },
+  {
+   "id": "add_dividers_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "inner_d"
+    },
+    "h": {
+     "expr": "inner_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "add_dividers_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_dividers_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-inner_w / 2 + step_5"
+    },
+    "z": {
+     "expr": "wall_2 + inner_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "add_dividers_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "add_dividers_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "dividers_2 + 1 - 1"
+    },
+    "dx": {
+     "expr": "step_5"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 3",
+     "es": "Parte de: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "add_dividers_2",
+   "type": "union",
+   "inputs": {
+    "a": "add_dividers",
+    "b": "add_dividers_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "bin_with_divider_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_dividers",
+    "if_false": "add_dividers_2"
+   },
+   "params": {
+    "when": {
+     "expr": "dividers_2 <= 0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Bin + Dividers",
+     "es": "Parte de: Contenedor + Divisores"
+    }
+   }
+  },
+  {
+   "id": "bin_with_divider",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bin_with_divider_part"
+   },
+   "params": {
+    "edges": "(|Z) and (>Y)",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 1)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bin + Dividers",
+     "es": "Contenedor + Divisores"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "bin": "bin",
+  "bin_with_divider": "bin_with_divider"
+ }
+}

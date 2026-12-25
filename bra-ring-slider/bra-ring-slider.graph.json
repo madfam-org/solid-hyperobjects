@@ -1,0 +1,307 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Bra Ring & Slider"
+ },
+ "parameters": {
+  "strap_w": {
+   "default": 12.0
+  },
+  "wire_d": {
+   "default": 2.6
+  },
+  "slider_h": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wire_d_2",
+   "expr": "max(1.5, min(wire_d, 6))"
+  },
+  {
+   "id": "strap_w_2",
+   "expr": "max(5, min(strap_w, 30))"
+  },
+  {
+   "id": "ring_id",
+   "expr": "strap_w_2 + 1"
+  },
+  {
+   "id": "r_center",
+   "expr": "(ring_id + wire_d_2) / 2"
+  },
+  {
+   "id": "step",
+   "expr": "wire_d_2 / 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "3 * wire_d_2"
+  },
+  {
+   "id": "outer_w",
+   "expr": "strap_w_2 + step_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "2 * (strap_w_2 * 0.5) + step_2"
+  },
+  {
+   "id": "slider_h_2",
+   "expr": "max(3, min(slider_h, 10))"
+  },
+  {
+   "id": "step_3",
+   "expr": "slider_h_2 / 2"
+  },
+  {
+   "id": "open_d",
+   "expr": "(outer_d - step_2) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "r_center"
+    },
+    "minor": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Ring"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "x": {
+     "expr": "-(ring_id / 2 + strap_w_2)"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ring + Slider",
+     "es": "Parte de: Ring + Slider"
+    }
+   }
+  },
+  {
+   "id": "frame_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "outer_d"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: frame",
+     "es": "Contorno: marco"
+    }
+   }
+  },
+  {
+   "id": "frame_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "frame_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "slider_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: frame",
+     "es": "Sin colocar: marco"
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "type": "translate",
+   "inputs": {
+    "shape": "frame_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Frame",
+     "es": "Marco"
+    }
+   }
+  },
+  {
+   "id": "frame_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "frame"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "wire_d_2"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Frame 2",
+     "es": "Marco 2"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strap_w_2"
+    },
+    "d": {
+     "expr": "open_d"
+    },
+    "h": {
+     "expr": "slider_h_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step + open_d / 2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "frame_3",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Frame 3",
+     "es": "Marco 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-(step + open_d / 2)"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "slider",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Slider",
+     "es": "Slider"
+    }
+   }
+  },
+  {
+   "id": "set_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slider"
+   },
+   "params": {
+    "x": {
+     "expr": "strap_w_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Ring + Slider 2",
+     "es": "Parte de: Ring + Slider 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "set_part",
+    "b": "set_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring + Slider",
+     "es": "Ring + Slider"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "ring": "ring",
+  "slider": "slider"
+ }
+}

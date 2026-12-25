@@ -1,0 +1,1019 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Optical Post & Breadboard Mount"
+ },
+ "parameters": {
+  "post_height": {
+   "default": 75
+  },
+  "post_diameter": {
+   "default": 12.7
+  },
+  "grid_pitch": {
+   "default": 25
+  },
+  "mount_thread": {
+   "default": "M6",
+   "map": {
+    "M6": 0,
+    "1/4-20": 1
+   }
+  },
+  "grid_cols": {
+   "default": 3
+  },
+  "grid_rows": {
+   "default": 3
+  }
+ },
+ "derived": [
+  {
+   "id": "r",
+   "expr": "post_diameter / 2"
+  },
+  {
+   "id": "h",
+   "expr": "max(20, post_height)"
+  },
+  {
+   "id": "socket_d",
+   "expr": "min(11, post_diameter - 2)"
+  },
+  {
+   "id": "socket_d_2",
+   "expr": "min(11.5, post_diameter - 2)"
+  },
+  {
+   "id": "step",
+   "expr": "mount_thread == 0 ? 3.3 : 3.5"
+  },
+  {
+   "id": "flat_depth",
+   "expr": "r * 0.35"
+  },
+  {
+   "id": "length",
+   "expr": "grid_pitch + 28"
+  },
+  {
+   "id": "width",
+   "expr": "post_diameter + 28"
+  },
+  {
+   "id": "seat_r",
+   "expr": "r + 0.3"
+  },
+  {
+   "id": "step_2",
+   "expr": "length / 2 + length / 2 + (width / 2 + width / 2) + 10 + 1"
+  },
+  {
+   "id": "hole_x",
+   "expr": "grid_pitch / 2"
+  },
+  {
+   "id": "cols",
+   "expr": "max(2, grid_cols)"
+  },
+  {
+   "id": "width_2",
+   "expr": "(cols - 1) * grid_pitch + 25"
+  },
+  {
+   "id": "rows",
+   "expr": "max(2, grid_rows)"
+  },
+  {
+   "id": "depth",
+   "expr": "(rows - 1) * grid_pitch + 25"
+  },
+  {
+   "id": "step_3",
+   "expr": "width_2 / 2 + width_2 / 2 + (depth / 2 + depth / 2)"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + 12.7"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + 1"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - cols) * grid_pitch / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rows) * grid_pitch / 2"
+  },
+  {
+   "id": "step_6",
+   "expr": "-step_5"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 / 2"
+  },
+  {
+   "id": "step_8",
+   "expr": "12.7 + step_7"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "post_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Optical Post",
+     "es": "Contorno: Poste Óptico"
+    }
+   }
+  },
+  {
+   "id": "post",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Post",
+     "es": "Poste"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "post"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": {
+     "expr": "min(1.2, r * 0.15)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "post_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_thread == 0 ? socket_d / 2 : socket_d_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Optical Post 2",
+     "es": "Contorno: Poste Óptico 2"
+    }
+   }
+  },
+  {
+   "id": "post_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline_2"
+   },
+   "params": {
+    "height": -5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Optical Post",
+     "es": "Sin colocar: Poste Óptico"
+    }
+   }
+  },
+  {
+   "id": "post_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Optical Post",
+     "es": "Parte de: Poste Óptico"
+    }
+   }
+  },
+  {
+   "id": "post_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "post_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Post 2",
+     "es": "Poste 2"
+    }
+   }
+  },
+  {
+   "id": "post_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "mount_thread == 0 ? 2.5 : 2.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Optical Post 3",
+     "es": "Contorno: Poste Óptico 3"
+    }
+   }
+  },
+  {
+   "id": "post_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "post_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "-(h * 0.3)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Optical Post 2",
+     "es": "Sin colocar: Poste Óptico 2"
+    }
+   }
+  },
+  {
+   "id": "post_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "post_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "h + (-5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Optical Post 2",
+     "es": "Parte de: Poste Óptico 2"
+    }
+   }
+  },
+  {
+   "id": "post_3",
+   "type": "cut",
+   "inputs": {
+    "a": "post_2",
+    "b": "post_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Post 3",
+     "es": "Poste 3"
+    }
+   }
+  },
+  {
+   "id": "base_bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base bore",
+     "es": "Contorno: hueco de base"
+    }
+   }
+  },
+  {
+   "id": "base_bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-min(h * 0.3, 12)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base bore",
+     "es": "Sin colocar: hueco de base"
+    }
+   }
+  },
+  {
+   "id": "base_bore_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "base_bore_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base bore",
+     "es": "Parte de: hueco de base"
+    }
+   }
+  },
+  {
+   "id": "base_bore",
+   "type": "cut",
+   "inputs": {
+    "a": "post_3",
+    "b": "base_bore_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Base bore",
+     "es": "Hueco de base"
+    }
+   }
+  },
+  {
+   "id": "flat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "flat_depth"
+    },
+    "d": {
+     "expr": "post_diameter * 0.9"
+    },
+    "h": {
+     "expr": "h * 0.3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: flat block",
+     "es": "Sin colocar: bloque plano"
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "type": "translate",
+   "inputs": {
+    "shape": "flat_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r - flat_depth / 2"
+    },
+    "z": {
+     "expr": "h * 0.55"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "post_4",
+   "type": "cut",
+   "inputs": {
+    "a": "base_bore",
+    "b": "flat"
+   },
+   "meta": {
+    "label": {
+     "en": "Optical Post",
+     "es": "Poste Óptico"
+    }
+   }
+  },
+  {
+   "id": "base_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": {
+     "expr": "width"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base",
+     "es": "Sin colocar: base"
+    }
+   }
+  },
+  {
+   "id": "base",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank"
+   },
+   "params": {
+    "z": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Base",
+     "es": "Base"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "base"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 4,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "base_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "seat_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base",
+     "es": "Contorno: base"
+    }
+   }
+  },
+  {
+   "id": "base_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline"
+   },
+   "params": {
+    "height": -6
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 2",
+     "es": "Sin colocar: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_2"
+   },
+   "params": {
+    "z": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base",
+     "es": "Parte de: base"
+    }
+   }
+  },
+  {
+   "id": "base_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "base_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 2",
+     "es": "Base 2"
+    }
+   }
+  },
+  {
+   "id": "base_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: base 2",
+     "es": "Contorno: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "base_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: base 3",
+     "es": "Sin colocar: base 3"
+    }
+   }
+  },
+  {
+   "id": "base_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "10 - step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: base 2",
+     "es": "Parte de: base 2"
+    }
+   }
+  },
+  {
+   "id": "base_3",
+   "type": "cut",
+   "inputs": {
+    "a": "base_2",
+    "b": "base_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Base 3",
+     "es": "Base 3"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Breadboard Base Clamp",
+     "es": "Sin colocar: Base de Sujeción para Breadboard"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_clamp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "hole_x"
+    },
+    "z": {
+     "expr": "10 + -step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Breadboard Base Clamp",
+     "es": "Parte de: Base de Sujeción para Breadboard"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "mount_thread == 0 ? 5.5 : 5.75"
+    },
+    "h": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Breadboard Base Clamp 2",
+     "es": "Sin colocar: Base de Sujeción para Breadboard 2"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_clamp_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "hole_x"
+    },
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Breadboard Base Clamp 2",
+     "es": "Parte de: Base de Sujeción para Breadboard 2"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_join",
+   "type": "union",
+   "inputs": {
+    "a": "base_clamp_part",
+    "b": "base_clamp_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Breadboard Base Clamp",
+     "es": "Unión: Base de Sujeción para Breadboard"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_clamp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-hole_x"
+    },
+    "z": {
+     "expr": "10 + -step_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Breadboard Base Clamp 3",
+     "es": "Parte de: Base de Sujeción para Breadboard 3"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "base_clamp_join",
+    "b": "base_clamp_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Breadboard Base Clamp 2",
+     "es": "Unión: Base de Sujeción para Breadboard 2"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "base_clamp_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-hole_x"
+    },
+    "z": 7.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Breadboard Base Clamp 4",
+     "es": "Parte de: Base de Sujeción para Breadboard 4"
+    }
+   }
+  },
+  {
+   "id": "base_clamp_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "base_clamp_join_2",
+    "b": "base_clamp_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Breadboard Base Clamp 3",
+     "es": "Unión: Base de Sujeción para Breadboard 3"
+    }
+   }
+  },
+  {
+   "id": "base_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "base_3",
+    "b": "base_clamp_join_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Breadboard Base Clamp",
+     "es": "Base de Sujeción para Breadboard"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width_2"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": 12.7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": 6.35
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mini Breadboard Tile",
+     "es": "Parte de: Placa Breadboard Miniatura"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "grid_plate_part"
+   },
+   "params": {
+    "count": {
+     "expr": "rows"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "grid_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Mini Breadboard Tile",
+     "es": "Sin colocar: Placa Breadboard Miniatura"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "grid_plate_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mini Breadboard Tile 2",
+     "es": "Parte de: Placa Breadboard Miniatura 2"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_part_3",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "grid_plate_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "cols"
+    },
+    "dx": {
+     "expr": "grid_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mini Breadboard Tile 3",
+     "es": "Parte de: Placa Breadboard Miniatura 3"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_blank_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "base_clamp_blank_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rows"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "grid_pitch"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Mini Breadboard Tile 2",
+     "es": "Sin colocar: Placa Breadboard Miniatura 2"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "grid_plate_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    },
+    "z": 10.2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mini Breadboard Tile 4",
+     "es": "Parte de: Placa Breadboard Miniatura 4"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_part_5",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "grid_plate_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "cols"
+    },
+    "dx": {
+     "expr": "grid_pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Mini Breadboard Tile 5",
+     "es": "Parte de: Placa Breadboard Miniatura 5"
+    }
+   }
+  },
+  {
+   "id": "grid_plate_join",
+   "type": "union",
+   "inputs": {
+    "a": "grid_plate_part_3",
+    "b": "grid_plate_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Mini Breadboard Tile",
+     "es": "Unión: Placa Breadboard Miniatura"
+    }
+   }
+  },
+  {
+   "id": "grid_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "grid_plate_join"
+   },
+   "meta": {
+    "label": {
+     "en": "Mini Breadboard Tile",
+     "es": "Placa Breadboard Miniatura"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "post": "post_4",
+  "base_clamp": "base_clamp",
+  "grid_plate": "grid_plate"
+ }
+}

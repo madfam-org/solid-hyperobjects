@@ -1,0 +1,821 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Arca-Swiss L-Bracket"
+ },
+ "parameters": {
+  "plate_w": {
+   "default": 38.0
+  },
+  "flank_ang": {
+   "default": 45.0
+  },
+  "plate_h": {
+   "default": 9.0
+  },
+  "base_len": {
+   "default": 70.0
+  },
+  "slot_w": {
+   "default": 6.6
+  },
+  "slot_len": {
+   "default": 30.0
+  },
+  "wing_h": {
+   "default": 55.0
+  },
+  "wing_len": {
+   "default": 40.0
+  },
+  "foot_len": {
+   "default": 100.0
+  }
+ },
+ "derived": [
+  {
+   "id": "flank_ang_2",
+   "expr": "max(30, min(flank_ang, 55))"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(6, min(plate_h, 16))"
+  },
+  {
+   "id": "flank_dx",
+   "expr": "plate_h_2 * tan(flank_ang_2 * 0.017453292519943295)"
+  },
+  {
+   "id": "plate_w_2",
+   "expr": "max(28, min(plate_w, 60))"
+  },
+  {
+   "id": "htw",
+   "expr": "plate_w_2 / 2"
+  },
+  {
+   "id": "hbw",
+   "expr": "htw + flank_dx"
+  },
+  {
+   "id": "step",
+   "expr": "-hbw"
+  },
+  {
+   "id": "step_2",
+   "expr": "-htw"
+  },
+  {
+   "id": "wing_len_2",
+   "expr": "max(25, min(wing_len, 120))"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(3, min(slot_w, 10))"
+  },
+  {
+   "id": "slot_len_2",
+   "expr": "max(8, min(slot_len, 120))"
+  },
+  {
+   "id": "s_len",
+   "expr": "max(8, min(slot_len_2, wing_len_2 - 10))"
+  },
+  {
+   "id": "overall",
+   "expr": "max(slot_w_2 + 0.2, s_len)"
+  },
+  {
+   "id": "d0",
+   "expr": "flank_dx + max(3, flank_dx)"
+  },
+  {
+   "id": "wing_h_2",
+   "expr": "max(25, min(wing_h, 120))"
+  },
+  {
+   "id": "x_shift",
+   "expr": "htw - plate_h_2 * 0.5"
+  },
+  {
+   "id": "base_len_2",
+   "expr": "max(40, min(base_len, 140))"
+  },
+  {
+   "id": "s_len_2",
+   "expr": "max(8, min(slot_len_2, base_len_2 - 12))"
+  },
+  {
+   "id": "overall_2",
+   "expr": "max(slot_w_2 + 0.2, s_len_2)"
+  },
+  {
+   "id": "foot_len_2",
+   "expr": "max(50, min(foot_len, 200))"
+  },
+  {
+   "id": "hr",
+   "expr": "max(1.5, slot_w_2 / 2)"
+  },
+  {
+   "id": "span",
+   "expr": "min(foot_len_2 - 20, 45)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bar_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar",
+     "es": "Contorno: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wing_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "wing_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate bar",
+     "es": "Sin colocar: barra de placa"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_bar_down_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate bar",
+     "es": "Barra de placa"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall"
+    },
+    "width": {
+     "expr": "slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot cut",
+     "es": "Contorno: corte de ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_cut_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_h_2 - 1.4 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot cut",
+     "es": "Sin colocar: corte de ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2 - (plate_h_2 - 1.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot cut",
+     "es": "Corte de ranura"
+    }
+   }
+  },
+  {
+   "id": "l_bracket_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_bar_down",
+    "b": "slot_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: L-Bracket",
+     "es": "Corte: Soporte en L"
+    }
+   }
+  },
+  {
+   "id": "solid_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "d0"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "d0"
+      }
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "extrude",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wing_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "vertical_wing_dovetail",
+   "type": "rotate",
+   "inputs": {
+    "shape": "solid"
+   },
+   "params": {
+    "axis": "z",
+    "angle": -90
+   },
+   "meta": {
+    "label": {
+     "en": "Vertical wing dovetail",
+     "es": "Cola de milano vertical de ala"
+    }
+   }
+  },
+  {
+   "id": "wing",
+   "type": "translate",
+   "inputs": {
+    "shape": "vertical_wing_dovetail"
+   },
+   "params": {
+    "x": {
+     "expr": "x_shift"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Wing",
+     "es": "Ala"
+    }
+   }
+  },
+  {
+   "id": "l_bracket",
+   "type": "union",
+   "inputs": {
+    "a": "l_bracket_cut",
+    "b": "wing"
+   },
+   "meta": {
+    "label": {
+     "en": "L-Bracket",
+     "es": "Soporte en L"
+    }
+   }
+  },
+  {
+   "id": "bar_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar 2",
+     "es": "Contorno: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "base_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar 2",
+     "es": "Sin colocar: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "base_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bar_2"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate bar 2",
+     "es": "Sin colocar: barra de placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_bar_down_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate bar 2",
+     "es": "Barra de placa 2"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "overall_2"
+    },
+    "width": {
+     "expr": "slot_w_2"
+    },
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot cut 2",
+     "es": "Contorno: corte de ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slot_cut_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_h_2 - 1.4 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot cut 2",
+     "es": "Sin colocar: corte de ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_cut_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2 - (plate_h_2 - 1.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot cut 2",
+     "es": "Corte de ranura 2"
+    }
+   }
+  },
+  {
+   "id": "flat_plate",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_bar_down_2",
+    "b": "slot_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Flat QR Plate",
+     "es": "Placa QR Plana"
+    }
+   }
+  },
+  {
+   "id": "bar_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "hbw"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "htw"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ],
+     [
+      {
+       "expr": "step_2"
+      },
+      {
+       "expr": "plate_h_2"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar 3",
+     "es": "Contorno: barra 3"
+    }
+   }
+  },
+  {
+   "id": "bar_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "foot_len_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar 3",
+     "es": "Sin colocar: barra 3"
+    }
+   }
+  },
+  {
+   "id": "bar_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "foot_len_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down_blank_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "bar_3"
+   },
+   "params": {
+    "axis": "y",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate bar 3",
+     "es": "Sin colocar: barra de placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_bar_down_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_bar_down_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate bar 3",
+     "es": "Barra de placa 3"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hr"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "plate_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-span / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "long_lens_foot_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "plate_bar_down_3",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Long Lens Foot",
+     "es": "Corte: Pie de Teleobjetivo"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "span / 2"
+    },
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "long_lens_foot",
+   "type": "cut",
+   "inputs": {
+    "a": "long_lens_foot_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Long Lens Foot",
+     "es": "Pie de Teleobjetivo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "l_bracket": "l_bracket",
+  "flat_plate": "flat_plate",
+  "long_lens_foot": "long_lens_foot"
+ }
+}

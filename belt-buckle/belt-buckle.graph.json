@@ -1,0 +1,953 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Belt Buckle"
+ },
+ "parameters": {
+  "strap_width": {
+   "default": 32.0
+  },
+  "frame_t": {
+   "default": 3.5
+  },
+  "bar_dia": {
+   "default": 3.0
+  },
+  "prong_d": {
+   "default": 3.0
+  },
+  "corner_r": {
+   "default": 4.0
+  },
+  "roller": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "frame_t_2",
+   "expr": "max(2, min(frame_t, 6))"
+  },
+  {
+   "id": "strap_width_2",
+   "expr": "max(15, min(strap_width, 50))"
+  },
+  {
+   "id": "inner_w",
+   "expr": "strap_width_2 + 1.5"
+  },
+  {
+   "id": "inner_l",
+   "expr": "max(inner_w * 0.55, 14)"
+  },
+  {
+   "id": "outer_l",
+   "expr": "inner_l + 2 * frame_t_2"
+  },
+  {
+   "id": "outer_w",
+   "expr": "inner_w + 2 * frame_t_2"
+  },
+  {
+   "id": "corner_r_2",
+   "expr": "max(1, corner_r)"
+  },
+  {
+   "id": "r",
+   "expr": "max(0.4, min(corner_r_2 + frame_t_2, outer_l / 2 - 0.2))"
+  },
+  {
+   "id": "step",
+   "expr": "frame_t_2 + 6"
+  },
+  {
+   "id": "r_2",
+   "expr": "max(0.4, min(corner_r_2, inner_l / 2 - 0.2))"
+  },
+  {
+   "id": "bar_dia_2",
+   "expr": "max(2, min(bar_dia, 6))"
+  },
+  {
+   "id": "bar_len",
+   "expr": "outer_w + 1"
+  },
+  {
+   "id": "side_x",
+   "expr": "inner_l / 2 + frame_t_2 / 2"
+  },
+  {
+   "id": "roller_dia",
+   "expr": "min(frame_t_2 * 1.8, frame_t_2 + 2.5)"
+  },
+  {
+   "id": "prong_d_2",
+   "expr": "max(2, min(prong_d, 5))"
+  },
+  {
+   "id": "step_2",
+   "expr": "prong_d_2 / 2"
+  },
+  {
+   "id": "curl_ri",
+   "expr": "bar_dia_2 / 2 + 0.45"
+  },
+  {
+   "id": "curl_rc",
+   "expr": "curl_ri + step_2"
+  },
+  {
+   "id": "prong_reach",
+   "expr": "inner_l * 0.5 + frame_t_2 + 3"
+  },
+  {
+   "id": "shaft_len",
+   "expr": "max(prong_reach - curl_rc, prong_d_2 * 2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "shaft_len * 0.45"
+  },
+  {
+   "id": "taper_len",
+   "expr": "min(prong_d_2 * 2.2, step_3)"
+  },
+  {
+   "id": "body_len",
+   "expr": "shaft_len - taper_len"
+  },
+  {
+   "id": "step_4",
+   "expr": "curl_rc + body_len"
+  },
+  {
+   "id": "step_5",
+   "expr": "step_4 + taper_len"
+  },
+  {
+   "id": "step_6",
+   "expr": "step_5 - step_4"
+  },
+  {
+   "id": "big",
+   "expr": "curl_rc + prong_d_2 + 4"
+  },
+  {
+   "id": "swing",
+   "expr": "hypot(curl_rc + step_2, prong_d_2)"
+  },
+  {
+   "id": "step_7",
+   "expr": "outer_w / 2 + swing"
+  },
+  {
+   "id": "lay_out_gap",
+   "expr": "step_7 + max(frame_t_2 * 2, 6)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rounded_slab_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "outer_l"
+    },
+    "d": {
+     "expr": "outer_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rounded slab",
+     "es": "Contorno: losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rounded_slab_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "frame_t_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rounded slab",
+     "es": "Sin colocar: losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rounded_slab_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "-frame_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rounded slab",
+     "es": "Parte de: losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rounded_slab_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab",
+     "es": "Losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_outline_2",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "inner_l"
+    },
+    "d": {
+     "expr": "inner_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rounded slab 2",
+     "es": "Contorno: losa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rounded_slab_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rounded slab 2",
+     "es": "Sin colocar: losa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rounded_slab_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "-step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rounded slab 2",
+     "es": "Parte de: losa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rounded_slab_part_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab 2",
+     "es": "Losa redondeada 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "rounded_slab",
+    "b": "rounded_slab_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "frame_t_2 * 0.35"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ring_2"
+   },
+   "params": {
+    "edges": "%LINE",
+    "radius": {
+     "expr": "frame_t_2 * 0.22"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 3",
+     "es": "Anillo 3"
+    }
+   }
+  },
+  {
+   "id": "bar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bar_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bar",
+     "es": "Contorno: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bar_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bar_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "bar_len / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "frame_join",
+   "type": "union",
+   "inputs": {
+    "a": "ring_3",
+    "b": "bar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Frame",
+     "es": "Unión: Marco"
+    }
+   }
+  },
+  {
+   "id": "strip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "frame_t_2 + 0.6"
+    },
+    "d": {
+     "expr": "inner_w"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: strip",
+     "es": "Sin colocar: tira"
+    }
+   }
+  },
+  {
+   "id": "strip",
+   "type": "translate",
+   "inputs": {
+    "shape": "strip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "side_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Strip",
+     "es": "Tira"
+    }
+   }
+  },
+  {
+   "id": "frame_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "frame_join",
+    "b": "strip"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Frame",
+     "es": "Corte: Marco"
+    }
+   }
+  },
+  {
+   "id": "sleeve_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "roller_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: sleeve",
+     "es": "Contorno: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "sleeve_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: sleeve",
+     "es": "Sin colocar: manguito"
+    }
+   }
+  },
+  {
+   "id": "sleeve",
+   "type": "translate",
+   "inputs": {
+    "shape": "sleeve_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "side_x"
+    },
+    "y": {
+     "expr": "outer_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Sleeve",
+     "es": "Manguito"
+    }
+   }
+  },
+  {
+   "id": "frame_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "frame_cut",
+    "b": "sleeve"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Frame 2",
+     "es": "Unión: Marco 2"
+    }
+   }
+  },
+  {
+   "id": "frame_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "frame_join_2"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": 0.3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame",
+     "es": "Parte de: Marco"
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "type": "select",
+   "inputs": {
+    "if_true": "frame_part",
+    "if_false": "frame_join"
+   },
+   "params": {
+    "when": {
+     "expr": "roller"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Frame",
+     "es": "Marco"
+    }
+   }
+  },
+  {
+   "id": "shaft_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: shaft",
+     "es": "Contorno: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "shaft_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: shaft",
+     "es": "Sin colocar: eje"
+    }
+   }
+  },
+  {
+   "id": "shaft",
+   "type": "translate",
+   "inputs": {
+    "shape": "shaft_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "curl_rc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Shaft",
+     "es": "Eje"
+    }
+   }
+  },
+  {
+   "id": "tip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip",
+     "es": "Contorno: punta"
+    }
+   }
+  },
+  {
+   "id": "tip_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(0.5, prong_d_2 * 0.22)"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip 2",
+     "es": "Contorno: punta 2"
+    }
+   }
+  },
+  {
+   "id": "tip_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "tip_outline",
+    "upper": "tip_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: tip 3",
+     "es": "Contorno: punta 3"
+    }
+   }
+  },
+  {
+   "id": "tip_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "tip_outline_3"
+   },
+   "params": {
+    "ruled": true
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tip",
+     "es": "Sin colocar: punta"
+    }
+   }
+  },
+  {
+   "id": "tip",
+   "type": "translate",
+   "inputs": {
+    "shape": "tip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tip",
+     "es": "Punta"
+    }
+   }
+  },
+  {
+   "id": "prong_join",
+   "type": "union",
+   "inputs": {
+    "a": "shaft",
+    "b": "tip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Prong",
+     "es": "Unión: Espiga"
+    }
+   }
+  },
+  {
+   "id": "torus",
+   "type": "torus",
+   "params": {
+    "major": {
+     "expr": "curl_rc"
+    },
+    "minor": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Torus",
+     "es": "Toro"
+    }
+   }
+  },
+  {
+   "id": "torus_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "torus"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Torus 2",
+     "es": "Toro 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "big"
+    },
+    "d": {
+     "expr": "big * 2"
+    },
+    "h": {
+     "expr": "big"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-big / 2"
+    },
+    "z": {
+     "expr": "-big / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "curl",
+   "type": "cut",
+   "inputs": {
+    "a": "torus_2",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Curl",
+     "es": "Rizo"
+    }
+   }
+  },
+  {
+   "id": "prong_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "prong_join",
+    "b": "curl"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Prong 2",
+     "es": "Unión: Espiga 2"
+    }
+   }
+  },
+  {
+   "id": "stub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step_2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: stub",
+     "es": "Contorno: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "stub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "curl_rc + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: stub",
+     "es": "Sin colocar: muñón"
+    }
+   }
+  },
+  {
+   "id": "stub",
+   "type": "translate",
+   "inputs": {
+    "shape": "stub_blank"
+   },
+   "params": {
+    "x": -0.3
+   },
+   "meta": {
+    "label": {
+     "en": "Stub",
+     "es": "Muñón"
+    }
+   }
+  },
+  {
+   "id": "prong",
+   "type": "union",
+   "inputs": {
+    "a": "prong_join_2",
+    "b": "stub"
+   },
+   "meta": {
+    "label": {
+     "en": "Prong",
+     "es": "Espiga"
+    }
+   }
+  },
+  {
+   "id": "prong_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "prong"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Prong 2",
+     "es": "Púa 2"
+    }
+   }
+  },
+  {
+   "id": "set_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "prong_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-prong_reach / 2"
+    },
+    "y": {
+     "expr": "lay_out_gap"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frame + Prong",
+     "es": "Parte de: Marco y espiga"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "frame",
+    "b": "set_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Frame + Prong",
+     "es": "Marco y espiga"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "frame": "frame",
+  "prong": "prong"
+ }
+}

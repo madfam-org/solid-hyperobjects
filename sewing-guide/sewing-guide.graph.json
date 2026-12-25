@@ -1,0 +1,915 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Sewing Machine Foot / Guide"
+ },
+ "parameters": {
+  "shank_type": {
+   "default": "low",
+   "map": {
+    "low": 0,
+    "high": 1
+   }
+  },
+  "bar_clear": {
+   "default": 0.3
+  },
+  "seam_dist": {
+   "default": 12.0
+  },
+  "screw_d": {
+   "default": 4.2
+  },
+  "wall": {
+   "default": 4.0
+  },
+  "fence_h": {
+   "default": 16.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(3, min(wall, 8))"
+  },
+  {
+   "id": "bar_clear_2",
+   "expr": "max(0, min(bar_clear, 1))"
+  },
+  {
+   "id": "bar_r",
+   "expr": "2.5 + bar_clear_2"
+  },
+  {
+   "id": "coll_r",
+   "expr": "bar_r + wall_2"
+  },
+  {
+   "id": "step",
+   "expr": "coll_r * 2"
+  },
+  {
+   "id": "screw_d_2",
+   "expr": "max(2.5, min(screw_d, 6))"
+  },
+  {
+   "id": "seam_dist_2",
+   "expr": "max(3, min(seam_dist, 40))"
+  },
+  {
+   "id": "arm_len",
+   "expr": "seam_dist_2 + coll_r + 2"
+  },
+  {
+   "id": "step_2",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "coll_r * 0.5 + arm_len - wall_2 + step_2"
+  },
+  {
+   "id": "plate_l",
+   "expr": "seam_dist_2 + 30"
+  },
+  {
+   "id": "base_l",
+   "expr": "seam_dist_2 + 34"
+  },
+  {
+   "id": "fence_h_2",
+   "expr": "max(8, min(fence_h, 30))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step + 2"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "shank_type == 0 ? 14 : 19.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "shank_type == 0 ? 7 : 9.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "blk_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bar_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shank_type == 0 ? 16 : 21.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "shank_guide_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blk_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shank Seam Guide",
+     "es": "Corte: Guía de Vástago"
+    }
+   }
+  },
+  {
+   "id": "slit_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "step"
+    },
+    "d": 1.4
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slit",
+     "es": "Contorno: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "slit_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "shank_type == 0 ? 16 : 21.2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "coll_r"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "shank_guide_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "shank_guide_cut",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shank Seam Guide 2",
+     "es": "Corte: Guía de Vástago 2"
+    }
+   }
+  },
+  {
+   "id": "setscrew_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "screw_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: setscrew",
+     "es": "Contorno: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "setscrew_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-coll_r * 2.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: setscrew",
+     "es": "Sin colocar: prisionero"
+    }
+   }
+  },
+  {
+   "id": "setscrew",
+   "type": "translate",
+   "inputs": {
+    "shape": "setscrew_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-coll_r"
+    },
+    "z": {
+     "expr": "shank_type == 0 ? 7 : 9.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Setscrew",
+     "es": "Prisionero"
+    }
+   }
+  },
+  {
+   "id": "shank_guide_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "shank_guide_cut_2",
+    "b": "setscrew"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Shank Seam Guide 3",
+     "es": "Corte: Guía de Vástago 3"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": {
+     "expr": "arm_len"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "coll_r * 0.5 + arm_len / 2"
+    },
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "shank_guide_join",
+   "type": "union",
+   "inputs": {
+    "a": "shank_guide_cut_3",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Shank Seam Guide",
+     "es": "Unión: Guía de Vástago"
+    }
+   }
+  },
+  {
+   "id": "fence_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2 + 4"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "shank_type == 0 ? 9.799999999999999 : 13.44"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fence",
+     "es": "Sin colocar: cerca"
+    }
+   }
+  },
+  {
+   "id": "fence",
+   "type": "translate",
+   "inputs": {
+    "shape": "fence_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "shank_type == 0 ? 4.8999999999999995 : 6.72"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence",
+     "es": "Cerca"
+    }
+   }
+  },
+  {
+   "id": "shank_guide",
+   "type": "union",
+   "inputs": {
+    "a": "shank_guide_join",
+    "b": "fence"
+   },
+   "meta": {
+    "label": {
+     "en": "Shank Seam Guide",
+     "es": "Guía de Vástago"
+    }
+   }
+  },
+  {
+   "id": "blk_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_l"
+    },
+    "d": 26,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "blk_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 3",
+     "es": "Bloque 3"
+    }
+   }
+  },
+  {
+   "id": "blk_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 4",
+     "es": "Bloque 4"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "plate_l * 0.5"
+    },
+    "width": {
+     "expr": "screw_d_2 + 0.6"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot",
+     "es": "Contorno: ranura"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "obround_slot_z_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_slot_z_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "seam_gauge_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blk_4",
+    "b": "obround_slot_z"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Bed Seam Gauge",
+     "es": "Corte: Medidor de Costura"
+    }
+   }
+  },
+  {
+   "id": "fence_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_l"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fence 2",
+     "es": "Sin colocar: cerca 2"
+    }
+   }
+  },
+  {
+   "id": "fence_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "fence_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "13 - step_2"
+    },
+    "z": {
+     "expr": "wall_2 + 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence 2",
+     "es": "Cerca 2"
+    }
+   }
+  },
+  {
+   "id": "seam_gauge",
+   "type": "union",
+   "inputs": {
+    "a": "seam_gauge_cut",
+    "b": "fence_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bed Seam Gauge",
+     "es": "Medidor de Costura"
+    }
+   }
+  },
+  {
+   "id": "blk_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_l"
+    },
+    "d": 24,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "blk_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Block 5",
+     "es": "Bloque 5"
+    }
+   }
+  },
+  {
+   "id": "blk_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "blk_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Block 6",
+     "es": "Bloque 6"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z_outline_2",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "base_l * 0.45"
+    },
+    "width": {
+     "expr": "screw_d_2 + 0.6"
+    },
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: slot 2",
+     "es": "Contorno: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "obround_slot_z_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot 2",
+     "es": "Sin colocar: ranura 2"
+    }
+   }
+  },
+  {
+   "id": "obround_slot_z_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "obround_slot_z_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "-base_l * 0.15"
+    },
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "edge_guide_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "blk_6",
+    "b": "obround_slot_z_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Edge Guide",
+     "es": "Corte: Guía de Borde"
+    }
+   }
+  },
+  {
+   "id": "fence_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_l"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "fence_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: fence 3",
+     "es": "Sin colocar: cerca 3"
+    }
+   }
+  },
+  {
+   "id": "fence_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "fence_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "12 - step_2"
+    },
+    "z": {
+     "expr": "wall_2 + fence_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Fence 3",
+     "es": "Cerca 3"
+    }
+   }
+  },
+  {
+   "id": "fence_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fence_3"
+   },
+   "params": {
+    "edges": "|X and >Z",
+    "radius": {
+     "expr": "min(wall_2 * 0.4, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fence 4",
+     "es": "Cerca 4"
+    }
+   }
+  },
+  {
+   "id": "edge_guide_join",
+   "type": "union",
+   "inputs": {
+    "a": "edge_guide_cut",
+    "b": "fence_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Edge Guide",
+     "es": "Unión: Guía de Borde"
+    }
+   }
+  },
+  {
+   "id": "ramp_blank",
+   "type": "box",
+   "params": {
+    "w": 12,
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "fence_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ramp",
+     "es": "Sin colocar: rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp",
+   "type": "translate",
+   "inputs": {
+    "shape": "ramp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "base_l / 2 - 6"
+    },
+    "y": {
+     "expr": "12 - step_2"
+    },
+    "z": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ramp",
+     "es": "Rampa"
+    }
+   }
+  },
+  {
+   "id": "ramp_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "ramp"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(fence_h_2 * 0.6, 8)"
+    },
+    "faces": ">X",
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ramp 2",
+     "es": "Rampa 2"
+    }
+   }
+  },
+  {
+   "id": "edge_guide",
+   "type": "union",
+   "inputs": {
+    "a": "edge_guide_join",
+    "b": "ramp_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Edge Guide",
+     "es": "Guía de Borde"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "shank_guide": "shank_guide",
+  "seam_gauge": "seam_gauge",
+  "edge_guide": "edge_guide"
+ }
+}

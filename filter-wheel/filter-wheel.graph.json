@@ -1,0 +1,961 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cuvette / Filter Wheel"
+ },
+ "parameters": {
+  "optic_diameter": {
+   "default": 25.4
+  },
+  "positions": {
+   "default": 6
+  },
+  "wheel_thickness": {
+   "default": 8
+  },
+  "bore_diameter": {
+   "default": 6
+  },
+  "cuvette_wells": {
+   "default": 4
+  }
+ },
+ "derived": [
+  {
+   "id": "optic_r",
+   "expr": "optic_diameter / 2"
+  },
+  {
+   "id": "pocket_ring_r",
+   "expr": "optic_r + max(6, bore_diameter) + 4"
+  },
+  {
+   "id": "disc_r",
+   "expr": "pocket_ring_r + optic_r + 6"
+  },
+  {
+   "id": "t",
+   "expr": "max(4, wheel_thickness)"
+  },
+  {
+   "id": "seat_depth",
+   "expr": "t * 0.6"
+  },
+  {
+   "id": "n",
+   "expr": "max(3, positions)"
+  },
+  {
+   "id": "light_d",
+   "expr": "optic_diameter * 0.7"
+  },
+  {
+   "id": "n_2",
+   "expr": "max(1, cuvette_wells)"
+  },
+  {
+   "id": "length",
+   "expr": "n_2 * 16.9 + 4"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - n_2) * 16.9 / 2"
+  },
+  {
+   "id": "cap_r",
+   "expr": "max(9, bore_diameter) + 8"
+  },
+  {
+   "id": "boss_r",
+   "expr": "max(6, bore_diameter / 2 + 3)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "disc"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_diameter / 2"
+    },
+    "h": {
+     "expr": "t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "optic_r + 0.2"
+    },
+    "h": {
+     "expr": "seat_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel",
+     "es": "Sin colocar: Rueda de Filtros / Óptica"
+    }
+   }
+  },
+  {
+   "id": "wheel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "pocket_ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel",
+     "es": "Parte de: Rueda de Filtros / Óptica"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "wheel_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 2",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 2"
+    }
+   }
+  },
+  {
+   "id": "wheel_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "t - seat_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel 2",
+     "es": "Parte de: Rueda de Filtros / Óptica 2"
+    }
+   }
+  },
+  {
+   "id": "wheel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_2",
+    "b": "wheel_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Filter / Optic Wheel",
+     "es": "Corte: Rueda de Filtros / Óptica"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_3",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "light_d / 2"
+    },
+    "h": {
+     "expr": "t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 3",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 3"
+    }
+   }
+  },
+  {
+   "id": "wheel_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "pocket_ring_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel 3",
+     "es": "Parte de: Rueda de Filtros / Óptica 3"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "wheel_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 4",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 4"
+    }
+   }
+  },
+  {
+   "id": "wheel_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel 4",
+     "es": "Parte de: Rueda de Filtros / Óptica 4"
+    }
+   }
+  },
+  {
+   "id": "wheel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "wheel_cut",
+    "b": "wheel_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Filter / Optic Wheel 2",
+     "es": "Corte: Rueda de Filtros / Óptica 2"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_5",
+   "type": "cylinder",
+   "params": {
+    "r": 2.2,
+    "h": {
+     "expr": "t + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 5",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 5"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 6",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 6"
+    }
+   }
+  },
+  {
+   "id": "wheel_part_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "wheel_blank_6"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "180 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel 5",
+     "es": "Parte de: Rueda de Filtros / Óptica 5"
+    }
+   }
+  },
+  {
+   "id": "wheel_blank_7",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "wheel_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Filter / Optic Wheel 7",
+     "es": "Sin colocar: Rueda de Filtros / Óptica 7"
+    }
+   }
+  },
+  {
+   "id": "wheel_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "wheel_blank_7"
+   },
+   "params": {
+    "z": {
+     "expr": "t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Filter / Optic Wheel 6",
+     "es": "Parte de: Rueda de Filtros / Óptica 6"
+    }
+   }
+  },
+  {
+   "id": "wheel_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "wheel_cut_2",
+    "b": "wheel_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Filter / Optic Wheel 3",
+     "es": "Corte: Rueda de Filtros / Óptica 3"
+    }
+   }
+  },
+  {
+   "id": "grip_blank",
+   "type": "box",
+   "params": {
+    "w": 6,
+    "d": 18,
+    "h": {
+     "expr": "t * 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: grip",
+     "es": "Sin colocar: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "type": "translate",
+   "inputs": {
+    "shape": "grip_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "disc_r - 4"
+    },
+    "z": {
+     "expr": "t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "wheel",
+   "type": "cut",
+   "inputs": {
+    "a": "wheel_cut_3",
+    "b": "grip"
+   },
+   "meta": {
+    "label": {
+     "en": "Filter / Optic Wheel",
+     "es": "Rueda de Filtros / Óptica"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "length"
+    },
+    "d": 20.9,
+    "h": 24.750000000000004
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": 12.375000000000002
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "block"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_blank",
+   "type": "box",
+   "params": {
+    "w": 12.9,
+    "d": 12.9,
+    "h": 19.800000000000004
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cuvette Holder Block",
+     "es": "Sin colocar: Bloque Portacubetas"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cuvette_block_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": 14.850000000000001
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cuvette Holder Block",
+     "es": "Parte de: Bloque Portacubetas"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cuvette_block_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n_2"
+    },
+    "dx": 16.9,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cuvette Holder Block 2",
+     "es": "Parte de: Bloque Portacubetas 2"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "cuvette_block_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Cuvette Holder Block",
+     "es": "Corte: Bloque Portacubetas"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_blank_2",
+   "type": "box",
+   "params": {
+    "w": 9.03,
+    "d": 22.9,
+    "h": 7.74
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Cuvette Holder Block 2",
+     "es": "Sin colocar: Bloque Portacubetas 2"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cuvette_block_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": 13.860000000000001
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cuvette Holder Block 3",
+     "es": "Parte de: Bloque Portacubetas 3"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block_part_4",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cuvette_block_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "n_2"
+    },
+    "dx": 16.9,
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cuvette Holder Block 4",
+     "es": "Parte de: Bloque Portacubetas 4"
+    }
+   }
+  },
+  {
+   "id": "cuvette_block",
+   "type": "cut",
+   "inputs": {
+    "a": "cuvette_block_cut",
+    "b": "cuvette_block_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cuvette Holder Block",
+     "es": "Bloque Portacubetas"
+    }
+   }
+  },
+  {
+   "id": "cap_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap",
+     "es": "Contorno: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline"
+   },
+   "params": {
+    "height": 5
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "boss_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "boss_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: boss",
+     "es": "Contorno: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "boss_outline"
+   },
+   "params": {
+    "height": 4
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: boss",
+     "es": "Sin colocar: resalte"
+    }
+   }
+  },
+  {
+   "id": "boss",
+   "type": "translate",
+   "inputs": {
+    "shape": "boss_blank"
+   },
+   "params": {
+    "z": -4
+   },
+   "meta": {
+    "label": {
+     "en": "Boss",
+     "es": "Resalte"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "union",
+   "inputs": {
+    "a": "cap",
+    "b": "boss"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cap_2"
+   },
+   "params": {
+    "edges": ">Z",
+    "radius": 1,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "cap_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_diameter / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cap 2",
+     "es": "Contorno: tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cap_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "(cap_r + cap_r + (cap_r + cap_r) + 9 + 1) * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "5 - (cap_r + cap_r + (cap_r + cap_r) + 9 + 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cap",
+     "es": "Parte de: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap_3",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "cap_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 3",
+     "es": "Tapa 3"
+    }
+   }
+  },
+  {
+   "id": "hub_cap_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 1.6,
+    "h": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Retaining Hub Cap",
+     "es": "Sin colocar: Tapa de Cubo Retenedora"
+    }
+   }
+  },
+  {
+   "id": "hub_cap_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cap_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Retaining Hub Cap",
+     "es": "Parte de: Tapa de Cubo Retenedora"
+    }
+   }
+  },
+  {
+   "id": "hub_cap_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "hub_cap_part"
+   },
+   "params": {
+    "count": 10,
+    "angle": 36
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Retaining Hub Cap 2",
+     "es": "Sin colocar: Tapa de Cubo Retenedora 2"
+    }
+   }
+  },
+  {
+   "id": "hub_cap_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_cap_blank_2"
+   },
+   "params": {
+    "z": 2.5
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Retaining Hub Cap 2",
+     "es": "Parte de: Tapa de Cubo Retenedora 2"
+    }
+   }
+  },
+  {
+   "id": "hub_cap",
+   "type": "cut",
+   "inputs": {
+    "a": "cap_3",
+    "b": "hub_cap_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Retaining Hub Cap",
+     "es": "Tapa de Cubo Retenedora"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "wheel": "wheel",
+  "cuvette_block": "cuvette_block",
+  "hub_cap": "hub_cap"
+ }
+}

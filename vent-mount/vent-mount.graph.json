@@ -1,0 +1,760 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Car Vent / Dash Phone Mount"
+ },
+ "parameters": {
+  "blade_t": {
+   "default": 2.0
+  },
+  "clip_w": {
+   "default": 22.0
+  },
+  "clip_drop": {
+   "default": 18.0
+  },
+  "clip_clear": {
+   "default": 0.3
+  },
+  "wall": {
+   "default": 3.0
+  },
+  "phone_w": {
+   "default": 72.0
+  },
+  "magnet_d": {
+   "default": 8.1
+  },
+  "magnet_h": {
+   "default": 2.1
+  }
+ },
+ "derived": [
+  {
+   "id": "clip_clear_2",
+   "expr": "max(0, min(clip_clear, 1))"
+  },
+  {
+   "id": "blade_t_2",
+   "expr": "max(0.8, min(blade_t, 8))"
+  },
+  {
+   "id": "THROAT",
+   "expr": "blade_t_2 + clip_clear_2"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(2, min(wall, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "wall_2 + THROAT"
+  },
+  {
+   "id": "front_x",
+   "expr": "step + wall_2"
+  },
+  {
+   "id": "clip_drop_2",
+   "expr": "max(8, min(clip_drop, 40))"
+  },
+  {
+   "id": "BACK_DROP",
+   "expr": "clip_drop_2 * 0.7"
+  },
+  {
+   "id": "clip_w_2",
+   "expr": "max(10, min(clip_w, 45))"
+  },
+  {
+   "id": "phone_w_2",
+   "expr": "max(50, min(phone_w, 95))"
+  },
+  {
+   "id": "plate_w",
+   "expr": "min(phone_w_2 + 2 * wall_2 + 6, 110)"
+  },
+  {
+   "id": "step_2",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "step_3",
+   "expr": "(THROAT - clip_drop_2) / 2 - 6"
+  },
+  {
+   "id": "step_4",
+   "expr": "phone_w_2 / 2"
+  },
+  {
+   "id": "magnet_h_2",
+   "expr": "max(1, min(magnet_h, 6))"
+  },
+  {
+   "id": "disc_t",
+   "expr": "wall_2 + magnet_h_2 + 0.8"
+  },
+  {
+   "id": "magnet_d_2",
+   "expr": "max(4, min(magnet_d, 20))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "clip_only_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "THROAT"
+      }
+     ],
+     [
+      {
+       "expr": "front_x"
+      },
+      {
+       "expr": "THROAT"
+      }
+     ],
+     [
+      {
+       "expr": "front_x"
+      },
+      {
+       "expr": "-clip_drop_2"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      {
+       "expr": "-clip_drop_2"
+      }
+     ],
+     [
+      {
+       "expr": "step"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      0
+     ],
+     [
+      {
+       "expr": "wall_2"
+      },
+      {
+       "expr": "-BACK_DROP"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "-BACK_DROP"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Vent Clip Only",
+     "es": "Contorno: Solo Clip"
+    }
+   }
+  },
+  {
+   "id": "clip_only_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clip_only_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "clip_w_2 / 2 * 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Vent Clip Only",
+     "es": "Sin colocar: Solo Clip"
+    }
+   }
+  },
+  {
+   "id": "clip_only",
+   "type": "translate",
+   "inputs": {
+    "shape": "clip_only_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "clip_w_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Vent Clip Only",
+     "es": "Solo Clip"
+    }
+   }
+  },
+  {
+   "id": "back_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": 40
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: back",
+     "es": "Sin colocar: respaldo"
+    }
+   }
+  },
+  {
+   "id": "back",
+   "type": "translate",
+   "inputs": {
+    "shape": "back_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x + step_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Back",
+     "es": "Respaldo"
+    }
+   }
+  },
+  {
+   "id": "lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": 16,
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip",
+     "es": "Sin colocar: labio"
+    }
+   }
+  },
+  {
+   "id": "lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x + 8"
+    },
+    "z": {
+     "expr": "step_3 - 20 + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip",
+     "es": "Labio"
+    }
+   }
+  },
+  {
+   "id": "cradle_join",
+   "type": "union",
+   "inputs": {
+    "a": "back",
+    "b": "lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle",
+     "es": "Unión: cuna"
+    }
+   }
+  },
+  {
+   "id": "lip_wall_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lip wall",
+     "es": "Sin colocar: pared de labio"
+    }
+   }
+  },
+  {
+   "id": "lip_wall",
+   "type": "translate",
+   "inputs": {
+    "shape": "lip_wall_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x + 16 - step_2"
+    },
+    "z": {
+     "expr": "step_3 - 20 + 5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lip wall",
+     "es": "Pared de labio"
+    }
+   }
+  },
+  {
+   "id": "cradle_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_join",
+    "b": "lip_wall"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle 2",
+     "es": "Unión: cuna 2"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wall_2"
+    },
+    "d": 14,
+    "h": 28
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_4"
+    },
+    "y": {
+     "expr": "front_x + 7"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "cradle_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_join_2",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle 3",
+     "es": "Unión: cuna 3"
+    }
+   }
+  },
+  {
+   "id": "cap_blank",
+   "type": "box",
+   "params": {
+    "w": 6,
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": 28
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cap",
+     "es": "Sin colocar: tapa"
+    }
+   }
+  },
+  {
+   "id": "cap",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-(step_4 - 3 + step_2)"
+    },
+    "y": {
+     "expr": "front_x + 14 - step_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "cradle_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_join_3",
+    "b": "cap"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle 4",
+     "es": "Unión: cuna 4"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "y": {
+     "expr": "front_x + 7"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "cradle_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_join_4",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: cradle 5",
+     "es": "Unión: cuna 5"
+    }
+   }
+  },
+  {
+   "id": "cap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4 - 3 + step_2"
+    },
+    "y": {
+     "expr": "front_x + 14 - step_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cap 2",
+     "es": "Tapa 2"
+    }
+   }
+  },
+  {
+   "id": "cradle",
+   "type": "union",
+   "inputs": {
+    "a": "cradle_join_5",
+    "b": "cap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle",
+     "es": "Cuna"
+    }
+   }
+  },
+  {
+   "id": "cradle_mount",
+   "type": "union",
+   "inputs": {
+    "a": "clip_only",
+    "b": "cradle"
+   },
+   "meta": {
+    "label": {
+     "en": "Cradle Mount",
+     "es": "Montura con Cuna"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 18,
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "magnet_d_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "-(magnet_h_2 + 0.2)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: disc",
+     "es": "Parte de: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_2",
+   "type": "repeat",
+   "inputs": {
+    "shape": "disc_part"
+   },
+   "params": {
+    "count": 4,
+    "x": {
+     "expr": "9.9 * cos(6.283185307179586 * i / 4)"
+    },
+    "z": {
+     "expr": "9.9 * sin(6.283185307179586 * i / 4)"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 2",
+     "es": "Sin colocar: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x + disc_t"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: disc 2",
+     "es": "Parte de: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "disc",
+    "b": "disc_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: disc",
+     "es": "Corte: disco"
+    }
+   }
+  },
+  {
+   "id": "center",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_part"
+   },
+   "params": {
+    "y": {
+     "expr": "front_x + disc_t"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Centre",
+     "es": "Centro"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "cut",
+   "inputs": {
+    "a": "disc_cut",
+    "b": "center"
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "magnetic_mount",
+   "type": "union",
+   "inputs": {
+    "a": "clip_only",
+    "b": "disc_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Magnetic Mount",
+     "es": "Montura Magnética"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cradle_mount": "cradle_mount",
+  "magnetic_mount": "magnetic_mount",
+  "clip_only": "clip_only"
+ }
+}

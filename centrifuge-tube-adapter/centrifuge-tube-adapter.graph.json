@@ -1,0 +1,813 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Test-Tube Centrifuge Adapter"
+ },
+ "parameters": {
+  "tube_dia": {
+   "default": 17.0
+  },
+  "rotor_bore": {
+   "default": 30.0
+  },
+  "clearance": {
+   "default": 0.4
+  },
+  "depth": {
+   "default": 90.0
+  },
+  "floor": {
+   "default": 4.0
+  }
+ },
+ "derived": [
+  {
+   "id": "outer",
+   "expr": "max(rotor_bore, tube_dia + 6)"
+  },
+  {
+   "id": "bore",
+   "expr": "tube_dia + 2 * clearance"
+  },
+  {
+   "id": "total_h",
+   "expr": "max(depth, bore + floor + 10)"
+  },
+  {
+   "id": "step",
+   "expr": "bore / 2"
+  },
+  {
+   "id": "cone_h",
+   "expr": "bore * 0.3"
+  },
+  {
+   "id": "bore_h",
+   "expr": "total_h - floor - cone_h"
+  },
+  {
+   "id": "tube",
+   "expr": "max(tube_dia, 28)"
+  },
+  {
+   "id": "outer_2",
+   "expr": "max(rotor_bore + 8, tube + 8)"
+  },
+  {
+   "id": "bore_2",
+   "expr": "tube + 2 * clearance"
+  },
+  {
+   "id": "total_h_2",
+   "expr": "max(depth, bore_2 + floor + 10)"
+  },
+  {
+   "id": "collar_r",
+   "expr": "outer_2 / 2 + 3"
+  },
+  {
+   "id": "cone_h_2",
+   "expr": "bore_2 * 0.3"
+  },
+  {
+   "id": "bore_h_2",
+   "expr": "total_h_2 - floor - cone_h_2"
+  },
+  {
+   "id": "cone_h_3",
+   "expr": "cone_h * 1.6"
+  },
+  {
+   "id": "total_h_3",
+   "expr": "floor + cone_h_3 + 6"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "fillet_safe_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: fillet",
+     "es": "Contorno: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "fillet_safe_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet",
+     "es": "Parte de: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "bore_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor + cone_h + (bore_h + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "adapter_15_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "bore_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: 15 mL Adapter",
+     "es": "Corte: Adaptador 15 mL"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 0.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "floor + cone_h - floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone",
+     "es": "Sin colocar: cono"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "adapter_15",
+   "type": "cut",
+   "inputs": {
+    "a": "adapter_15_cut",
+    "b": "cone"
+   },
+   "meta": {
+    "label": {
+     "en": "15 mL Adapter",
+     "es": "Adaptador 15 mL"
+    }
+   }
+  },
+  {
+   "id": "barrel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: barrel",
+     "es": "Contorno: barril"
+    }
+   }
+  },
+  {
+   "id": "barrel",
+   "type": "extrude",
+   "inputs": {
+    "profile": "barrel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barrel",
+     "es": "Barril"
+    }
+   }
+  },
+  {
+   "id": "collar_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collar_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: collar",
+     "es": "Contorno: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collar_outline"
+   },
+   "params": {
+    "height": 16
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: collar",
+     "es": "Sin colocar: collarín"
+    }
+   }
+  },
+  {
+   "id": "collar",
+   "type": "translate",
+   "inputs": {
+    "shape": "collar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h_2 - 16"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Collar",
+     "es": "Collarín"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_join",
+   "type": "union",
+   "inputs": {
+    "a": "barrel",
+    "b": "collar"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: fillet",
+     "es": "Unión: redondeo"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_cut_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_2 / 2"
+    },
+    "h": {
+     "expr": "bore_h_2 + 8 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore cut",
+     "es": "Sin colocar: corte de hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_cut_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor + cone_h_2 + (bore_h_2 + 8 + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cut",
+     "es": "Corte de hueco"
+    }
+   }
+  },
+  {
+   "id": "adapter_50_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "bore_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: 50 mL Adapter",
+     "es": "Corte: Adaptador 50 mL"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": 0.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 4",
+     "es": "Contorno: cono 4"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 5",
+     "es": "Contorno: cono 5"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_6",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline_4",
+    "upper": "cone_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "floor + cone_h_2 - floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 6",
+     "es": "Contorno: cono 6"
+    }
+   }
+  },
+  {
+   "id": "cone_blank_2",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_6"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone 2",
+     "es": "Sin colocar: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 2",
+     "es": "Cono 2"
+    }
+   }
+  },
+  {
+   "id": "adapter_50_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "adapter_50_cut",
+    "b": "cone_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: 50 mL Adapter 2",
+     "es": "Corte: Adaptador 50 mL 2"
+    }
+   }
+  },
+  {
+   "id": "adapter_50_part",
+   "type": "box",
+   "params": {
+    "w": 4,
+    "d": 2.4,
+    "h": 10
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: 50 mL Adapter",
+     "es": "Parte de: Adaptador 50 mL"
+    }
+   }
+  },
+  {
+   "id": "adapter_50_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "adapter_50_part"
+   },
+   "params": {
+    "count": 8,
+    "x": {
+     "expr": "cos(45 * i * 0.017453292519943295) * collar_r"
+    },
+    "y": {
+     "expr": "sin(45 * i * 0.017453292519943295) * collar_r"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: 50 mL Adapter",
+     "es": "Sin colocar: Adaptador 50 mL"
+    }
+   }
+  },
+  {
+   "id": "adapter_50_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "adapter_50_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h_2 - 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: 50 mL Adapter 2",
+     "es": "Parte de: Adaptador 50 mL 2"
+    }
+   }
+  },
+  {
+   "id": "adapter_50",
+   "type": "cut",
+   "inputs": {
+    "a": "adapter_50_cut_2",
+    "b": "adapter_50_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "50 mL Adapter",
+     "es": "Adaptador 50 mL"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: fillet 2",
+     "es": "Contorno: redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "fillet_safe_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "total_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: fillet 2",
+     "es": "Parte de: redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "fillet_safe_part_2"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1.5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 3",
+     "es": "Redondeo 3"
+    }
+   }
+  },
+  {
+   "id": "lead_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "step"
+    },
+    "h": 7
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lead",
+     "es": "Sin colocar: entrada"
+    }
+   }
+  },
+  {
+   "id": "lead",
+   "type": "translate",
+   "inputs": {
+    "shape": "lead_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "total_h_3 - 5 + 3.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lead",
+     "es": "Entrada"
+    }
+   }
+  },
+  {
+   "id": "cushion_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_3",
+    "b": "lead"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Conical-Tip Cushion",
+     "es": "Corte: Cojín de Punta Cónica"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_7",
+   "type": "profile_circle",
+   "params": {
+    "r": 0.8
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 7",
+     "es": "Contorno: cono 7"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_8",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 8",
+     "es": "Contorno: cono 8"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_9",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline_7",
+    "upper": "cone_outline_8"
+   },
+   "params": {
+    "height": {
+     "expr": "floor + (total_h_3 - 5 - floor) - floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 9",
+     "es": "Contorno: cono 9"
+    }
+   }
+  },
+  {
+   "id": "cone_blank_3",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_9"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cone 3",
+     "es": "Sin colocar: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "cone_blank_3"
+   },
+   "params": {
+    "z": {
+     "expr": "floor"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cone 3",
+     "es": "Cono 3"
+    }
+   }
+  },
+  {
+   "id": "cushion",
+   "type": "cut",
+   "inputs": {
+    "a": "cushion_cut",
+    "b": "cone_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Conical-Tip Cushion",
+     "es": "Cojín de Punta Cónica"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "adapter_15": "adapter_15",
+  "adapter_50": "adapter_50",
+  "cushion": "cushion"
+ }
+}

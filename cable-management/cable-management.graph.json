@@ -1,0 +1,1332 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cable Comb / Clip / Raceway"
+ },
+ "parameters": {
+  "cable_dia": {
+   "default": 6.0
+  },
+  "wall": {
+   "default": 2.4
+  },
+  "mount_type": {
+   "default": "screw",
+   "map": {
+    "screw": 0,
+    "adhesive": 1,
+    "tslot": 2
+   }
+  },
+  "clip_gap": {
+   "default": 0.75
+  },
+  "clip_len": {
+   "default": 10.0
+  },
+  "slot_count": {
+   "default": 5
+  },
+  "comb_h": {
+   "default": 14.0
+  },
+  "comb_t": {
+   "default": 6.0
+  },
+  "channel_w": {
+   "default": 16.0
+  },
+  "channel_h": {
+   "default": 12.0
+  },
+  "raceway_len": {
+   "default": 80.0
+  },
+  "raceway_lid": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.2, wall)"
+  },
+  {
+   "id": "cable_dia_2",
+   "expr": "max(1.5, cable_dia)"
+  },
+  {
+   "id": "r_in",
+   "expr": "cable_dia_2 / 2"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_in + wall_2"
+  },
+  {
+   "id": "length",
+   "expr": "max(cable_dia_2, clip_len)"
+  },
+  {
+   "id": "mouth_w",
+   "expr": "max(1, min(clip_gap, 0.95) * cable_dia_2)"
+  },
+  {
+   "id": "step",
+   "expr": "r_out * 2"
+  },
+  {
+   "id": "base_w",
+   "expr": "max(step, 12)"
+  },
+  {
+   "id": "head_w",
+   "expr": "base_w * 0.6"
+  },
+  {
+   "id": "neck_w",
+   "expr": "head_w * 0.5"
+  },
+  {
+   "id": "pitch",
+   "expr": "cable_dia_2 + wall_2"
+  },
+  {
+   "id": "slot_count_2",
+   "expr": "max(1, min(24, slot_count))"
+  },
+  {
+   "id": "bar_w",
+   "expr": "slot_count_2 * pitch + wall_2"
+  },
+  {
+   "id": "t",
+   "expr": "max(cable_dia_2 * 0.6, comb_t)"
+  },
+  {
+   "id": "h",
+   "expr": "max(pitch + 2, comb_h)"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "h - wall_2"
+  },
+  {
+   "id": "x0",
+   "expr": "-bar_w / 2 + wall_2 + r_in"
+  },
+  {
+   "id": "step_2",
+   "expr": "max(8, 2 * wall_2 + 4)"
+  },
+  {
+   "id": "ear_off",
+   "expr": "bar_w / 2 - wall_2"
+  },
+  {
+   "id": "w_in",
+   "expr": "max(cable_dia_2 + 2, channel_w)"
+  },
+  {
+   "id": "w_out",
+   "expr": "w_in + 2 * wall_2"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(cable_dia_2 * 3, raceway_len)"
+  },
+  {
+   "id": "h_in",
+   "expr": "max(cable_dia_2 + 1, channel_h)"
+  },
+  {
+   "id": "h_out",
+   "expr": "h_in + wall_2"
+  },
+  {
+   "id": "lip",
+   "expr": "min(0.8, wall_2 * 0.4)"
+  },
+  {
+   "id": "step_3",
+   "expr": "w_in / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "-length / 2"
+    },
+    "z": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "mouth_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "mouth_w"
+    },
+    "d": {
+     "expr": "length + 2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: mouth",
+     "es": "Sin colocar: boca"
+    }
+   }
+  },
+  {
+   "id": "mouth",
+   "type": "translate",
+   "inputs": {
+    "shape": "mouth_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "r_out + r_in * 0.4 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Mouth",
+     "es": "Boca"
+    }
+   }
+  },
+  {
+   "id": "clip",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "mouth"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip",
+     "es": "Clip"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "length"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "neck_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "neck_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: neck",
+     "es": "Sin colocar: cuello"
+    }
+   }
+  },
+  {
+   "id": "neck",
+   "type": "translate",
+   "inputs": {
+    "shape": "neck_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Neck",
+     "es": "Cuello"
+    }
+   }
+  },
+  {
+   "id": "head_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "head_w"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: head",
+     "es": "Sin colocar: cabeza"
+    }
+   }
+  },
+  {
+   "id": "head",
+   "type": "translate",
+   "inputs": {
+    "shape": "head_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Head",
+     "es": "Cabeza"
+    }
+   }
+  },
+  {
+   "id": "tslot_tab",
+   "type": "union",
+   "inputs": {
+    "a": "neck",
+    "b": "head"
+   },
+   "meta": {
+    "label": {
+     "en": "Tab",
+     "es": "Pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab",
+   "type": "translate",
+   "inputs": {
+    "shape": "tslot_tab"
+   },
+   "params": {
+    "z": {
+     "expr": "(-2) * wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 2",
+     "es": "Pestaña 2"
+    }
+   }
+  },
+  {
+   "id": "clip_mount",
+   "type": "union",
+   "inputs": {
+    "a": "pad",
+    "b": "tab"
+   },
+   "meta": {
+    "label": {
+     "en": "Clip mount",
+     "es": "Soporte de clip"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "base_w"
+    },
+    "d": {
+     "expr": "base_w"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ear"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2.1
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "screw_flange",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw flange",
+     "es": "Brida de tornillo"
+    }
+   }
+  },
+  {
+   "id": "clip_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "clip_mount",
+    "if_false": "screw_flange"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type == 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Clip",
+     "es": "Parte de: Clip de Cable"
+    }
+   }
+  },
+  {
+   "id": "clip_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "pad_2",
+    "if_false": "clip_part"
+   },
+   "params": {
+    "when": {
+     "expr": "mount_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Cable Clip 2",
+     "es": "Parte de: Clip de Cable 2"
+    }
+   }
+  },
+  {
+   "id": "clip_2",
+   "type": "union",
+   "inputs": {
+    "a": "clip",
+    "b": "clip_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cable Clip",
+     "es": "Clip de Cable"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_w"
+    },
+    "d": {
+     "expr": "t"
+    },
+    "h": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "edges": "|Y",
+    "radius": {
+     "expr": "min(wall_2, 1.5)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cable_dia_2"
+    },
+    "d": {
+     "expr": "t + 2"
+    },
+    "h": {
+     "expr": "slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar 2",
+     "es": "Sin colocar: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x0"
+    },
+    "z": {
+     "expr": "h - slot_depth + slot_depth / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar",
+     "es": "Parte de: barra"
+    }
+   }
+  },
+  {
+   "id": "bar_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "bar_part"
+   },
+   "params": {
+    "count": {
+     "expr": "slot_count_2"
+    },
+    "dx": {
+     "expr": "pitch"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: bar 2",
+     "es": "Parte de: barra 2"
+    }
+   }
+  },
+  {
+   "id": "bar_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bar_2",
+    "b": "bar_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: bar",
+     "es": "Corte: barra"
+    }
+   }
+  },
+  {
+   "id": "ear_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear 2",
+     "es": "Sin colocar: oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ear_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 3",
+     "es": "Oreja 3"
+    }
+   }
+  },
+  {
+   "id": "ear_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "ear_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "min(step_2 / 3, 3)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 4",
+     "es": "Oreja 4"
+    }
+   }
+  },
+  {
+   "id": "screw_flange_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ear_4",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw flange 2",
+     "es": "Brida de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "ear_5",
+   "type": "rotate",
+   "inputs": {
+    "shape": "screw_flange_2"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 5",
+     "es": "Oreja 5"
+    }
+   }
+  },
+  {
+   "id": "ear_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_5"
+   },
+   "params": {
+    "x": {
+     "expr": "-(ear_off + wall_2)"
+    },
+    "z": {
+     "expr": "wall_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 6",
+     "es": "Oreja 6"
+    }
+   }
+  },
+  {
+   "id": "bar_3",
+   "type": "union",
+   "inputs": {
+    "a": "bar_cut",
+    "b": "ear_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 3",
+     "es": "Barra 3"
+    }
+   }
+  },
+  {
+   "id": "ear_7",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_5"
+   },
+   "params": {
+    "x": {
+     "expr": "ear_off + wall_2"
+    },
+    "z": {
+     "expr": "wall_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 7",
+     "es": "Oreja 7"
+    }
+   }
+  },
+  {
+   "id": "comb",
+   "type": "union",
+   "inputs": {
+    "a": "bar_3",
+    "b": "ear_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cable Comb",
+     "es": "Peine de Cables"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_out"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "h_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "h_out / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_in"
+    },
+    "d": {
+     "expr": "length_2 + 2"
+    },
+    "h": {
+     "expr": "h_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 + h_out / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "bead_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * lip"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "lip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bead",
+     "es": "Sin colocar: cuenta"
+    }
+   }
+  },
+  {
+   "id": "bead",
+   "type": "translate",
+   "inputs": {
+    "shape": "bead_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-step_3"
+    },
+    "z": {
+     "expr": "h_out - lip + lip / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bead",
+     "es": "Cuenta"
+    }
+   }
+  },
+  {
+   "id": "channel_2",
+   "type": "union",
+   "inputs": {
+    "a": "channel",
+    "b": "bead"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "bead_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bead_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "h_out - lip + lip / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bead 2",
+     "es": "Cuenta 2"
+    }
+   }
+  },
+  {
+   "id": "channel_3",
+   "type": "union",
+   "inputs": {
+    "a": "channel_2",
+    "b": "bead_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 3",
+     "es": "Canal 3"
+    }
+   }
+  },
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "w_out"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "wall_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "tab_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * lip"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "2 + lip"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tab",
+     "es": "Sin colocar: pestaña"
+    }
+   }
+  },
+  {
+   "id": "tab_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "lip - step_3"
+    },
+    "z": {
+     "expr": "-2 + (2 + lip) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 3",
+     "es": "Pestaña 3"
+    }
+   }
+  },
+  {
+   "id": "tab_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "tab_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3 - lip"
+    },
+    "z": {
+     "expr": "-2 + (2 + lip) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 4",
+     "es": "Pestaña 4"
+    }
+   }
+  },
+  {
+   "id": "tabs",
+   "type": "union",
+   "inputs": {
+    "a": "tab_2",
+    "b": "tab_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Tab 5",
+     "es": "Pestaña 5"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "tabs"
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "lid",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_2"
+   },
+   "params": {
+    "x": {
+     "expr": "w_out + 8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lid",
+     "es": "Tapa"
+    }
+   }
+  },
+  {
+   "id": "build_raceway",
+   "type": "union",
+   "inputs": {
+    "a": "channel_3",
+    "b": "lid"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "raceway",
+   "type": "select",
+   "inputs": {
+    "if_true": "channel_3",
+    "if_false": "build_raceway"
+   },
+   "params": {
+    "when": {
+     "expr": "!raceway_lid"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Raceway",
+     "es": "Canaleta"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "clip": "clip_2",
+  "comb": "comb",
+  "raceway": "raceway"
+ }
+}

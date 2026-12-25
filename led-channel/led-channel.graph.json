@@ -1,0 +1,972 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "LED Strip Channel"
+ },
+ "parameters": {
+  "strip_width": {
+   "default": 10.0
+  },
+  "length": {
+   "default": 150.0
+  },
+  "depth": {
+   "default": 7.0
+  },
+  "wall": {
+   "default": 1.6
+  },
+  "floor": {
+   "default": 1.4
+  },
+  "lip": {
+   "default": 1.0
+  },
+  "screw_pilots": {
+   "default": true
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1, min(wall, 4))"
+  },
+  {
+   "id": "strip_width_2",
+   "expr": "max(4, min(strip_width, 20))"
+  },
+  {
+   "id": "inner_w",
+   "expr": "strip_width_2 + 0.8"
+  },
+  {
+   "id": "outer_w",
+   "expr": "inner_w + 2 * wall_2"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(20, min(length, 400))"
+  },
+  {
+   "id": "depth_2",
+   "expr": "max(3, min(depth, 20))"
+  },
+  {
+   "id": "floor_2",
+   "expr": "max(1, min(floor, 4))"
+  },
+  {
+   "id": "outer_h",
+   "expr": "floor_2 + depth_2"
+  },
+  {
+   "id": "step",
+   "expr": "depth_2 + 1"
+  },
+  {
+   "id": "lip_2",
+   "expr": "max(0.4, min(lip, wall_2))"
+  },
+  {
+   "id": "step_2",
+   "expr": "lip_2 / 2"
+  },
+  {
+   "id": "x",
+   "expr": "step_2 - inner_w / 2"
+  },
+  {
+   "id": "lip_z",
+   "expr": "outer_h - lip_2"
+  },
+  {
+   "id": "step_3",
+   "expr": "lip_z + step_2"
+  },
+  {
+   "id": "x_2",
+   "expr": "inner_w / 2 - step_2"
+  },
+  {
+   "id": "n",
+   "expr": "max(2, floor(length_2 / 60))"
+  },
+  {
+   "id": "cover_w",
+   "expr": "inner_w - 0.3"
+  },
+  {
+   "id": "plate_t",
+   "expr": "max(1.2, wall_2)"
+  },
+  {
+   "id": "leg_h",
+   "expr": "lip_2 + 1.2"
+  },
+  {
+   "id": "x_3",
+   "expr": "0.6 - cover_w / 2"
+  },
+  {
+   "id": "x_4",
+   "expr": "cover_w / 2 - 0.6"
+  },
+  {
+   "id": "arm",
+   "expr": "max(30, outer_w * 2.5)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "channel_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: U-Channel",
+     "es": "Sin colocar: Canal en U"
+    }
+   }
+  },
+  {
+   "id": "channel_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: U-Channel",
+     "es": "Parte de: Canal en U"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "length_2 + 2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "channel_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "channel_part",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: U-Channel",
+     "es": "Corte: Canal en U"
+    }
+   }
+  },
+  {
+   "id": "ledge_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_2"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ledge",
+     "es": "Sin colocar: repisa"
+    }
+   }
+  },
+  {
+   "id": "ledge",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge",
+     "es": "Repisa"
+    }
+   }
+  },
+  {
+   "id": "channel_join",
+   "type": "union",
+   "inputs": {
+    "a": "channel_cut",
+    "b": "ledge"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: U-Channel",
+     "es": "Unión: Canal en U"
+    }
+   }
+  },
+  {
+   "id": "ledge_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge 2",
+     "es": "Repisa 2"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "union",
+   "inputs": {
+    "a": "channel_join",
+    "b": "ledge_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "pilots_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 1.6,
+    "y": {
+     "expr": "-length_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "pilots_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pilots_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "floor_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "pilots_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "pilots_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "length_2 / (n - 1)"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "pilots",
+   "type": "translate",
+   "inputs": {
+    "shape": "pilots_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "channel_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "channel",
+    "b": "pilots"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: U-Channel 2",
+     "es": "Corte: Canal en U 2"
+    }
+   }
+  },
+  {
+   "id": "cups_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 3,
+    "y": {
+     "expr": "-length_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "cups_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cups_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "-min(floor_2 - 0.4, 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "cups_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "cups_part"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "length_2 / (n - 1)"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body 2",
+     "es": "Sin colocar: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "cups",
+   "type": "translate",
+   "inputs": {
+    "shape": "cups_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "channel_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "channel_cut_2",
+    "b": "cups"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: U-Channel 3",
+     "es": "Corte: Canal en U 3"
+    }
+   }
+  },
+  {
+   "id": "channel_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "channel_cut_3",
+    "if_false": "channel"
+   },
+   "params": {
+    "when": {
+     "expr": "screw_pilots"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "U-Channel",
+     "es": "Canal en U"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "cover_w"
+    },
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "plate_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Diffuser Cover",
+     "es": "Sin colocar: Cubierta"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "diffuser_cover_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "plate_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Diffuser Cover",
+     "es": "Parte de: Cubierta"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "box",
+   "params": {
+    "w": 1.2,
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "leg_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3"
+    },
+    "z": {
+     "expr": "-leg_h + leg_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover_join",
+   "type": "union",
+   "inputs": {
+    "a": "diffuser_cover_part",
+    "b": "leg"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Diffuser Cover",
+     "es": "Unión: Cubierta"
+    }
+   }
+  },
+  {
+   "id": "barb_blank",
+   "type": "box",
+   "params": {
+    "w": 1.2,
+    "d": {
+     "expr": "length_2"
+    },
+    "h": {
+     "expr": "lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: barb",
+     "es": "Sin colocar: arpón"
+    }
+   }
+  },
+  {
+   "id": "barb",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_3 + (-0.6)"
+    },
+    "z": {
+     "expr": "-leg_h + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb",
+     "es": "Arpón"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "diffuser_cover_join",
+    "b": "barb"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Diffuser Cover 2",
+     "es": "Unión: Cubierta 2"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4"
+    },
+    "z": {
+     "expr": "-leg_h + leg_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "diffuser_cover_join_2",
+    "b": "leg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Diffuser Cover 3",
+     "es": "Unión: Cubierta 3"
+    }
+   }
+  },
+  {
+   "id": "barb_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "barb_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "x_4 + 0.6"
+    },
+    "z": {
+     "expr": "-leg_h + step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Barb 2",
+     "es": "Arpón 2"
+    }
+   }
+  },
+  {
+   "id": "diffuser_cover",
+   "type": "union",
+   "inputs": {
+    "a": "diffuser_cover_join_3",
+    "b": "barb_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Diffuser Cover",
+     "es": "Cubierta"
+    }
+   }
+  },
+  {
+   "id": "channel_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_w"
+    },
+    "d": {
+     "expr": "arm"
+    },
+    "h": {
+     "expr": "outer_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: U-Channel 2",
+     "es": "Sin colocar: Canal en U 2"
+    }
+   }
+  },
+  {
+   "id": "channel_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "outer_h / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: U-Channel 2",
+     "es": "Parte de: Canal en U 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "inner_w"
+    },
+    "d": {
+     "expr": "arm + 2"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity 2",
+     "es": "Sin colocar: cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "floor_2 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity 2",
+     "es": "Cavidad 2"
+    }
+   }
+  },
+  {
+   "id": "channel_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "channel_part_2",
+    "b": "cavity_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: U-Channel 4",
+     "es": "Corte: Canal en U 4"
+    }
+   }
+  },
+  {
+   "id": "ledge_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "lip_2"
+    },
+    "d": {
+     "expr": "arm"
+    },
+    "h": {
+     "expr": "lip_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ledge 2",
+     "es": "Sin colocar: repisa 2"
+    }
+   }
+  },
+  {
+   "id": "ledge_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge 3",
+     "es": "Repisa 3"
+    }
+   }
+  },
+  {
+   "id": "channel_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "channel_cut_4",
+    "b": "ledge_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: U-Channel 2",
+     "es": "Unión: Canal en U 2"
+    }
+   }
+  },
+  {
+   "id": "ledge_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ledge_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "x_2"
+    },
+    "z": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ledge 4",
+     "es": "Repisa 4"
+    }
+   }
+  },
+  {
+   "id": "channel_3",
+   "type": "union",
+   "inputs": {
+    "a": "channel_join_2",
+    "b": "ledge_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Channel 2",
+     "es": "Canal 2"
+    }
+   }
+  },
+  {
+   "id": "leg_a",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_3"
+   },
+   "params": {
+    "y": {
+     "expr": "arm / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "leg_b_blank",
+   "type": "rotate",
+   "inputs": {
+    "shape": "channel_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg 2",
+     "es": "Sin colocar: pata 2"
+    }
+   }
+  },
+  {
+   "id": "leg_b",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_b_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "arm / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "corner",
+   "type": "union",
+   "inputs": {
+    "a": "leg_a",
+    "b": "leg_b"
+   },
+   "meta": {
+    "label": {
+     "en": "Corner",
+     "es": "Esquina"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "channel": "channel_2",
+  "diffuser_cover": "diffuser_cover",
+  "corner": "corner"
+ }
+}

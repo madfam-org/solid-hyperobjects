@@ -1,0 +1,1553 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Torsion Pendulum"
+ },
+ "parameters": {
+  "balls": {
+   "default": 4
+  },
+  "ball_dia": {
+   "default": 22
+  },
+  "swing_dia": {
+   "default": 58
+  },
+  "strip_long": {
+   "default": 120
+  },
+  "strip_wide": {
+   "default": 3
+  },
+  "strip": {
+   "default": 0.6
+  },
+  "pin_dia": {
+   "default": 1.6
+  },
+  "tine": {
+   "default": 14
+  },
+  "play": {
+   "default": 0.2
+  }
+ },
+ "derived": [
+  {
+   "id": "HUB",
+   "expr": "0.24 * ball_dia + strip_wide + 2"
+  },
+  {
+   "id": "r",
+   "expr": "ball_dia / 2"
+  },
+  {
+   "id": "wide",
+   "expr": "strip_wide + 2 * pin_dia + 2 * play"
+  },
+  {
+   "id": "step",
+   "expr": "strip + 2 * max(1, pin_dia)"
+  },
+  {
+   "id": "STEM",
+   "expr": "step / 2 + 0.6 * pin_dia + 1.5"
+  },
+  {
+   "id": "FOOT",
+   "expr": "0.42 * ball_dia + 2"
+  },
+  {
+   "id": "LOW",
+   "expr": "FOOT + (3.2 * pin_dia + 2)"
+  },
+  {
+   "id": "step_2",
+   "expr": "step + 2 * play"
+  },
+  {
+   "id": "step_3",
+   "expr": "3.2 * pin_dia + 2 + 1"
+  },
+  {
+   "id": "step_4",
+   "expr": "(3.2 * pin_dia + 2) / 2"
+  },
+  {
+   "id": "HIGH",
+   "expr": "LOW + strip_long"
+  },
+  {
+   "id": "step_5",
+   "expr": "strip_wide / 2 + 2.8 * pin_dia"
+  },
+  {
+   "id": "thick",
+   "expr": "strip + 2 * max(1.4, pin_dia)"
+  },
+  {
+   "id": "high",
+   "expr": "2.4 * pin_dia + 1"
+  },
+  {
+   "id": "FORK",
+   "expr": "HIGH - 0.16 * strip_long - 2 * pin_dia"
+  },
+  {
+   "id": "cheek",
+   "expr": "max(1.6, pin_dia)"
+  },
+  {
+   "id": "reach",
+   "expr": "step_2 / 2 + cheek + 2.6 * pin_dia + 2"
+  },
+  {
+   "id": "top",
+   "expr": "HIGH + (3.2 * pin_dia + 2) + 1"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "2 * HUB / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "0.5 * ball_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(-0.25) * ball_dia"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "0.11 * ball_dia"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Pendulum",
+     "es": "Contorno: Péndulo"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ball_pendulum_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "swing_dia / 2 - 0.6 * r - 0.3 * HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pendulum",
+     "es": "Sin colocar: Péndulo"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_blank_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball_pendulum_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "0.3 * HUB"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pendulum 2",
+     "es": "Sin colocar: Péndulo 2"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_part",
+   "type": "rotate",
+   "inputs": {
+    "shape": "ball_pendulum_blank_2"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "180 / balls"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pendulum",
+     "es": "Parte de: Péndulo"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_part_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "ball_pendulum_part"
+   },
+   "params": {
+    "count": {
+     "expr": "balls"
+    },
+    "angle": {
+     "expr": "360 / balls"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pendulum 2",
+     "es": "Parte de: Péndulo 2"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_join",
+   "type": "union",
+   "inputs": {
+    "a": "disc",
+    "b": "ball_pendulum_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pendulum",
+     "es": "Unión: Péndulo"
+    }
+   }
+  },
+  {
+   "id": "ball_part",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ball",
+     "es": "Parte de: bola"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "3 * r / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "1.985 * r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 2",
+     "es": "Sin colocar: disco 2"
+    }
+   }
+  },
+  {
+   "id": "disc_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(-0.9925) * r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "ball",
+   "type": "intersect",
+   "inputs": {
+    "a": "ball_part",
+    "b": "disc_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ball",
+     "es": "Bola"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ball"
+   },
+   "params": {
+    "x": {
+     "expr": "swing_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pendulum 3",
+     "es": "Sin colocar: Péndulo 3"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_part_3",
+   "type": "rotate",
+   "inputs": {
+    "shape": "ball_pendulum_blank_3"
+   },
+   "params": {
+    "axis": "z",
+    "angle": {
+     "expr": "180 / balls"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pendulum 3",
+     "es": "Parte de: Péndulo 3"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_part_4",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "ball_pendulum_part_3"
+   },
+   "params": {
+    "count": {
+     "expr": "balls"
+    },
+    "angle": {
+     "expr": "360 / balls"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pendulum 4",
+     "es": "Parte de: Péndulo 4"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "ball_pendulum_join",
+    "b": "ball_pendulum_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pendulum 2",
+     "es": "Unión: Péndulo 2"
+    }
+   }
+  },
+  {
+   "id": "column_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wide + 3"
+    },
+    "d": {
+     "expr": "2 * STEM"
+    },
+    "h": {
+     "expr": "LOW"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: column",
+     "es": "Sin colocar: columna"
+    }
+   }
+  },
+  {
+   "id": "column_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "column_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "LOW / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: column",
+     "es": "Parte de: columna"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "2 * max(HUB, 0.62 * wide + 1.5) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 3",
+     "es": "Contorno: disco 3"
+    }
+   }
+  },
+  {
+   "id": "disc_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "LOW"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "column",
+   "type": "intersect",
+   "inputs": {
+    "a": "column_part",
+    "b": "disc_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Column",
+     "es": "Columna"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "ball_pendulum_join_2",
+    "b": "column"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Pendulum 3",
+     "es": "Unión: Péndulo 3"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "wide"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "step_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_3 / 2 + (FOOT - play)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ball_pendulum_join_3",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pendulum",
+     "es": "Corte: Péndulo"
+    }
+   }
+  },
+  {
+   "id": "across_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "across_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "across_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "6 * STEM"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "across",
+   "type": "translate",
+   "inputs": {
+    "shape": "across_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "6 * STEM / 2"
+    },
+    "z": {
+     "expr": "FOOT + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "ball_pendulum",
+   "type": "cut",
+   "inputs": {
+    "a": "ball_pendulum_cut",
+    "b": "across"
+   },
+   "meta": {
+    "label": {
+     "en": "Pendulum",
+     "es": "Péndulo"
+    }
+   }
+  },
+  {
+   "id": "strip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strip_wide"
+    },
+    "d": {
+     "expr": "strip"
+    },
+    "h": {
+     "expr": "strip_long + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: strip",
+     "es": "Sin colocar: tira"
+    }
+   }
+  },
+  {
+   "id": "strip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "strip_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(strip_long + 2) / 2 + (LOW - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Strip",
+     "es": "Tira"
+    }
+   }
+  },
+  {
+   "id": "block_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strip_wide + 2 * pin_dia"
+    },
+    "d": {
+     "expr": "step"
+    },
+    "h": {
+     "expr": "3.2 * pin_dia + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "block_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4 + FOOT"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "across_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(pin_dia + 0.2) / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "across_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "across_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "across_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "across_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "2 * step / 2"
+    },
+    "z": {
+     "expr": "FOOT + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "block",
+   "type": "cut",
+   "inputs": {
+    "a": "block_part",
+    "b": "across_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "ribbon_join",
+   "type": "union",
+   "inputs": {
+    "a": "strip_2",
+    "b": "block"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Ribbon",
+     "es": "Unión: Cinta"
+    }
+   }
+  },
+  {
+   "id": "block_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "block_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_4 + HIGH"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "across_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "across_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "2 * step / 2"
+    },
+    "z": {
+     "expr": "HIGH + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "block_2",
+   "type": "cut",
+   "inputs": {
+    "a": "block_part_2",
+    "b": "across_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Block 2",
+     "es": "Bloque 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon",
+   "type": "union",
+   "inputs": {
+    "a": "ribbon_join",
+    "b": "block_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ribbon",
+     "es": "Cinta"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5 + (strip_wide / 2 + 2)"
+    },
+    "d": {
+     "expr": "thick"
+    },
+    "h": {
+     "expr": "high"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Fork",
+     "es": "Sin colocar: Horquilla"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_fork_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_5 + (strip_wide / 2 + 2)) / 2 - step_5"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fork",
+     "es": "Parte de: Horquilla"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5 + strip_wide / 2 + 0.1"
+    },
+    "d": {
+     "expr": "strip + 0.1"
+    },
+    "h": {
+     "expr": "high + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Fork 2",
+     "es": "Sin colocar: Horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_fork_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "(step_5 + strip_wide / 2 + 0.1) / 2 - step_5"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fork 2",
+     "es": "Parte de: Horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ribbon_fork_part",
+    "b": "ribbon_fork_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Fork",
+     "es": "Corte: Horquilla"
+    }
+   }
+  },
+  {
+   "id": "root_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(1, 0.8 * pin_dia) + 1"
+    },
+    "d": {
+     "expr": "pin_dia + 2 * play + 2 * max(1, 0.8 * pin_dia)"
+    },
+    "h": {
+     "expr": "max(1, 0.8 * pin_dia)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: root",
+     "es": "Sin colocar: raíz"
+    }
+   }
+  },
+  {
+   "id": "root",
+   "type": "translate",
+   "inputs": {
+    "shape": "root_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(max(1, 0.8 * pin_dia) + 1) / 2 + (strip_wide / 2 + 2 - 1)"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Root",
+     "es": "Raíz"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_join",
+   "type": "union",
+   "inputs": {
+    "a": "ribbon_fork_cut",
+    "b": "root"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fork",
+     "es": "Unión: Horquilla"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tine - (strip_wide / 2 + 2) + 1"
+    },
+    "d": {
+     "expr": "max(1, 0.8 * pin_dia)"
+    },
+    "h": {
+     "expr": "max(1, 0.8 * pin_dia)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Fork 3",
+     "es": "Sin colocar: Horquilla 3"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_fork_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(tine - (strip_wide / 2 + 2) + 1) / 2 + (strip_wide / 2 + 2 - 1)"
+    },
+    "y": {
+     "expr": "-(pin_dia + 2 * play + max(1, 0.8 * pin_dia)) / 2"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fork 3",
+     "es": "Parte de: Horquilla 3"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "ribbon_fork_join",
+    "b": "ribbon_fork_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fork 2",
+     "es": "Unión: Horquilla 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_fork_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "(tine - (strip_wide / 2 + 2) + 1) / 2 + (strip_wide / 2 + 2 - 1)"
+    },
+    "y": {
+     "expr": "(pin_dia + 2 * play + max(1, 0.8 * pin_dia)) / 2"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Fork 4",
+     "es": "Parte de: Horquilla 4"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "ribbon_fork_join_2",
+    "b": "ribbon_fork_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fork 3",
+     "es": "Unión: Horquilla 3"
+    }
+   }
+  },
+  {
+   "id": "across_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "across_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "across_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "3 * thick"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 4",
+     "es": "Sin colocar: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "across_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "across_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "-strip_wide / 2 - 1.4 * pin_dia"
+    },
+    "y": {
+     "expr": "3 * thick / 2"
+    },
+    "z": {
+     "expr": "FORK"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "ribbon_fork",
+   "type": "cut",
+   "inputs": {
+    "a": "ribbon_fork_join_3",
+    "b": "across_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Fork",
+     "es": "Horquilla"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strip_wide + 2 * pin_dia + 2"
+    },
+    "d": {
+     "expr": "step_2 + 2 * cheek"
+    },
+    "h": {
+     "expr": "step_3 + 2 * cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanger",
+     "es": "Sin colocar: Colgante"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_hanger_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(step_3 + 2 * cheek) / 2 + HIGH"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanger",
+     "es": "Parte de: Colgante"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strip_wide + 2 * pin_dia + 2 + 2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "3.2 * pin_dia + 2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Hanger 2",
+     "es": "Sin colocar: Colgante 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ribbon_hanger_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(3.2 * pin_dia + 2 + 2) / 2 + (HIGH - 1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Hanger 2",
+     "es": "Parte de: Colgante 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "ribbon_hanger_part",
+    "b": "ribbon_hanger_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Hanger",
+     "es": "Corte: Colgante"
+    }
+   }
+  },
+  {
+   "id": "across_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "pin_dia / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 4",
+     "es": "Contorno: bloque 4"
+    }
+   }
+  },
+  {
+   "id": "across_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "across_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * step_2 + 4 * cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 5",
+     "es": "Sin colocar: bloque 5"
+    }
+   }
+  },
+  {
+   "id": "across_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "across_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "(4 * step_2 + 4 * cheek) / 2"
+    },
+    "z": {
+     "expr": "HIGH + step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ribbon_hanger_cut",
+    "b": "across_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Hanger 2",
+     "es": "Corte: Colgante 2"
+    }
+   }
+  },
+  {
+   "id": "ear_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2.6 * pin_dia + 2"
+    },
+    "d": {
+     "expr": "reach"
+    },
+    "h": {
+     "expr": "cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ear",
+     "es": "Sin colocar: oreja"
+    }
+   }
+  },
+  {
+   "id": "ear",
+   "type": "translate",
+   "inputs": {
+    "shape": "ear_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "reach / 2"
+    },
+    "z": {
+     "expr": "cheek / 2 + (top + cheek)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ear",
+     "es": "Oreja"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_4",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "(2.6 * pin_dia + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 4",
+     "es": "Contorno: disco 4"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_4"
+   },
+   "params": {
+    "height": {
+     "expr": "cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 3",
+     "es": "Sin colocar: disco 3"
+    }
+   }
+  },
+  {
+   "id": "disc_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "reach"
+    },
+    "z": {
+     "expr": "top + cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 4",
+     "es": "Disco 4"
+    }
+   }
+  },
+  {
+   "id": "ear_2",
+   "type": "union",
+   "inputs": {
+    "a": "ear",
+    "b": "disc_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Ear 2",
+     "es": "Oreja 2"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger_join",
+   "type": "union",
+   "inputs": {
+    "a": "ribbon_hanger_cut_2",
+    "b": "ear_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hanger",
+     "es": "Unión: Colgante"
+    }
+   }
+  },
+  {
+   "id": "disc_outline_5",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.25 * pin_dia / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 5",
+     "es": "Contorno: disco 5"
+    }
+   }
+  },
+  {
+   "id": "disc_blank_4",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline_5"
+   },
+   "params": {
+    "height": {
+     "expr": "4 * cheek"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc 4",
+     "es": "Sin colocar: disco 4"
+    }
+   }
+  },
+  {
+   "id": "disc_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank_4"
+   },
+   "params": {
+    "y": {
+     "expr": "reach"
+    },
+    "z": {
+     "expr": "top"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 5",
+     "es": "Disco 5"
+    }
+   }
+  },
+  {
+   "id": "ribbon_hanger",
+   "type": "cut",
+   "inputs": {
+    "a": "ribbon_hanger_join",
+    "b": "disc_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Hanger",
+     "es": "Colgante"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ball_pendulum": "ball_pendulum",
+  "ribbon": "ribbon",
+  "ribbon_fork": "ribbon_fork",
+  "ribbon_hanger": "ribbon_hanger"
+ }
+}

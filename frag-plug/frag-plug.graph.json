@@ -1,0 +1,791 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Aquarium Frag / Coral Plug"
+ },
+ "parameters": {
+  "disc_dia": {
+   "default": 25.0
+  },
+  "disc_h": {
+   "default": 4.0
+  },
+  "stem_dia": {
+   "default": 6.0
+  },
+  "stem_h": {
+   "default": 18.0
+  },
+  "hole_dia": {
+   "default": 6.4
+  },
+  "rack_cols": {
+   "default": 4.0
+  },
+  "rack_rows": {
+   "default": 2.0
+  },
+  "rack_pitch": {
+   "default": 22.0
+  }
+ },
+ "derived": [
+  {
+   "id": "stem_dia_2",
+   "expr": "max(3, min(stem_dia, 16))"
+  },
+  {
+   "id": "stem_r",
+   "expr": "stem_dia_2 / 2"
+  },
+  {
+   "id": "tip_r",
+   "expr": "max(1, stem_r * 0.75)"
+  },
+  {
+   "id": "stem_h_2",
+   "expr": "max(6, min(stem_h, 40))"
+  },
+  {
+   "id": "disc_dia_2",
+   "expr": "max(10, min(disc_dia, 60))"
+  },
+  {
+   "id": "disc_r",
+   "expr": "disc_dia_2 / 2"
+  },
+  {
+   "id": "disc_h_2",
+   "expr": "max(2, min(disc_h, 10))"
+  },
+  {
+   "id": "hole_dia_2",
+   "expr": "max(3, min(hole_dia, 16))"
+  },
+  {
+   "id": "margin",
+   "expr": "max(hole_dia_2, 8)"
+  },
+  {
+   "id": "rack_pitch_2",
+   "expr": "max(disc_dia_2 + 3, min(rack_pitch, 60))"
+  },
+  {
+   "id": "rack_cols_2",
+   "expr": "max(1, min(rack_cols, 8))"
+  },
+  {
+   "id": "bar_w",
+   "expr": "(rack_cols_2 - 1) * rack_pitch_2 + 2 * margin"
+  },
+  {
+   "id": "rack_rows_2",
+   "expr": "max(1, min(rack_rows, 6))"
+  },
+  {
+   "id": "bar_d",
+   "expr": "(rack_rows_2 - 1) * rack_pitch_2 + 2 * margin"
+  },
+  {
+   "id": "foot_inset",
+   "expr": "margin * 0.6"
+  },
+  {
+   "id": "fy",
+   "expr": "bar_d / 2 - foot_inset"
+  },
+  {
+   "id": "fx",
+   "expr": "bar_w / 2 - foot_inset"
+  },
+  {
+   "id": "x0",
+   "expr": "(1 - rack_cols_2) * rack_pitch_2 / 2"
+  },
+  {
+   "id": "y0",
+   "expr": "(1 - rack_rows_2) * rack_pitch_2 / 2"
+  },
+  {
+   "id": "h",
+   "expr": "max(disc_h_2 + 2, 6)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tapered_stem_blank",
+   "type": "cone",
+   "params": {
+    "r1": {
+     "expr": "stem_r"
+    },
+    "r2": {
+     "expr": "tip_r"
+    },
+    "h": {
+     "expr": "stem_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: tapered stem",
+     "es": "Sin colocar: vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "tapered_stem",
+   "type": "translate",
+   "inputs": {
+    "shape": "tapered_stem_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "stem_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Tapered stem",
+     "es": "Vástago cónico"
+    }
+   }
+  },
+  {
+   "id": "disc_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc",
+     "es": "Contorno: disco"
+    }
+   }
+  },
+  {
+   "id": "disc_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "disc_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "disc_h_2 + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: disc",
+     "es": "Sin colocar: disco"
+    }
+   }
+  },
+  {
+   "id": "disc",
+   "type": "translate",
+   "inputs": {
+    "shape": "disc_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "stem_h_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc",
+     "es": "Disco"
+    }
+   }
+  },
+  {
+   "id": "frag_plug_join",
+   "type": "union",
+   "inputs": {
+    "a": "tapered_stem",
+    "b": "disc"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Frag Plug",
+     "es": "Unión: Plug de Coral"
+    }
+   }
+  },
+  {
+   "id": "frag_plug_part",
+   "type": "fillet",
+   "inputs": {
+    "shape": "frag_plug_join"
+   },
+   "params": {
+    "edges": "|Z or >Z",
+    "radius": {
+     "expr": "min(1.2, disc_h_2 * 0.3, stem_r * 0.4)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Frag Plug",
+     "es": "Parte de: Plug de Coral"
+    }
+   }
+  },
+  {
+   "id": "dimple_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(1, disc_r * 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "dimple_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "dimple_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "min(1.5, disc_h_2 * 0.4) + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "dimple",
+   "type": "translate",
+   "inputs": {
+    "shape": "dimple_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "stem_h_2 + disc_h_2 - min(1.5, disc_h_2 * 0.4)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "frag_plug",
+   "type": "cut",
+   "inputs": {
+    "a": "frag_plug_part",
+    "b": "dimple"
+   },
+   "meta": {
+    "label": {
+     "en": "Frag Plug",
+     "es": "Plug de Coral"
+    }
+   }
+  },
+  {
+   "id": "bar_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "bar_w"
+    },
+    "d": {
+     "expr": "bar_d"
+    },
+    "h": 8
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bar",
+     "es": "Sin colocar: barra"
+    }
+   }
+  },
+  {
+   "id": "bar",
+   "type": "translate",
+   "inputs": {
+    "shape": "bar_blank"
+   },
+   "params": {
+    "z": 14
+   },
+   "meta": {
+    "label": {
+     "en": "Bar",
+     "es": "Barra"
+    }
+   }
+  },
+  {
+   "id": "bar_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bar"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Bar 2",
+     "es": "Barra 2"
+    }
+   }
+  },
+  {
+   "id": "leg_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "max(3, margin * 0.45)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: leg",
+     "es": "Contorno: pata"
+    }
+   }
+  },
+  {
+   "id": "leg_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "leg_outline"
+   },
+   "params": {
+    "height": 11
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: leg",
+     "es": "Sin colocar: pata"
+    }
+   }
+  },
+  {
+   "id": "leg",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_inset - bar_w / 2"
+    },
+    "y": {
+     "expr": "foot_inset - bar_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg",
+     "es": "Pata"
+    }
+   }
+  },
+  {
+   "id": "leg_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "foot_inset - bar_w / 2"
+    },
+    "y": {
+     "expr": "fy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 2",
+     "es": "Pata 2"
+    }
+   }
+  },
+  {
+   "id": "feet",
+   "type": "union",
+   "inputs": {
+    "a": "leg",
+    "b": "leg_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot",
+     "es": "Pie"
+    }
+   }
+  },
+  {
+   "id": "leg_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "fx"
+    },
+    "y": {
+     "expr": "foot_inset - bar_d / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 3",
+     "es": "Pata 3"
+    }
+   }
+  },
+  {
+   "id": "feet_2",
+   "type": "union",
+   "inputs": {
+    "a": "feet",
+    "b": "leg_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 2",
+     "es": "Pie 2"
+    }
+   }
+  },
+  {
+   "id": "leg_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "leg_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "fx"
+    },
+    "y": {
+     "expr": "fy"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Leg 4",
+     "es": "Pata 4"
+    }
+   }
+  },
+  {
+   "id": "feet_3",
+   "type": "union",
+   "inputs": {
+    "a": "feet_2",
+    "b": "leg_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Foot 3",
+     "es": "Pie 3"
+    }
+   }
+  },
+  {
+   "id": "frag_rack_join",
+   "type": "union",
+   "inputs": {
+    "a": "bar_2",
+    "b": "feet_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Frag Rack",
+     "es": "Unión: Soporte de Plugs"
+    }
+   }
+  },
+  {
+   "id": "holes_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hole_dia_2 / 2"
+    },
+    "x": {
+     "expr": "x0"
+    },
+    "y": {
+     "expr": "y0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "holes_outline"
+   },
+   "params": {
+    "height": 9
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole",
+     "es": "Parte de: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes_part_2",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part"
+   },
+   "params": {
+    "count": {
+     "expr": "rack_cols_2"
+    },
+    "dx": {
+     "expr": "rack_pitch_2"
+    },
+    "dy": 0,
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: hole 2",
+     "es": "Parte de: agujero 2"
+    }
+   }
+  },
+  {
+   "id": "holes_blank",
+   "type": "pattern_linear",
+   "inputs": {
+    "shape": "holes_part_2"
+   },
+   "params": {
+    "count": {
+     "expr": "rack_rows_2"
+    },
+    "dx": 0,
+    "dy": {
+     "expr": "rack_pitch_2"
+    },
+    "dz": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "holes",
+   "type": "translate",
+   "inputs": {
+    "shape": "holes_blank"
+   },
+   "params": {
+    "z": 9.5
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "frag_rack",
+   "type": "cut",
+   "inputs": {
+    "a": "frag_rack_join",
+    "b": "holes"
+   },
+   "meta": {
+    "label": {
+     "en": "Frag Rack",
+     "es": "Soporte de Plugs"
+    }
+   }
+  },
+  {
+   "id": "puck_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: disc 2",
+     "es": "Contorno: disco 2"
+    }
+   }
+  },
+  {
+   "id": "puck",
+   "type": "extrude",
+   "inputs": {
+    "profile": "puck_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 2",
+     "es": "Disco 2"
+    }
+   }
+  },
+  {
+   "id": "puck_2",
+   "type": "chamfer",
+   "inputs": {
+    "shape": "puck"
+   },
+   "params": {
+    "edges": ">Z",
+    "distance": {
+     "expr": "min(1.5, disc_r * 0.2)"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Disc 3",
+     "es": "Disco 3"
+    }
+   }
+  },
+  {
+   "id": "groove_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r * 0.7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove",
+     "es": "Contorno: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove",
+     "es": "Parte de: surco"
+    }
+   }
+  },
+  {
+   "id": "groove_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "disc_r * 0.45"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: groove 2",
+     "es": "Contorno: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "groove_outline_2"
+   },
+   "params": {
+    "height": 2
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: groove 2",
+     "es": "Parte de: surco 2"
+    }
+   }
+  },
+  {
+   "id": "groove",
+   "type": "cut",
+   "inputs": {
+    "a": "groove_part",
+    "b": "groove_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Groove",
+     "es": "Surco"
+    }
+   }
+  },
+  {
+   "id": "frag_disc",
+   "type": "cut",
+   "inputs": {
+    "a": "puck_2",
+    "b": "groove"
+   },
+   "meta": {
+    "label": {
+     "en": "Gluing Disc",
+     "es": "Disco de Pegado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "frag_plug": "frag_plug",
+  "frag_rack": "frag_rack",
+  "frag_disc": "frag_disc"
+ }
+}

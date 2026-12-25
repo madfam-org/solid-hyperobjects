@@ -1,0 +1,1327 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Board Wall Rack"
+ },
+ "parameters": {
+  "slot_w": {
+   "default": 28
+  },
+  "arm_len": {
+   "default": 90
+  },
+  "arm_w": {
+   "default": 40
+  },
+  "lip_h": {
+   "default": 22
+  },
+  "wall": {
+   "default": 6.0
+  },
+  "plate_h": {
+   "default": 90
+  },
+  "screw_dia": {
+   "default": 5.0
+  }
+ },
+ "derived": [
+  {
+   "id": "arm_w_2",
+   "expr": "max(20, min(arm_w, 120))"
+  },
+  {
+   "id": "wall_2",
+   "expr": "max(4, min(wall, 12))"
+  },
+  {
+   "id": "step",
+   "expr": "2 * wall_2"
+  },
+  {
+   "id": "slot_w_2",
+   "expr": "max(8, min(slot_w, 90))"
+  },
+  {
+   "id": "arm_h",
+   "expr": "slot_w_2 + step"
+  },
+  {
+   "id": "pw",
+   "expr": "max(arm_w_2, arm_h + 6)"
+  },
+  {
+   "id": "step_2",
+   "expr": "wall_2 + 2"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(50, min(plate_h, 200))"
+  },
+  {
+   "id": "step_3",
+   "expr": "-step_2 / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "plate_h_2 / 2"
+  },
+  {
+   "id": "r",
+   "expr": "min(5, pw * 0.15)"
+  },
+  {
+   "id": "arm_len_2",
+   "expr": "max(45, min(arm_len, 220))"
+  },
+  {
+   "id": "arm_z",
+   "expr": "plate_h_2 * 0.42"
+  },
+  {
+   "id": "step_5",
+   "expr": "arm_z + wall_2"
+  },
+  {
+   "id": "lip_h_2",
+   "expr": "max(10, min(lip_h, 60))"
+  },
+  {
+   "id": "step_6",
+   "expr": "wall_2 / 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "-arm_z * 0.8"
+  },
+  {
+   "id": "step_8",
+   "expr": "-wall_2 / 2"
+  },
+  {
+   "id": "screw_dia_2",
+   "expr": "max(3.5, min(screw_dia, 10))"
+  },
+  {
+   "id": "r_2",
+   "expr": "screw_dia_2 / 2"
+  },
+  {
+   "id": "inset",
+   "expr": "max(14, screw_dia_2 + 8)"
+  },
+  {
+   "id": "step_9",
+   "expr": "min(2, wall_2 * 0.3)"
+  },
+  {
+   "id": "step_10",
+   "expr": "max(arm_w_2, 55)"
+  },
+  {
+   "id": "s",
+   "expr": "max(slot_w_2, 30)"
+  },
+  {
+   "id": "arm_h_2",
+   "expr": "s + 10 + step"
+  },
+  {
+   "id": "pw_2",
+   "expr": "max(step_10, arm_h_2 + 6)"
+  },
+  {
+   "id": "step_11",
+   "expr": "max(arm_len_2, 120)"
+  },
+  {
+   "id": "step_12",
+   "expr": "min(arm_w_2, 45)"
+  },
+  {
+   "id": "s_2",
+   "expr": "min(slot_w_2, 45)"
+  },
+  {
+   "id": "arm_h_3",
+   "expr": "min(s_2, 40) + step"
+  },
+  {
+   "id": "pw_3",
+   "expr": "max(step_12, arm_h_3 + 6)"
+  },
+  {
+   "id": "r_3",
+   "expr": "min(5, pw_3 * 0.15)"
+  },
+  {
+   "id": "step_13",
+   "expr": "min(arm_len_2, 70)"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "plate_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 2",
+     "es": "Placa 2"
+    }
+   }
+  },
+  {
+   "id": "arm_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_w_2"
+    },
+    "d": {
+     "expr": "arm_len_2"
+    },
+    "h": {
+     "expr": "arm_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm",
+     "es": "Sin colocar: brazo"
+    }
+   }
+  },
+  {
+   "id": "arm",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "arm_len_2 / 2"
+    },
+    "z": {
+     "expr": "arm_h / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm",
+     "es": "Brazo"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join",
+   "type": "union",
+   "inputs": {
+    "a": "plate_2",
+    "b": "arm"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole",
+     "es": "Unión: agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "slot_w_2"
+    },
+    "d": {
+     "expr": "arm_len_2 - wall_2"
+    },
+    "h": {
+     "expr": "arm_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot cut",
+     "es": "Sin colocar: corte de ranura"
+    }
+   }
+  },
+  {
+   "id": "slot_cut",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_cut_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(arm_len_2 - wall_2) / 2 + wall_2"
+    },
+    "z": {
+     "expr": "arm_h / 2 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot cut",
+     "es": "Corte de ranura"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join",
+    "b": "slot_cut"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole",
+     "es": "Corte: agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "front_lip_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "arm_w_2"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: front lip",
+     "es": "Sin colocar: labio de frente"
+    }
+   }
+  },
+  {
+   "id": "front_lip",
+   "type": "translate",
+   "inputs": {
+    "shape": "front_lip_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 + arm_len_2"
+    },
+    "z": {
+     "expr": "lip_h_2 / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Front lip",
+     "es": "Labio de frente"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_cut",
+    "b": "front_lip"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 2",
+     "es": "Unión: agujero de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "gus_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "arm_len_2 * 0.6"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step_7"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "gus_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "gus_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "gus",
+   "type": "translate",
+   "inputs": {
+    "shape": "gus_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_3",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_join_2",
+    "b": "gus"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 3",
+     "es": "Unión: agujero de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step_2 + 6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join_3",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole 2",
+     "es": "Corte: agujero de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "y": 3,
+    "z": {
+     "expr": "plate_h_2 - inset"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter 2",
+     "es": "Cortador 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_cut_2",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw hole",
+     "es": "Agujero de tornillo"
+    }
+   }
+  },
+  {
+   "id": "ski_rack",
+   "type": "fillet",
+   "inputs": {
+    "shape": "screw_holes"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": {
+     "expr": "step_9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Ski Rack",
+     "es": "Rack de Esquís"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw_2"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 2",
+     "es": "Sin colocar: placa 2"
+    }
+   }
+  },
+  {
+   "id": "plate_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 3",
+     "es": "Placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_4",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_3"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 5,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 4",
+     "es": "Placa 4"
+    }
+   }
+  },
+  {
+   "id": "arm_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_10"
+    },
+    "d": {
+     "expr": "step_11"
+    },
+    "h": {
+     "expr": "arm_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm 2",
+     "es": "Sin colocar: brazo 2"
+    }
+   }
+  },
+  {
+   "id": "arm_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_11 / 2"
+    },
+    "z": {
+     "expr": "arm_h_2 / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 2",
+     "es": "Brazo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_4",
+   "type": "union",
+   "inputs": {
+    "a": "plate_4",
+    "b": "arm_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 4",
+     "es": "Unión: agujero de tornillo 4"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "s + 10"
+    },
+    "d": {
+     "expr": "step_11 - wall_2"
+    },
+    "h": {
+     "expr": "arm_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot cut 2",
+     "es": "Sin colocar: corte de ranura 2"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_cut_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(step_11 - wall_2) / 2 + wall_2"
+    },
+    "z": {
+     "expr": "arm_h_2 / 2 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot cut 2",
+     "es": "Corte de ranura 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join_4",
+    "b": "slot_cut_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole 3",
+     "es": "Corte: agujero de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "front_lip_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_10"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "lip_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: front lip 2",
+     "es": "Sin colocar: labio de frente 2"
+    }
+   }
+  },
+  {
+   "id": "front_lip_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "front_lip_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 + step_11"
+    },
+    "z": {
+     "expr": "lip_h_2 / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Front lip 2",
+     "es": "Labio de frente 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_5",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_cut_3",
+    "b": "front_lip_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 5",
+     "es": "Unión: agujero de tornillo 5"
+    }
+   }
+  },
+  {
+   "id": "gus_outline_2",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step_11 * 0.6"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step_7"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 2",
+     "es": "Contorno: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "gus_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "gus_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "gus_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "gus_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_6",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_join_5",
+    "b": "gus_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 6",
+     "es": "Unión: agujero de tornillo 6"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join_6",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole 4",
+     "es": "Corte: agujero de tornillo 4"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_2",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_cut_4",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw hole 2",
+     "es": "Agujero de tornillo 2"
+    }
+   }
+  },
+  {
+   "id": "snowboard_rack",
+   "type": "fillet",
+   "inputs": {
+    "shape": "screw_holes_2"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": {
+     "expr": "step_9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Snowboard Rack",
+     "es": "Rack de Snowboard"
+    }
+   }
+  },
+  {
+   "id": "plate_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pw_3"
+    },
+    "d": {
+     "expr": "step_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate 3",
+     "es": "Sin colocar: placa 3"
+    }
+   }
+  },
+  {
+   "id": "plate_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 5",
+     "es": "Placa 5"
+    }
+   }
+  },
+  {
+   "id": "plate_6",
+   "type": "fillet",
+   "inputs": {
+    "shape": "plate_5"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r_3"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Plate 6",
+     "es": "Placa 6"
+    }
+   }
+  },
+  {
+   "id": "arm_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_12"
+    },
+    "d": {
+     "expr": "step_13"
+    },
+    "h": {
+     "expr": "arm_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: arm 3",
+     "es": "Sin colocar: brazo 3"
+    }
+   }
+  },
+  {
+   "id": "arm_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "arm_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_13 / 2"
+    },
+    "z": {
+     "expr": "arm_h_3 / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Arm 3",
+     "es": "Brazo 3"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_7",
+   "type": "union",
+   "inputs": {
+    "a": "plate_6",
+    "b": "arm_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 7",
+     "es": "Unión: agujero de tornillo 7"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "min(s_2, 40)"
+    },
+    "d": {
+     "expr": "step_13 - wall_2"
+    },
+    "h": {
+     "expr": "arm_h_3"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot cut 3",
+     "es": "Sin colocar: corte de ranura 3"
+    }
+   }
+  },
+  {
+   "id": "slot_cut_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_cut_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "(step_13 - wall_2) / 2 + wall_2"
+    },
+    "z": {
+     "expr": "arm_h_3 / 2 + step_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot cut 3",
+     "es": "Corte de ranura 3"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join_7",
+    "b": "slot_cut_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole 5",
+     "es": "Corte: agujero de tornillo 5"
+    }
+   }
+  },
+  {
+   "id": "front_lip_blank_3",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_12"
+    },
+    "d": {
+     "expr": "wall_2"
+    },
+    "h": {
+     "expr": "max(lip_h_2, 18)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: front lip 3",
+     "es": "Sin colocar: labio de frente 3"
+    }
+   }
+  },
+  {
+   "id": "front_lip_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "front_lip_blank_3"
+   },
+   "params": {
+    "y": {
+     "expr": "step_6 + step_13"
+    },
+    "z": {
+     "expr": "max(lip_h_2, 18) / 2 + arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Front lip 3",
+     "es": "Labio de frente 3"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_8",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_cut_5",
+    "b": "front_lip_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 8",
+     "es": "Unión: agujero de tornillo 8"
+    }
+   }
+  },
+  {
+   "id": "gus_outline_3",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      {
+       "expr": "step_13 * 0.6"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "step_7"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block 3",
+     "es": "Contorno: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "gus_blank_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "gus_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "wall_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 3",
+     "es": "Sin colocar: bloque 3"
+    }
+   }
+  },
+  {
+   "id": "gus_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "gus_blank_3"
+   },
+   "params": {
+    "x": {
+     "expr": "step_8"
+    },
+    "z": {
+     "expr": "arm_z"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_join_9",
+   "type": "union",
+   "inputs": {
+    "a": "screw_holes_join_8",
+    "b": "gus_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: screw hole 9",
+     "es": "Unión: agujero de tornillo 9"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_join_9",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: screw hole 6",
+     "es": "Corte: agujero de tornillo 6"
+    }
+   }
+  },
+  {
+   "id": "screw_holes_3",
+   "type": "cut",
+   "inputs": {
+    "a": "screw_holes_cut_6",
+    "b": "cutter_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Screw hole 3",
+     "es": "Agujero de tornillo 3"
+    }
+   }
+  },
+  {
+   "id": "paddle_rack",
+   "type": "fillet",
+   "inputs": {
+    "shape": "screw_holes_3"
+   },
+   "params": {
+    "edges": "|Y and >Z",
+    "radius": {
+     "expr": "step_9"
+    },
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Paddle Rack",
+     "es": "Rack de Remo"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "ski_rack": "ski_rack",
+  "snowboard_rack": "snowboard_rack",
+  "paddle_rack": "paddle_rack"
+ }
+}

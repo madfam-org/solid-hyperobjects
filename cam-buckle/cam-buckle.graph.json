@@ -1,0 +1,1027 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Cam Buckle"
+ },
+ "parameters": {
+  "webbing_w": {
+   "default": 25.0
+  },
+  "webbing_t": {
+   "default": 1.6
+  },
+  "cheek_t": {
+   "default": 3.0
+  },
+  "pin_dia": {
+   "default": 3.0
+  },
+  "cam_throw": {
+   "default": 3.0
+  },
+  "pin_clear": {
+   "default": 0.35
+  }
+ },
+ "derived": [
+  {
+   "id": "cheek_t_2",
+   "expr": "max(2, min(cheek_t, 6))"
+  },
+  {
+   "id": "pin_dia_2",
+   "expr": "max(2, min(pin_dia, 6))"
+  },
+  {
+   "id": "step",
+   "expr": "pin_dia_2 / 2"
+  },
+  {
+   "id": "hub_r",
+   "expr": "step + max(1.6, pin_dia_2 * 0.55)"
+  },
+  {
+   "id": "webbing_t_2",
+   "expr": "max(0.8, min(webbing_t, 4))"
+  },
+  {
+   "id": "throat_h",
+   "expr": "max(webbing_t_2 * 2 + 2, 5)"
+  },
+  {
+   "id": "anvil_d",
+   "expr": "max(3, min(cheek_t_2 * 1.5, throat_h * 0.55))"
+  },
+  {
+   "id": "tailb_l",
+   "expr": "max(8, anvil_d * 2.4)"
+  },
+  {
+   "id": "cam_throw_2",
+   "expr": "max(1.2, min(cam_throw, 6))"
+  },
+  {
+   "id": "lobe_r",
+   "expr": "hub_r + cam_throw_2"
+  },
+  {
+   "id": "anvil_x",
+   "expr": "lobe_r + max(2.5, webbing_t_2 * 1.5)"
+  },
+  {
+   "id": "step_2",
+   "expr": "anvil_x + anvil_d / 2"
+  },
+  {
+   "id": "body_x1",
+   "expr": "step_2 + tailb_l"
+  },
+  {
+   "id": "body_len",
+   "expr": "body_x1 + (hub_r + cheek_t_2 + 2)"
+  },
+  {
+   "id": "webbing_w_2",
+   "expr": "max(15, min(webbing_w, 50))"
+  },
+  {
+   "id": "inner_w",
+   "expr": "webbing_w_2 + 1.5"
+  },
+  {
+   "id": "outer_w",
+   "expr": "inner_w + 2 * cheek_t_2"
+  },
+  {
+   "id": "body_h",
+   "expr": "throat_h + 2 * cheek_t_2"
+  },
+  {
+   "id": "corner_r",
+   "expr": "min(2.5, cheek_t_2 * 0.8)"
+  },
+  {
+   "id": "r",
+   "expr": "max(0.3, corner_r)"
+  },
+  {
+   "id": "body_x0",
+   "expr": "-(hub_r + cheek_t_2 + 2)"
+  },
+  {
+   "id": "step_3",
+   "expr": "body_x0 + body_x1"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 / 2"
+  },
+  {
+   "id": "step_5",
+   "expr": "body_len + 20"
+  },
+  {
+   "id": "step_6",
+   "expr": "body_h / 2"
+  },
+  {
+   "id": "anvil_len",
+   "expr": "outer_w + 2"
+  },
+  {
+   "id": "step_7",
+   "expr": "step_6 - throat_h / 2 + anvil_d * 0.35"
+  },
+  {
+   "id": "blk_cx",
+   "expr": "body_x1 - tailb_l / 2"
+  },
+  {
+   "id": "slot_t",
+   "expr": "max(webbing_t_2 + 0.4, 1.2)"
+  },
+  {
+   "id": "pin_clear_2",
+   "expr": "max(0.15, min(pin_clear, 0.8))"
+  },
+  {
+   "id": "step_8",
+   "expr": "step_6 + throat_h / 2 - hub_r * 0.35"
+  },
+  {
+   "id": "gap",
+   "expr": "max(6, outer_w * 0.22)"
+  },
+  {
+   "id": "cam_w",
+   "expr": "inner_w - 1.2"
+  },
+  {
+   "id": "step_9",
+   "expr": "cam_w / 2"
+  },
+  {
+   "id": "lr",
+   "expr": "hub_r * 0.92"
+  },
+  {
+   "id": "tail_len",
+   "expr": "max(hub_r * 2.4, 12)"
+  },
+  {
+   "id": "rib_r",
+   "expr": "max(0.5, min(1, cam_throw_2 * 0.28))"
+  },
+  {
+   "id": "rib_h",
+   "expr": "max(0.3, min(0.6, cam_throw_2 * 0.16))"
+  },
+  {
+   "id": "r_at",
+   "expr": "lr + rib_h - rib_r"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rounded_slab_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": {
+     "expr": "body_len"
+    },
+    "d": {
+     "expr": "outer_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rounded slab",
+     "es": "Contorno: losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "rounded_slab_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: rounded slab",
+     "es": "Parte de: losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "rounded_slab",
+   "type": "fillet",
+   "inputs": {
+    "shape": "rounded_slab_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rounded slab",
+     "es": "Losa redondeada"
+    }
+   }
+  },
+  {
+   "id": "body_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "rounded_slab"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Buckle Body",
+     "es": "Parte de: Cuerpo de la hebilla"
+    }
+   }
+  },
+  {
+   "id": "throat_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "step_5"
+    },
+    "d": {
+     "expr": "inner_w"
+    },
+    "h": {
+     "expr": "throat_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: throat",
+     "es": "Sin colocar: garganta"
+    }
+   }
+  },
+  {
+   "id": "throat",
+   "type": "translate",
+   "inputs": {
+    "shape": "throat_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Throat",
+     "es": "Garganta"
+    }
+   }
+  },
+  {
+   "id": "body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "body_part",
+    "b": "throat"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Buckle Body",
+     "es": "Corte: Cuerpo de la hebilla"
+    }
+   }
+  },
+  {
+   "id": "anvil_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "anvil_d / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "anvil_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "anvil_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "anvil_len"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "anvil",
+   "type": "translate",
+   "inputs": {
+    "shape": "anvil_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "anvil_x"
+    },
+    "y": {
+     "expr": "anvil_len / 2"
+    },
+    "z": {
+     "expr": "step_7"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "body_join",
+   "type": "union",
+   "inputs": {
+    "a": "body_cut",
+    "b": "anvil"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Buckle Body",
+     "es": "Unión: Cuerpo de la hebilla"
+    }
+   }
+  },
+  {
+   "id": "blk_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "tailb_l - 1"
+    },
+    "d": {
+     "expr": "outer_w + 4"
+    },
+    "h": {
+     "expr": "throat_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "blk_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "blk_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "blk_cx"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "blk",
+   "type": "intersect",
+   "inputs": {
+    "a": "blk_part",
+    "b": "body_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Block",
+     "es": "Bloque"
+    }
+   }
+  },
+  {
+   "id": "body_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "body_join",
+    "b": "blk"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Buckle Body 2",
+     "es": "Unión: Cuerpo de la hebilla 2"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "max(2.5, webbing_t_2 * 2 + 1)"
+    },
+    "d": {
+     "expr": "webbing_w_2 + 20"
+    },
+    "h": {
+     "expr": "slot_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "blk_cx"
+    },
+    "z": {
+     "expr": "step_6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "body_join_2",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Buckle Body 2",
+     "es": "Corte: Cuerpo de la hebilla 2"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step + pin_clear_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_w + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "(outer_w + 20) / 2 - (outer_w / 2 + 10)"
+    },
+    "z": {
+     "expr": "step_8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "body",
+   "type": "cut",
+   "inputs": {
+    "a": "body_cut_2",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Buckle Body",
+     "es": "Cuerpo de la hebilla"
+    }
+   }
+  },
+  {
+   "id": "frame",
+   "type": "translate",
+   "inputs": {
+    "shape": "body"
+   },
+   "params": {
+    "y": {
+     "expr": "outer_w / 2 + gap / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Frame",
+     "es": "Marco"
+    }
+   }
+  },
+  {
+   "id": "hub_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "hub_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hub",
+     "es": "Contorno: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hub_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hub",
+     "es": "Sin colocar: cubo"
+    }
+   }
+  },
+  {
+   "id": "hub",
+   "type": "translate",
+   "inputs": {
+    "shape": "hub_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hub",
+     "es": "Cubo"
+    }
+   }
+  },
+  {
+   "id": "lobe_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "lr"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lobe",
+     "es": "Contorno: lóbulo"
+    }
+   }
+  },
+  {
+   "id": "lobe_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lobe_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lobe",
+     "es": "Sin colocar: lóbulo"
+    }
+   }
+  },
+  {
+   "id": "lobe",
+   "type": "translate",
+   "inputs": {
+    "shape": "lobe_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cam_throw_2 * 0.75"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "-cam_throw_2 * 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lobe",
+     "es": "Lóbulo"
+    }
+   }
+  },
+  {
+   "id": "solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "hub",
+    "b": "lobe"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "lever_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-hub_r * 0.6"
+      },
+      {
+       "expr": "hub_r * 0.2"
+      }
+     ],
+     [
+      {
+       "expr": "-tail_len"
+      },
+      {
+       "expr": "hub_r * 0.55"
+      }
+     ],
+     [
+      {
+       "expr": "-tail_len"
+      },
+      {
+       "expr": "hub_r * 0.55 + max(1.8, hub_r * 0.35)"
+      }
+     ],
+     [
+      {
+       "expr": "-hub_r * 0.6"
+      },
+      {
+       "expr": "hub_r * 0.9"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: lever",
+     "es": "Contorno: palanca"
+    }
+   }
+  },
+  {
+   "id": "lever_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "lever_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: lever",
+     "es": "Sin colocar: palanca"
+    }
+   }
+  },
+  {
+   "id": "lever",
+   "type": "translate",
+   "inputs": {
+    "shape": "lever_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "step_9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lever",
+     "es": "Palanca"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "union",
+   "inputs": {
+    "a": "solid_join",
+    "b": "lever"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "cam_teeth_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "rib_r"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cam tooth",
+     "es": "Contorno: diente de leva"
+    }
+   }
+  },
+  {
+   "id": "cam_teeth_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cam_teeth_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cam tooth",
+     "es": "Parte de: diente de leva"
+    }
+   }
+  },
+  {
+   "id": "cam_teeth_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "cam_teeth_part"
+   },
+   "params": {
+    "count": 5,
+    "x": {
+     "expr": "r_at * cos((-70 + 140 * i / 4) * 0.017453292519943295)"
+    },
+    "z": {
+     "expr": "r_at * sin((-70 + 140 * i / 4) * 0.017453292519943295)"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cam tooth",
+     "es": "Sin colocar: diente de leva"
+    }
+   }
+  },
+  {
+   "id": "cam_teeth_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cam_teeth_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cam_throw_2 * 0.75"
+    },
+    "y": {
+     "expr": "step_9"
+    },
+    "z": {
+     "expr": "-cam_throw_2 * 0.35"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cam tooth 2",
+     "es": "Parte de: diente de leva 2"
+    }
+   }
+  },
+  {
+   "id": "cam_teeth",
+   "type": "union",
+   "inputs": {
+    "a": "solid",
+    "b": "cam_teeth_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cam tooth",
+     "es": "Diente de leva"
+    }
+   }
+  },
+  {
+   "id": "bore_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "step + pin_clear_2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore 2",
+     "es": "Contorno: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "cam_w + 20"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "y": {
+     "expr": "(cam_w + 20) / 2 - (step_9 + 10)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "cam",
+   "type": "cut",
+   "inputs": {
+    "a": "cam_teeth",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cam Lever",
+     "es": "Palanca de leva"
+    }
+   }
+  },
+  {
+   "id": "lever_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cam"
+   },
+   "params": {
+    "x": {
+     "expr": "tail_len * 0.3"
+    },
+    "y": {
+     "expr": "-(outer_w / 2 + gap / 2)"
+    },
+    "z": {
+     "expr": "lobe_r + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Lever 2",
+     "es": "Palanca 2"
+    }
+   }
+  },
+  {
+   "id": "set",
+   "type": "union",
+   "inputs": {
+    "a": "frame",
+    "b": "lever_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cam Buckle Set",
+     "es": "Juego de hebilla de leva"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "set": "set",
+  "body": "body",
+  "cam": "cam"
+ }
+}

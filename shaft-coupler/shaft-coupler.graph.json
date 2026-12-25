@@ -1,0 +1,1375 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Universal / D-Shaft Coupler"
+ },
+ "parameters": {
+  "bore_a": {
+   "default": 6.35
+  },
+  "bore_a_type": {
+   "default": "round",
+   "map": {
+    "round": 0,
+    "D-flat": 1
+   }
+  },
+  "bore_b": {
+   "default": 5.0
+  },
+  "bore_b_type": {
+   "default": "round",
+   "map": {
+    "round": 0,
+    "D-flat": 1
+   }
+  },
+  "outer_dia": {
+   "default": 19.0
+  },
+  "length": {
+   "default": 25.0
+  },
+  "flat_depth": {
+   "default": 0.5
+  },
+  "clamp_style": {
+   "default": "setscrew",
+   "map": {
+    "setscrew": 0,
+    "clamp": 1
+   }
+  },
+  "setscrew_dia": {
+   "default": 3.2
+  },
+  "flexible": {
+   "default": false
+  }
+ },
+ "derived": [
+  {
+   "id": "outer_dia_2",
+   "expr": "max(8, outer_dia)"
+  },
+  {
+   "id": "outer_r",
+   "expr": "outer_dia_2 / 2"
+  },
+  {
+   "id": "length_2",
+   "expr": "max(10, length)"
+  },
+  {
+   "id": "bore_a_2",
+   "expr": "max(2, bore_a)"
+  },
+  {
+   "id": "r",
+   "expr": "bore_a_2 / 2 + 0.15"
+  },
+  {
+   "id": "bore_len",
+   "expr": "length_2 / 2 - 1"
+  },
+  {
+   "id": "step",
+   "expr": "bore_len + 0.5"
+  },
+  {
+   "id": "flat_depth_2",
+   "expr": "max(0, min(flat_depth, bore_a_2 / 2 - 0.6))"
+  },
+  {
+   "id": "step_2",
+   "expr": "length_2 - bore_len"
+  },
+  {
+   "id": "band",
+   "expr": "min(length_2 * 0.5, outer_dia_2 * 0.9)"
+  },
+  {
+   "id": "n",
+   "expr": "max(4, round(band / 2.4))"
+  },
+  {
+   "id": "slot_w",
+   "expr": "max(0.8, min(1.4, band / (n * 1.6)))"
+  },
+  {
+   "id": "spine",
+   "expr": "max(1.5, outer_r * 0.28)"
+  },
+  {
+   "id": "mid0",
+   "expr": "length_2 / 2 - band / 2"
+  },
+  {
+   "id": "mid1",
+   "expr": "length_2 / 2 + band / 2"
+  },
+  {
+   "id": "zc",
+   "expr": "(0.5 + step) / 2"
+  },
+  {
+   "id": "setscrew_dia_2",
+   "expr": "max(1.5, setscrew_dia)"
+  },
+  {
+   "id": "zc_2",
+   "expr": "(step_2 - 0.5 + (length_2 - 0.5)) / 2"
+  },
+  {
+   "id": "d",
+   "expr": "max(1.5, min(setscrew_dia_2, outer_dia_2 * 0.35))"
+  },
+  {
+   "id": "z_a",
+   "expr": "max(2.5, bore_len * 0.5)"
+  },
+  {
+   "id": "z_b",
+   "expr": "length_2 - z_a"
+  },
+  {
+   "id": "bore_b_2",
+   "expr": "max(2, min(bore_b, outer_dia_2 - 3))"
+  },
+  {
+   "id": "flat_depth_3",
+   "expr": "max(0, min(flat_depth, min(bore_a_2, bore_b_2) / 2 - 0.6))"
+  },
+  {
+   "id": "r_2",
+   "expr": "bore_b_2 / 2 + 0.15"
+  },
+  {
+   "id": "step_3",
+   "expr": "r_2 - flat_depth_3 + r_2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "add_flex_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "add_flex_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: round bore cutter",
+     "es": "Contorno: cortador redondo de hueco"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "round_bore_cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round bore cutter",
+     "es": "Sin colocar: cortador redondo de hueco"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "round_bore_cutter_blank"
+   },
+   "params": {
+    "z": -0.5
+   },
+   "meta": {
+    "label": {
+     "en": "Round bore cutter",
+     "es": "Cortador redondo de hueco"
+    }
+   }
+  },
+  {
+   "id": "sliver_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * r"
+    },
+    "d": {
+     "expr": "2.2 * r + 2"
+    },
+    "h": {
+     "expr": "step + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "sliver",
+   "type": "translate",
+   "inputs": {
+    "shape": "sliver_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r - flat_depth_2 + r"
+    },
+    "z": {
+     "expr": "-0.5 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "dflat_bore_cutter",
+   "type": "cut",
+   "inputs": {
+    "a": "round_bore_cutter",
+    "b": "sliver"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter",
+     "es": "Cortador de hueco"
+    }
+   }
+  },
+  {
+   "id": "make_bore",
+   "type": "select",
+   "inputs": {
+    "if_true": "round_bore_cutter",
+    "if_false": "dflat_bore_cutter"
+   },
+   "params": {
+    "when": {
+     "expr": "flat_depth_2 <= 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "make_bore",
+    "if_false": "round_bore_cutter"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_a_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "add_flex_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_part",
+    "b": "add_flex_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "round_bore_cutter_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Round bore cutter 2",
+     "es": "Cortador redondo de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "sliver_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "sliver_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r - flat_depth_2 + r"
+    },
+    "z": {
+     "expr": "step_2 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "dflat_bore_cutter_2",
+   "type": "cut",
+   "inputs": {
+    "a": "round_bore_cutter_2",
+    "b": "sliver_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 2",
+     "es": "Cortador de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "make_bore_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "round_bore_cutter_2",
+    "if_false": "dflat_bore_cutter_2"
+   },
+   "params": {
+    "when": {
+     "expr": "flat_depth_2 <= 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "make_bore_2",
+    "if_false": "round_bore_cutter_2"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_a_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 2",
+     "es": "Parte de: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "add_flex_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_cut",
+    "b": "add_flex_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 2",
+     "es": "Corte: cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_4",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * outer_r + 2"
+    },
+    "d": {
+     "expr": "slot_w"
+    },
+    "h": {
+     "expr": "slot_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block 2",
+     "es": "Parte de: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "add_flex_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "add_flex_part_4"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "y": {
+     "expr": "(i % 2 == 0 ? 1 : -1) * spine"
+    },
+    "z": {
+     "expr": "(mid1 - mid0) * (i + 0.5) / n"
+    },
+    "angle": {
+     "expr": "180 * i / n"
+    },
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "add_flex_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "mid0"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 3",
+     "es": "Parte de: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "add_flex",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_cut_2",
+    "b": "add_flex_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 3",
+     "es": "Cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_part",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_flex",
+    "if_false": "add_flex_cut_2"
+   },
+   "params": {
+    "when": {
+     "expr": "flexible"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp",
+     "es": "Parte de: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "slit_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_r + 1"
+    },
+    "d": 1.2,
+    "h": {
+     "expr": "step - 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit",
+     "es": "Sin colocar: hendidura"
+    }
+   }
+  },
+  {
+   "id": "slit",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r / 2"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit",
+     "es": "Hendidura"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_part",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp",
+     "es": "Corte: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "bolt_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "setscrew_dia_2 / 2"
+    },
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bolt",
+     "es": "Contorno: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bolt_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_dia_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bolt",
+     "es": "Sin colocar: perno"
+    }
+   }
+  },
+  {
+   "id": "bolt",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r * 0.6"
+    },
+    "y": {
+     "expr": "-(outer_dia_2 + 2) / 2"
+    },
+    "z": {
+     "expr": "zc"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt",
+     "es": "Perno"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 2",
+     "es": "Corte: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "slit_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "outer_r + 1"
+    },
+    "d": 1.2,
+    "h": {
+     "expr": "length_2 - 0.5 - (step_2 - 0.5)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slit 2",
+     "es": "Sin colocar: hendidura 2"
+    }
+   }
+  },
+  {
+   "id": "slit_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slit_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r / 2"
+    },
+    "z": {
+     "expr": "zc_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slit 2",
+     "es": "Hendidura 2"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_2",
+    "b": "slit_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 3",
+     "es": "Corte: abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "bolt_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bolt_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r * 0.6"
+    },
+    "y": {
+     "expr": "-(outer_dia_2 + 2) / 2"
+    },
+    "z": {
+     "expr": "zc_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bolt 2",
+     "es": "Perno 2"
+    }
+   }
+  },
+  {
+   "id": "add_clamp",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_3",
+    "b": "bolt_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp",
+     "es": "Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "hole_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "d / 2"
+    },
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: hole",
+     "es": "Contorno: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "hole_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "outer_r + 0.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: hole",
+     "es": "Sin colocar: agujero"
+    }
+   }
+  },
+  {
+   "id": "hole",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_a"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole",
+     "es": "Agujero"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_part",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 3",
+     "es": "Corte: cuerpo 3"
+    }
+   }
+  },
+  {
+   "id": "hole_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "hole_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_b"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Hole 2",
+     "es": "Agujero 2"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews",
+   "type": "cut",
+   "inputs": {
+    "a": "add_setscrews_cut",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 4",
+     "es": "Cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "rigid",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_clamp",
+    "if_false": "add_setscrews"
+   },
+   "params": {
+    "when": {
+     "expr": "clamp_style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rigid Coupler",
+     "es": "Acople Rígido"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 4",
+     "es": "Corte: abrazadera 4"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_5",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_4",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 5",
+     "es": "Corte: abrazadera 5"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_6",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_5",
+    "b": "slit_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 6",
+     "es": "Corte: abrazadera 6"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_6",
+    "b": "bolt_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp 2",
+     "es": "Abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 4",
+     "es": "Corte: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_setscrews_cut_2",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 5",
+     "es": "Cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "flexible_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_clamp_2",
+    "if_false": "add_setscrews_2"
+   },
+   "params": {
+    "when": {
+     "expr": "clamp_style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Flexible Coupler",
+     "es": "Acople Flexible"
+    }
+   }
+  },
+  {
+   "id": "sliver_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "sliver_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r - flat_depth_3 + r"
+    },
+    "z": {
+     "expr": "-0.5 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 6",
+     "es": "Cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "dflat_bore_cutter_3",
+   "type": "cut",
+   "inputs": {
+    "a": "round_bore_cutter",
+    "b": "sliver_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 3",
+     "es": "Cortador de hueco 3"
+    }
+   }
+  },
+  {
+   "id": "make_bore_3",
+   "type": "select",
+   "inputs": {
+    "if_true": "round_bore_cutter",
+    "if_false": "dflat_bore_cutter_3"
+   },
+   "params": {
+    "when": {
+     "expr": "flat_depth_3 <= 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 3",
+     "es": "Hueco 3"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_6",
+   "type": "select",
+   "inputs": {
+    "if_true": "make_bore_3",
+    "if_false": "round_bore_cutter"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_a_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 4",
+     "es": "Parte de: cuerpo 4"
+    }
+   }
+  },
+  {
+   "id": "add_flex_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_part",
+    "b": "add_flex_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 5",
+     "es": "Corte: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: round bore cutter 2",
+     "es": "Contorno: cortador redondo de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_blank_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "round_bore_cutter_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: round bore cutter 2",
+     "es": "Sin colocar: cortador redondo de hueco 2"
+    }
+   }
+  },
+  {
+   "id": "round_bore_cutter_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "round_bore_cutter_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Round bore cutter 3",
+     "es": "Cortador redondo de hueco 3"
+    }
+   }
+  },
+  {
+   "id": "sliver_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "2 * r_2"
+    },
+    "d": {
+     "expr": "2.2 * r_2 + 2"
+    },
+    "h": {
+     "expr": "step + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block 2",
+     "es": "Sin colocar: bloque 2"
+    }
+   }
+  },
+  {
+   "id": "sliver_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "sliver_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "step_3"
+    },
+    "z": {
+     "expr": "step_2 + step / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 7",
+     "es": "Cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "dflat_bore_cutter_4",
+   "type": "cut",
+   "inputs": {
+    "a": "round_bore_cutter_3",
+    "b": "sliver_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Bore cutter 4",
+     "es": "Cortador de hueco 4"
+    }
+   }
+  },
+  {
+   "id": "make_bore_4",
+   "type": "select",
+   "inputs": {
+    "if_true": "round_bore_cutter_3",
+    "if_false": "dflat_bore_cutter_4"
+   },
+   "params": {
+    "when": {
+     "expr": "flat_depth_3 <= 0.02"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 4",
+     "es": "Hueco 4"
+    }
+   }
+  },
+  {
+   "id": "add_flex_part_7",
+   "type": "select",
+   "inputs": {
+    "if_true": "make_bore_4",
+    "if_false": "round_bore_cutter_3"
+   },
+   "params": {
+    "when": {
+     "expr": "bore_b_type == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body 5",
+     "es": "Parte de: cuerpo 5"
+    }
+   }
+  },
+  {
+   "id": "add_flex_cut_4",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_cut_3",
+    "b": "add_flex_part_7"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 6",
+     "es": "Corte: cuerpo 6"
+    }
+   }
+  },
+  {
+   "id": "add_flex_2",
+   "type": "cut",
+   "inputs": {
+    "a": "add_flex_cut_4",
+    "b": "add_flex_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 8",
+     "es": "Cuerpo 8"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_part_2",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_flex_2",
+    "if_false": "add_flex_cut_4"
+   },
+   "params": {
+    "when": {
+     "expr": "flexible"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: clamp 2",
+     "es": "Parte de: abrazadera 2"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_7",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_part_2",
+    "b": "slit"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 7",
+     "es": "Corte: abrazadera 7"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_8",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_7",
+    "b": "bolt"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 8",
+     "es": "Corte: abrazadera 8"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_cut_9",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_8",
+    "b": "slit_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: clamp 9",
+     "es": "Corte: abrazadera 9"
+    }
+   }
+  },
+  {
+   "id": "add_clamp_3",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_cut_9",
+    "b": "bolt_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp 3",
+     "es": "Abrazadera 3"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews_cut_3",
+   "type": "cut",
+   "inputs": {
+    "a": "add_clamp_part_2",
+    "b": "hole"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body 7",
+     "es": "Corte: cuerpo 7"
+    }
+   }
+  },
+  {
+   "id": "add_setscrews_3",
+   "type": "cut",
+   "inputs": {
+    "a": "add_setscrews_cut_3",
+    "b": "hole_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Body 9",
+     "es": "Cuerpo 9"
+    }
+   }
+  },
+  {
+   "id": "stepped",
+   "type": "select",
+   "inputs": {
+    "if_true": "add_clamp_3",
+    "if_false": "add_setscrews_3"
+   },
+   "params": {
+    "when": {
+     "expr": "clamp_style == 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Stepped Coupler",
+     "es": "Acople Escalonado"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "rigid": "rigid",
+  "flexible": "flexible_2",
+  "stepped": "stepped"
+ }
+}

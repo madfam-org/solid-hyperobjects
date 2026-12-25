@@ -1,0 +1,907 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Precision Pin Vise"
+ },
+ "parameters": {
+  "collet_bore": {
+   "default": 3.0
+  },
+  "body_dia": {
+   "default": 12.0
+  },
+  "body_length": {
+   "default": 70.0
+  },
+  "flute_count": {
+   "default": 16
+  },
+  "handle_bore": {
+   "default": 5.0
+  },
+  "jaw_opening": {
+   "default": 8.0
+  }
+ },
+ "derived": [
+  {
+   "id": "r_at",
+   "expr": "body_dia / 2"
+  },
+  {
+   "id": "collet_seat",
+   "expr": "body_length * 0.45"
+  },
+  {
+   "id": "z_hi",
+   "expr": "body_length / 2"
+  },
+  {
+   "id": "handle_depth",
+   "expr": "body_length - collet_seat - 4"
+  },
+  {
+   "id": "n",
+   "expr": "max(6, flute_count)"
+  },
+  {
+   "id": "flute_r",
+   "expr": "max(0.5, 3.141592653589793 * body_dia / n * 0.5 - 0.15)"
+  },
+  {
+   "id": "z_lo",
+   "expr": "-body_length / 2"
+  },
+  {
+   "id": "band_lo",
+   "expr": "z_lo + body_length * 0.2"
+  },
+  {
+   "id": "band_hi",
+   "expr": "z_hi - body_length * 0.2"
+  },
+  {
+   "id": "seg_h",
+   "expr": "band_hi - band_lo"
+  },
+  {
+   "id": "big_r",
+   "expr": "r_at - 1"
+  },
+  {
+   "id": "small_r",
+   "expr": "big_r * 0.6"
+  },
+  {
+   "id": "length",
+   "expr": "body_length * 0.42"
+  },
+  {
+   "id": "slot_depth",
+   "expr": "length * 0.7"
+  },
+  {
+   "id": "width",
+   "expr": "body_dia + 26"
+  },
+  {
+   "id": "depth",
+   "expr": "body_dia + 18"
+  },
+  {
+   "id": "height",
+   "expr": "body_dia + 10"
+  },
+  {
+   "id": "half",
+   "expr": "jaw_opening / 2 + 3"
+  },
+  {
+   "id": "top_z",
+   "expr": "height / 2"
+  },
+  {
+   "id": "ox",
+   "expr": "width / 2 - 6"
+  },
+  {
+   "id": "step",
+   "expr": "top_z + -(width / 2 + width / 2 + (depth / 2 + depth / 2) + (top_z + top_z) + 1) / 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pin_vise_body_part",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "r_at"
+    },
+    "h": {
+     "expr": "body_length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body",
+     "es": "Parte de: Cuerpo del Berbiquí"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pin_vise_body_part"
+   },
+   "params": {
+    "edges": "%CIRCLE",
+    "radius": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body 2",
+     "es": "Parte de: Cuerpo del Berbiquí 2"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "(collet_bore + 3) / 2"
+    },
+    "h": {
+     "expr": "collet_seat"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body",
+     "es": "Sin colocar: Cuerpo del Berbiquí"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_part_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_vise_body_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_hi + -collet_seat / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body 3",
+     "es": "Parte de: Cuerpo del Berbiquí 3"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "pin_vise_body_part_2",
+    "b": "pin_vise_body_part_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pin Vise Body",
+     "es": "Corte: Cuerpo del Berbiquí"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "handle_bore / 2"
+    },
+    "h": {
+     "expr": "handle_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body 2",
+     "es": "Sin colocar: Cuerpo del Berbiquí 2"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_vise_body_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "(4 - (body_length - collet_seat)) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body 3",
+     "es": "Sin colocar: Cuerpo del Berbiquí 3"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank_4",
+   "type": "rotate",
+   "inputs": {
+    "shape": "pin_vise_body_blank_3"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 180
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body 4",
+     "es": "Sin colocar: Cuerpo del Berbiquí 4"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_vise_body_blank_4"
+   },
+   "params": {
+    "z": {
+     "expr": "-z_hi"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body 4",
+     "es": "Parte de: Cuerpo del Berbiquí 4"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "pin_vise_body_cut",
+    "b": "pin_vise_body_part_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Pin Vise Body 2",
+     "es": "Corte: Cuerpo del Berbiquí 2"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "flute_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Pin Vise Body",
+     "es": "Contorno: Cuerpo del Berbiquí"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank_5",
+   "type": "extrude",
+   "inputs": {
+    "profile": "pin_vise_body_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "seg_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body 5",
+     "es": "Sin colocar: Cuerpo del Berbiquí 5"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_vise_body_blank_5"
+   },
+   "params": {
+    "x": {
+     "expr": "r_at"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body 5",
+     "es": "Parte de: Cuerpo del Berbiquí 5"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_blank_6",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "pin_vise_body_part_5"
+   },
+   "params": {
+    "count": {
+     "expr": "n"
+    },
+    "angle": {
+     "expr": "360 / n"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Pin Vise Body 6",
+     "es": "Sin colocar: Cuerpo del Berbiquí 6"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body_part_6",
+   "type": "translate",
+   "inputs": {
+    "shape": "pin_vise_body_blank_6"
+   },
+   "params": {
+    "z": {
+     "expr": "band_lo"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Pin Vise Body 6",
+     "es": "Parte de: Cuerpo del Berbiquí 6"
+    }
+   }
+  },
+  {
+   "id": "pin_vise_body",
+   "type": "cut",
+   "inputs": {
+    "a": "pin_vise_body_cut_2",
+    "b": "pin_vise_body_part_6"
+   },
+   "meta": {
+    "label": {
+     "en": "Pin Vise Body",
+     "es": "Cuerpo del Berbiquí"
+    }
+   }
+  },
+  {
+   "id": "cone_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "big_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone",
+     "es": "Contorno: cono"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "small_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 2",
+     "es": "Contorno: cono 2"
+    }
+   }
+  },
+  {
+   "id": "cone_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "cone_outline",
+    "upper": "cone_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cone 3",
+     "es": "Contorno: cono 3"
+    }
+   }
+  },
+  {
+   "id": "cone",
+   "type": "loft",
+   "inputs": {
+    "profile": "cone_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Cone",
+     "es": "Cono"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "collet_bore / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "collet_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "cone",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Collet",
+     "es": "Corte: Pinza"
+    }
+   }
+  },
+  {
+   "id": "collet_outline",
+   "type": "profile_slot",
+   "params": {
+    "length": {
+     "expr": "2 * big_r + 4"
+    },
+    "width": 1,
+    "angle": 0
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Collet",
+     "es": "Contorno: Pinza"
+    }
+   }
+  },
+  {
+   "id": "collet_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "collet_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "slot_depth + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Collet",
+     "es": "Parte de: Pinza"
+    }
+   }
+  },
+  {
+   "id": "collet_blank",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "collet_part"
+   },
+   "params": {
+    "count": 3,
+    "angle": 120
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Collet",
+     "es": "Sin colocar: Pinza"
+    }
+   }
+  },
+  {
+   "id": "collet_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "collet_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "length - slot_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Collet 2",
+     "es": "Parte de: Pinza 2"
+    }
+   }
+  },
+  {
+   "id": "collet",
+   "type": "cut",
+   "inputs": {
+    "a": "collet_cut",
+    "b": "collet_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Collet",
+     "es": "Pinza"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_part",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "width"
+    },
+    "d": {
+     "expr": "depth"
+    },
+    "h": {
+     "expr": "height"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: V-Groove Block",
+     "es": "Parte de: Bloque en V"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_part_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bench_block_vise_part"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 3
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: V-Groove Block 2",
+     "es": "Parte de: Bloque en V 2"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_part_3",
+   "type": "fillet",
+   "inputs": {
+    "shape": "bench_block_vise_part_2"
+   },
+   "params": {
+    "edges": "<Z",
+    "radius": 1
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: V-Groove Block 3",
+     "es": "Parte de: Bloque en V 3"
+    }
+   }
+  },
+  {
+   "id": "vgroove_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "-half"
+      },
+      {
+       "expr": "top_z + 1"
+      }
+     ],
+     [
+      {
+       "expr": "half"
+      },
+      {
+       "expr": "top_z + 1"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "top_z - (half + 1)"
+      }
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "vgroove_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "vgroove_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "vgroove",
+   "type": "translate",
+   "inputs": {
+    "shape": "vgroove_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "bench_block_vise_part_3",
+    "b": "vgroove"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: V-Groove Block",
+     "es": "Corte: Bloque en V"
+    }
+   }
+  },
+  {
+   "id": "clamp_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": 2,
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: clamp",
+     "es": "Contorno: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "clamp_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * width"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: clamp",
+     "es": "Sin colocar: abrazadera"
+    }
+   }
+  },
+  {
+   "id": "clamp",
+   "type": "translate",
+   "inputs": {
+    "shape": "clamp_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "-width"
+    },
+    "z": {
+     "expr": "top_z - (half + 6)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Clamp",
+     "es": "Abrazadera"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_cut_2",
+   "type": "cut",
+   "inputs": {
+    "a": "bench_block_vise_cut",
+    "b": "clamp"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: V-Groove Block 2",
+     "es": "Corte: Bloque en V 2"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_blank",
+   "type": "cylinder",
+   "params": {
+    "r": 2,
+    "h": {
+     "expr": "width / 2 + width / 2 + (depth / 2 + depth / 2) + (top_z + top_z) + 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: V-Groove Block",
+     "es": "Sin colocar: Bloque en V"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_part_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "bench_block_vise_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ox"
+    },
+    "y": {
+     "expr": "6 - depth / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: V-Groove Block 4",
+     "es": "Parte de: Bloque en V 4"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_part_5",
+   "type": "translate",
+   "inputs": {
+    "shape": "bench_block_vise_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "6 - width / 2"
+    },
+    "y": {
+     "expr": "6 - depth / 2"
+    },
+    "z": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: V-Groove Block 5",
+     "es": "Parte de: Bloque en V 5"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise_join",
+   "type": "union",
+   "inputs": {
+    "a": "bench_block_vise_part_4",
+    "b": "bench_block_vise_part_5"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: V-Groove Block",
+     "es": "Unión: Bloque en V"
+    }
+   }
+  },
+  {
+   "id": "bench_block_vise",
+   "type": "cut",
+   "inputs": {
+    "a": "bench_block_vise_cut_2",
+    "b": "bench_block_vise_join"
+   },
+   "meta": {
+    "label": {
+     "en": "V-Groove Block",
+     "es": "Bloque en V"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "pin_vise_body": "pin_vise_body",
+  "collet": "collet",
+  "bench_block_vise": "bench_block_vise"
+ }
+}

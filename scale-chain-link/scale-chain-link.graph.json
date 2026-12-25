@@ -1,0 +1,201 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Scale chain link"
+ },
+ "parameters": {
+  "size": {
+   "default": 20
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 20"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "poly_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "(-8) * S"
+      },
+      {
+       "expr": "8 * S"
+      }
+     ],
+     [
+      {
+       "expr": "8 * S"
+      },
+      {
+       "expr": "8 * S"
+      }
+     ],
+     [
+      {
+       "expr": "9 * S"
+      },
+      0
+     ],
+     [
+      0,
+      {
+       "expr": "(-12) * S"
+      }
+     ],
+     [
+      {
+       "expr": "(-9) * S"
+      },
+      0
+     ]
+    ]
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: polygon",
+     "es": "Contorno: polígono"
+    }
+   }
+  },
+  {
+   "id": "poly",
+   "type": "extrude",
+   "inputs": {
+    "profile": "poly_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Polygon",
+     "es": "Polígono"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.4 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "6 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "(-4) * S"
+    },
+    "y": {
+     "expr": "5 * S"
+    },
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "model_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "poly",
+    "b": "cyl"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Scale chain link",
+     "es": "Corte: Eslabón de escama"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "4 * S"
+    },
+    "y": {
+     "expr": "5 * S"
+    },
+    "z": {
+     "expr": "(-2) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "cut",
+   "inputs": {
+    "a": "model_cut",
+    "b": "cyl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Scale chain link",
+     "es": "Eslabón de escama"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}

@@ -1,0 +1,794 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "PCO-1881 Bottle Cap"
+ },
+ "parameters": {
+  "clearance": {
+   "default": 0.4
+  },
+  "turns": {
+   "default": 3.5
+  },
+  "wall": {
+   "default": 2.6
+  },
+  "top_th": {
+   "default": 2.4
+  },
+  "skirt_h": {
+   "default": 3.0
+  },
+  "grip_knurl": {
+   "default": true
+  },
+  "tether_len": {
+   "default": 26.0
+  },
+  "ring_id": {
+   "default": 26.0
+  },
+  "spout_dia": {
+   "default": 7.0
+  },
+  "spout_h": {
+   "default": 14.0
+  }
+ },
+ "derived": [
+  {
+   "id": "wall_2",
+   "expr": "max(1.6, min(wall, 6))"
+  },
+  {
+   "id": "clearance_2",
+   "expr": "max(0, min(clearance, 1))"
+  },
+  {
+   "id": "thr_major",
+   "expr": "27.43 + 2 * clearance_2"
+  },
+  {
+   "id": "outer_d",
+   "expr": "thr_major + 2 * wall_2"
+  },
+  {
+   "id": "r",
+   "expr": "outer_d / 2"
+  },
+  {
+   "id": "top_th_2",
+   "expr": "max(1.2, min(top_th, 6))"
+  },
+  {
+   "id": "skirt_h_2",
+   "expr": "max(0, min(skirt_h, 10))"
+  },
+  {
+   "id": "turns_2",
+   "expr": "max(1.5, min(turns, 4.5))"
+  },
+  {
+   "id": "half_turns",
+   "expr": "floor(max(0.5, turns_2)) + 0.5"
+  },
+  {
+   "id": "thread_h",
+   "expr": "2.7 * half_turns"
+  },
+  {
+   "id": "body_h",
+   "expr": "thread_h + skirt_h_2 + top_th_2 + 1.5"
+  },
+  {
+   "id": "bore_r",
+   "expr": "thr_major / 2"
+  },
+  {
+   "id": "bore_depth",
+   "expr": "thread_h + skirt_h_2 + 0.6"
+  },
+  {
+   "id": "root_r",
+   "expr": "bore_r + 0.6"
+  },
+  {
+   "id": "crest_r",
+   "expr": "max(0.5, bore_r - 1.4850000000000003)"
+  },
+  {
+   "id": "ring_id_2",
+   "expr": "max(15, min(ring_id, 45))"
+  },
+  {
+   "id": "ring_r_in",
+   "expr": "ring_id_2 / 2"
+  },
+  {
+   "id": "ring_r_out",
+   "expr": "ring_r_in + max(3, wall_2)"
+  },
+  {
+   "id": "tether_len_2",
+   "expr": "max(10, min(tether_len, 60))"
+  },
+  {
+   "id": "ring_cx",
+   "expr": "r + tether_len_2 + ring_r_out"
+  },
+  {
+   "id": "step",
+   "expr": "ring_cx - ring_r_out"
+  },
+  {
+   "id": "step_2",
+   "expr": "step - (r - 1)"
+  },
+  {
+   "id": "strap_len",
+   "expr": "step_2 + 1"
+  },
+  {
+   "id": "strap_t",
+   "expr": "max(1.6, top_th_2 * 0.7)"
+  },
+  {
+   "id": "step_3",
+   "expr": "strap_len / 2"
+  },
+  {
+   "id": "step_4",
+   "expr": "step_3 + (r - 1)"
+  },
+  {
+   "id": "ring_h",
+   "expr": "max(3, strap_t + 1)"
+  },
+  {
+   "id": "noz_wall",
+   "expr": "max(1.4, wall_2 - 0.8)"
+  },
+  {
+   "id": "spout_dia_2",
+   "expr": "max(2, min(spout_dia, 18))"
+  },
+  {
+   "id": "s_bore",
+   "expr": "spout_dia_2 / 2"
+  },
+  {
+   "id": "tip_r",
+   "expr": "s_bore + noz_wall"
+  },
+  {
+   "id": "base_r",
+   "expr": "tip_r + 2.5"
+  },
+  {
+   "id": "spout_h_2",
+   "expr": "max(4, min(spout_h, 40))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "solid_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "solid_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "solid_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: block",
+     "es": "Parte de: bloque"
+    }
+   }
+  },
+  {
+   "id": "bore_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: bore",
+     "es": "Contorno: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "extrude",
+   "inputs": {
+    "profile": "bore_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "bore_depth"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "solid_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_part",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: body",
+     "es": "Corte: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "rib_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      {
+       "expr": "root_r"
+      },
+      -0.8640000000000001
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      -0.37800000000000006
+     ],
+     [
+      {
+       "expr": "crest_r"
+      },
+      0.37800000000000006
+     ],
+     [
+      {
+       "expr": "root_r"
+      },
+      0.8640000000000001
+     ]
+    ],
+    "plane": "XZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: rib",
+     "es": "Contorno: nervio"
+    }
+   }
+  },
+  {
+   "id": "rib",
+   "type": "sweep_helix",
+   "inputs": {
+    "profile": "rib_outline"
+   },
+   "params": {
+    "pitch": 2.7,
+    "height": {
+     "expr": "thread_h"
+    },
+    "radius": 1e-06,
+    "left_handed": false
+   },
+   "meta": {
+    "label": {
+     "en": "Rib",
+     "es": "Nervio"
+    }
+   }
+  },
+  {
+   "id": "female_thread",
+   "type": "translate",
+   "inputs": {
+    "shape": "rib"
+   },
+   "params": {
+    "z": 1.35
+   },
+   "meta": {
+    "label": {
+     "en": "Female thread",
+     "es": "Rosca hembra"
+    }
+   }
+  },
+  {
+   "id": "solid_join",
+   "type": "union",
+   "inputs": {
+    "a": "solid_cut",
+    "b": "female_thread"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: body",
+     "es": "Unión: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "cutter_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 0.7,
+    "d": 2.0999999999999996
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cutter",
+     "es": "Contorno: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cutter_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "body_h + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter",
+     "es": "Sin colocar: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: cutter",
+     "es": "Parte de: cortador"
+    }
+   }
+  },
+  {
+   "id": "cutter_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "cutter_part"
+   },
+   "params": {
+    "count": 24,
+    "angle": 15
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cutter 2",
+     "es": "Sin colocar: cortador 2"
+    }
+   }
+  },
+  {
+   "id": "cutter",
+   "type": "translate",
+   "inputs": {
+    "shape": "cutter_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Cutter",
+     "es": "Cortador"
+    }
+   }
+  },
+  {
+   "id": "solid",
+   "type": "cut",
+   "inputs": {
+    "a": "solid_join",
+    "b": "cutter"
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "simple_cap",
+   "type": "select",
+   "inputs": {
+    "if_true": "solid",
+    "if_false": "solid_join"
+   },
+   "params": {
+    "when": {
+     "expr": "grip_knurl"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Simple Cap",
+     "es": "Tapa Simple"
+    }
+   }
+  },
+  {
+   "id": "strap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "strap_len"
+    },
+    "d": 8,
+    "h": {
+     "expr": "strap_t"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: strap",
+     "es": "Sin colocar: correa"
+    }
+   }
+  },
+  {
+   "id": "strap",
+   "type": "translate",
+   "inputs": {
+    "shape": "strap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "step_4"
+    },
+    "z": {
+     "expr": "strap_t / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Strap",
+     "es": "Correa"
+    }
+   }
+  },
+  {
+   "id": "tethered_cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "simple_cap",
+    "b": "strap"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tethered Cap",
+     "es": "Unión: Tapa con Correa"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "ring_r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "ring_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_blank",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: ring",
+     "es": "Sin colocar: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "ring_cx"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "tethered_cap",
+   "type": "union",
+   "inputs": {
+    "a": "tethered_cap_join",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Tethered Cap",
+     "es": "Tapa con Correa"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "base_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle",
+     "es": "Contorno: boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "tip_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle 2",
+     "es": "Contorno: boquilla 2"
+    }
+   }
+  },
+  {
+   "id": "nozzle_outline_3",
+   "type": "profile_stack",
+   "inputs": {
+    "lower": "nozzle_outline",
+    "upper": "nozzle_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: nozzle 3",
+     "es": "Contorno: boquilla 3"
+    }
+   }
+  },
+  {
+   "id": "nozzle_blank",
+   "type": "loft",
+   "inputs": {
+    "profile": "nozzle_outline_3"
+   },
+   "params": {
+    "ruled": false
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: nozzle",
+     "es": "Sin colocar: boquilla"
+    }
+   }
+  },
+  {
+   "id": "nozzle",
+   "type": "translate",
+   "inputs": {
+    "shape": "nozzle_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Nozzle",
+     "es": "Boquilla"
+    }
+   }
+  },
+  {
+   "id": "sport_cap_join",
+   "type": "union",
+   "inputs": {
+    "a": "simple_cap",
+    "b": "nozzle"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Sport Spout Cap",
+     "es": "Unión: Tapa Deportiva"
+    }
+   }
+  },
+  {
+   "id": "channel_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "s_bore"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: channel",
+     "es": "Contorno: canal"
+    }
+   }
+  },
+  {
+   "id": "channel_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "channel_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "spout_h_2 + top_th_2 + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: channel",
+     "es": "Sin colocar: canal"
+    }
+   }
+  },
+  {
+   "id": "channel",
+   "type": "translate",
+   "inputs": {
+    "shape": "channel_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "body_h - top_th_2 - 1"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Channel",
+     "es": "Canal"
+    }
+   }
+  },
+  {
+   "id": "sport_cap",
+   "type": "cut",
+   "inputs": {
+    "a": "sport_cap_join",
+    "b": "channel"
+   },
+   "meta": {
+    "label": {
+     "en": "Sport Spout Cap",
+     "es": "Tapa Deportiva"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "simple_cap": "simple_cap",
+  "tethered_cap": "tethered_cap",
+  "sport_cap": "sport_cap"
+ }
+}

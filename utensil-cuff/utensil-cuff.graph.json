@@ -1,0 +1,821 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Grip-Aid Utensil Cuff"
+ },
+ "parameters": {
+  "palm_dia": {
+   "default": 42.0
+  },
+  "handle_dia": {
+   "default": 12.0
+  },
+  "band_wall": {
+   "default": 4.0
+  },
+  "band_w": {
+   "default": 28.0
+  },
+  "clearance": {
+   "default": 0.5
+  },
+  "strap_w": {
+   "default": 25.0
+  }
+ },
+ "derived": [
+  {
+   "id": "r_in",
+   "expr": "(palm_dia + 2 * clearance) / 2"
+  },
+  {
+   "id": "r_out",
+   "expr": "r_in + band_wall"
+  },
+  {
+   "id": "mouth",
+   "expr": "0.55 * (palm_dia + 2 * clearance)"
+  },
+  {
+   "id": "pad_len",
+   "expr": "handle_dia + 2 * band_wall + 6"
+  },
+  {
+   "id": "pad_w",
+   "expr": "handle_dia + 2 * band_wall + 4"
+  },
+  {
+   "id": "bore_r",
+   "expr": "(handle_dia + 2 * clearance) / 2"
+  },
+  {
+   "id": "pad_x",
+   "expr": "band_wall - (r_out + pad_len / 2)"
+  },
+  {
+   "id": "r_out_2",
+   "expr": "r_in + (band_wall + 2)"
+  },
+  {
+   "id": "palm_r_out",
+   "expr": "r_out + 2"
+  },
+  {
+   "id": "pad_x_2",
+   "expr": "band_wall - (palm_r_out + pad_len / 2)"
+  },
+  {
+   "id": "sw",
+   "expr": "min(strap_w, band_w - 4)"
+  },
+  {
+   "id": "cx",
+   "expr": "0.00000000000000006123 * palm_r_out"
+  },
+  {
+   "id": "cy",
+   "expr": "-palm_r_out"
+  },
+  {
+   "id": "outer_r",
+   "expr": "bore_r + max(6, band_wall + 4)"
+  },
+  {
+   "id": "length",
+   "expr": "max(90, band_w * 3)"
+  },
+  {
+   "id": "step",
+   "expr": "length + 2"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_in"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "gap_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r_out * 2"
+    },
+    "d": {
+     "expr": "mouth"
+    },
+    "h": {
+     "expr": "band_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: gap",
+     "es": "Sin colocar: separación"
+    }
+   }
+  },
+  {
+   "id": "gap",
+   "type": "translate",
+   "inputs": {
+    "shape": "gap_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "r_out"
+    },
+    "z": {
+     "expr": "-1 + (band_w + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gap",
+     "es": "Separación"
+    }
+   }
+  },
+  {
+   "id": "palm_band",
+   "type": "cut",
+   "inputs": {
+    "a": "ring",
+    "b": "gap"
+   },
+   "meta": {
+    "label": {
+     "en": "Palm band",
+     "es": "Banda de palma"
+    }
+   }
+  },
+  {
+   "id": "pad_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "pad_len"
+    },
+    "d": {
+     "expr": "pad_w"
+    },
+    "h": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: pad",
+     "es": "Sin colocar: almohadilla"
+    }
+   }
+  },
+  {
+   "id": "pad",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad",
+     "es": "Almohadilla"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe",
+   "type": "fillet",
+   "inputs": {
+    "shape": "pad"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet",
+     "es": "Redondeo"
+    }
+   }
+  },
+  {
+   "id": "bore_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "h": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore",
+     "es": "Sin colocar: hueco"
+    }
+   }
+  },
+  {
+   "id": "bore",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "band_w * 0.15 + band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore",
+     "es": "Hueco"
+    }
+   }
+  },
+  {
+   "id": "pad_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe",
+    "b": "bore"
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 2",
+     "es": "Almohadilla 2"
+    }
+   }
+  },
+  {
+   "id": "pad_3",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_2"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_x"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 3",
+     "es": "Almohadilla 3"
+    }
+   }
+  },
+  {
+   "id": "cuff_join",
+   "type": "union",
+   "inputs": {
+    "a": "palm_band",
+    "b": "pad_3"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Palm Cuff",
+     "es": "Unión: Puño Palmar"
+    }
+   }
+  },
+  {
+   "id": "cuff",
+   "type": "fillet",
+   "inputs": {
+    "shape": "cuff_join"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 1,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Palm Cuff",
+     "es": "Puño Palmar"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_3",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "r_out_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 3",
+     "es": "Contorno: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_part_3",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_3"
+   },
+   "params": {
+    "height": {
+     "expr": "band_w"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 3",
+     "es": "Parte de: anillo 3"
+    }
+   }
+  },
+  {
+   "id": "ring_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part_3",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring 2",
+     "es": "Anillo 2"
+    }
+   }
+  },
+  {
+   "id": "gap_blank_2",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "r_out_2 * 2"
+    },
+    "d": {
+     "expr": "mouth"
+    },
+    "h": {
+     "expr": "band_w + 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: gap 2",
+     "es": "Sin colocar: separación 2"
+    }
+   }
+  },
+  {
+   "id": "gap_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "gap_blank_2"
+   },
+   "params": {
+    "x": {
+     "expr": "r_out_2"
+    },
+    "z": {
+     "expr": "-1 + (band_w + 2) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gap 2",
+     "es": "Separación 2"
+    }
+   }
+  },
+  {
+   "id": "palm_band_2",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_2",
+    "b": "gap_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Palm band 2",
+     "es": "Banda de palma 2"
+    }
+   }
+  },
+  {
+   "id": "pad_4",
+   "type": "translate",
+   "inputs": {
+    "shape": "pad_2"
+   },
+   "params": {
+    "x": {
+     "expr": "pad_x_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Pad 4",
+     "es": "Almohadilla 4"
+    }
+   }
+  },
+  {
+   "id": "strap_cuff_join",
+   "type": "union",
+   "inputs": {
+    "a": "palm_band_2",
+    "b": "pad_4"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Strap Cuff",
+     "es": "Unión: Puño con Correa"
+    }
+   }
+  },
+  {
+   "id": "slot_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "band_wall * 6"
+    },
+    "d": 3,
+    "h": {
+     "expr": "sw"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: slot",
+     "es": "Sin colocar: ranura"
+    }
+   }
+  },
+  {
+   "id": "slot",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "palm_r_out"
+    },
+    "z": {
+     "expr": "band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot",
+     "es": "Ranura"
+    }
+   }
+  },
+  {
+   "id": "strap_cuff_cut",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cuff_join",
+    "b": "slot"
+   },
+   "meta": {
+    "label": {
+     "en": "Cut: Strap Cuff",
+     "es": "Corte: Puño con Correa"
+    }
+   }
+  },
+  {
+   "id": "slot_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "slot_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "cx"
+    },
+    "y": {
+     "expr": "cy"
+    },
+    "z": {
+     "expr": "band_w / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Slot 2",
+     "es": "Ranura 2"
+    }
+   }
+  },
+  {
+   "id": "strap_cuff",
+   "type": "cut",
+   "inputs": {
+    "a": "strap_cuff_cut",
+    "b": "slot_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Strap Cuff",
+     "es": "Puño con Correa"
+    }
+   }
+  },
+  {
+   "id": "grip_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: grip",
+     "es": "Contorno: agarre"
+    }
+   }
+  },
+  {
+   "id": "grip",
+   "type": "extrude",
+   "inputs": {
+    "profile": "grip_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "length"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Grip",
+     "es": "Agarre"
+    }
+   }
+  },
+  {
+   "id": "fillet_safe_2",
+   "type": "fillet",
+   "inputs": {
+    "shape": "grip"
+   },
+   "params": {
+    "edges": "|Z",
+    "radius": 2,
+    "if_possible": true
+   },
+   "meta": {
+    "label": {
+     "en": "Fillet 2",
+     "es": "Redondeo 2"
+    }
+   }
+  },
+  {
+   "id": "bore_blank_2",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "bore_r"
+    },
+    "h": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: bore 2",
+     "es": "Sin colocar: hueco 2"
+    }
+   }
+  },
+  {
+   "id": "bore_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "bore_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "step / 2 + (-1)"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Bore 2",
+     "es": "Hueco 2"
+    }
+   }
+  },
+  {
+   "id": "grip_2",
+   "type": "cut",
+   "inputs": {
+    "a": "fillet_safe_2",
+    "b": "bore_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Grip 2",
+     "es": "Agarre 2"
+    }
+   }
+  },
+  {
+   "id": "flutes_outline",
+   "type": "profile_rect",
+   "params": {
+    "w": 1.2,
+    "d": 3.6
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: block",
+     "es": "Contorno: bloque"
+    }
+   }
+  },
+  {
+   "id": "flutes_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "flutes_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "step"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: block",
+     "es": "Sin colocar: bloque"
+    }
+   }
+  },
+  {
+   "id": "flutes_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "flutes_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "outer_r"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: body",
+     "es": "Parte de: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "flutes_blank_2",
+   "type": "pattern_polar",
+   "inputs": {
+    "shape": "flutes_part"
+   },
+   "params": {
+    "count": 12,
+    "angle": 30
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: body",
+     "es": "Sin colocar: cuerpo"
+    }
+   }
+  },
+  {
+   "id": "flutes",
+   "type": "translate",
+   "inputs": {
+    "shape": "flutes_blank_2"
+   },
+   "params": {
+    "z": -1
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "wide_grip",
+   "type": "cut",
+   "inputs": {
+    "a": "grip_2",
+    "b": "flutes"
+   },
+   "meta": {
+    "label": {
+     "en": "Wide Grip",
+     "es": "Mango Grueso"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "cuff": "cuff",
+  "strap_cuff": "strap_cuff",
+  "wide_grip": "wide_grip"
+ }
+}

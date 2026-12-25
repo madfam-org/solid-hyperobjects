@@ -1,0 +1,613 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Multiconnect / GOEWS Adapter"
+ },
+ "parameters": {
+  "system": {
+   "default": "multiconnect",
+   "map": {
+    "multiconnect": 0,
+    "goews": 1
+   }
+  },
+  "plate_w": {
+   "default": 50
+  },
+  "plate_h": {
+   "default": 50
+  },
+  "plate_t": {
+   "default": 4.0
+  },
+  "snap_rows": {
+   "default": 2
+  },
+  "snap_w": {
+   "default": 0
+  },
+  "slot_pitch": {
+   "default": 0
+  },
+  "hook_len": {
+   "default": 35.0
+  },
+  "hook_dia": {
+   "default": 8.0
+  },
+  "bin_depth": {
+   "default": 40.0
+  },
+  "bin_height": {
+   "default": 35.0
+  },
+  "bin_wall": {
+   "default": 2.4
+  }
+ },
+ "derived": [
+  {
+   "id": "plate_w_2",
+   "expr": "max(20, plate_w)"
+  },
+  {
+   "id": "plate_t_2",
+   "expr": "max(2.5, min(plate_t, 10))"
+  },
+  {
+   "id": "plate_h_2",
+   "expr": "max(20, plate_h)"
+  },
+  {
+   "id": "snap_w_2",
+   "expr": "snap_w > 1 ? snap_w : 23"
+  },
+  {
+   "id": "snap_w_3",
+   "expr": "max(10, min(snap_w_2, plate_w_2 - 4))"
+  },
+  {
+   "id": "snap_w_4",
+   "expr": "snap_w > 1 ? snap_w : 21"
+  },
+  {
+   "id": "snap_w_5",
+   "expr": "max(10, min(snap_w_4, plate_w_2 - 4))"
+  },
+  {
+   "id": "snap_rows_2",
+   "expr": "max(1, min(snap_rows, 8))"
+  },
+  {
+   "id": "slot_pitch_2",
+   "expr": "slot_pitch > 1 ? slot_pitch : 25"
+  },
+  {
+   "id": "total",
+   "expr": "(snap_rows_2 - 1) * slot_pitch_2"
+  },
+  {
+   "id": "z0",
+   "expr": "plate_h_2 / 2 - total / 2"
+  },
+  {
+   "id": "hook_dia_2",
+   "expr": "max(3, min(hook_dia, 20))"
+  },
+  {
+   "id": "hook_len_2",
+   "expr": "max(10, min(hook_len, 120))"
+  },
+  {
+   "id": "z_hook",
+   "expr": "plate_h_2 * 0.3"
+  },
+  {
+   "id": "bin_depth_2",
+   "expr": "max(15, min(bin_depth, 150))"
+  },
+  {
+   "id": "bin_height_2",
+   "expr": "max(10, min(bin_height, 120))"
+  },
+  {
+   "id": "bin_wall_2",
+   "expr": "max(1.6, min(bin_wall, 6))"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "plate_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "plate_t_2"
+    },
+    "h": {
+     "expr": "plate_h_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: plate",
+     "es": "Sin colocar: placa"
+    }
+   }
+  },
+  {
+   "id": "plate",
+   "type": "translate",
+   "inputs": {
+    "shape": "plate_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 / 2"
+    },
+    "z": {
+     "expr": "plate_h_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Plate",
+     "es": "Placa"
+    }
+   }
+  },
+  {
+   "id": "blank_back_outline",
+   "type": "profile_polyline",
+   "params": {
+    "points": [
+     [
+      0,
+      {
+       "expr": "system == 0 ? -7.5 : -8"
+      }
+     ],
+     [
+      0,
+      {
+       "expr": "system == 0 ? 7.5 : 8"
+      }
+     ],
+     [
+      {
+       "expr": "system == 0 ? -6.5 : -7"
+      },
+      {
+       "expr": "system == 0 ? 5.5 : 5.6"
+      }
+     ],
+     [
+      {
+       "expr": "system == 0 ? -6.5 : -7"
+      },
+      {
+       "expr": "system == 0 ? -6.7 : -7.04"
+      }
+     ],
+     [
+      {
+       "expr": "system == 0 ? -2 : -2.4"
+      },
+      {
+       "expr": "system == 0 ? -7.5 : -8"
+      }
+     ]
+    ],
+    "plane": "YZ"
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: Blank Back",
+     "es": "Contorno: Placa Base"
+    }
+   }
+  },
+  {
+   "id": "blank_back_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "blank_back_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "system == 0 ? snap_w_3 : snap_w_5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blank Back",
+     "es": "Parte de: Placa Base"
+    }
+   }
+  },
+  {
+   "id": "blank_back_blank",
+   "type": "repeat",
+   "inputs": {
+    "shape": "blank_back_part"
+   },
+   "params": {
+    "count": {
+     "expr": "snap_rows_2"
+    },
+    "z": {
+     "expr": "system == 0 ? max(8.5, min(z0 + i * slot_pitch_2, plate_h_2 - 7.5 - 1)) : max(9, min(z0 + i * slot_pitch_2, plate_h_2 - 8 - 1))"
+    },
+    "angle": 0,
+    "axis": "z"
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: Blank Back",
+     "es": "Sin colocar: Placa Base"
+    }
+   }
+  },
+  {
+   "id": "blank_back_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "blank_back_blank"
+   },
+   "params": {
+    "x": {
+     "expr": "system == 0 ? -snap_w_3 / 2 : -snap_w_5 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Blank Back 2",
+     "es": "Parte de: Placa Base 2"
+    }
+   }
+  },
+  {
+   "id": "blank_back",
+   "type": "union",
+   "inputs": {
+    "a": "plate",
+    "b": "blank_back_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Blank Back",
+     "es": "Placa Base"
+    }
+   }
+  },
+  {
+   "id": "rod_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hook_dia_2 / 2"
+    },
+    "h": {
+     "expr": "hook_len_2 + 0.6"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod",
+     "es": "Sin colocar: varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_blank_2",
+   "type": "rotate",
+   "inputs": {
+    "shape": "rod_blank"
+   },
+   "params": {
+    "axis": "x",
+    "angle": 90
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: rod 2",
+     "es": "Sin colocar: varilla 2"
+    }
+   }
+  },
+  {
+   "id": "rod",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod_blank_2"
+   },
+   "params": {
+    "z": {
+     "expr": "z_hook"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod",
+     "es": "Varilla"
+    }
+   }
+  },
+  {
+   "id": "rod_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "rod"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 - 0.6 + (hook_len_2 + 0.6) / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Rod 2",
+     "es": "Varilla 2"
+    }
+   }
+  },
+  {
+   "id": "hook_back_join",
+   "type": "union",
+   "inputs": {
+    "a": "blank_back",
+    "b": "rod_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hook",
+     "es": "Unión: Gancho"
+    }
+   }
+  },
+  {
+   "id": "up_blank",
+   "type": "cylinder",
+   "params": {
+    "r": {
+     "expr": "hook_dia_2 / 2"
+    },
+    "h": {
+     "expr": "hook_dia_2 * 1.8"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "up",
+   "type": "translate",
+   "inputs": {
+    "shape": "up_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 + hook_len_2"
+    },
+    "z": {
+     "expr": "z_hook + hook_dia_2 * 0.9"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body",
+     "es": "Cuerpo"
+    }
+   }
+  },
+  {
+   "id": "hook_back_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "hook_back_join",
+    "b": "up"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Hook 2",
+     "es": "Unión: Gancho 2"
+    }
+   }
+  },
+  {
+   "id": "gusset_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "hook_dia_2"
+    },
+    "d": {
+     "expr": "plate_t_2"
+    },
+    "h": {
+     "expr": "hook_dia_2 * 1.5"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: gusset",
+     "es": "Sin colocar: cartela"
+    }
+   }
+  },
+  {
+   "id": "gusset",
+   "type": "translate",
+   "inputs": {
+    "shape": "gusset_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "z_hook - hook_dia_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gusset",
+     "es": "Cartela"
+    }
+   }
+  },
+  {
+   "id": "gusset_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "gusset"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Gusset 2",
+     "es": "Cartela 2"
+    }
+   }
+  },
+  {
+   "id": "hook_back",
+   "type": "union",
+   "inputs": {
+    "a": "hook_back_join_2",
+    "b": "gusset_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Hook",
+     "es": "Gancho"
+    }
+   }
+  },
+  {
+   "id": "outer_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2"
+    },
+    "d": {
+     "expr": "bin_depth_2"
+    },
+    "h": {
+     "expr": "bin_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: outer block",
+     "es": "Sin colocar: bloque exterior"
+    }
+   }
+  },
+  {
+   "id": "outer",
+   "type": "translate",
+   "inputs": {
+    "shape": "outer_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 + bin_depth_2 / 2"
+    },
+    "z": {
+     "expr": "bin_height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Body 2",
+     "es": "Cuerpo 2"
+    }
+   }
+  },
+  {
+   "id": "cavity_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "plate_w_2 - 2 * bin_wall_2"
+    },
+    "d": {
+     "expr": "bin_depth_2 - 2 * bin_wall_2"
+    },
+    "h": {
+     "expr": "bin_height_2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cavity",
+     "es": "Sin colocar: cavidad"
+    }
+   }
+  },
+  {
+   "id": "cavity",
+   "type": "translate",
+   "inputs": {
+    "shape": "cavity_blank"
+   },
+   "params": {
+    "y": {
+     "expr": "plate_t_2 + bin_depth_2 / 2"
+    },
+    "z": {
+     "expr": "bin_wall_2 + bin_height_2 / 2"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cavity",
+     "es": "Cavidad"
+    }
+   }
+  },
+  {
+   "id": "bin_solid",
+   "type": "cut",
+   "inputs": {
+    "a": "outer",
+    "b": "cavity"
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "bin_back",
+   "type": "union",
+   "inputs": {
+    "a": "blank_back",
+    "b": "bin_solid"
+   },
+   "meta": {
+    "label": {
+     "en": "Bin",
+     "es": "Contenedor"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "blank_back": "blank_back",
+  "hook_back": "hook_back",
+  "bin_back": "bin_back"
+ }
+}
