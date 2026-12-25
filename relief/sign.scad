@@ -29,13 +29,13 @@ module sign_base() {
 
 module border_frame() {
     // Raised border around the edge
-    difference() {
-        cube([base_width, base_height, text_depth]);
-        translate([border_width, border_width, -0.1])
-            cube([base_width - border_width * 2,
-                  base_height - border_width * 2,
-                  text_depth + 0.2]);
-    }
+    linear_extrude(text_depth)
+        difference() {
+            square([base_width, base_height]);
+            translate([border_width, border_width])
+                square([base_width - border_width * 2,
+                        base_height - border_width * 2]);
+        }
 }
 
 if (raised) {
@@ -46,16 +46,17 @@ if (raised) {
             border_frame();
         // Raised text, clipped to the INNER window rather than the outer
         // plate, so it can neither overhang the sign nor fuse into the frame.
-        intersection() {
-            translate([base_width / 2, base_height / 2, base_thickness])
-                linear_extrude(text_depth)
-                    text(message, size = font_size, font = FONT,
-                         halign = "center", valign = "center");
-            translate([border_width, border_width, base_thickness])
-                cube([base_width - border_width * 2,
-                      base_height - border_width * 2,
-                      text_depth]);
-        }
+        // Clipped as a flat shape, then raised -- see plaque.scad.
+        translate([0, 0, base_thickness])
+            linear_extrude(text_depth)
+                intersection() {
+                    translate([base_width / 2, base_height / 2])
+                        text(message, size = font_size, font = FONT,
+                             halign = "center", valign = "center");
+                    translate([border_width, border_width])
+                        square([base_width - border_width * 2,
+                                base_height - border_width * 2]);
+                }
     }
 } else {
     difference() {
