@@ -45,10 +45,10 @@ PAST = 10.0      # degrees of the balance past each end of its lift
 STEPS = 81
 # How each manifest's rules for these three faults begin.
 ROOM = {
-    "lever-escapement": ("balance_lift + 2440", "pin_dia * pin_dia", "bore + 2 +"),
-    "pin-pallet-escapement": ("balance_lift + (2100", "impulse_pin * impulse_pin", "bore + 2 +"),
-    "coaxial-escapement": ("balance_lift + (310", "pin_dia * pin_dia"),
-    "electric-balance": ("lift + (1350", "pin_dia * pin_dia", "bore + 2 +"),
+    "lever-escapement": ("balance_lift + 1.2 *", "pin_dia * pin_dia"),
+    "pin-pallet-escapement": ("balance_lift + 1.1 *", "impulse_pin * impulse_pin", "bore + 1.8 <="),
+    "coaxial-escapement": ("balance_lift + 1.3 *", "pin_dia * pin_dia"),
+    "electric-balance": ("lift + 0.8 *", "pin_dia * pin_dia", "bore + 1.8 <="),
 }
 
 
