@@ -70,7 +70,9 @@ works. `max` and `min` are conditionals, because graph expressions have no funct
 rounds the corners only when the radius is above 0.3; it always is, so the graph's fillet is
 unconditional. Every node has a name in English and Spanish.
 
-- **Verification.** `graph-sweep` (hyperobjects-spec) compares the two solids at the defaults, every preset, both ends of every slider and a seeded set of random settings: 93 of 93 settings agree, worst gap under 1e-6, and the mesh is closed at each (2026-12-24).
+- **Verification.** The script and graph were compared at the defaults, presets, parameter
+  limits and two sets of 200 random samples per mode (seeds `20261225` and `4242`).
+  All 1,257 comparisons matched. The largest relative difference was below 2.2 × 10⁻¹⁴.
 - **Which one renders.** The script stays the source the platform renders and the oracle the graph is checked against.
 
 ## Engine notes

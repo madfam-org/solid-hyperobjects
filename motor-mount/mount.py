@@ -25,7 +25,6 @@ def build_nema_reference(params):
     """
     nema_size = int(params.get('nema_size', 17))
     base_thickness = float(params.get('base_thickness', 5))
-    fn = int(params.get('fn', 0)) or 48
 
     face_w, hole_spacing, shaft_hole_d, screw_d, body_len = get_nema_dims(nema_size)
 
@@ -61,11 +60,14 @@ def build_mount(params):
     
     face_w, hole_spacing, shaft_hole_d, screw_d, body_len = get_nema_dims(nema_size)
     
-    plate_size = face_w + (wall_thickness * 2.0)
+    # Preserve the square plate. On the wider bases, put the surface holes
+    # outside the motor footprint. Allow 0.5 mm behind the motor on the L.
+    plate_depth = face_w + 2 * wall_thickness + (1 if mounting_style == 1 else 0)
+    plate_width = plate_depth if mounting_style == 0 else face_w + 25
     bracket_height = face_w if mounting_style == 1 else 0
-    
-    mount_hole_d = 5.0
-    mount_hole_spacing = plate_size - 10.0
+    mount_hole_d = 5.0 if mounting_style == 0 else 5.5
+    mount_pitch_x = plate_width - (10 if mounting_style == 0 else 12.5)
+    mount_pitch_y = plate_depth - 10 if mounting_style == 0 else face_w - 14
     
     # 1. Base Plate
     # Create the base flat plate on XY plane
@@ -74,7 +76,7 @@ def build_mount(params):
     
     plate = (
         cq.Workplane("XY")
-        .rect(plate_size, plate_size)
+        .rect(plate_width, plate_depth)
         .extrude(base_thickness)
     )
     
@@ -97,10 +99,8 @@ def build_mount(params):
     
     # 4 Mounting Holes
     mount_holes_pts = [
-        (mount_hole_spacing/2, mount_hole_spacing/2),
-        (mount_hole_spacing/2, -mount_hole_spacing/2),
-        (-mount_hole_spacing/2, mount_hole_spacing/2),
-        (-mount_hole_spacing/2, -mount_hole_spacing/2)
+        (x * mount_pitch_x / 2, y * mount_pitch_y / 2)
+        for x in (-1, 1) for y in (-1, 1)
     ]
     plate = (
         plate.faces(">Z").workplane()
@@ -113,22 +113,17 @@ def build_mount(params):
     
     # 2. L-Bracket Vertical Wall
     if mounting_style == 1:
-        # Create a vertical wall extending up from the base
-        # It's at Y = -plate_size/2 + wall_thickness/2
-        # Width = plate_size (X), depth = wall_thickness (Y), height = bracket_height + base_thickness (Z)
-        
-        # We can build it on XY and move it, or just use a box
+        # The full-width upright meets the back edge of the plate.
         v_wall = (
             cq.Workplane("XY")
-            .box(plate_size, wall_thickness, bracket_height + base_thickness)
-            .translate((0, -plate_size/2.0 + wall_thickness/2.0, (bracket_height + base_thickness)/2.0))
+            .box(plate_width, wall_thickness, bracket_height + base_thickness)
+            .translate((0, -plate_depth/2.0 + wall_thickness/2.0, (bracket_height + base_thickness)/2.0))
         )
         
-        # Lightening hole in the vertical wall
-        # Translated to the center of the vertical wall
+        # Centre on the face. Projecting the origin puts the opening at z=0.
         lh_d = bracket_height * 0.5
         v_wall = (
-            v_wall.faces(">Y").workplane()
+            v_wall.faces(">Y").workplane(centerOption="CenterOfBoundBox")
             .circle(lh_d / 2.0)
             .cutThruAll()
         )

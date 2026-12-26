@@ -8,15 +8,14 @@
             "license": "CERN-OHL-W-2.0"
         },
         "description": {
-            "es": "Soporte parametrico para motores NEMA con vista previa del motor real usando NopSCADlib\n\nVisualizador y configurador oficial: Yantra4D",
-            "en": "Parametric NEMA motor mount with real motor preview using NopSCADlib\n\nOfficial Visualizer and Configurator: Yantra4D"
+            "es": "Placa o soporte en L para motores NEMA 17, 23 o 34, con un cuerpo de referencia simplificado.\n\nVisualizador y configurador oficial: Yantra4D",
+            "en": "Parametric plate or L-bracket for a NEMA 17, 23 or 34 motor, with a simplified reference body.\n\nOfficial Visualizer and Configurator: Yantra4D"
         },
         "thumbnail": "/projects/motor-mount.webp",
         "tags": [
             "mechanical",
             "motor",
             "NEMA",
-            "NopSCADlib",
             "engineering",
             "hyperobject",
             "commons"
@@ -97,6 +96,32 @@
             }
         },
         {
+            "id": "nema17_bracket",
+            "label": {
+                "es": "NEMA 17 con soporte en L",
+                "en": "NEMA 17 L-bracket"
+            },
+            "values": {
+                "nema_size": 17,
+                "wall_thickness": 4,
+                "base_thickness": 5,
+                "mounting_style": 1
+            }
+        },
+        {
+            "id": "nema23_wide",
+            "label": {
+                "es": "NEMA 23 con placa ancha",
+                "en": "NEMA 23 wide plate"
+            },
+            "values": {
+                "nema_size": 23,
+                "wall_thickness": 3,
+                "base_thickness": 5,
+                "mounting_style": 2
+            }
+        },
+        {
             "id": "nema23_standard",
             "label": {
                 "es": "NEMA 23 Estandar",
@@ -139,17 +164,19 @@
     "parameters": [
         {
             "id": "nema_size",
-            "type": "slider",
+            "type": "select",
             "default": 17,
-            "min": 17,
-            "max": 34,
-            "step": 6,
+            "options": [
+                {"value": 17, "label": {"es": "NEMA 17", "en": "NEMA 17"}},
+                {"value": 23, "label": {"es": "NEMA 23", "en": "NEMA 23"}},
+                {"value": 34, "label": {"es": "NEMA 34", "en": "NEMA 34"}}
+            ],
             "label": {
-                "es": "Tamano NEMA",
+                "es": "Tamaño NEMA",
                 "en": "NEMA Size"
             },
             "tooltip": {
-                "es": "Tamano del motor NEMA (17, 23 o 34)",
+                "es": "Tamaño del motor NEMA (17, 23 o 34)",
                 "en": "NEMA motor size (17, 23, or 34)"
             },
             "visible_in_modes": [
@@ -199,23 +226,25 @@
         },
         {
             "id": "mounting_style",
-            "type": "slider",
+            "type": "select",
             "default": 0,
-            "min": 0,
-            "max": 1,
-            "step": 1,
             "label": {
-                "es": "Estilo de montaje (0=plano, 1=L)",
-                "en": "Mount Style (0=flat, 1=L-bracket)"
+                "es": "Estilo de montaje",
+                "en": "Mount style"
             },
             "tooltip": {
-                "es": "Placa plana o soporte en L",
-                "en": "Flat plate or L-bracket mount"
+                "es": "El soporte en L y la placa ancha dejan los cuatro agujeros de fijación fuera del motor.",
+                "en": "The L-bracket and wide plate put all four surface mounting holes outside the motor footprint."
             },
             "visible_in_modes": [
                 "mount"
             ],
-            "group": "dimensions"
+            "group": "dimensions",
+            "options": [
+                {"value": 0, "label": {"es": "Placa cuadrada", "en": "Square plate"}},
+                {"value": 1, "label": {"es": "Soporte en L", "en": "L-bracket"}},
+                {"value": 2, "label": {"es": "Placa ancha", "en": "Wide plate"}}
+            ]
         },
         {
             "id": "fn",
@@ -229,8 +258,8 @@
                 "en": "Quality ($fn)"
             },
             "tooltip": {
-                "es": "0 = automatico",
-                "en": "0 = auto"
+                "es": "0 = 64 segmentos",
+                "en": "0 = 64 facets"
             },
             "visible_in_modes": [
                 "mount"
@@ -290,6 +319,19 @@
             "severity": "error",
             "applies_to": [
                 "base_thickness"
+            ]
+        },
+        {
+            "rule": "mounting_style != 0 || nema_size != 23 || wall_thickness >= 5",
+            "message": {
+                "en": "For a square NEMA 23 plate, use at least 5 mm to separate the holes or switch to the wide plate.",
+                "es": "Para separar los agujeros en la placa cuadrada NEMA 23, usa al menos 5 mm o elige la placa ancha."
+            },
+            "severity": "error",
+            "applies_to": [
+                "nema_size",
+                "wall_thickness",
+                "mounting_style"
             ]
         }
     ],
@@ -377,8 +419,8 @@
                 "en": "Mount motor to bracket"
             },
             "notes": {
-                "es": "Alinea los agujeros y asegura con 4 tornillos M3x10",
-                "en": "Align holes and secure with 4 M3x10 screws"
+                "es": "Comprueba el patrón, el diámetro y la profundidad de rosca del motor. La lista de materiales corresponde al ejemplo NEMA 17.",
+                "en": "Check the motor hole spacing, thread diameter and engagement depth. The parts list covers the NEMA 17 example."
             },
             "visible_parts": [
                 "mount",
@@ -410,8 +452,8 @@
                 "en": "Secure mount to surface"
             },
             "notes": {
-                "es": "Usa los agujeros de montaje base con tornillos M5",
-                "en": "Use base mounting holes with M5 bolts"
+                "es": "Verifica la holgura del tornillo y de la cabeza. Usa la placa ancha o el soporte en L para acceder a los agujeros con el motor colocado.",
+                "en": "Check shank and head clearance. Use the wide plate or L-bracket to reach the surface holes with the motor in place."
             },
             "visible_parts": [
                 "mount",
@@ -554,7 +596,7 @@
         "base_time": 5,
         "per_unit": 2,
         "per_part": 8,
-        "fn_factor": 48,
+        "fn_factor": 64,
         "wasm_multiplier": 3,
         "warning_threshold_seconds": 60
     },
@@ -594,6 +636,7 @@
                 "geometry_type": "bolt_pattern",
                 "standard": "Custom mounting pattern",
                 "parameters": [
+                    "nema_size",
                     "mounting_style",
                     "wall_thickness",
                     "base_thickness"
@@ -624,7 +667,7 @@
             "to_state": {
                 "nema_size": 34
             },
-            "frames": 5,
+            "frames": 2,
             "duration_ms": 2500,
             "easing": "ease-in-out",
             "mode": "mount"

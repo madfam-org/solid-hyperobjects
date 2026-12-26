@@ -76,7 +76,9 @@ holes of each part are one cylinder repeated by a linear pattern, as `pushPoints
 `EPS` and `CHANNEL_CLR` keep the script's names and values. Every node has a name in English
 and Spanish.
 
-- **Verification.** `graph-sweep` (hyperobjects-spec) compares the two solids at the defaults, every preset, both ends of every slider and a seeded set of random settings: 49 of 49 settings agree, worst gap under 1e-6, and the mesh is closed at each (2026-12-24).
+- **Verification.** The script and graph were compared at the defaults, presets, parameter
+  limits and two sets of 200 random samples per mode (seeds `20261225` and `4242`).
+  All 783 allowed cases matched. The manifest rejected another 45 settings.
 - **Which one renders.** The script stays the source the platform renders and the oracle the graph is checked against.
 
 ## Licence
