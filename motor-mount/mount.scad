@@ -1,6 +1,6 @@
 // Yantra4D NEMA Motor Mount
 // Parametric motor bracket for NEMA 17/23/34 stepper motors
-// Uses NopSCADlib dimensions for accurate motor hole patterns
+// The dimension table is shared with mount.py and its node graph.
 
 include <BOSL2/std.scad>
 
@@ -8,11 +8,12 @@ include <BOSL2/std.scad>
 nema_size = 17;
 wall_thickness = 4;
 base_thickness = 5;
-mounting_style = 0;  // 0 = flat plate, 1 = L-bracket
+mounting_style = 0;  // 0 = square plate, 1 = L-bracket, 2 = wide flat plate
 fn = 0;
 render_mode = 0;
 
-$fn = fn > 0 ? fn : 48;
+// At the largest 37 mm bore radius, 64 facets keep chord error below 0.05 mm.
+$fn = fn > 0 ? fn : 64;
 
 // NEMA motor dimensions lookup
 // [face_width, hole_spacing, shaft_hole_d, screw_d, body_length]
@@ -29,12 +30,15 @@ shaft_hole_d = dims[2];
 screw_d = dims[3];
 body_len = dims[4];
 
-plate_size = face_w + wall_thickness * 2;
+// Give the upright 0.5 mm of clearance behind the reference motor.
+plate_depth = face_w + wall_thickness * 2 + (mounting_style == 1 ? 1 : 0);
+plate_width = mounting_style == 0 ? plate_depth : face_w + 25;
 bracket_height = mounting_style == 1 ? face_w : 0;
 
 // Mounting base holes
-mount_hole_d = 5;
-mount_hole_spacing = plate_size - 10;
+mount_hole_d = mounting_style == 0 ? 5 : 5.5;
+mount_pitch_x = plate_width - (mounting_style == 0 ? 10 : 12.5);
+mount_pitch_y = mounting_style == 0 ? plate_depth - 10 : face_w - 14;
 
 module motor_plate() {
     // The plate is anchored BOT, so it spans z = 0 .. base_thickness and its
@@ -47,7 +51,7 @@ module motor_plate() {
     // the plate came out 7.4% heavier than mount.py's.
     difference() {
         // Base plate using BOSL2 cuboid
-        cuboid([plate_size, plate_size, base_thickness], anchor=BOT);
+        cuboid([plate_width, plate_depth, base_thickness], anchor=BOT);
 
         // Center shaft hole
         translate([0, 0, base_thickness/2])
@@ -56,12 +60,12 @@ module motor_plate() {
         // Motor screw holes (4 corners)
         for (x = [-1, 1], y = [-1, 1])
             translate([x * hole_spacing/2, y * hole_spacing/2, base_thickness/2])
-                cylinder(d=screw_d + 0.3, h=base_thickness + 2, anchor=CENTER, $fn=24);
+                cylinder(d=screw_d + 0.3, h=base_thickness + 2, anchor=CENTER, $fn=$fn);
 
         // Mounting holes for attaching to surface
         for (x = [-1, 1], y = [-1, 1])
-            translate([x * mount_hole_spacing/2, y * mount_hole_spacing/2, base_thickness/2])
-                cylinder(d=mount_hole_d, h=base_thickness + 2, anchor=CENTER, $fn=24);
+            translate([x * mount_pitch_x/2, y * mount_pitch_y/2, base_thickness/2])
+                cylinder(d=mount_hole_d, h=base_thickness + 2, anchor=CENTER, $fn=$fn);
     }
 }
 
@@ -69,18 +73,17 @@ module l_bracket() {
     motor_plate();
 
     // Vertical bracket wall using BOSL2 cuboid
-    translate([0, -plate_size/2 + wall_thickness/2, (bracket_height + base_thickness)/2])
+    translate([0, -plate_depth/2 + wall_thickness/2, (bracket_height + base_thickness)/2])
         difference() {
-            cuboid([plate_size, wall_thickness, bracket_height + base_thickness], anchor=CENTER);
-            // Lightening holes
-            translate([0, 0, 0])
-                xcyl(d=bracket_height * 0.5, l=plate_size + 2, $fn=$fn);
+            cuboid([plate_width, wall_thickness, bracket_height + base_thickness], anchor=CENTER);
+            // Bore normal to the wall. An X-axis cutter severs the entire upright.
+            ycyl(d=bracket_height * 0.5, l=wall_thickness + 2, $fn=$fn);
         }
 }
 
 // --- Render mode dispatch ---
 if (render_mode == 0) {
-    if (mounting_style == 0) {
+    if (mounting_style != 1) {
         motor_plate();
     } else {
         l_bracket();
