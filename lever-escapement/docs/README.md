@@ -19,7 +19,7 @@ With the wheel at the origin, the lever's arbor stands on +y at `D = (outer_dia 
 One full swing of the balance lets one tooth past, in two beats of half a tooth each: `180 / teeth = tooth face + pallet + drop`. The pallets take what the tooth and the drop leave.
 
 - **Lock.** A tooth's corner rests on a pallet's long face. The face leans by the draw, so the wheel's own push holds the lever against its stop.
-- **Impulse.** The pin turns the lever until the corner slips onto the short face. First the corner climbs the pallet, then the pallet's edge climbs the tooth.
+- **Impulse.** The pin turns the lever until the corner slips onto the short face. First the corner climbs the pallet, then the pallet's edge climbs the tooth. With much more lift on the tooth than the default, the tooth's heel slides on the pallet instead.
 - **Drop.** The tooth leaves, the wheel turns free for an instant and another tooth lands on the other pallet: the tick.
 
 Two stops, which are part of the plate and not of this cartridge, keep the lever to `swing`.
@@ -35,7 +35,7 @@ Two stops, which are part of the plate and not of this cartridge, keep the lever
 | `rim_width` | 4 | 2–10 mm | Rim width: thickness of the ring the teeth stand on |
 | `swing` | 10 | 8–14° | Lever swing: whole angle the lever turns from one rest to the other |
 | `lock` | 1.75 | 1–3° | Lock: part of that swing in which the wheel is still held |
-| `tooth_lift` | 3 | 1.5–5° | Lift on the tooth: part of the push that the slope of the tooth gives; the pallet gives the rest |
+| `tooth_lift` | 2.25 | 1.5–5° | Lift on the tooth: part of the push that the slope of the tooth gives; the pallet gives the rest |
 | `drop` | 1.5 | 1–3° | Drop: free turn of the wheel between one pallet and the other |
 | `draw` | 13 | 8–18° | Draw: lean of the locking faces, which pulls the pallets toward the wheel |
 | `balance_lift` | 52 | 38–60° | Balance lift: angle of the balance while the pin is in the fork |
@@ -55,6 +55,10 @@ y4d-spec check ./lever-escapement --render --require-openscad --parity --opensca
 ```
 
 `family.py` is the authored source; `main.py` is generated from it and from `commons-lib/hardware/` (`clock_teeth`, `clock_levers`).
+
+The three parts are turned together by `tools/escapement/verify_lever.py`, on every pull request. It moves them through one whole period of the balance by the laws above, on the real solids, and measures that nothing overlaps, that the wheel and the lever never part, that the balance is free while the lever rests, and that one tooth passes. It does the same for sets of parameters drawn at random from those the manifest accepts. It is a check of shape, not of friction or of timekeeping.
+
+The fork and the roller are turned together by `tools/escapement/verify_fork.py`, on every pull request, for the defaults, the presets and a hundred sets of parameters drawn at random from those the manifest accepts. Nothing may overlap: not the guard finger, not the pin as it leaves the slot, not the middle of the roller. It is a check of shape, on flat cuts of the cartridge's own geometry.
 
 ## En español
 
@@ -77,7 +81,7 @@ Con la rueda en el origen, el eje del áncora está sobre +y a `D = (outer_dia /
 Una oscilación completa del volante deja pasar un diente, en dos golpes de medio diente: `180 / teeth = cara del diente + paleta + caída`. Las paletas ocupan lo que dejan el diente y la caída.
 
 - **Reposo.** La esquina de un diente descansa en la cara larga de una paleta. La cara está inclinada por el tiro, así que el empuje de la propia rueda sujeta el áncora contra su tope.
-- **Impulso.** La elipse gira el áncora hasta que la esquina pasa a la cara corta. Primero la esquina sube por la paleta; después el borde de la paleta sube por el diente.
+- **Impulso.** La elipse gira el áncora hasta que la esquina pasa a la cara corta. Primero la esquina sube por la paleta; después el borde de la paleta sube por el diente. Con mucho más levante en el diente que el valor inicial, lo que se desliza por la paleta es el talón del diente.
 - **Caída.** El diente sale, la rueda gira libre un instante y otro diente cae en la otra paleta: el tictac.
 
 Dos topes, que son parte de la platina y no de este cartucho, limitan el áncora a `swing`.
@@ -91,7 +95,7 @@ Dos topes, que son parte de la platina y no de este cartucho, limitan el áncora
 | `rim_width` | 4 | 2–10 mm | Ancho del aro: espesor del anillo que lleva los dientes |
 | `swing` | 10 | 8–14° | Giro del áncora: ángulo completo que gira el áncora de un reposo al otro |
 | `lock` | 1.75 | 1–3° | Reposo: parte de ese giro en que la rueda sigue detenida |
-| `tooth_lift` | 3 | 1.5–5° | Levante en el diente: parte del impulso que da la pendiente del diente; la paleta da el resto |
+| `tooth_lift` | 2.25 | 1.5–5° | Levante en el diente: parte del impulso que da la pendiente del diente; la paleta da el resto |
 | `drop` | 1.5 | 1–3° | Caída: giro libre de la rueda entre una paleta y la otra |
 | `draw` | 13 | 8–18° | Tiro: inclinación de las caras de reposo, que jala las paletas hacia la rueda |
 | `balance_lift` | 52 | 38–60° | Levante del volante: ángulo del volante mientras la elipse está en la horquilla |

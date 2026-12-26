@@ -46,6 +46,8 @@ y4d-spec check ./coaxial-escapement --render --require-openscad --parity --opens
 
 `family.py` is the authored source; `main.py` is generated from it and from `commons-lib/hardware/` (`clock_teeth`, `clock_wheels`, `clock_levers`).
 
+The fork and the roller are turned together by `tools/escapement/verify_fork.py`, on every pull request, for the defaults, the presets and a hundred sets of parameters drawn at random from those the manifest accepts. Nothing may overlap: not the guard finger, not the pin as it leaves the slot, not the middle of the roller. It is a check of shape, on flat cuts of the cartridge's own geometry. The wheel is not part of it.
+
 ## En español
 
 El escape nuevo con más éxito del siglo pasado, inventado por el relojero inglés George Daniels en los años setenta. Dos ruedas en un mismo eje se reparten el trabajo: la grande empuja el volante directamente en un golpe y la pequeña empuja el áncora en el siguiente, mientras dos piedras del áncora sólo detienen la rueda y nunca resbalan bajo un empuje. Le quita al escape de áncora casi todo el roce y casi todo el aceite.
