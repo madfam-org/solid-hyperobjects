@@ -35,7 +35,7 @@ None of them deploys.
 
 | PR | Purpose | State |
 |---|---|---|
-| [#259](https://github.com/madfam-org/solid-hyperobjects/pull/259) | `mini-workstation`: a parametric desktop diorama | Open |
+| [#259](https://github.com/madfam-org/solid-hyperobjects/pull/259) | `mini-workstation`: a parametric desktop diorama | Merged 2026-12-25, after this snapshot |
 | [#253](https://github.com/madfam-org/solid-hyperobjects/pull/253) | `candybar-handheld`: a handheld with every control a named part | Draft |
 | [#82](https://github.com/madfam-org/solid-hyperobjects/pull/82) | `flange-plate`: bolt spacing derived from the count | Older draft |
 
