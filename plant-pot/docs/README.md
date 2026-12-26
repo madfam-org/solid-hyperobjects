@@ -17,7 +17,7 @@ configurator: [Yantra4D](https://app.yantra4d.com).
 | :--- | :--- | :--- |
 | **Drainage Pot** | `pot` | Tapered vessel with a central + ring drainage array, optional rolled rim and foot ring. |
 | **Drip Saucer** | `saucer` | A shallow nesting tray with an inner support ridge to keep the pot above caught water. |
-| **Hanging Pot** | `hanging_pot` | The pot plus 2–6 pierced lugs on the rim for cord or wire. |
+| **Hanging Pot** | `hanging_pot` | The pot plus 2–6 lugs on the rim. See the cord clearance issue below. |
 
 ## Parameters
 
@@ -61,6 +61,11 @@ configurator: [Yantra4D](https://app.yantra4d.com).
 
 - Engine: **CadQuery** (`main.py`). Exports STL / 3MF / STEP / GLB / GLTF / OBJ.
 - Self-contained (sandbox-safe): parameters read via a `PARAM(lambda: name,
-  default)` guard; the final solid is assigned to `result`. The rolled rim and the
-  drain ring are wrapped in try/except so extreme inputs still build watertight.
-- All shipped presets and every mode render **watertight**.
+  default)` guard. The script assigns the final solid to `result`.
+- The wall and rolled rim revolve together around the pot's centerline.
+  The script reports rim construction failures. The drainage ring still
+  uses a guarded cut.
+- **Cord clearance needs review.** The cutter starts inside each lug and runs
+  along the local tangent. Material remains in the intended radial opening
+  at the default dimensions and in the hanging preset. Keep the hanging pot
+  on hold for a separate cord-hole correction and physical verification.
