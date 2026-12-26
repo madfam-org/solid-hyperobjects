@@ -1,0 +1,106 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Spherical drilled bead"
+ },
+ "parameters": {
+  "size": {
+   "default": 12
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 12"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "model_part",
+   "type": "sphere",
+   "params": {
+    "r": {
+     "expr": "6 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Spherical drilled bead",
+     "es": "Parte de: Cuenta esférica perforada"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.5 * section * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_blank",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "16 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: cylinder",
+     "es": "Sin colocar: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "translate",
+   "inputs": {
+    "shape": "cyl_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "(-8) * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "cut",
+   "inputs": {
+    "a": "model_part",
+    "b": "cyl"
+   },
+   "meta": {
+    "label": {
+     "en": "Spherical drilled bead",
+     "es": "Cuenta esférica perforada"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}
