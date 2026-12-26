@@ -1,0 +1,159 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Fixed bar cufflink"
+ },
+ "parameters": {
+  "size": {
+   "default": 16
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 16"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cyl_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "7 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder",
+     "es": "Contorno: cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "2 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder",
+     "es": "Cilindro"
+    }
+   }
+  },
+  {
+   "id": "cyl_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.8 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: cylinder 2",
+     "es": "Contorno: cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "cyl_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "cyl_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "13 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Cylinder 2",
+     "es": "Cilindro 2"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "cyl",
+    "b": "cyl_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Fixed bar cufflink",
+     "es": "Unión: Mancuernilla de barra fija"
+    }
+   }
+  },
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "14 * S"
+    },
+    "d": {
+     "expr": "4 * S"
+    },
+    "h": {
+     "expr": "3 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "13 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "box"
+   },
+   "meta": {
+    "label": {
+     "en": "Fixed bar cufflink",
+     "es": "Mancuernilla de barra fija"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}
