@@ -79,7 +79,24 @@ def _pot_body():
     base_r_out = base_r_in + wall
     rim_r_out = rim_r_in + wall
 
-    outer = _frustum(base_r_out, rim_r_out, pot_h)
+    if rim_lip:
+        # Build the outer wall and rolled rim from one continuous section.
+        # Meet the circle where the tapered wall is exactly one radius from
+        # the rim centre. A separate lip union can fail on a thin wall.
+        lip = min(wall * 0.9, 2.6)
+        slope = (rim_r_out - base_r_out) / pot_h
+        drop = lip / math.sqrt(1.0 + slope * slope)
+        outer = (
+            cq.Workplane("XZ")
+            .moveTo(0, 0)
+            .lineTo(base_r_out, 0)
+            .lineTo(rim_r_out - slope * drop, pot_h - drop)
+            .threePointArc((rim_r_out + lip, pot_h), (rim_r_out - lip, pot_h))
+            .lineTo(0, pot_h).close()
+            .revolve(360, (0, 0), (0, 1))
+        )
+    else:
+        outer = _frustum(base_r_out, rim_r_out, pot_h)
     # Inner cavity starts at the floor and opens slightly wider at the rim.
     inner = _frustum(base_r_in, rim_r_in, pot_h - floor + 1.0, z0=floor)
     body = outer.cut(inner)
@@ -96,23 +113,14 @@ def _pot_body():
         )
         body = body.union(ring)
 
-    if rim_lip:
-        # A small torus-like rolled rim: a ring bar around the top edge for grip.
-        try:
-            lip = (
-                cq.Workplane("XZ")
-                .center(rim_r_out, pot_h)
-                .circle(min(wall * 0.9, 2.6))
-                .revolve(360, (0, 0, 0), (0, 1, 0))
-            )
-            body = body.union(lip)
-        except Exception:
-            pass  # rim lip is comfort/strength — never fatal
-
     try:
         body = body.clean()
     except Exception:
         pass
+    if rim_lip and target_part == "hanging_pot":
+        # Rotate the whole vessel so the seams stay together and sit
+        # between tabs. Moving just the outer seam can split the mesh.
+        body = body.rotate((0, 0, 0), (0, 0, 1), 180.0 / hang_lugs)
     return body, rim_r_out
 
 
@@ -181,11 +189,17 @@ def build_hanging_pot():
     body, rim_r_out = _pot_body()
     body = _drain_holes(body)
 
+    # Axis-aligned tabs can lose their lower roots where they cross the
+    # rolled rim. Work between the axes and undo the turn after fitting.
+    # Each tab angle is 45 * (8*i + 1) / hang_lugs, never a multiple of 90.
+    offset = 45.0 / hang_lugs if rim_lip else 0.0
+    if rim_lip:
+        body = body.rotate((0, 0, 0), (0, 0, 1), offset)
     lug_w = max(10.0, lug_hole * 2.4)
     lug_t = max(4.0, wall * 1.4)
     lug_up = 6.0  # how far the lug rises above the rim
     for i in range(hang_lugs):
-        ang = (360.0 / hang_lugs) * i
+        ang = (360.0 / hang_lugs) * i + offset
         a = math.radians(ang)
         cx, cy = math.cos(a), math.sin(a)
         # Tab centered on the rim, standing up and slightly outboard.
@@ -206,6 +220,8 @@ def build_hanging_pot():
             .translate((cx * (rim_r_out - 0.5), cy * (rim_r_out - 0.5), pot_h + lug_up))
         )
         body = body.union(tab).cut(hole)
+    if rim_lip:
+        body = body.rotate((0, 0, 0), (0, 0, 1), -offset)
     try:
         body = body.clean()
     except Exception:
