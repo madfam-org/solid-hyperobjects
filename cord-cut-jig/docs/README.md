@@ -68,6 +68,19 @@ from the hand that holds the cord, but a knife is still a knife.
 - **Cord channel and blade slot** (`cord_channel`): `cord_d`, `blade_w`,
   `block_h`. No frame is declared: it is a guide, not a mate.
 
+## Graph twin
+
+`cord-cut-jig.graph.json` is a node-graph twin of `main.py` (graph format 1.1), with both
+modes in one graph: the same parameters, constants and order of operations. The two screw
+holes of each part are one cylinder repeated by a linear pattern, as `pushPoints` repeats it.
+`EPS` and `CHANNEL_CLR` keep the script's names and values. Every node has a name in English
+and Spanish.
+
+- **Verification.** The script and graph were compared at the defaults, presets, parameter
+  limits and two sets of 200 random samples per mode (seeds `20261225` and `4242`).
+  All 783 allowed cases matched. The manifest rejected another 45 settings.
+- **Which one renders.** The script stays the source the platform renders and the oracle the graph is checked against.
+
 ## Licence
 
 CERN-OHL-W-2.0. See `LICENSE`.
