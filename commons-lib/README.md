@@ -61,6 +61,7 @@ would never see the change.
 | `case_flexure.py` | `flexure_pose`, `flexure_web`, `flexure_lid`, `media_pocket_frame`, `outer_sleeve_lips` | `media_cases` |
 | `clock_bars.py` | `bar_corners`, `bent_bar` | — |
 | `clock_cams.py` | `lever_tip`, `cam_track`, `cam_edge`, `stepped` | — |
+| `clock_cases.py` | `screw_ridge`, `wire_coil`, `slab`, `rounded`, `moulding`, `hinge_low`, `hinge_seat`, `hinge_high` | `clock_bars` |
 | `clock_drives.py` | `face_saw`, `crown_teeth`, `knurled` | `clock_wheels` |
 | `clock_jumps.py` | `star_points`, `star_flank`, `nose_for`, `nose_place`, `nose_lift`, `jumper`, `finger`, `finger_axis` | `clock_wheels` |
 | `clock_levers.py` | `fork_sizes`, `lever_fork`, `double_roller` | `clock_wheels` |
@@ -91,7 +92,8 @@ The first twelve components were lifted unchanged from
 and plug-in media, handhelds, cases, cables, power adapters, docks and stands.
 The `clock_*` modules make the parts of clocks and watches: teeth, wheels, springs,
 levers and dials, star wheels that jump, cams computed from what they must do, and
-the teeth and knurls of a winding stem, and bars bent in space.
+the teeth and knurls of a winding stem, bars bent in space, and the boards, mouldings,
+threads and hinges of a case.
 Public helpers share the same flat inline namespace as components; private
 helpers are omitted from this table but still participate in collision checks.
 Python names are not CDG IDs: interface bindings belong to each component's
