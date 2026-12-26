@@ -61,6 +61,20 @@ so the allowance can be tuned per material/printer.
   repeatable, square holes without a drill press or layout marking.
 - **License:** CERN-OHL-W-2.0
 
+## Graph twin
+
+`drill-guide.graph.json` is a node-graph twin of `main.py` (graph format 1.1), with the three
+modes in one graph: the same parameters, clamps and order of operations. The bores are one
+cylinder repeated by linear patterns whose counts are `holes`, `rows` and `cols`, so any count
+works. `max` and `min` are conditionals, because graph expressions have no functions. The script
+rounds the corners only when the radius is above 0.3; it always is, so the graph's fillet is
+unconditional. Every node has a name in English and Spanish.
+
+- **Verification.** The script and graph were compared at the defaults, presets, parameter
+  limits and two sets of 200 random samples per mode (seeds `20261225` and `4242`).
+  All 1,257 comparisons matched. The largest relative difference was below 2.2 × 10⁻¹⁴.
+- **Which one renders.** The script stays the source the platform renders and the oracle the graph is checked against.
+
 ## Engine notes
 
 - Engine: **CadQuery** (`main.py`). Exports STL / 3MF / STEP / GLB / GLTF / OBJ.
