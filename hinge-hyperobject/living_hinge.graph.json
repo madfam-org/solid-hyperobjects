@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Living Hinge (graph)",
-    "notes": "Rebuild of living_hinge.scad: two leaves and a web, the same parameters and constants. fn is not read: it counts the segments of an OpenSCAD circle, and a circle here is exact."
+    "notes": "Twin of living_hinge.scad. The web has two straight ends and a circular bend of constant centreline radius. The ends meet directly at 180 degrees. Both select branches build, so the unused flat-pose revolve needs a positive angle. fn affects only the faceted OpenSCAD bend."
   },
   "parameters": {
     "hinge_width": {"default": 30},
@@ -13,19 +13,46 @@
   },
   "derived": [
     {"id": "leaf_h", "expr": "3"},
-    {"id": "web_len", "expr": "hinge_thickness > 0.3 ? hinge_thickness : 0.3"}
+    {"id": "span", "expr": "16"},
+    {"id": "radius", "expr": "4"},
+    {"id": "turn", "expr": "180 - bend_angle"},
+    {"id": "tail", "expr": "(span - radius * turn * 3.141592653589793 / 180) / 2"},
+    {"id": "outer", "expr": "radius + hinge_thickness / 2"},
+    {"id": "inner", "expr": "radius - hinge_thickness / 2"},
+    {"id": "end_y", "expr": "tail + leaf_length"},
+    {"id": "top_z", "expr": "leaf_h - outer"}
   ],
   "nodes": [
-    {"id": "fixed_leaf_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: fixed leaf", "es": "Sin colocar: hoja fija"}}},
-    {"id": "fixed_leaf", "type": "translate", "inputs": {"shape": "fixed_leaf_blank"}, "params": {"y": {"expr": "-web_len / 2 - leaf_length / 2"}, "z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "Fixed leaf", "es": "Hoja fija"}}},
-    {"id": "web_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "web_len"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: flexible web", "es": "Sin colocar: lámina flexible"}}},
-    {"id": "web", "type": "translate", "inputs": {"shape": "web_blank"}, "params": {"z": {"expr": "leaf_h / 2"}}, "meta": {"label": {"en": "Flexible web", "es": "Lámina flexible"}}},
-    {"id": "moving_flat_blank", "type": "box", "params": {"w": {"expr": "hinge_width"}, "d": {"expr": "leaf_length"}, "h": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Unplaced: moving leaf, flat", "es": "Sin colocar: hoja móvil, plana"}}},
-    {"id": "moving_flat", "type": "translate", "inputs": {"shape": "moving_flat_blank"}, "params": {"y": {"expr": "leaf_length / 2"}, "z": {"expr": "-leaf_h / 2"}}, "meta": {"label": {"en": "Moving leaf, flat", "es": "Hoja móvil, plana"}}},
-    {"id": "moving_bent", "type": "rotate", "inputs": {"shape": "moving_flat"}, "params": {"axis": "x", "angle": {"expr": "-(180 - bend_angle)"}}, "meta": {"label": {"en": "Moving leaf, turned", "es": "Hoja móvil, girada"}}},
-    {"id": "moving_leaf", "type": "translate", "inputs": {"shape": "moving_bent"}, "params": {"y": {"expr": "web_len / 2"}, "z": {"expr": "leaf_h"}}, "meta": {"label": {"en": "Moving leaf", "es": "Hoja móvil"}}},
-    {"id": "leaf_and_web", "type": "union", "inputs": {"a": "fixed_leaf", "b": "web"}, "meta": {"label": {"en": "Fixed leaf and web", "es": "Hoja fija y lámina"}}},
-    {"id": "hinge_body", "type": "union", "inputs": {"a": "leaf_and_web", "b": "moving_leaf"}, "meta": {"label": {"en": "Hinge body", "es": "Cuerpo de bisagra"}}}
+    {
+      "id": "leaf_profile", "type": "profile_polyline",
+      "params": {"plane": "YZ", "points": [
+        [{"expr": "-end_y"}, {"expr": "-outer"}],
+        [0, {"expr": "-outer"}],
+        [0, {"expr": "-inner"}],
+        [{"expr": "-tail"}, {"expr": "-inner"}],
+        [{"expr": "-tail"}, {"expr": "top_z"}],
+        [{"expr": "-end_y"}, {"expr": "top_z"}]
+      ]},
+      "meta": {"label": {"en": "Leaf and straight web profile", "es": "Perfil de hoja y tramo recto del alma"}}
+    },
+    {"id": "fixed_leaf", "type": "extrude", "inputs": {"profile": "leaf_profile"}, "params": {"height": {"expr": "hinge_width"}}, "meta": {"label": {"en": "Fixed leaf and straight web", "es": "Hoja fija y tramo recto del alma"}}},
+    {"id": "moving_flat", "type": "reflect", "inputs": {"shape": "fixed_leaf"}, "params": {"plane": "XZ"}, "meta": {"label": {"en": "Moving leaf, flat", "es": "Hoja móvil, plana"}}},
+    {"id": "moving_leaf", "type": "rotate", "inputs": {"shape": "moving_flat"}, "params": {"axis": "x", "angle": {"expr": "turn"}}, "meta": {"label": {"en": "Moving leaf and straight web", "es": "Hoja móvil y tramo recto del alma"}}},
+    {
+      "id": "web_profile", "type": "profile_polyline",
+      "params": {"plane": "XZ", "points": [
+        [0, {"expr": "-outer"}],
+        [{"expr": "hinge_width"}, {"expr": "-outer"}],
+        [{"expr": "hinge_width"}, {"expr": "-inner"}],
+        [0, {"expr": "-inner"}]
+      ]},
+      "meta": {"label": {"en": "Web cross section", "es": "Sección transversal del alma"}}
+    },
+    {"id": "web", "type": "revolve", "inputs": {"profile": "web_profile"}, "params": {"axis": "x", "angle": {"expr": "turn > 0 ? turn : 180"}}, "meta": {"label": {"en": "Circular bend", "es": "Curva circular"}}},
+    {"id": "bent_web", "type": "union", "inputs": {"a": "fixed_leaf", "b": "web"}, "meta": {"label": {"en": "Fixed leaf with bend", "es": "Hoja fija con curva"}}},
+    {"id": "leaf_and_web", "type": "select", "inputs": {"if_true": "bent_web", "if_false": "fixed_leaf"}, "params": {"when": {"expr": "turn > 0"}}, "meta": {"label": {"en": "Bend only when folded", "es": "Curva solo al plegar"}}},
+    {"id": "joined", "type": "union", "inputs": {"a": "leaf_and_web", "b": "moving_leaf"}, "meta": {"label": {"en": "Continuous hinge", "es": "Bisagra continua"}}},
+    {"id": "hinge_body", "type": "translate", "inputs": {"shape": "joined"}, "params": {"x": {"expr": "-hinge_width / 2"}, "y": {"expr": "tail - span / 2"}, "z": {"expr": "outer"}}, "meta": {"label": {"en": "Hinge on the bed", "es": "Bisagra sobre la base"}}}
   ],
   "outputs": {
     "hinge_body": "hinge_body"
