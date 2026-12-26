@@ -1,0 +1,223 @@
+{
+ "version": "1.1.0",
+ "units": "mm",
+ "meta": {
+  "title": "Tiara connector"
+ },
+ "parameters": {
+  "size": {
+   "default": 38
+  },
+  "section": {
+   "default": 1
+  }
+ },
+ "derived": [
+  {
+   "id": "S",
+   "expr": "size / 38"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "box_blank",
+   "type": "box",
+   "params": {
+    "w": {
+     "expr": "38 * S"
+    },
+    "d": {
+     "expr": "6 * S"
+    },
+    "h": {
+     "expr": "3 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Unplaced: box",
+     "es": "Sin colocar: caja"
+    }
+   }
+  },
+  {
+   "id": "box",
+   "type": "translate",
+   "inputs": {
+    "shape": "box_blank"
+   },
+   "params": {
+    "z": {
+     "expr": "1.5 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Box",
+     "es": "Caja"
+    }
+   }
+  },
+  {
+   "id": "ring_outline",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "3 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring",
+     "es": "Contorno: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_part",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline"
+   },
+   "params": {
+    "height": {
+     "expr": "8 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring",
+     "es": "Parte de: anillo"
+    }
+   }
+  },
+  {
+   "id": "ring_outline_2",
+   "type": "profile_circle",
+   "params": {
+    "r": {
+     "expr": "1.3 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Outline: ring 2",
+     "es": "Contorno: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring_part_2",
+   "type": "extrude",
+   "inputs": {
+    "profile": "ring_outline_2"
+   },
+   "params": {
+    "height": {
+     "expr": "8 * S * section"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: ring 2",
+     "es": "Parte de: anillo 2"
+    }
+   }
+  },
+  {
+   "id": "ring",
+   "type": "cut",
+   "inputs": {
+    "a": "ring_part",
+    "b": "ring_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Ring",
+     "es": "Anillo"
+    }
+   }
+  },
+  {
+   "id": "model_part",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "x": {
+     "expr": "(-14) * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tiara connector",
+     "es": "Parte de: Conector para diadema ornamental"
+    }
+   }
+  },
+  {
+   "id": "model_join",
+   "type": "union",
+   "inputs": {
+    "a": "box",
+    "b": "model_part"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tiara connector",
+     "es": "Unión: Conector para diadema ornamental"
+    }
+   }
+  },
+  {
+   "id": "model_join_2",
+   "type": "union",
+   "inputs": {
+    "a": "model_join",
+    "b": "ring"
+   },
+   "meta": {
+    "label": {
+     "en": "Joined: Tiara connector 2",
+     "es": "Unión: Conector para diadema ornamental 2"
+    }
+   }
+  },
+  {
+   "id": "model_part_2",
+   "type": "translate",
+   "inputs": {
+    "shape": "ring"
+   },
+   "params": {
+    "x": {
+     "expr": "14 * S"
+    }
+   },
+   "meta": {
+    "label": {
+     "en": "Part of: Tiara connector 2",
+     "es": "Parte de: Conector para diadema ornamental 2"
+    }
+   }
+  },
+  {
+   "id": "model",
+   "type": "union",
+   "inputs": {
+    "a": "model_join_2",
+    "b": "model_part_2"
+   },
+   "meta": {
+    "label": {
+     "en": "Tiara connector",
+     "es": "Conector para diadema ornamental"
+    }
+   }
+  }
+ ],
+ "outputs": {
+  "model": "model"
+ }
+}
