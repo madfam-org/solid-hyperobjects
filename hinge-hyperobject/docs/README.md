@@ -7,38 +7,45 @@ Parametric print-in-place hinges for mechanical assemblies. Three hinge types co
 | Mode | Description | Key Parameters |
 |------|-------------|----------------|
 | Living Hinge | Thin-web flex hinge between two flat leaves | `hinge_thickness`, `bend_angle` |
-| Pin Hinge | Multi-knuckle revolute joint; two bodies that turn on each other | `pin_diameter`, `num_knuckles`, `clearance` |
-| Ball Joint | Print-in-place ball-and-socket; two bodies that swivel on each other | `socket_diameter`, `clearance` |
+| Pin Hinge | Two leaves rotating around a shared pin | `pin_diameter`, `num_knuckles`, `clearance` |
+| Ball Joint | Two bodies that swivel on a captive ball | `socket_diameter`, `clearance` |
 
 All modes share `hinge_width` and `leaf_length` for consistent mounting dimensions.
 
 ## How the joints move
 
-Both joints lie flat on the bed and come out as **two separate bodies**. `clearance` is the gap
-everywhere the two face each other.
+Both joints lie flat on the bed and export as **two separate bodies**. `clearance` sets the
+radial gap around the pin or ball. Facets can make the gap slightly larger.
 
 **Pin hinge**
 
 - The even knuckles belong to the left leaf and are solid with the pin. The odd ones belong to the
   right leaf and turn on it.
 - It opens and closes through 180°, from flat to closed.
-- With three knuckles or more it cannot slide apart. With **two** it is a lift-off hinge: the right
-  leaf slides off the end of the pin.
+- Three or more knuckles keep the leaves together. With **two**, the right leaf slides off the
+  end of the pin to make a lift-off hinge.
 - Leaves are 3 mm thick, and thinner with a pin of 2.5 mm or less, so that they can close.
 
 **Ball joint**
 
-- The stem leaves through a slot in the side of the socket and stands on the ball's own plate.
-- It swings 22° to 30° to either side, at least 90° up and down, and spins freely around its stem.
-  Plates much wider than the socket meet sooner: 12° with an 8 mm ball on 100 mm plates.
-- Circles have at least 16 segments, whatever `fn` says: with 8, the smallest ball barely holds.
-- Every opening in the socket is three quarters of the ball's diameter, so the ball stays in.
+- `socket_diameter` sets the ball diameter. The stem passes through a side slot to its own plate.
+- In 1° steps at the defaults the ball swung 28° either way, with contact at 29°. Wider plates
+  can meet sooner. The ball also tilts 90° up and down and rotates about its stem.
+- The socket openings normally span three quarters of the ball diameter. With an 8 mm ball and
+  1 mm clearance the centre drops 0.125 mm to give the ball a flat foot. The top and bottom
+  openings then span about 6.32 mm before faceting. The side slot keeps its original width.
+- The joint uses at least 16 segments even if `fn` is lower. Coarser facets shrink the ball.
 
-**Checked** on the exported meshes at 72 settings (2026-12-24): the defaults, the presets, the slider
-ends the constraints allow, random settings and extreme combinations. Each gives two closed bodies
-on the bed with the clearance between them. Then one body was moved against the other to look for
-collisions, the hinge was pushed along its pin, and the ball was pulled in 26 directions from six
-positions to see that it stays. Nobody has printed this version yet.
+**Checking the foot.** Export the 8 mm ball at 1 mm clearance with `fn=8`. In the STL, sum the
+areas of the triangles on the bed directly beneath the ball, excluding the socket and plates.
+The ball alone should cover about 1.21 mm². At `fn=64` it covers about 2.97 mm².
+
+**Motion checks.** On 26 December 2026, 70 pin and 59 ball settings exported as two closed
+bodies on the bed. The checks covered defaults, presets, slider limits and random combinations.
+In 5° steps the pin folded through 180°, and the ball tilted 90° both ways and spun a full turn
+about its stem. Each axis was tested separately. Axial shifts checked the pin's lift-off behavior.
+For every ball, a sphere inside the moving body was too large to pass through the socket in any
+direction. These checks used rigid meshes. Bed adhesion, material flex and wear remain untested.
 
 ## Hyperobject Profile
 

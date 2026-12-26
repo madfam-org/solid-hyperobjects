@@ -25,9 +25,12 @@ socket_outer = socket_r + shell_t;
 stem_d       = ball_r * 0.6;           // stem connecting ball to base
 base_h       = 3;                      // base plate thickness
 
-opening_r    = ball_r * 0.75;          // half the width of every opening in the socket
-center_z     = sqrt(socket_r * socket_r - opening_r * opening_r);  // gives that at the bed and the top
-slot_angle   = asin(opening_r / socket_r);                         // and that at the side
+opening_r    = ball_r * 0.75;          // target radius of the openings
+// With an 8 mm ball and 1 mm clearance, the usual height puts only a point on the bed.
+// Lower the ball and socket together to cut a flat foot, keeping the radial gap.
+min_foot     = 0.125;                  // mm cut off the bottom of the ball
+center_z     = min(ball_r - min_foot, sqrt(socket_r * socket_r - opening_r * opening_r));
+slot_angle   = asin(opening_r / socket_r);
 plate_y      = socket_outer + clearance;  // inner edge of the ball's plate, clear of the socket
 slot_reach   = socket_outer * 2;       // longer than the socket wall is far
 post_w       = stem_d + 2;             // post that carries the stem
