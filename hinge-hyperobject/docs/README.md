@@ -1,6 +1,7 @@
 # Parametric Hinge Hyperobject
 
-Parametric print-in-place hinges for mechanical assemblies. Three hinge types cover the most common rotary joint needs: living hinges for simple flex, pin hinges for structural rotation, and ball joints for multi-axis articulation.
+Choose the living hinge for a one-piece flexure, the pin hinge for single-axis rotation
+or the ball joint for a swivel. Dimensions are in millimetres.
 
 ## Modes
 
@@ -12,9 +13,34 @@ Parametric print-in-place hinges for mechanical assemblies. Three hinge types co
 
 All modes share `hinge_width` and `leaf_length` for consistent mounting dimensions.
 
-## How the joints move
+## Living hinge
 
-Both joints lie flat on the bed and export as **two separate bodies**. `clearance` sets the
+**Set `bend_angle` to 180° before exporting for print.** At 180° the entire underside
+lies on the XY bed at Z = 0. The flat footprint is `hinge_width` by
+`2 × leaf_length + 16`. The default 90° shows a right angle. At 0° the leaves
+are folded back over one another. Use the bent poses to inspect the shape.
+
+The two 3 mm leaves and the web form **one continuous body**. The web runs across
+the full width along X. `hinge_thickness` sets its thickness normal to the surface,
+from 0.3 to 2 mm. The fixed leaf ends at Y = −8. The moving leaf turns upward
+about X. At 0° the facing surfaces of the leaves are `2 + hinge_thickness` apart.
+
+The 16 mm web keeps the same centreline length in every pose. A circular arc of
+4 mm centreline radius joins two straight tangent ends of equal length. For a
+turn of `θ = (180 − bend_angle) × π / 180` radians each end measures `8 − 2θ`.
+The straight ends meet directly in the flat pose. The model prescribes a shape.
+It does not simulate bending forces, material strain or springback.
+
+**Checking the fold.** Try 0°, 90° and 180° at both thickness limits. Look for
+one closed solid at each setting and check that the fixed leaf stays on the bed.
+The exact volume in mm³ remains
+`hinge_width × (6 × leaf_length + 16 × hinge_thickness)`. OpenSCAD represents
+the curved region with chords, so its volume approaches this value as `fn`
+increases. The bend uses at least 16 segments per full turn.
+
+## Pin hinge and ball joint
+
+Both joints rest on the bed and export as **two separate bodies**. `clearance` sets the
 radial gap around the pin or ball. Facets can make the gap slightly larger.
 
 **Pin hinge**
@@ -47,24 +73,40 @@ about its stem. Each axis was tested separately. Axial shifts checked the pin's 
 For every ball, a sphere inside the moving body was too large to pass through the socket in any
 direction. These checks used rigid meshes. Bed adhesion, material flex and wear remain untested.
 
-## Hyperobject Profile
+## Before printing
 
-- **Domain**: Industrial
-- **CDG Interfaces**:
-  - `revolute_axis` (rail) -- pin diameter and hinge width define the rotation axis
-  - `mounting_surface` (surface) -- leaf dimensions define attachment geometry
-- **Material Awareness**: Shrinkage compensation enabled, tolerance varies by material
-- **Commons License**: CERN-OHL-W-2.0
+- Check the sliced toolpaths across the web and both transitions to the leaves.
+  A thin section may be omitted or rounded to whole layers. Test a sample with
+  the intended process, material and loading before using a flexure.
+- For the pin and ball joints, `clearance` starts at 0.4 mm per side. Check that
+  the slicer keeps the bodies separate. The cartridge applies no automatic
+  shrinkage correction or material-dependent tolerance.
+- The geometry checks do not establish print success, load capacity or cycle life.
 
-## Print Tips
+## Graph twin and sources
 
-- **PLA**: Good for living hinges at low cycle counts (~200 flex cycles before fatigue). Use 0.5-0.8mm web thickness.
-- **TPU/TPE**: Best for high-cycle living hinges (thousands of cycles). Web thickness can go down to 0.3mm.
-- **PETG**: Good structural choice for pin hinges and ball joints. More heat-resistant than PLA.
-- **Clearance**: Start with 0.4mm clearance for pin hinge and ball joint. It is the gap on each side of the pin or the ball, not the total play. Increase to 0.5-0.6mm if parts fuse during printing.
-- **Layer height**: Use 0.15-0.2mm layers for ball joint socket to get smooth articulation.
-- **Orientation**: Print all modes flat on the build plate. Living hinge web must be parallel to bed for proper layer adhesion.
+The living hinge has an OpenSCAD source and a graph-format 1.1 twin.
+`living_hinge.scad` extrudes one closed side profile. The graph in
+`living_hinge.graph.json` fuses both straight ends to an exact revolved
+sector when bent. `fn` changes only the OpenSCAD facets. Every node has
+English and Spanish labels.
 
-## OpenSCAD Libraries
+For a repeatable comparison, use a version of hyperobjects-spec with
+[`graph-sweep --seed`](https://github.com/madfam-org/hyperobjects-spec/blob/1cd2c7478d9097277b76de770261170e0800ecef/src/graph_census/sweep.py)
+and run both commands from the repository root.
 
-Uses [BOSL2](https://github.com/BelfrySCAD/BOSL2) for geometry primitives (`cuboid`, `cyl`, `sphere`).
+```sh
+graph-sweep ./hinge-hyperobject --mode living_hinge --samples 200 --seed 20261225
+graph-sweep ./hinge-hyperobject --mode living_hinge --samples 200 --seed 4242
+```
+
+Count refusals separately. The shared constraint
+`num_knuckles × pin_diameter ≤ hinge_width` rejects widths below 16 mm
+with the default pin values, even in a living hinge sweep. For a direct
+10 mm width check, two knuckles at 4 mm satisfy that rule.
+
+The pin hinge and ball joint use OpenSCAD with
+[BOSL2](https://github.com/BelfrySCAD/BOSL2). They have no graph twins.
+
+The industrial cartridge declares the `revolute_axis` interface for the pin and
+the `mounting_surface` interface for the leaves. Licensed under CERN-OHL-W-2.0.
