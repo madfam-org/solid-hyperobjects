@@ -9,8 +9,8 @@
     },
     "engine": "cadquery",
     "description": {
-      "en": "A right-angle L-bracket that supports a shelf, load-aware. The plate thickness is bounded so the part stays structurally sane, an optional diagonal gusset braces the corner, and screw holes sit on both arms to bolt into the wall and up into the shelf. Print a single bracket or a mirrored left+right pair.\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "Un soporte en L de ángulo recto que sostiene un estante, consciente de la carga. El grosor de la placa está acotado para que la pieza sea estructuralmente sensata, una escuadra diagonal opcional refuerza la esquina, y hay agujeros para tornillos en ambos brazos para fijar a la pared y al estante. Imprime un solo soporte o un par izquierdo+derecho espejado.\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "No load rating. The optional gusset can block holes near the corner. Choose one L-bracket or a mirrored pair. Each arm has a row of holes.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Sin carga nominal indicada. El refuerzo opcional puede tapar agujeros en la esquina. Elige un soporte en L o un par en espejo. Cada brazo tiene una fila de agujeros.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/shelf-bracket.webp",
     "difficulty": "intermediate",
@@ -71,25 +71,25 @@
       "id": "thickness", "type": "slider", "default": 5.0, "min": 2.0, "max": 20.0, "step": 0.5,
       "group": "structure", "modes": ["bracket", "bracket_pair"],
       "label": { "en": "Plate Thickness (mm)", "es": "Grosor de Placa (mm)" },
-      "tooltip": { "en": "Bounded to ~1/4 of the shorter arm for a sane load path", "es": "Acotado a ~1/4 del brazo más corto para una carga sensata" }
+      "tooltip": { "en": "Limited by the shorter arm and the bracket width.", "es": "El brazo más corto y el ancho del soporte limitan el grosor." }
     },
     {
       "id": "brace", "type": "checkbox", "default": true,
       "group": "structure", "modes": ["bracket", "bracket_pair"],
       "label": { "en": "Diagonal Gusset", "es": "Escuadra Diagonal" },
-      "tooltip": { "en": "Triangular brace across the corner for higher load", "es": "Refuerzo triangular en la esquina para mayor carga" }
+      "tooltip": { "en": "Full-width triangle. It can block holes near the corner.", "es": "Triángulo de ancho completo. Puede tapar los agujeros cercanos a la esquina." }
     },
     {
       "id": "screw_d", "type": "slider", "default": 4.5, "min": 2.0, "max": 8.0, "step": 0.5,
       "group": "fastening", "modes": ["bracket", "bracket_pair"],
       "label": { "en": "Screw Hole Ø (mm)", "es": "Ø de Agujero (mm)" },
-      "tooltip": { "en": "Clearance diameter for your screws (e.g. 4.5 for #8/M4)", "es": "Diámetro de holgura para tus tornillos (ej. 4.5 para #8/M4)" }
+      "tooltip": { "en": "Diameter of each circular opening in the plate.", "es": "Diámetro de cada abertura circular de la placa." }
     },
     {
       "id": "holes_per_arm", "type": "slider", "default": 2, "min": 0, "max": 4, "step": 1,
       "group": "fastening", "modes": ["bracket", "bracket_pair"],
       "label": { "en": "Holes per Arm", "es": "Agujeros por Brazo" },
-      "tooltip": { "en": "Number of screw holes on each arm", "es": "Número de agujeros de tornillo en cada brazo" }
+      "tooltip": { "en": "If the holes would touch or overlap, that arm gets one hole.", "es": "Si no hay espacio para separar los agujeros, ese brazo lleva un solo agujero." }
     },
     {
       "id": "gap", "type": "slider", "default": 10.0, "min": 2.0, "max": 60.0, "step": 1,
@@ -125,6 +125,32 @@
       "expression": "screw_d <= width - 4",
       "severity": "error",
       "message": { "en": "Screw hole too large for the bracket width", "es": "Agujero de tornillo demasiado grande para el ancho del soporte" }
+    },
+    {
+      "expression": "holes_per_arm <= 1 || (arm_h > 24+(holes_per_arm-1)*screw_d && (arm_h > 2*thickness+(holes_per_arm+1)*screw_d || arm_h > width-1+(holes_per_arm+1)*screw_d || arm_h > arm_v/2+(holes_per_arm+1)*screw_d || arm_h > 2*(holes_per_arm+1)*screw_d))",
+      "severity": "warning",
+      "applies_to": [
+        "arm_h"
+      ],
+      "message": {
+        "en": "The horizontal arm shows one hole. To keep the holes separate, lengthen the arm or reduce the count or diameter.",
+        "es": "El brazo horizontal solo tiene espacio para un agujero. Alárgalo o reduce la cantidad o el diámetro.",
+        "fr": "Le bras horizontal ne permet qu’un trou. Allongez-le ou réduisez le nombre ou le diamètre des trous.",
+        "pt": "Só há espaço para um furo no braço horizontal. Aumente o comprimento ou reduza a quantidade ou o diâmetro."
+      }
+    },
+    {
+      "expression": "holes_per_arm <= 1 || (arm_v > 24+(holes_per_arm-1)*screw_d && (arm_v > 2*thickness+(holes_per_arm+1)*screw_d || arm_v > width-1+(holes_per_arm+1)*screw_d || arm_v > arm_h/2+(holes_per_arm+1)*screw_d || arm_v > 2*(holes_per_arm+1)*screw_d))",
+      "severity": "warning",
+      "applies_to": [
+        "arm_v"
+      ],
+      "message": {
+        "en": "The vertical arm shows one hole. To keep the holes separate, lengthen the arm or reduce the count or diameter.",
+        "es": "El brazo vertical solo tiene espacio para un agujero. Alárgalo o reduce la cantidad o el diámetro.",
+        "fr": "Le bras vertical ne permet qu’un trou. Allongez-le ou réduisez le nombre ou le diamètre des trous.",
+        "pt": "Só há espaço para um furo no braço vertical. Aumente o comprimento ou reduza a quantidade ou o diâmetro."
+      }
     }
   ],
   "camera_views": [
@@ -154,8 +180,8 @@
       "tolerance_by_material": true
     },
     "societal_benefit": {
-      "en": "A load-aware, printed-to-fit shelf support with a gusset option — puts safe, custom-length shelving within reach without a trip to the hardware store, and the bounded thickness discourages under-built brackets.",
-      "es": "Un soporte de estante consciente de la carga, impreso a medida y con opción de escuadra — pone al alcance estanterías seguras de longitud personalizada sin ir a la ferretería, y el grosor acotado desalienta soportes mal dimensionados."
+      "en": "Compare different arm lengths and hole patterns before making a prototype.",
+      "es": "Compara distintas longitudes y distribuciones de agujeros antes de crear un prototipo."
     },
     "commons_license": "CERN-OHL-W-2.0"
   },
