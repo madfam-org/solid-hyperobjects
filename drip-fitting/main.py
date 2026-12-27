@@ -1,20 +1,12 @@
 """
 Drip-Irrigation Fitting — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-Barbed fittings for drip-irrigation tubing: straight couplers, tees, elbows, and
-end caps. The functional interface is a series of tapered barbs sized to the tubing
-INNER diameter — they push into the tube and grip from inside so pressurized water
-does not blow the joint apart. Sized for the two common drip tubes: 1/4" (~6 mm ID)
-and 1/2" (~16 mm ID).
+Barbed fittings for 1/4" and 1/2" drip-irrigation tubing. Tube dimensions
+refer to the inner diameter. The model carries no pressure or fit rating.
 
-Design idiom (shared barb helper):
-  `barb_spigot()` builds ONE barbed prong: a solid column of length `prong_len`
-  with `barb_count` tapered ridges (each ridge flares to tube_id then steps back).
-  A straight coupler puts two prongs back-to-back through a collar; a tee adds a
-  third prong at 90°; an elbow bends the second prong; an end cap keeps one prong
-  and closes the far end. Prongs overlap into a solid collar so booleans stay
-  volumetric and the mesh is watertight. A through-channel is bored last (except the
-  end cap, which is bored only through its single prong).
+The two tee branches along Z share a through bore. Its side bore starts at
+the junction, as do both bores of the elbow. No bore continues past the hub
+into an unconnected face. The end cap keeps a solid floor.
 
 Sandbox contract (apps/api/services/engine/cq_runner.py):
   - `cq` and `math` are pre-injected globals.
@@ -39,15 +31,21 @@ def PARAM(getter, default):
 
 
 # ── Parameters ───────────────────────────────────────────────────────────────
-target_part = str(  PARAM(lambda: target_part, "straight"))  # straight | tee | elbow_cap
-tube_id     = float(PARAM(lambda: tube_id,      6.0))         # tubing inner diameter (mm); 1/4"≈6, 1/2"≈16
-fitting     = str(  PARAM(lambda: fitting,     "straight"))   # straight | tee | elbow | end_cap
+target_part = str(PARAM(lambda: target_part, ""))
+if not target_part:
+    # Direct callers can still pass fitting alone or omit both values.
+    # Choose the part before applying the default for the elbow-only selector.
+    legacy_parts = {"tee": "tee", "elbow": "elbow_cap", "end_cap": "elbow_cap"}
+    target_part = PARAM(lambda: legacy_parts.get(fitting, "straight"), "straight")
+
+tube_id     = float(PARAM(lambda: tube_id,      6.0))         # tubing inner diameter (mm)
+fitting     = str(  PARAM(lambda: fitting,      "elbow"))     # elbow | end_cap
 barb_count  = int(  PARAM(lambda: barb_count,     3))         # ridges per prong
-prong_len   = float(PARAM(lambda: prong_len,   14.0))         # insertion length per prong (mm)
+prong_len   = float(PARAM(lambda: prong_len,   14.0))         # modeled prong length (mm)
 wall        = float(PARAM(lambda: wall,         1.4))         # prong / collar wall thickness (mm)
 grip        = float(PARAM(lambda: grip,         0.5))         # barb over-size beyond tube_id (mm, radial)
 
-# ── Clamp to sane ranges so extreme UI values still build watertight ─────────
+# ── Match the slider bounds. Branches also require an exposed tip. ─────────
 tube_id = max(3.0, min(tube_id, 24.0))
 barb_count = max(1, min(barb_count, 6))
 prong_len = max(6.0, min(prong_len, 40.0))
@@ -97,9 +95,11 @@ def build_straight():
     """Straight barbed coupler: two prongs pointing opposite ways from a short
     collar, one fluid channel through both."""
     ch = max(3.0, collar_r * 0.5)   # collar height
-    # Top prong up from top of collar; bottom prong down from bottom of collar.
-    top = barb_spigot(prong_len, collar_r).translate((0, 0, ch))
-    bot = barb_spigot(prong_len, collar_r).rotate((0, 0, 0), (1, 0, 0), 180)
+    # A buried shaft must never extend past the opposite tip. Otherwise the
+    # drill can end inside the solid for a wide, short coupler.
+    bury = min(collar_r, ch + prong_len)
+    top = barb_spigot(prong_len, bury).translate((0, 0, ch))
+    bot = barb_spigot(prong_len, bury).rotate((0, 0, 0), (1, 0, 0), 180)
     mid = collar(ch, 0.0)
     body = mid.union(top).union(bot)
     # Channel through the whole length.
@@ -114,9 +114,18 @@ def build_straight():
     return body
 
 
+def require_exposed_branch():
+    # These two modes measure their +X leg from the center. A buried tip
+    # cannot provide the declared outlet. Keep straight and cap independent.
+    # Guard against roundoff when a tip ends exactly at the surface.
+    if prong_len - collar_r <= 1e-6:
+        raise ValueError("Tee and elbow prongs must extend beyond the hub radius")
+
+
 def build_tee():
     """Tee: a straight run of two collinear prongs plus a side prong at 90°.
-    Cross-shaped channel joins all three."""
+    A T-shaped channel joins the three openings."""
+    require_exposed_branch()
     ch = max(4.0, collar_r * 0.7)
     mid_z = ch / 2.0
     top = barb_spigot(prong_len, collar_r).translate((0, 0, ch))
@@ -133,13 +142,12 @@ def build_tee():
     v_hi = ch + prong_len + 1.0
     vchan = cq.Workplane("XY").circle(chan_r).extrude(v_hi - v_lo).translate((0, 0, v_lo))
     body = body.cut(vchan)
-    # Side channel along +X into the run.
-    reach = prong_len + collar_r + 2.0
+    # Bore from the center of the run toward +X only. The opposite wall stays closed.
+    reach = prong_len + 2.0
     schan = (
         cq.Workplane("XY")
         .circle(chan_r)
         .extrude(reach)
-        .translate((0, 0, -collar_r))
         .rotate((0, 0, 0), (0, 1, 0), 90.0)
         .translate((0, 0, mid_z))
     )
@@ -154,6 +162,7 @@ def build_tee():
 def build_elbow():
     """90° elbow: two prongs meeting at a corner hub. A sphere fuses the legs so the
     bend is one watertight solid; each channel is bored along its own leg axis."""
+    require_exposed_branch()
     leg1 = barb_spigot(prong_len, collar_r)                     # up +Z from origin
     leg2 = (
         barb_spigot(prong_len, collar_r)
@@ -162,13 +171,13 @@ def build_elbow():
     hub = cq.Workplane("XY").sphere(collar_r)
     body = hub.union(leg1).union(leg2)
 
-    reach = prong_len + collar_r + 2.0
-    c1 = cq.Workplane("XY").circle(chan_r).extrude(reach).translate((0, 0, -collar_r))
+    reach = prong_len + 2.0
+    # Both bores start at the center. Cutting through the back opens two extra ports.
+    c1 = cq.Workplane("XY").circle(chan_r).extrude(reach)
     c2 = (
         cq.Workplane("XY")
         .circle(chan_r)
         .extrude(reach)
-        .translate((0, 0, -collar_r))
         .rotate((0, 0, 0), (0, 1, 0), 90.0)
     )
     body = body.cut(c1).cut(c2)
@@ -208,15 +217,10 @@ def build_end_cap():
 
 
 # ── Dispatch ─────────────────────────────────────────────────────────────────
-# `fitting` is the user-facing selector; `target_part` is the mode/part id the
-# platform renders. The "elbow_cap" part shows either an elbow or an end cap.
-if target_part == "tee" or fitting == "tee":
+# A previous mode may leave a stale selector. Only elbow_cap reads it.
+if target_part == "tee":
     result = build_tee()
 elif target_part == "elbow_cap":
     result = build_end_cap() if fitting == "end_cap" else build_elbow()
-elif fitting == "elbow":
-    result = build_elbow()
-elif fitting == "end_cap":
-    result = build_end_cap()
 else:
     result = build_straight()
