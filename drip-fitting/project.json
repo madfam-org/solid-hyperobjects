@@ -9,8 +9,8 @@
     },
     "engine": "cadquery",
     "description": {
-      "en": "Barbed fittings for drip-irrigation tubing — straight couplers, tees, elbows, and end caps. The barbs are sized to the tubing inner diameter and push in to grip from inside, so pressurized water won't blow the joint. Sized for the two common drip tubes: 1/4\" (~6 mm ID) and 1/2\" (~16 mm ID).\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "Conexiones con púas para tubería de riego por goteo — acoples rectos, tees, codos y tapones. Las púas se dimensionan al diámetro interior de la tubería y se insertan para sujetar desde adentro, para que el agua a presión no reviente la unión. Dimensionadas para las dos tuberías comunes de goteo: 1/4\" (~6 mm DI) y 1/2\" (~16 mm DI).\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "Barbed straight couplers, tees, elbows and end caps for drip irrigation. Choose the inner diameter of the tubing. Presets include 6 mm and 16 mm. The models have no pressure rating.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Acoples rectos, tees, codos y tapones con púas para riego por goteo. Elige el diámetro interior de la tubería. Hay ajustes para 6 mm y 16 mm. Los modelos no tienen una presión nominal certificada.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/drip-fitting.webp",
     "difficulty": "intermediate",
@@ -63,7 +63,7 @@
       "preview_hint": { "type": "axis_scale", "axis": "radial", "scale_factor": 0.5 }
     },
     {
-      "id": "fitting", "type": "select", "default": "straight",
+      "id": "fitting", "type": "select", "default": "elbow",
       "group": "shape", "modes": ["elbow_cap"],
       "label": { "en": "Elbow-Mode Shape", "es": "Forma en Modo Codo" },
       "tooltip": { "en": "In the Elbow / End Cap mode, choose which one to build", "es": "En el modo Codo / Tapón, elija cuál construir" },
@@ -81,8 +81,8 @@
     {
       "id": "prong_len", "type": "slider", "default": 14.0, "min": 6, "max": 40, "step": 1,
       "group": "barb", "modes": ["straight", "tee", "elbow_cap"],
-      "label": { "en": "Prong Insertion Length (mm)", "es": "Longitud de Inserción (mm)" },
-      "tooltip": { "en": "How far each prong pushes into the tube", "es": "Cuánto entra cada prong en la tubería" }
+      "label": { "en": "Prong length (mm)", "es": "Longitud de la espiga (mm)" },
+      "tooltip": { "en": "Measured from the hub center for the tee side branch and both elbow legs. Only the exposed length enters the tube.", "es": "En la salida lateral de la T y los dos brazos del codo, se mide desde el centro de la unión. Solo la parte expuesta entra en el tubo." }
     },
     {
       "id": "grip", "type": "slider", "default": 0.5, "min": 0.1, "max": 1.5, "step": 0.05,
@@ -99,22 +99,28 @@
   ],
   "presets": [
     {
-      "id": "quarter_inch_coupler", "mode": "straight",
+      "id": "quarter_inch_coupler", "slug": "quarter-inch-coupler", "mode": "straight",
       "label": { "en": "1/4\" Straight Coupler", "es": "Acople Recto 1/4\"" },
       "values": { "tube_id": 6, "barb_count": 3, "prong_len": 12 }
     },
     {
-      "id": "quarter_inch_tee", "mode": "tee",
+      "id": "quarter_inch_tee", "slug": "quarter-inch-tee", "mode": "tee",
       "label": { "en": "1/4\" Tee", "es": "Tee 1/4\"" },
       "values": { "tube_id": 6, "barb_count": 3, "prong_len": 12 }
     },
     {
-      "id": "half_inch_elbow", "mode": "elbow_cap",
+      "id": "half_inch_elbow", "slug": "half-inch-elbow", "mode": "elbow_cap",
       "label": { "en": "1/2\" Elbow", "es": "Codo 1/2\"" },
       "values": { "tube_id": 16, "fitting": "elbow", "barb_count": 3, "prong_len": 18 }
     }
   ],
   "constraints": [
+    {
+      "expression": "prong_len - (tube_id / 2 + grip + wall + 0.8) > 0.000001",
+      "severity": "warning",
+      "applies_to": ["prong_len", "tube_id", "grip", "wall"],
+      "message": { "en": "For a tee or elbow, extend the prong beyond the hub radius.", "es": "Para una tee o un codo, aumenta la longitud de la espiga hasta superar el radio del núcleo." }
+    },
     {
       "expression": "grip < tube_id / 2",
       "severity": "warning",

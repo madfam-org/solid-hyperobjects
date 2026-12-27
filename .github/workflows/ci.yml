@@ -347,6 +347,10 @@ jobs:
             echo "::group::render $slug ($(date -u +%H:%M:%SZ))"
             .venv/bin/y4d-spec check "./$slug" --render --require-openscad --parity \
               --openscad-path "$GITHUB_WORKSPACE/libs" --openscad-path "$GITHUB_WORKSPACE" -v || rc=1
+            # A watertight wall can surround an unintended opening.
+            if [ "$slug" = drip-fitting ]; then
+              .venv/bin/python tools/drip_fitting/verify_ports.py || rc=1
+            fi
             echo "::endgroup::"
           done
           exit $rc
@@ -545,7 +549,11 @@ jobs:
             if .venv/bin/y4d-spec check "./$slug" --render --require-openscad --parity \
               --openscad-path "$GITHUB_WORKSPACE/libs" --openscad-path "$GITHUB_WORKSPACE" -v \
               2>&1 | tee -a "sweep-$slug_id.txt"; then
-              :
+              if [ "$slug" = drip-fitting ] && ! .venv/bin/python tools/drip_fitting/verify_ports.py; then
+                rc=1
+                failed="$failed $slug"
+                echo "  FAIL $slug: opening or selector check failed" | tee -a "sweep-$slug_id.txt"
+              fi
             else
               rc=1
               failed="$failed $slug"
