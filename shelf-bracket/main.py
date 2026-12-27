@@ -1,10 +1,9 @@
 """
 Shelf Bracket — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-A right-angle L-bracket that supports a shelf, load-aware: the wall thickness is
-bounded so the part stays structurally sane, and an optional diagonal gusset
-braces the corner against the shelf load. Screw holes are placed on both arms so
-the bracket bolts to the wall and up into the shelf.
+A right-angle L-bracket with a bounded plate thickness. Each arm has its own
+hole pattern. The optional full-width gusset can obstruct the inside of a bore.
+This drawing does not establish load capacity or fastener access.
 
 Parts (via target_part):
   - "bracket"      : a single L-bracket.
@@ -44,7 +43,7 @@ gap       = float(PARAM(lambda: gap,        10.0))   # spacing between the pair 
 
 target_part = str(PARAM(lambda: target_part, "bracket"))  # bracket | bracket_pair
 
-# ── Clamp for structural sanity ──────────────────────────────────────────────
+# ── Bound the plate dimensions ──────────────────────────────────────────────
 # Thickness bounded: at least 2 mm, at most ~1/4 of the shorter arm and < half width.
 arm_h = max(20.0, arm_h)
 arm_v = max(20.0, arm_v)
@@ -63,7 +62,9 @@ def _hole_positions(arm_len):
         return []
     margin = max(thickness + screw_d, 12.0)
     usable = arm_len - 2.0 * margin
-    if usable <= 0 or holes_per_arm == 1:
+    # The first and last centers span 'usable'. Tangent circles make a
+    # nonmanifold edge. Reuse the short-arm fallback if holes cannot separate.
+    if holes_per_arm == 1 or usable <= (holes_per_arm - 1) * screw_d:
         return [thickness + max((arm_len - thickness) / 2.0, screw_d)]
     step = usable / (holes_per_arm - 1)
     return [margin + step * i for i in range(holes_per_arm)]
@@ -103,12 +104,11 @@ def _brace():
         .polyline(pts).close()
         .extrude(width / 2.0, both=True)
     )
-    # Give the gusset a bit less width than the arms so it prints cleanly.
     return tri
 
 
 def _drill(body):
-    """Bore screw holes through both arms."""
+    """Cut both plates. The gusset can still cover a hole on the inside."""
     r = screw_d / 2.0
     # Horizontal arm holes: axis along Z, at Y offsets.
     for y in _hole_positions(arm_h):
@@ -118,12 +118,12 @@ def _drill(body):
             .circle(r).extrude(thickness + 2.0)
         )
         body = body.cut(tool)
-    # Vertical arm holes: axis along Y, at Z offsets.
+    # XZ has a -Y normal. Start at Y = -1 and cut towards +Y through the plate.
     for z in _hole_positions(arm_v):
         tool = (
             cq.Workplane("XZ")
             .transformed(offset=cq.Vector(0, z, 1.0))
-            .circle(r).extrude(thickness + 2.0)
+            .circle(r).extrude(-(thickness + 2.0))
         )
         body = body.cut(tool)
     return body
