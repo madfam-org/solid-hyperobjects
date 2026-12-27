@@ -61,3 +61,17 @@ y4d-spec check ./nesting-vessel --render --require-openscad --parity --openscad-
 
 CadQuery source, one connected body per part. See the [manifest](../project.json) and
 [licence](../LICENSE). This is a prototype. Measure the finished fit before reuse.
+
+## Four-colour plates / Placas de cuatro colores
+
+Each front elevation uses four solid swatches, including its ground. Make
+one animal per print session. Match the ground to the base filament, then
+use up to three accents. Use that same ground for the bare bore and mating
+faces. The SVG is a registration and colour guide. An STL carries no paint
+assignments. Check the slicer's filament list or apply the accents by hand.
+Keep the joint clean.
+
+Cada alzado usa cuatro tintas, incluido el fondo. Imprime una figura por sesión
+con el color base y hasta tres acentos. El SVG guía el acabado. El STL no
+asigna filamentos. Revisa la lista de materiales en el laminador o pinta los
+acentos a mano. Deja la unión y el interior sin pintura.

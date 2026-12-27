@@ -91,7 +91,10 @@ if __name__ == "__main__":
             previous = low
             checked.append(opts["diameter"])
             artwork = folder / "docs/projections" / (preset["slug"] + "-front.svg")
-            assert ElementTree.parse(artwork).getroot().get("viewBox") == "-50 0 100 150"
+            root = ElementTree.parse(artwork).getroot()
+            assert root.get("viewBox") == "-50 0 100 150"
+            colors = {node.get(key) for node in root.iter() for key in ("fill", "stroke")} - {None, "none"}
+            assert len(colors) == 4 and all(c.startswith("#") and len(c) == 7 for c in colors)
     assert checked == [32, 44, 56, 68, 80]
     for value in ("false", 2, -1, None):
         try:
