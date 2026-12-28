@@ -1,8 +1,8 @@
 """
 Shelf Bracket — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-A right-angle L-bracket with a bounded plate thickness. Each arm has its own
-hole pattern. The optional full-width gusset can obstruct the inside of a bore.
+A right-angle L-bracket with a bounded plate thickness. Each arm can have a
+row of holes. The optional full-width gusset can obstruct the inside of a bore.
 This drawing does not establish load capacity or fastener access.
 
 Parts (via target_part):
@@ -64,7 +64,11 @@ def _hole_positions(arm_len):
     usable = arm_len - 2.0 * margin
     # The first and last centers span 'usable'. Tangent circles make a
     # nonmanifold edge. Reuse the short-arm fallback if holes cannot separate.
-    if holes_per_arm == 1 or usable <= (holes_per_arm - 1) * screw_d:
+    # Compare total length to the same pitch threshold as the manifest.
+    # Subtracting both margins first can round a tangent span above the limit.
+    tangent = max(24.0 + (holes_per_arm - 1) * screw_d,
+                  2.0 * thickness + (holes_per_arm + 1) * screw_d)
+    if holes_per_arm == 1 or arm_len <= tangent:
         return [thickness + max((arm_len - thickness) / 2.0, screw_d)]
     step = usable / (holes_per_arm - 1)
     return [margin + step * i for i in range(holes_per_arm)]

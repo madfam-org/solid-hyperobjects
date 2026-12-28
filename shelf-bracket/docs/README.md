@@ -1,6 +1,6 @@
 # Shelf Bracket
 
-One CadQuery L-bracket or a mirrored pair. Each arm has a separate row of
+One CadQuery L-bracket or a mirrored pair. Each arm can have a row of
 circular cuts. A full-width triangular gusset is optional.
 
 **Gusset review hold.** The bores cross the two plates. A gusset can cover
@@ -32,13 +32,21 @@ configurator: [Yantra4D](https://app.yantra4d.com).
 | Structure | `brace` | on | Triangular gusset across the inside corner. |
 | Screw Holes | `screw_d` | 4.5 mm | Diameter of each circular cut. |
 | Screw Holes | `holes_per_arm` | 2 | Requested holes on each arm (0–4). |
-| Screw Holes | `gap` | 10 mm | Spacing between the two brackets (pair only). |
+| Screw Holes | `gap` | 10 mm | Clear gap between the two inner faces (pair only). |
 
 ## Presets
 
 - **Light Shelf (60 mm)** — 60×60, 4 mm plate, gusset on.
+- **410 mm centres** — two undrilled, unbraced angles with 247.65 and 196.85 mm arms,
+  28.575 mm wide and 3.175 mm thick. The 381.425 mm clear gap puts their
+  centres 410 mm apart. This arrangement illustrates spacing. Its full width
+  is 438.575 mm, which exceeds a 256 mm print bed. No load rating is implied.
 - **Heavy-Duty Pair** — 120×100, 10 mm plate, 3 holes/arm, mirrored pair.
 - **Slim (no gusset)** — 90×70, narrow, gusset off.
+
+For a pair, subtract one bracket width from the desired centre distance
+to obtain `gap` (2–400 mm). Editing the width also changes the centre
+distance. The original 30 mm width and 10 mm gap still give 40 mm centres.
 
 ## Hole placement
 
@@ -64,8 +72,15 @@ has no minimum function.
 With the pinned geometry dependencies, run
 `python -m pytest shelf-bracket/tests -q` from the repository root.
 The tests check each plate on both faces and at mid-depth, including the
-three presets, mirrored placement and the short-arm fallback. The gusset
+four presets, mirrored placement and the short-arm fallback. The gusset
 test records an obstruction for design review.
 
 The internal `bolt_pattern` interface uses the two arm lengths, width,
 thickness, hole count and diameter. Licensed under CERN-OHL-W-2.0.
+
+## Modification notice
+
+Modified on 2026-12-28. The pair supports a wider range of gaps and a
+410 mm centre spacing preset. Finer dimensions and a direct comparison
+with the tangent pitch keep the short-arm fallback at exact contact.
+The existing gusset review hold remains in effect.
