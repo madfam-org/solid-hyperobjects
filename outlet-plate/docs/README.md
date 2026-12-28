@@ -1,8 +1,8 @@
 # Outlet / Switch Plate
 
-Wall cover plates for device boxes whose mounting-screw pattern lands on the real device-box standard. US single-gang boxes put the two 6-32 screws 3.28 in (83.34 mm) apart on the vertical centerline; EU round boxes use 60 mm spacing.
+Compare a US single-gang plate, a blank and an EU round cover. The model uses 83.34 mm screw spacing on both US outlines and 60 mm on the EU cover. These dimensions do not establish fit or electrical suitability.
 
-A **CadQuery** B-Rep hyperobject — every mode renders watertight and exports STEP. Un hiperobjeto **CadQuery** B-Rep: cada modo es hermético y exporta STEP.
+Compara una placa de un módulo, una tapa ciega y una cubierta redonda. El modelo usa una separación de 83,34 mm entre tornillos en ambos contornos de EE. UU. y de 60 mm en la cubierta europea. Estas medidas no acreditan el ajuste ni la aptitud para uso eléctrico.
 
 Part of the **Yantra4D Hyperobjects Commons** · Official visualizer: [Yantra4D](https://app.yantra4d.com)
 
@@ -18,20 +18,30 @@ Each mode dispatches on `target_part`; the `parts[]` id matches the built value 
 
 ## Parameters
 
-`device` is a `select` (duplex outlet, toggle, rocker/Decora, round) that cuts the matching window on the single-gang plate. Plate thickness, jumbo oversize, corner radius, EU window diameter and a countersink toggle are the remaining controls. All labels/tooltips are bilingual (en/es).
+`device` is a `select` (duplex outlet, toggle, rocker/Decora, round) that cuts the matching window on the single-gang plate. Plate thickness, a common oversize, extra width, corner radius, EU window diameter and a countersink toggle are also available.
 
-## Standards encoded
+For a US single-gang plate or blank, `oversize` adds equally to the two
+outside dimensions. `extra_width` adds to the total width only, split
+evenly between the two sides. It defaults to zero. Neither parameter moves
+the screw centres or changes the opening. The EU round cover ignores both.
+
+The rocker study adds 9.398 mm on both axes and another 2.032 mm in width.
+This gives an 81.28 × 123.698 × 5.08 mm outline. The opening, corner
+treatment and mounting details are illustrative. These dimensions do
+not establish fit, mounting compatibility or an electrical rating.
+
+## Dimensions used in the model
 
 | Feature | Dimension |
 | :--- | :--- |
-| US single-gang plate | 2.75 × 4.5 in (69.85 × 114.3 mm) |
-| US box screw spacing | 3.28 in (83.34 mm), 6-32 (~3.6 mm) |
+| US single-gang plate, default outline | 2.75 × 4.5 in (69.85 × 114.3 mm) |
+| US screw spacing and hole diameter | 83.34 mm between centres, Ø3.6 mm |
 | Duplex cutout | Ø34.9 mm lobes on 34.9 mm centers (figure-8) |
 | Toggle slot | 9.5 × 21 mm |
 | Rocker/Decora window | 26.4 × 66.7 mm |
 | EU round box screw spacing | 60 mm |
 
-Every window, screw hole and countersink is a boolean cut from a single blank that is **filleted before** any feature cut, so the mesh stays watertight; countersinks are frusta opening to the front face.
+The model cuts the openings and screw holes from a blank. On US outlines it rounds the corners before cutting the openings when a corner radius is set. Optional countersinks widen toward the front face.
 
 ## Hyperobject Profile
 
@@ -40,9 +50,15 @@ Every window, screw hole and countersink is a boolean cut from a single blank th
   - **Device Box Screw Pattern** (`bolt_pattern`, US/EU wall box) — the 3.28 in / 60 mm mounting pattern.
   - **Device Window** (`profile`, internal) — the device-specific opening.
 - **Material awareness:** none required (rigid flat plate).
-- **Societal benefit:** Restores a safe, finished wall opening on the real 3.28 in (US) or 60 mm (EU) screw pattern for pennies; blanks safely close off unused boxes and custom windows fit mixed devices.
+- **Societal benefit:** Compare the plate outlines and see how much border surrounds each opening.
 - **License:** CERN-OHL-W-2.0
 
 ## Verification
 
-All three modes are verified watertight through the render sandbox (default, each mode, and full min/max slider extremes) and render as distinct geometries (`body_count == 1`, no negative-volume bodies).
+The render check covers all three modes and four presets. Each case expects one watertight solid with positive volume. Run `python -m pytest outlet-plate/tests -q` from the repository root to check the rocker outline, opening and screw centres, the width adjustment on both US outlines and the unchanged EU cover.
+
+## Modification notice
+
+Modified on 2026-12-28. The US outlines accept an optional extra width.
+Finer dimensions and a rocker preset reproduce an illustrative outline.
+This study carries no electrical approval or mounting certification.

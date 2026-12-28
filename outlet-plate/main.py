@@ -1,28 +1,18 @@
 """
 Outlet / Switch Plate — Yantra4D Hyperobject Cartridge (CadQuery / B-Rep).
 
-Wall cover plates for device boxes. The mounting-screw pattern lands on the real
-device-box standard: US single-gang boxes put the two 6-32 screws 3.28 in
-(83.34 mm) apart on the vertical centerline; EU round boxes use a 60 mm screw
-spacing. Pick the device opening (duplex outlet, toggle, rocker/Decora, or blank)
-and the plate cuts the matching window over a screw pattern that fits the box.
+Dimensional studies of plate outlines and openings. The dimensions do not
+establish fit or electrical suitability.
 
-Modes are dispatched via `target_part`:
-  * "single_gang" — US single-gang plate: pick the device window; 6-32 screws at
-                    3.28 in vertical spacing. 2.75 x 4.5 in outline.
-  * "blank_plate" — a solid single-gang blank (same screw pattern, no window).
-  * "eu_round"    — EU round cover, 60 mm screw spacing, central round window.
+Modes are dispatched via "target_part":
+  * "single_gang" — duplex, toggle, rocker or round opening.
+  * "blank_plate" — the same US outline without a device opening.
+  * "eu_round"    — a round cover with a central round opening.
 
-Standards encoded:
-  US single-gang plate = 2.75 x 4.5 in (69.85 x 114.3 mm), screw spacing 3.28 in
-    (83.34 mm), 6-32 screw clearance ~3.5 mm.  Duplex outlet cutout = 34.9 mm
-    dia lobes on 34.9 mm centers (the classic figure-8); toggle slot 9.5x21 mm;
-    Decora/rocker window 26.4 x 66.7 mm.
-  EU round cover screw spacing = 60 mm (round wall-box centres).
-
-Watertightness: everything is a boolean cut from a single filleted blank (fillet
-the blank BEFORE cutting features). Countersinks are stacked cylinders opening to
-the front face — no trapped voids.
+The two US modes start at 69.85 x 114.3 mm with 83.34 mm screw spacing.
+The common allowance increases both dimensions. Extra width increases
+only the width. The round cover uses 60 mm screw spacing and ignores both
+allowances. Optional countersinks widen toward the front face.
 
 Sandbox contract (apps/api/services/engine/cq_runner.py):
   - `cq` and `math` are pre-injected globals.
@@ -57,6 +47,7 @@ target_part = str(PARAM(lambda: target_part, "single_gang"))
 device      = str(PARAM(lambda: device, "duplex"))   # duplex|toggle|rocker|round
 thickness   = float(PARAM(lambda: thickness, 3.0))   # plate thickness (mm)
 oversize    = float(PARAM(lambda: oversize, 0.0))    # add to W/H (jumbo plates)
+extra_width = float(PARAM(lambda: extra_width, 0.0))  # additional width after the common allowance
 corner_r    = float(PARAM(lambda: corner_r, 5.0))    # rounded corner radius (mm)
 countersink = bool(PARAM(lambda: countersink, True)) # countersink the screw holes
 eu_dia      = float(PARAM(lambda: eu_dia, 55.0))     # EU round plate window Ø (mm)
@@ -64,6 +55,7 @@ eu_dia      = float(PARAM(lambda: eu_dia, 55.0))     # EU round plate window Ø 
 # Clamp to sane ranges.
 thickness = max(1.6, min(thickness, 8.0))
 oversize = max(0.0, min(oversize, 20.0))
+extra_width = max(0.0, min(extra_width, 20.0))
 corner_r = max(0.0, min(corner_r, 10.0))
 eu_dia = max(20.0, min(eu_dia, 75.0))
 
@@ -154,7 +146,7 @@ def _device_window(body, t, kind):
 # ── Part builders ─────────────────────────────────────────────────────────────
 def build_single_gang():
     """US single-gang plate with the selected device window + 6-32 screw pattern."""
-    w = US_W + oversize
+    w = US_W + (oversize + extra_width)
     h = US_H + oversize
     body = _blank(w, h, thickness, corner_r)
     body = _device_window(body, thickness, device)
@@ -168,7 +160,7 @@ def build_single_gang():
 
 def build_blank_plate():
     """Solid single-gang blank (same outline + screw pattern, no device window)."""
-    w = US_W + oversize
+    w = US_W + (oversize + extra_width)
     h = US_H + oversize
     body = _blank(w, h, thickness, corner_r)
     body = _screw_holes(body, thickness, US_SCREW_SPACING, countersink)
