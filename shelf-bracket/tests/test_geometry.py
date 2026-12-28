@@ -74,11 +74,35 @@ def test_first_separated_pitch_keeps_both_holes(arm):
         section(body, 0, axis, position, 5, 4)
 
 
+@pytest.mark.parametrize("arm", ["arm_h", "arm_v"])
+@pytest.mark.parametrize("length,holes", [(32.15, 1), (32.2, 1), (32.25, 2)])
+def test_fractional_tangent_pitch(arm, length, holes):
+    values = {**DEFAULTS, arm: length, "brace": False, "thickness": 4.1, "screw_d": 8}
+    assert bool(broken_constraints(MANIFEST, values)) == (holes == 1)
+    drilled = build(**values)
+    full = build(**{**values, "holes_per_arm": 0})
+    # The unchanged 80 mm arm still has both holes.
+    assert full.Volume() - drilled.Volume() == pytest.approx((2 + holes) * math.pi * 4**2 * 4.1)
+
+
 @pytest.mark.parametrize("preset", MANIFEST["presets"], ids=lambda p: p["id"])
 def test_preset_fields_keep_their_centers(preset):
     values = {**DEFAULTS, **preset["values"]}
     assert not broken_constraints(MANIFEST, values)
     body = build(**values, target_part=preset["mode"])
+    if preset["id"] == "undrilled_pair":
+        assert not values["brace"] and values["holes_per_arm"] == 0
+        left, right = sorted(body.Solids(), key=lambda solid: solid.Center().x)
+        assert left.distance(right) == pytest.approx(381.425)
+        reference = build(arm_h=247.65, arm_v=196.85, width=28.575,
+                          thickness=3.175, brace=False, holes_per_arm=0)
+        for solid, x in ((left, -205), (right, 205)):
+            assert solid.Center().x == pytest.approx(x)
+            size = solid.BoundingBox()
+            assert (size.xlen, size.ylen, size.zlen) == pytest.approx((28.575, 247.65, 196.85))
+            expected = reference.translate((x, 0, 0))
+            assert not expected.cut(solid).Solids() and not solid.cut(expected).Solids()
+        return
     centers = [-25, 25] if preset["mode"] == "bracket_pair" else [0]
     h, v = {
         "light_shelf": ([12, 48], [12, 48]),
@@ -118,3 +142,11 @@ def test_upright_warning_respects_effective_thickness(horizontal, width, thickne
     for delta in (-1, 0, 1):
         problems = broken_constraints({"constraints": [rule]}, dict(settings, arm_v=tangent + delta))
         assert bool(problems) == (delta <= 0)
+
+
+@pytest.mark.parametrize("gap", [2, 60, 381.425, 400])
+def test_pair_gap_is_measured_between_inner_faces(gap):
+    body = build(target_part="bracket_pair", width=28.575, gap=gap, brace=False, holes_per_arm=0)
+    left, right = sorted(body.Solids(), key=lambda solid: solid.Center().x)
+    assert left.distance(right) == pytest.approx(gap)
+    assert right.Center().x - left.Center().x == pytest.approx(28.575 + gap)
