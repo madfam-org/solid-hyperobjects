@@ -9,8 +9,8 @@
     },
     "engine": "cadquery",
     "description": {
-      "en": "Wall cover plates for device boxes whose mounting-screw pattern lands on the real device-box standard. US single-gang boxes put the two 6-32 screws 3.28 in (83.34 mm) apart on the vertical centerline; EU round boxes use 60 mm spacing. Pick the device opening (duplex outlet, toggle, rocker/Decora, or round) and the plate cuts the matching window over a screw pattern that fits the box. Includes a US single-gang plate, a solid blank, and an EU round cover.\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "Placas de pared para cajas de dispositivos cuyo patrón de tornillos coincide con el estándar real de la caja. Las cajas americanas de un módulo colocan los dos tornillos 6-32 a 3.28 in (83.34 mm) en la línea central vertical; las cajas redondas europeas usan 60 mm. Elige la abertura del dispositivo (tomacorriente dúplex, apagador, rocker/Decora o redonda) y la placa corta la ventana correspondiente sobre un patrón de tornillos que ajusta a la caja. Incluye placa americana de un módulo, tapa ciega y cubierta redonda europea.\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "Dimensional study only. This model does not establish fit or electrical suitability. Compare a US single-gang plate, a blank and an EU round cover. The model places the screw centres 83.34 mm apart on both US outlines and 60 mm apart on the EU cover.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Estudio dimensional. El modelo no acredita el ajuste ni la aptitud para uso eléctrico. Compara una placa de un módulo, una tapa ciega y una cubierta redonda. La distancia entre los centros de los tornillos es de 83,34 mm en ambos modelos de EE. UU. y de 60 mm en la cubierta europea.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/outlet-plate.webp",
     "difficulty": "beginner",
@@ -59,7 +59,7 @@
       "id": "device", "type": "select", "default": "duplex",
       "group": "device", "modes": ["single_gang"],
       "label": { "en": "Device Opening", "es": "Abertura del Dispositivo" },
-      "tooltip": { "en": "Which device the window fits", "es": "Qué dispositivo ajusta la ventana" },
+      "tooltip": { "en": "Choose the shape of the opening in the single-gang plate.", "es": "Elige la forma de la abertura de la placa de un módulo." },
       "options": [
         { "value": "duplex", "label": { "en": "Duplex Outlet", "es": "Tomacorriente Dúplex" } },
         { "value": "toggle", "label": { "en": "Toggle Switch", "es": "Apagador de Palanca" } },
@@ -68,16 +68,27 @@
       ]
     },
     {
-      "id": "thickness", "type": "slider", "default": 3.0, "min": 1.6, "max": 8.0, "step": 0.2,
+      "id": "thickness", "type": "slider", "default": 3.0, "min": 1.6, "max": 8.0, "step": 0.01,
       "group": "plate", "modes": ["single_gang", "blank_plate", "eu_round"],
       "label": { "en": "Plate Thickness (mm)", "es": "Grosor de Placa (mm)" },
       "tooltip": { "en": "Cover plate thickness", "es": "Grosor de la placa" }
     },
     {
-      "id": "oversize", "type": "slider", "default": 0.0, "min": 0.0, "max": 20.0, "step": 1.0,
+      "id": "oversize", "type": "slider", "default": 0.0, "min": 0.0, "max": 20.0, "step": 0.002,
       "group": "plate", "modes": ["single_gang", "blank_plate"],
       "label": { "en": "Jumbo Oversize (mm)", "es": "Sobredimensión Jumbo (mm)" },
       "tooltip": { "en": "Add to width & height for oversize/jumbo plates", "es": "Agrega al ancho y alto para placas jumbo" }
+    },
+    {
+      "id": "extra_width", "type": "slider", "default": 0.0, "min": 0.0, "max": 20.0, "step": 0.002,
+      "group": "plate", "modes": ["single_gang", "blank_plate"], "advanced": true,
+      "label": { "en": "Extra width (mm)", "es": "Ancho adicional (mm)", "fr": "Largeur supplémentaire (mm)", "pt": "Largura extra (mm)" },
+      "tooltip": {
+        "en": "Widen the outline equally on both sides after applying the common oversize. The cutout and screw centres stay fixed.",
+        "es": "Amplía el contorno por igual a ambos lados tras aplicar la medida adicional común. La abertura y los centros de los tornillos quedan fijos.",
+        "fr": "Élargit le contour des deux côtés après la surcote commune. L’ouverture et les centres des vis restent fixes.",
+        "pt": "Amplia o contorno igualmente dos dois lados após o acréscimo comum. A abertura e os centros dos parafusos ficam fixos."
+      }
     },
     {
       "id": "corner_r", "type": "slider", "default": 5.0, "min": 0.0, "max": 10.0, "step": 0.5,
@@ -103,6 +114,16 @@
       "id": "duplex_us", "mode": "single_gang",
       "label": { "en": "US Duplex Outlet", "es": "Tomacorriente Dúplex US" },
       "values": { "device": "duplex" }
+    },
+    {
+      "id": "rocker_outline", "mode": "single_gang", "visible_in_modes": ["single_gang"],
+      "label": {
+        "en": "Rocker 81.28 mm",
+        "es": "Balancín 81,28 mm",
+        "fr": "Bascule 81,28 mm",
+        "pt": "Basculante 81,28 mm"
+      },
+      "values": { "device": "rocker", "thickness": 5.08, "oversize": 9.398, "extra_width": 2.032, "corner_r": 5, "countersink": true, "eu_dia": 55 }
     },
     {
       "id": "blank_us", "mode": "blank_plate",
@@ -156,8 +177,8 @@
       "tolerance_by_material": false
     },
     "societal_benefit": {
-      "en": "Broken or missing cover plates are a common shock and dust hazard, and odd device combinations often have no off-the-shelf plate. Printing a plate on the real 3.28 in (US) or 60 mm (EU) screw pattern restores a safe, finished wall opening for pennies, and blanks safely close off unused boxes. Custom windows accommodate mixed devices that retail plates do not.",
-      "es": "Las placas rotas o faltantes son un riesgo común de descarga y polvo, y las combinaciones raras de dispositivos a menudo no tienen placa comercial. Imprimir una placa con el patrón real de 3.28 in (US) o 60 mm (EU) restaura una abertura de pared segura y terminada por centavos, y las tapas ciegas cierran de forma segura cajas sin uso. Las ventanas personalizadas acomodan dispositivos mixtos que las placas comerciales no cubren."
+      "en": "Compare the plate outlines and see how much border surrounds each opening.",
+      "es": "Compara los contornos de las placas y observa cuánto borde rodea cada abertura."
     },
     "commons_license": "CERN-OHL-W-2.0"
   },
