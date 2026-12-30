@@ -1,0 +1,405 @@
+{
+  "project": {
+    "name": "Trombone slide",
+    "slug": "trombone-slide",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "A sliding return with a hand brace and parallel open tubes. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Vara de retorno con travesaño y tubos paralelos abiertos. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/trombone-slide.webp",
+    "tags": [
+      "trombone",
+      "brass",
+      "slide",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "slide",
+      "label": {
+        "en": "Trombone slide",
+        "es": "Vara de trombón"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "slide.graph.json",
+      "parts": [
+        "slide"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "slide",
+      "label": {
+        "en": "Trombone slide",
+        "es": "Vara de trombón"
+      },
+      "render_mode": 0,
+      "color": "#c78c4c",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    },
+    {
+      "id": "voice",
+      "label": {
+        "en": "Sound",
+        "es": "Sonido"
+      }
+    },
+    {
+      "id": "path",
+      "label": {
+        "en": "Air path",
+        "es": "Paso de aire"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bore",
+      "type": "slider",
+      "label": {
+        "en": "Bore diameter",
+        "es": "Diámetro interior"
+      },
+      "default": 13.9,
+      "min": 7,
+      "max": 34,
+      "step": 0.01,
+      "group": "path",
+      "tooltip": {
+        "en": "Bore diameter (mm)",
+        "es": "Diámetro interior (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "wall",
+      "type": "slider",
+      "label": {
+        "en": "Wall thickness",
+        "es": "Espesor de pared"
+      },
+      "default": 0.84,
+      "min": 0.41,
+      "max": 4.2,
+      "step": 0.05,
+      "group": "size",
+      "tooltip": {
+        "en": "Wall thickness (mm)",
+        "es": "Espesor de pared (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "radius",
+      "type": "slider",
+      "label": {
+        "en": "Bend radius",
+        "es": "Radio de giro"
+      },
+      "default": 49,
+      "min": 10,
+      "max": 138,
+      "step": 0.01,
+      "group": "path",
+      "tooltip": {
+        "en": "Bend radius (mm)",
+        "es": "Radio de giro (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "leg",
+      "type": "slider",
+      "label": {
+        "en": "Length per leg",
+        "es": "Longitud de cada rama"
+      },
+      "default": 646,
+      "min": 240,
+      "max": 940,
+      "step": 0.01,
+      "group": "path",
+      "tooltip": {
+        "en": "Length per leg (mm)",
+        "es": "Longitud de cada rama (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "brace",
+      "type": "slider",
+      "label": {
+        "en": "Brace depth",
+        "es": "Fondo del travesaño"
+      },
+      "default": 12,
+      "min": 6,
+      "max": 22,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Brace depth (mm)",
+        "es": "Fondo del travesaño (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "extension",
+      "type": "slider",
+      "label": {
+        "en": "Slide travel",
+        "es": "Recorrido de la vara"
+      },
+      "default": 590,
+      "min": 72,
+      "max": 805,
+      "step": 1,
+      "group": "voice",
+      "tooltip": {
+        "en": "Slide travel (mm)",
+        "es": "Recorrido de la vara (mm)"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Travel applies to the slide movement. / Carrera de la vara móvil."
+      }
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "radius > bore/2+wall+1",
+      "message": {
+        "en": "Allow an inside radius.",
+        "es": "Conserva un radio interior positivo."
+      },
+      "severity": "error",
+      "applies_to": [
+        "radius",
+        "bore",
+        "wall"
+      ]
+    },
+    {
+      "expression": "leg > extension+21",
+      "message": {
+        "en": "Leave an overlap at full extension.",
+        "es": "Deja solape al extender por completo."
+      },
+      "severity": "error",
+      "applies_to": [
+        "leg",
+        "extension"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "inlet",
+        "label": {
+          "en": "Inlet",
+          "es": "Entrada"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "bore",
+          "wall"
+        ],
+        "frame": {
+          "part": "slide",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "music-wind-duct",
+        "symmetry": 0
+      },
+      {
+        "id": "outlet",
+        "label": {
+          "en": "Outlet",
+          "es": "Salida"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "radius",
+          "bore",
+          "wall"
+        ],
+        "frame": {
+          "part": "slide",
+          "origin": [
+            "-radius*2",
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-wind-duct",
+        "symmetry": 0
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "instrument": {
+    "vocabulary": "instrument-parts/1.0",
+    "structure": [],
+    "playables": [
+      {
+        "id": "slide",
+        "part": "slide",
+        "role": "slide",
+        "played_by": [
+          "palm",
+          "finger"
+        ],
+        "movement": {
+          "axis": "+z",
+          "depth": {
+            "expr": "extension"
+          }
+        },
+        "contact": {
+          "origin": [
+            "-radius",
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "label": {
+          "en": "Extend",
+          "es": "Extender"
+        }
+      }
+    ]
+  }
+}
