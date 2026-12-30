@@ -33,6 +33,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`recorder`](./recorder/) | product | Recorder / Flauta dulce · 11 components · 9 playable targets · unmeasured |
 | [`oboe`](./oboe/) | product | Oboe / Oboe · 38 components · 18 playable targets · unmeasured |
 | [`clarinet`](./clarinet/) | product | Clarinet / Clarinete · 36 components · 20 playable targets · unmeasured |
+| [`bassoon`](./bassoon/) | product | Bassoon / Fagot · 48 components · 22 playable targets · unmeasured |
 
 Rules for a document here:
 
