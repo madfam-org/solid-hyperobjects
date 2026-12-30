@@ -1,0 +1,127 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bent harp tongue",
+    "notes": "A flat spring extends beyond the two jaws and returns upwards at the tip. Root length is the part inside the clamp."
+  },
+  "parameters": {
+    "length": {
+      "default": 89
+    },
+    "width": {
+      "default": 3.88
+    },
+    "root": {
+      "default": 5.7
+    },
+    "stock": {
+      "default": 1.107
+    },
+    "tip": {
+      "default": 13.5
+    }
+  },
+  "nodes": [
+    {
+      "id": "return_bend",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "b"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "a+stock"
+            },
+            {
+              "expr": "stock"
+            }
+          ],
+          [
+            {
+              "expr": "a+stock"
+            },
+            {
+              "expr": "tip"
+            }
+          ],
+          [
+            {
+              "expr": "a"
+            },
+            {
+              "expr": "tip"
+            }
+          ],
+          [
+            {
+              "expr": "a"
+            },
+            {
+              "expr": "stock"
+            }
+          ],
+          [
+            {
+              "expr": "b"
+            },
+            {
+              "expr": "stock"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "tongue_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "return_bend"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "tongue",
+      "type": "translate",
+      "inputs": {
+        "shape": "tongue_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2"
+        },
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "tongue": "tongue"
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "length+root/2"
+    },
+    {
+      "id": "b",
+      "expr": "-root/2"
+    }
+  ]
+}
