@@ -60,6 +60,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`ukulele`](./ukulele/) | product | Ukulele / Ukelele · 42 components · 22 playable targets · unmeasured |
 | [`charango`](./charango/) | product | Charango / Charango · 68 components · 27 playable targets · unmeasured |
 | [`harp`](./harp/) | product | Pedal harp / Arpa de pedales · 152 components · 54 playable targets · unmeasured |
+| [`lyre`](./lyre/) | product | Seven-string lyre / Lira de siete cuerdas · 25 components · 7 playable targets · unmeasured |
 
 Rules for a document here:
 
