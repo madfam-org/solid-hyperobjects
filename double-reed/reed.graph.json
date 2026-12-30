@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Double reed",
+    "notes": "A reed and chamber represented by matched concentric transitions. The tip aspect ratio, gap and elastic span affect the pressure law."
+  },
+  "parameters": {
+    "bore": {
+      "default": 5.9
+    },
+    "lip": {
+      "default": 12
+    },
+    "gap": {
+      "default": 1.14
+    },
+    "skin": {
+      "default": 0.62
+    },
+    "length": {
+      "default": 39
+    }
+  },
+  "nodes": [
+    {
+      "id": "outer_tip",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "(lip/2)+(skin)"
+        },
+        "ry": {
+          "expr": "(gap/2)+(skin)"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outer_root",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "(bore/2)+(skin)"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outer_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "outer_tip",
+        "upper": "outer_root"
+      },
+      "params": {
+        "height": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "outer",
+      "type": "loft",
+      "inputs": {
+        "profile": "outer_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "inner_tip",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "(lip/2)+(0)"
+        },
+        "ry": {
+          "expr": "(gap/2)+(0)"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "inner_root",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "(bore/2)+(0)"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "inner_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "inner_tip",
+        "upper": "inner_root"
+      },
+      "params": {
+        "height": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "inner",
+      "type": "loft",
+      "inputs": {
+        "profile": "inner_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "head",
+      "type": "cut",
+      "inputs": {
+        "a": "outer",
+        "b": "inner"
+      }
+    }
+  ],
+  "outputs": {
+    "reed": "head"
+  }
+}
