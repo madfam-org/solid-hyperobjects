@@ -1,0 +1,155 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Raised fret",
+    "notes": "A raised arched fret spans a second bank of strings. Two flat feet take the seating load. The crown curves gently across the playing width."
+  },
+  "parameters": {
+    "span": {
+      "default": 60
+    },
+    "sag": {
+      "default": 1.67
+    },
+    "height": {
+      "default": 22
+    },
+    "wall": {
+      "default": 4
+    },
+    "stock": {
+      "default": 3.16
+    }
+  },
+  "nodes": [
+    {
+      "id": "section",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-half"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-half"
+              },
+              {
+                "expr": "height-sag"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "height"
+              }
+            ],
+            "to": [
+              {
+                "expr": "half"
+              },
+              {
+                "expr": "height-sag"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "half"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "half-wall"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "half-wall"
+              },
+              {
+                "expr": "height-sag-wall"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "height-wall"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-half+wall"
+              },
+              {
+                "expr": "height-sag-wall"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-half+wall"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "arch_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "section"
+      },
+      "params": {
+        "height": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "arch",
+      "type": "translate",
+      "inputs": {
+        "shape": "arch_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-stock*.5"
+        },
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "fret": "arch"
+  },
+  "derived": [
+    {
+      "id": "half",
+      "expr": "span*.5"
+    }
+  ]
+}
