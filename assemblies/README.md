@@ -59,6 +59,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`lute`](./lute/) | product | Six-course lute / Laúd de seis órdenes · 63 components · 11 playable targets · unmeasured |
 | [`ukulele`](./ukulele/) | product | Ukulele / Ukelele · 42 components · 22 playable targets · unmeasured |
 | [`charango`](./charango/) | product | Charango / Charango · 68 components · 27 playable targets · unmeasured |
+| [`harp`](./harp/) | product | Pedal harp / Arpa de pedales · 152 components · 54 playable targets · unmeasured |
 
 Rules for a document here:
 
