@@ -24,6 +24,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`bell`](./bell/) | product | Handbell / Campana de mano · 3 components · 1 playable targets · unmeasured |
 | [`cymbal`](./cymbal/) | product | Hand cymbal / Platillo de choque · 2 components · 1 playable targets · unmeasured |
 | [`tambourine`](./tambourine/) | product | Tambourine / Pandereta · 11 components · 1 playable targets · unmeasured |
+| [`tabla`](./tabla/) | product | Tabla / Tabla · 9 components · 4 playable targets · unmeasured |
 
 Rules for a document here:
 
