@@ -1,0 +1,311 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Folded bass resonator",
+    "notes": "A bridge strip ties the two supports together. The air column opens through its centre. The cavity closes against a bottom wall."
+  },
+  "parameters": {
+    "width": {
+      "default": 48
+    },
+    "reach": {
+      "default": 371
+    },
+    "aperture": {
+      "default": 0.795
+    },
+    "wall": {
+      "default": 1.2
+    },
+    "column": {
+      "default": 918
+    },
+    "support": {
+      "default": 135
+    },
+    "lift": {
+      "default": 9
+    }
+  },
+  "nodes": [
+    {
+      "id": "strip_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "2*reach"
+        },
+        "h": 8
+      }
+    },
+    {
+      "id": "strip",
+      "type": "translate",
+      "inputs": {
+        "shape": "strip_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": -4.0
+      }
+    },
+    {
+      "id": "pipe_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "bore+2*wall"
+        },
+        "d": {
+          "expr": "2*bore+3*wall"
+        },
+        "h": {
+          "expr": "drop+wall"
+        }
+      }
+    },
+    {
+      "id": "pipe",
+      "type": "translate",
+      "inputs": {
+        "shape": "pipe_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "bend/2"
+        },
+        "z": {
+          "expr": "(-drop-wall)+((drop+wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "open_leg_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "bore"
+        },
+        "d": {
+          "expr": "bore"
+        },
+        "h": {
+          "expr": "drop+1"
+        }
+      }
+    },
+    {
+      "id": "open_leg",
+      "type": "translate",
+      "inputs": {
+        "shape": "open_leg_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-drop)+((drop+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "elbow_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "bore"
+        },
+        "d": {
+          "expr": "bend+bore"
+        },
+        "h": {
+          "expr": "bore"
+        }
+      }
+    },
+    {
+      "id": "elbow",
+      "type": "translate",
+      "inputs": {
+        "shape": "elbow_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "bend/2"
+        },
+        "z": {
+          "expr": "(-drop)+((bore)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "stopped_leg_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "bore"
+        },
+        "d": {
+          "expr": "bore"
+        },
+        "h": {
+          "expr": "drop-wall"
+        }
+      }
+    },
+    {
+      "id": "stopped_leg",
+      "type": "translate",
+      "inputs": {
+        "shape": "stopped_leg_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "bend"
+        },
+        "z": {
+          "expr": "(-drop)+((drop-wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "bottom",
+      "type": "union",
+      "inputs": {
+        "a": "open_leg",
+        "b": "elbow"
+      }
+    },
+    {
+      "id": "air",
+      "type": "union",
+      "inputs": {
+        "a": "bottom",
+        "b": "stopped_leg"
+      }
+    },
+    {
+      "id": "base",
+      "type": "union",
+      "inputs": {
+        "a": "strip",
+        "b": "pipe"
+      }
+    },
+    {
+      "id": "sounding_well",
+      "type": "cut",
+      "inputs": {
+        "a": "base",
+        "b": "air"
+      }
+    },
+    {
+      "id": "pad_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.63"
+        },
+        "d": 2.4,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_0",
+      "type": "union",
+      "inputs": {
+        "a": "sounding_well",
+        "b": "pad_0"
+      }
+    },
+    {
+      "id": "pad_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.63"
+        },
+        "d": 2.4,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_1",
+      "type": "union",
+      "inputs": {
+        "a": "rest_0",
+        "b": "pad_1"
+      }
+    }
+  ],
+  "outputs": {
+    "resonator": "rest_1"
+  },
+  "derived": [
+    {
+      "id": "bore",
+      "expr": "width*aperture"
+    },
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "leg",
+      "expr": "(column-bore)/2"
+    },
+    {
+      "id": "drop",
+      "expr": "leg+r"
+    },
+    {
+      "id": "bend",
+      "expr": "bore+wall"
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "project": {
+    "name": "Folded bass resonator",
+    "slug": "bar-return",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "A stopped air column and two narrow rests under one bar. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Columna de aire cerrada y dos apoyos estrechos para una lámina. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/bar-return.webp",
+    "tags": [
+      "percussion",
+      "resonator",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "resonator",
+      "label": {
+        "en": "Folded bass resonator",
+        "es": "Resonador de graves plegado"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "resonator.graph.json",
+      "parts": [
+        "resonator"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "resonator",
+      "label": {
+        "en": "Folded bass resonator",
+        "es": "Resonador de graves plegado"
+      },
+      "render_mode": 0,
+      "color": "#ad844a",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    },
+    {
+      "id": "mount",
+      "label": {
+        "en": "Mount",
+        "es": "Montaje"
+      }
+    },
+    {
+      "id": "path",
+      "label": {
+        "en": "Air path",
+        "es": "Paso de aire"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "width",
+      "type": "slider",
+      "label": {
+        "en": "Cell width",
+        "es": "Ancho del módulo"
+      },
+      "default": 48,
+      "min": 14,
+      "max": 95,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Cell width (mm)",
+        "es": "Ancho del módulo (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "reach",
+      "type": "slider",
+      "label": {
+        "en": "Half length",
+        "es": "Semilongitud"
+      },
+      "default": 371,
+      "min": 105,
+      "max": 560,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Half length (mm)",
+        "es": "Semilongitud (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "aperture",
+      "type": "slider",
+      "label": {
+        "en": "Opening over cell width",
+        "es": "Abertura relativa al ancho"
+      },
+      "default": 0.795,
+      "min": 0.35,
+      "max": 0.85,
+      "step": 0.001,
+      "group": "path",
+      "tooltip": {
+        "en": "Opening over cell width",
+        "es": "Abertura relativa al ancho"
+      }
+    },
+    {
+      "id": "wall",
+      "type": "slider",
+      "label": {
+        "en": "Wall",
+        "es": "Pared"
+      },
+      "default": 1.2,
+      "min": 0.65,
+      "max": 2.5,
+      "step": 0.05,
+      "group": "path",
+      "tooltip": {
+        "en": "Wall (mm)",
+        "es": "Pared (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "column",
+      "type": "slider",
+      "label": {
+        "en": "Air centreline",
+        "es": "Trayecto de aire"
+      },
+      "default": 918,
+      "min": 660,
+      "max": 1680,
+      "step": 0.1,
+      "group": "path",
+      "tooltip": {
+        "en": "Air centreline (mm)",
+        "es": "Trayecto de aire (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "support",
+      "type": "slider",
+      "label": {
+        "en": "Centre to each rest",
+        "es": "Centro a cada apoyo"
+      },
+      "default": 135,
+      "min": 10,
+      "max": 319,
+      "step": 0.1,
+      "group": "mount",
+      "tooltip": {
+        "en": "Centre to each rest (mm)",
+        "es": "Centro a cada apoyo (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "lift",
+      "type": "slider",
+      "label": {
+        "en": "Height above the opening",
+        "es": "Altura sobre la boca"
+      },
+      "default": 9,
+      "min": 3,
+      "max": 21,
+      "step": 0.1,
+      "group": "mount",
+      "tooltip": {
+        "en": "Height above the opening (mm)",
+        "es": "Altura sobre la boca (mm)"
+      },
+      "unit": "mm"
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "support < reach-2",
+      "message": {
+        "en": "Keep the feet on the strip.",
+        "es": "Coloca los apoyos en la tira."
+      },
+      "severity": "error",
+      "applies_to": [
+        "support",
+        "reach"
+      ]
+    },
+    {
+      "expression": "width*(1-aperture) > 2*wall",
+      "message": {
+        "en": "Leave room for the wall.",
+        "es": "Deja espacio para la pared."
+      },
+      "severity": "error",
+      "applies_to": [
+        "width",
+        "aperture",
+        "wall"
+      ]
+    },
+    {
+      "expression": "support > width*aperture*1.5 + wall + 2",
+      "message": {
+        "en": "Keep the mouth and ducts clear.",
+        "es": "Deja libres la boca y los conductos."
+      },
+      "severity": "error",
+      "applies_to": [
+        "support",
+        "width",
+        "aperture",
+        "wall"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "rest",
+        "label": {
+          "en": "Far support",
+          "es": "Apoyo trasero"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "support",
+          "lift"
+        ],
+        "frame": {
+          "part": "resonator",
+          "origin": [
+            0,
+            "support",
+            "lift"
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "music-bar-rest",
+        "symmetry": 1
+      },
+      {
+        "id": "fore",
+        "label": {
+          "en": "Far row attachment",
+          "es": "Unión de la fila trasera"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "reach"
+        ],
+        "frame": {
+          "part": "resonator",
+          "origin": [
+            0,
+            "-reach",
+            -4
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-case-seam",
+        "symmetry": 1
+      },
+      {
+        "id": "aft",
+        "label": {
+          "en": "Near row attachment",
+          "es": "Unión de la fila delantera"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "reach"
+        ],
+        "frame": {
+          "part": "resonator",
+          "origin": [
+            0,
+            "reach",
+            -4
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-case-seam",
+        "symmetry": 1
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
