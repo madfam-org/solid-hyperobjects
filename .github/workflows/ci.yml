@@ -142,7 +142,9 @@ jobs:
   assemblies:
     name: assembly check (every assemblies/*/assembly.json)
     runs-on: ${{ vars.ARC_BOOTSTRAP_COMPLETE == 'true' && 'madfam-runners-blue' || 'ubuntu-24.04' }}
-    timeout-minutes: 15
+    # The assembly inventory includes large instrument sets. Run every document
+    # with collisions on one runner and allow headroom for the complete set.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -214,7 +216,7 @@ jobs:
             echo "::error title=standard-parts catalog missing::the pinned keystone ships no catalog at $parts"
             exit 1
           fi
-          python3 .github/scripts/assembly_check.py --root . -- \
+          python3 .github/scripts/assembly_check.py --root . --workers 2 -- \
             .venv/bin/y4d-spec assembly check --commons . --standard-parts "$parts" --collision
 
   # Geometry is expensive, so on a pull request it runs only for the cartridges
