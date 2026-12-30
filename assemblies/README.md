@@ -71,6 +71,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`xylophone`](./xylophone/) | product | Xylophone / Xilófono · 89 components · 44 playable targets · unmeasured |
 | [`vibraphone`](./vibraphone/) | product | Vibraphone / Vibráfono · 75 components · 37 playable targets · unmeasured |
 | [`glockenspiel`](./glockenspiel/) | product | Glockenspiel / Glockenspiel · 65 components · 32 playable targets · unmeasured |
+| [`celesta`](./celesta/) | product | Celesta / Celesta · 227 components · 113 playable targets · unmeasured |
 
 Rules for a document here:
 
