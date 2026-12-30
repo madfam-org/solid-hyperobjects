@@ -39,6 +39,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`trumpet`](./trumpet/) | product | Trumpet / Trompeta · 21 components · 4 playable targets · unmeasured |
 | [`trombone`](./trombone/) | product | Trombone / Trombón · 12 components · 2 playable targets · unmeasured |
 | [`euphonium`](./euphonium/) | product | Euphonium / Bombardino · 30 components · 5 playable targets · unmeasured |
+| [`tuba`](./tuba/) | product | Tuba / Tuba · 36 components · 5 playable targets · unmeasured |
 
 Rules for a document here:
 
