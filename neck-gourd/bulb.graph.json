@@ -1,0 +1,209 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Auxiliary gourd",
+    "notes": "A hollow secondary resonator is attached to the underside of the beam by a short cylindrical neck. The small side opening remains below the neck joint."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 219
+    },
+    "wall": {
+      "default": 4.2
+    },
+    "neck": {
+      "default": 22
+    },
+    "mouth": {
+      "default": 29
+    },
+    "port": {
+      "default": 14
+    }
+  },
+  "nodes": [
+    {
+      "id": "section",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "mouth*.82"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "mouth*.82"
+              },
+              {
+                "expr": "-neck"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "r"
+              },
+              {
+                "expr": "c"
+              }
+            ],
+            "to": [
+              {
+                "expr": "r*.153"
+              },
+              {
+                "expr": "c-r"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "c-r"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "c-r+wall"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "r*.146"
+              },
+              {
+                "expr": "c-r+wall"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "r-wall"
+              },
+              {
+                "expr": "c"
+              }
+            ],
+            "to": [
+              {
+                "expr": "mouth*.5"
+              },
+              {
+                "expr": "-neck-wall"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "mouth*.5"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "hollow",
+      "type": "revolve",
+      "inputs": {
+        "profile": "section"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    },
+    {
+      "id": "port_blank_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "port/2"
+        },
+        "h": {
+          "expr": "r"
+        }
+      }
+    },
+    {
+      "id": "port_blank",
+      "type": "translate",
+      "inputs": {
+        "shape": "port_blank_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(r)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "boring",
+      "type": "rotate",
+      "inputs": {
+        "shape": "port_blank"
+      },
+      "params": {
+        "axis": "x",
+        "angle": -90
+      }
+    },
+    {
+      "id": "drill",
+      "type": "translate",
+      "inputs": {
+        "shape": "boring"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "r*.34"
+        },
+        "z": {
+          "expr": "c"
+        }
+      }
+    },
+    {
+      "id": "vent",
+      "type": "cut",
+      "inputs": {
+        "a": "hollow",
+        "b": "drill"
+      }
+    }
+  ],
+  "outputs": {
+    "bulb": "vent"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter/2"
+    },
+    {
+      "id": "c",
+      "expr": "-r-neck"
+    }
+  ]
+}
