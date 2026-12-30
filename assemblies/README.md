@@ -43,6 +43,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`didgeridoo`](./didgeridoo/) | product | Didgeridoo / Didyeridú · 10 components · 1 playable targets · unmeasured |
 | [`bagpipe`](./bagpipe/) | product | Bagpipe / Gaita · 28 components · 9 playable targets · unmeasured |
 | [`pipe-organ`](./pipe-organ/) | product | Pipe organ / Órgano de tubos · 100 components · 49 playable targets · unmeasured |
+| [`violin`](./violin/) | product | Violin / Violín · 34 components · 4 playable targets · unmeasured |
 
 Rules for a document here:
 
