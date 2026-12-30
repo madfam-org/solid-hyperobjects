@@ -1,0 +1,267 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Cymbal handle",
+    "notes": "A folded leather loop has a flat heel and a rounded arch in the vertical plane. The folded tail passes through a hole in the cymbal. A circular pad stands for the retaining knot."
+  },
+  "parameters": {
+    "span": {
+      "default": 86
+    },
+    "gauge": {
+      "default": 3.2
+    },
+    "width": {
+      "default": 9.2
+    },
+    "land": {
+      "default": 11.6
+    },
+    "pad": {
+      "default": 5.5
+    }
+  },
+  "nodes": [
+    {
+      "id": "tail_blank",
+      "type": "box",
+      "params": {
+        "w": 4,
+        "d": {
+          "expr": "width"
+        },
+        "h": 17
+      }
+    },
+    {
+      "id": "tail",
+      "type": "translate",
+      "inputs": {
+        "shape": "tail_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": 7.5
+      }
+    },
+    {
+      "id": "knot_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "land"
+        },
+        "h": {
+          "expr": "pad"
+        }
+      }
+    },
+    {
+      "id": "knot",
+      "type": "translate",
+      "inputs": {
+        "shape": "knot_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-pad)+((pad)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "outer",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "(r-0)"
+              },
+              {
+                "expr": "10+r"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-(r-0)"
+              },
+              {
+                "expr": "10+r"
+              }
+            ],
+            "via": [
+              0,
+              {
+                "expr": "10+r+(r-0)"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-10"
+              },
+              {
+                "expr": "10+0"
+              }
+            ]
+          },
+          {
+            "to": [
+              10,
+              {
+                "expr": "10+0"
+              }
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "outside_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outer"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "type": "translate",
+      "inputs": {
+        "shape": "outside_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "inner",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "(r-gauge)"
+              },
+              {
+                "expr": "10+r"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-(r-gauge)"
+              },
+              {
+                "expr": "10+r"
+              }
+            ],
+            "via": [
+              0,
+              {
+                "expr": "10+r+(r-gauge)"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-10"
+              },
+              {
+                "expr": "10+gauge"
+              }
+            ]
+          },
+          {
+            "to": [
+              10,
+              {
+                "expr": "10+gauge"
+              }
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "opening_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "inner"
+      },
+      "params": {
+        "height": {
+          "expr": "width+2"
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "type": "translate",
+      "inputs": {
+        "shape": "opening_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2+1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "stop",
+      "type": "union",
+      "inputs": {
+        "a": "knot",
+        "b": "tail"
+      }
+    },
+    {
+      "id": "handle",
+      "type": "union",
+      "inputs": {
+        "a": "stop",
+        "b": "outside"
+      }
+    },
+    {
+      "id": "loop",
+      "type": "cut",
+      "inputs": {
+        "a": "handle",
+        "b": "opening"
+      }
+    }
+  ],
+  "outputs": {
+    "loop": "loop"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "span/2"
+    }
+  ]
+}
