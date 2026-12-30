@@ -1,0 +1,343 @@
+{
+  "project": {
+    "name": "Banjo head",
+    "slug": "banjo-film",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "A formed membrane driven through a bridge. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Membrana formada excitada mediante un puente. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/banjo-film.webp",
+    "tags": [
+      "banjo",
+      "membrane",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "film",
+      "label": {
+        "en": "Banjo head",
+        "es": "Parche de banjo"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "film.graph.json",
+      "parts": [
+        "film"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "film",
+      "label": {
+        "en": "Banjo head",
+        "es": "Parche de banjo"
+      },
+      "render_mode": 0,
+      "color": "#efe2c8",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    },
+    {
+      "id": "mount",
+      "label": {
+        "en": "Mount",
+        "es": "Montaje"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "diameter",
+      "type": "slider",
+      "label": {
+        "en": "Outside diameter",
+        "es": "Diámetro exterior"
+      },
+      "default": 355.6,
+      "min": 84,
+      "max": 1070,
+      "step": 0.01,
+      "group": "size",
+      "tooltip": {
+        "en": "Outside diameter (mm)",
+        "es": "Diámetro exterior (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "stock",
+      "type": "slider",
+      "label": {
+        "en": "Film thickness",
+        "es": "Espesor del parche"
+      },
+      "default": 0.254,
+      "min": 0.045,
+      "max": 1.44,
+      "step": 0.0001,
+      "group": "size",
+      "tooltip": {
+        "en": "Film thickness (mm)",
+        "es": "Espesor del parche (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "fold",
+      "type": "slider",
+      "label": {
+        "en": "Flesh ring depth",
+        "es": "Caída del aro de refuerzo"
+      },
+      "default": 5.6,
+      "min": 3.7,
+      "max": 9,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Flesh ring depth (mm)",
+        "es": "Caída del aro de refuerzo (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "bridge_offset",
+      "type": "slider",
+      "label": {
+        "en": "Bridge from centre",
+        "es": "Puente desde el centro"
+      },
+      "default": 52,
+      "min": -93,
+      "max": 93,
+      "step": 0.001,
+      "group": "mount",
+      "tooltip": {
+        "en": "Bridge from centre (mm)",
+        "es": "Puente desde el centro (mm)"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Place the driving line on the membrane. / Sitúa la línea de excitación sobre la membrana."
+      }
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "diameter>2*bridge_offset+60 && diameter>60-2*bridge_offset",
+      "message": {
+        "en": "Keep the bridge on the free head.",
+        "es": "Mantén el puente dentro del parche libre."
+      },
+      "severity": "error",
+      "applies_to": [
+        "diameter",
+        "bridge_offset"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "edge",
+        "label": {
+          "en": "Bearing",
+          "es": "Borde"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "diameter"
+        ],
+        "frame": {
+          "part": "film",
+          "origin": [
+            0,
+            "diameter/2-1",
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-skin-edge",
+        "symmetry": 1
+      },
+      {
+        "id": "clamp",
+        "label": {
+          "en": "Clamped edge",
+          "es": "Borde sujeto"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "diameter",
+          "stock"
+        ],
+        "frame": {
+          "part": "film",
+          "origin": [
+            0,
+            "diameter/2-1",
+            "stock"
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "music-hoop-face",
+        "symmetry": 1
+      },
+      {
+        "id": "bridge",
+        "label": {
+          "en": "Bridge",
+          "es": "Puente"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "bridge_offset",
+          "stock"
+        ],
+        "frame": {
+          "part": "film",
+          "origin": [
+            "bridge_offset",
+            0,
+            "stock"
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-string-bearing",
+        "symmetry": 1
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}

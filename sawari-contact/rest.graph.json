@@ -1,0 +1,149 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Buzz contact",
+    "notes": "A low contact strip under the thick string. The lateral tongue rises above its foot. A small positive clearance allows intermittent contact."
+  },
+  "parameters": {
+    "base": {
+      "default": 1.86
+    },
+    "height": {
+      "default": 2.1
+    },
+    "reach": {
+      "default": 9.17
+    }
+  },
+  "nodes": [
+    {
+      "id": "foot_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "base"
+        },
+        "d": {
+          "expr": "reach+4"
+        },
+        "h": {
+          "expr": "height*.31"
+        }
+      }
+    },
+    {
+      "id": "foot",
+      "type": "translate",
+      "inputs": {
+        "shape": "foot_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-reach/2"
+        },
+        "z": {
+          "expr": "(height*.31)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "block_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "base"
+        },
+        "d": 3,
+        "h": {
+          "expr": "height*.58"
+        }
+      }
+    },
+    {
+      "id": "block",
+      "type": "translate",
+      "inputs": {
+        "shape": "block_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-reach"
+        },
+        "z": {
+          "expr": "(height*.58)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "tip_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "base/2"
+        },
+        "h": 3
+      }
+    },
+    {
+      "id": "tip",
+      "type": "translate",
+      "inputs": {
+        "shape": "tip_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": 1.5
+      }
+    },
+    {
+      "id": "crown",
+      "type": "rotate",
+      "inputs": {
+        "shape": "tip"
+      },
+      "params": {
+        "axis": "x",
+        "angle": -90
+      }
+    },
+    {
+      "id": "shoe",
+      "type": "union",
+      "inputs": {
+        "a": "foot",
+        "b": "block"
+      }
+    },
+    {
+      "id": "surface",
+      "type": "translate",
+      "inputs": {
+        "shape": "crown"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-reach-1.5"
+        },
+        "z": {
+          "expr": "height-base/2"
+        }
+      }
+    },
+    {
+      "id": "ridge",
+      "type": "union",
+      "inputs": {
+        "a": "shoe",
+        "b": "surface"
+      }
+    }
+  ],
+  "outputs": {
+    "rest": "ridge"
+  }
+}
