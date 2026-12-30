@@ -1,0 +1,273 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Single reed mouthpiece",
+    "notes": "An eccentric aperture leaves a thin reed side and a thicker beak above it. The flexible side joins a circular bore at the chamber."
+  },
+  "parameters": {
+    "bore": {
+      "default": 14.7
+    },
+    "lip": {
+      "default": 13.5
+    },
+    "gap": {
+      "default": 1.31
+    },
+    "wall": {
+      "default": 3.5
+    },
+    "stock": {
+      "default": 0.67
+    },
+    "length": {
+      "default": 76
+    }
+  },
+  "nodes": [
+    {
+      "id": "outline",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "lip/2+wall*.5"
+        },
+        "ry": {
+          "expr": "gap/2+stock+wall*.36"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": {
+          "expr": "table"
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "socket",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "housing_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "outline",
+        "upper": "outside"
+      },
+      "params": {
+        "height": {
+          "expr": "chamber"
+        }
+      }
+    },
+    {
+      "id": "housing_station_2",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "housing_station_1",
+        "upper": "socket"
+      },
+      "params": {
+        "height": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "housing",
+      "type": "loft",
+      "inputs": {
+        "profile": "housing_station_2"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "entrance",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "lip*.41"
+        },
+        "ry": {
+          "expr": "gap/2"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": {
+          "expr": "table-wall*.36"
+        }
+      }
+    },
+    {
+      "id": "through",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "duct",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "transition_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "entrance",
+        "upper": "through"
+      },
+      "params": {
+        "height": {
+          "expr": "chamber"
+        }
+      }
+    },
+    {
+      "id": "transition_station_2",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "transition_station_1",
+        "upper": "duct"
+      },
+      "params": {
+        "height": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "transition",
+      "type": "loft",
+      "inputs": {
+        "profile": "transition_station_2"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "open",
+      "type": "cut",
+      "inputs": {
+        "a": "housing",
+        "b": "transition"
+      }
+    },
+    {
+      "id": "strap_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "s-.6"
+            },
+            {
+              "expr": "length*.67"
+            }
+          ],
+          [
+            {
+              "expr": "s+1.17"
+            },
+            {
+              "expr": "length*.67"
+            }
+          ],
+          [
+            {
+              "expr": "s+1.17"
+            },
+            {
+              "expr": "length*.76"
+            }
+          ],
+          [
+            {
+              "expr": "s-.6"
+            },
+            {
+              "expr": "length*.76"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "strap",
+      "type": "revolve",
+      "inputs": {
+        "profile": "strap_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    },
+    {
+      "id": "mouthpiece",
+      "type": "union",
+      "inputs": {
+        "a": "open",
+        "b": "strap"
+      }
+    }
+  ],
+  "outputs": {
+    "mouthpiece": "mouthpiece"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "s",
+      "expr": "r+wall"
+    },
+    {
+      "id": "chamber",
+      "expr": "length*.57"
+    },
+    {
+      "id": "table",
+      "expr": "-r*.42"
+    }
+  ]
+}
