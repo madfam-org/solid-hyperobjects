@@ -20,6 +20,13 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`harmonica`](./harmonica/) | product | Harmonica / Armónica · 41 components · 10 playable targets · unmeasured |
 | [`accordion`](./accordion/) | product | Accordion / Acordeón · 189 components · 37 playable targets · unmeasured |
 | [`reed-organ`](./reed-organ/) | product | Reed organ / Armonio · 249 components · 49 playable targets · unmeasured |
+| [`gong`](./gong/) | product | Gong / Gong · 2 components · 2 playable targets · unmeasured |
+| [`bell`](./bell/) | product | Handbell / Campana de mano · 3 components · 1 playable targets · unmeasured |
+| [`cymbal`](./cymbal/) | product | Hand cymbal / Platillo de choque · 2 components · 1 playable targets · unmeasured |
+| [`tambourine`](./tambourine/) | product | Tambourine / Pandereta · 11 components · 1 playable targets · unmeasured |
+| [`tabla`](./tabla/) | product | Tabla / Tabla · 9 components · 4 playable targets · unmeasured |
+| [`timpani`](./timpani/) | product | Timpani / Timbales sinfónicos · 4 components · 1 playable targets · unmeasured |
+| [`drum-kit`](./drum-kit/) | product | Drum kit / Batería · 42 components · 10 playable targets · unmeasured |
 
 Rules for a document here:
 
