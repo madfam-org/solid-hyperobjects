@@ -1,0 +1,119 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Brace (native graph)",
+    "notes": "One continuous strip. The glue plane is z = 0. The XZ profile controls the wood left at the tips."
+  },
+  "parameters": {
+    "bar_length": {
+      "default": 194.0
+    },
+    "bar_width": {
+      "default": 5.6
+    },
+    "bar_height": {
+      "default": 5.4
+    },
+    "ramp_length": {
+      "default": 46.0
+    },
+    "tip_height": {
+      "default": 1.2
+    }
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "bar_length / 2"
+    },
+    {
+      "id": "b",
+      "expr": "a - ramp_length"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "-a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "a"
+            },
+            {
+              "expr": "tip_height"
+            }
+          ],
+          [
+            {
+              "expr": "b"
+            },
+            {
+              "expr": "bar_height"
+            }
+          ],
+          [
+            {
+              "expr": "-b"
+            },
+            {
+              "expr": "bar_height"
+            }
+          ],
+          [
+            {
+              "expr": "-a"
+            },
+            {
+              "expr": "tip_height"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "strip",
+      "type": "extrude",
+      "inputs": {
+        "profile": "side"
+      },
+      "params": {
+        "height": {
+          "expr": "bar_width"
+        }
+      }
+    },
+    {
+      "id": "brace",
+      "type": "translate",
+      "inputs": {
+        "shape": "strip"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "bar_width / 2"
+        },
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "brace": "brace"
+  }
+}
