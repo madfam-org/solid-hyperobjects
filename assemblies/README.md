@@ -43,6 +43,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`didgeridoo`](./didgeridoo/) | product | Didgeridoo / Didyeridú · 10 components · 1 playable targets · unmeasured |
 | [`bagpipe`](./bagpipe/) | product | Bagpipe / Gaita · 28 components · 9 playable targets · unmeasured |
 | [`pipe-organ`](./pipe-organ/) | product | Pipe organ / Órgano de tubos · 100 components · 49 playable targets · unmeasured |
+| [`violin`](./violin/) | product | Violin / Violín · 34 components · 4 playable targets · unmeasured |
+| [`viola`](./viola/) | product | Viola / Viola · 34 components · 4 playable targets · unmeasured |
+| [`cello`](./cello/) | product | Cello / Violonchelo · 34 components · 4 playable targets · unmeasured |
+| [`double-bass`](./double-bass/) | product | Double bass / Contrabajo · 34 components · 4 playable targets · unmeasured |
+| [`morin-khuur`](./morin-khuur/) | product | Morin khuur / Morin khuur · 14 components · 2 playable targets · unmeasured |
+| [`hurdy-gurdy`](./hurdy-gurdy/) | product | Hurdy-gurdy / Zanfona · 50 components · 30 playable targets · unmeasured |
+| [`bass-guitar`](./bass-guitar/) | product | Electric bass / Bajo eléctrico · 44 components · 26 playable targets · unmeasured |
+| [`electric-guitar`](./electric-guitar/) | product | Electric guitar / Guitarra eléctrica · 50 components · 28 playable targets · unmeasured |
 
 Rules for a document here:
 
