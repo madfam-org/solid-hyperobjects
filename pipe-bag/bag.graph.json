@@ -1,0 +1,427 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Pipe bag",
+    "notes": "Wind reservoir in a filled state. Two sloping faces leave rounded ends and space for the four outlet stocks and a blowpipe."
+  },
+  "parameters": {
+    "length": {
+      "default": 446
+    },
+    "depth": {
+      "default": 178
+    },
+    "height": {
+      "default": 174
+    },
+    "wall": {
+      "default": 3.1
+    },
+    "bass": {
+      "default": 12
+    },
+    "tenor": {
+      "default": 8.6
+    },
+    "pipe": {
+      "default": 6.5
+    },
+    "intake": {
+      "default": 11
+    }
+  },
+  "nodes": [
+    {
+      "id": "outside_end",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.82"
+        },
+        "ry": {
+          "expr": "b*.72"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outside_middle",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a"
+        },
+        "ry": {
+          "expr": "b"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outside_top",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.82"
+        },
+        "ry": {
+          "expr": "b*.72"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "outside_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "outside_end",
+        "upper": "outside_middle"
+      },
+      "params": {
+        "height": {
+          "expr": "(height)/2"
+        }
+      }
+    },
+    {
+      "id": "outside_station_2",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "outside_station_1",
+        "upper": "outside_top"
+      },
+      "params": {
+        "height": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "outside",
+      "type": "loft",
+      "inputs": {
+        "profile": "outside_station_2"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "inside_end",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.82-wall"
+        },
+        "ry": {
+          "expr": "b*.72-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "inside_middle",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a-wall"
+        },
+        "ry": {
+          "expr": "b-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "inside_top",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.82-wall"
+        },
+        "ry": {
+          "expr": "b*.72-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "inside_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "inside_end",
+        "upper": "inside_middle"
+      },
+      "params": {
+        "height": {
+          "expr": "(h-2*wall)/2"
+        }
+      }
+    },
+    {
+      "id": "inside_station_2",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "inside_station_1",
+        "upper": "inside_top"
+      },
+      "params": {
+        "height": {
+          "expr": "h-2*wall"
+        }
+      }
+    },
+    {
+      "id": "inside",
+      "type": "loft",
+      "inputs": {
+        "profile": "inside_station_2"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "air",
+      "type": "translate",
+      "inputs": {
+        "shape": "inside"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "wall"
+        }
+      }
+    },
+    {
+      "id": "shell",
+      "type": "cut",
+      "inputs": {
+        "a": "outside",
+        "b": "air"
+      }
+    },
+    {
+      "id": "bass_hole_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bass/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "bass_hole",
+      "type": "translate",
+      "inputs": {
+        "shape": "bass_hole_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.276*length"
+        },
+        "y": {
+          "expr": "0*depth"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_bass",
+      "type": "cut",
+      "inputs": {
+        "a": "shell",
+        "b": "bass_hole"
+      }
+    },
+    {
+      "id": "tenor_l_hole_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tenor/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "tenor_l_hole",
+      "type": "translate",
+      "inputs": {
+        "shape": "tenor_l_hole_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.09*length"
+        },
+        "y": {
+          "expr": "0.06*depth"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_tenor_l",
+      "type": "cut",
+      "inputs": {
+        "a": "with_bass",
+        "b": "tenor_l_hole"
+      }
+    },
+    {
+      "id": "tenor_r_hole_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "tenor/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "tenor_r_hole",
+      "type": "translate",
+      "inputs": {
+        "shape": "tenor_r_hole_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.084*length"
+        },
+        "y": {
+          "expr": "0.06*depth"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_tenor_r",
+      "type": "cut",
+      "inputs": {
+        "a": "with_tenor_l",
+        "b": "tenor_r_hole"
+      }
+    },
+    {
+      "id": "blow_hole_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "intake/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "blow_hole",
+      "type": "translate",
+      "inputs": {
+        "shape": "blow_hole_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.258*length"
+        },
+        "y": {
+          "expr": "-0.07*depth"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_blow",
+      "type": "cut",
+      "inputs": {
+        "a": "with_tenor_r",
+        "b": "blow_hole"
+      }
+    },
+    {
+      "id": "chanter_hole_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "pipe/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "chanter_hole",
+      "type": "translate",
+      "inputs": {
+        "shape": "chanter_hole_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.257*length"
+        },
+        "y": {
+          "expr": "0*depth"
+        },
+        "z": {
+          "expr": "(-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_chanter",
+      "type": "cut",
+      "inputs": {
+        "a": "with_blow",
+        "b": "chanter_hole"
+      }
+    }
+  ],
+  "outputs": {
+    "bag": "with_chanter"
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "length*.5"
+    },
+    {
+      "id": "b",
+      "expr": "depth*.5"
+    },
+    {
+      "id": "h",
+      "expr": "height"
+    }
+  ]
+}

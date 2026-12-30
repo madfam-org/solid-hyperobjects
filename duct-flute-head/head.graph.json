@@ -1,0 +1,236 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Duct flute head",
+    "notes": "A duct flute with an integral block. A rectangular windway feeds a window with an inclined labium."
+  },
+  "parameters": {
+    "length": {
+      "default": 97
+    },
+    "bore": {
+      "default": 14.7
+    },
+    "wall": {
+      "default": 4.8
+    },
+    "windway": {
+      "default": 39
+    },
+    "window": {
+      "default": 4.8
+    },
+    "lip": {
+      "default": 8
+    },
+    "gap": {
+      "default": 0.84
+    }
+  },
+  "nodes": [
+    {
+      "id": "stock_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "outside"
+        },
+        "h": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(length)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "column_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "length-windway+1"
+        }
+      }
+    },
+    {
+      "id": "column",
+      "type": "translate",
+      "inputs": {
+        "shape": "column_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(windway)+((length-windway+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "neck",
+      "type": "cut",
+      "inputs": {
+        "a": "stock",
+        "b": "column"
+      }
+    },
+    {
+      "id": "flue_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "lip"
+        },
+        "d": {
+          "expr": "gap"
+        },
+        "h": {
+          "expr": "windway+1"
+        }
+      }
+    },
+    {
+      "id": "flue",
+      "type": "translate",
+      "inputs": {
+        "shape": "flue_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "level"
+        },
+        "z": {
+          "expr": "(-0.5)+((windway+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "channel",
+      "type": "cut",
+      "inputs": {
+        "a": "neck",
+        "b": "flue"
+      }
+    },
+    {
+      "id": "ramp_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-outside-1"
+            },
+            {
+              "expr": "windway"
+            }
+          ],
+          [
+            {
+              "expr": "level+gap"
+            },
+            {
+              "expr": "windway"
+            }
+          ],
+          [
+            {
+              "expr": "level+gap"
+            },
+            {
+              "expr": "edge"
+            }
+          ],
+          [
+            {
+              "expr": "level"
+            },
+            {
+              "expr": "edge"
+            }
+          ],
+          [
+            {
+              "expr": "-outside-1"
+            },
+            {
+              "expr": "edge+bore*.8"
+            }
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "ramp_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "ramp_profile"
+      },
+      "params": {
+        "height": {
+          "expr": "lip"
+        }
+      }
+    },
+    {
+      "id": "ramp",
+      "type": "translate",
+      "inputs": {
+        "shape": "ramp_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-lip/2"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "head",
+      "type": "cut",
+      "inputs": {
+        "a": "channel",
+        "b": "ramp"
+      }
+    }
+  ],
+  "outputs": {
+    "head": "head"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outside",
+      "expr": "r+wall"
+    },
+    {
+      "id": "level",
+      "expr": "-r*.73"
+    },
+    {
+      "id": "edge",
+      "expr": "windway+window"
+    }
+  ]
+}

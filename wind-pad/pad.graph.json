@@ -1,0 +1,118 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tone hole pad",
+    "notes": "Cylindrical sealing pad with a raised cup and circular finger touch. The lower face sits flush on the chimney at closure."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 11
+    },
+    "lip": {
+      "default": 0.65
+    },
+    "depth": {
+      "default": 4.3
+    }
+  },
+  "nodes": [
+    {
+      "id": "pad_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter/2"
+        },
+        "h": {
+          "expr": "depth*.55"
+        }
+      }
+    },
+    {
+      "id": "pad",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(depth*.55)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "cup_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter/2+lip"
+        },
+        "h": {
+          "expr": "depth*.49"
+        }
+      }
+    },
+    {
+      "id": "cup",
+      "type": "translate",
+      "inputs": {
+        "shape": "cup_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(depth*.45)+((depth*.49)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "plate",
+      "type": "union",
+      "inputs": {
+        "a": "pad",
+        "b": "cup"
+      }
+    },
+    {
+      "id": "button_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter*.36"
+        },
+        "h": {
+          "expr": "depth*.4"
+        }
+      }
+    },
+    {
+      "id": "button",
+      "type": "translate",
+      "inputs": {
+        "shape": "button_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(depth*.8)+((depth*.4)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "cap",
+      "type": "union",
+      "inputs": {
+        "a": "plate",
+        "b": "button"
+      }
+    }
+  ],
+  "outputs": {
+    "pad": "cap"
+  }
+}
