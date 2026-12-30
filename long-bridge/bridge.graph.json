@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Extended bridge",
+    "notes": "Two feet carry a common plate for an extended bridge. The rail runs across the line where the strings last contact the top in the rest configuration."
+  },
+  "parameters": {
+    "height": {
+      "default": 22
+    },
+    "deck": {
+      "default": 5
+    },
+    "width": {
+      "default": 112
+    },
+    "run": {
+      "default": 25
+    },
+    "tail": {
+      "default": 6
+    }
+  },
+  "nodes": [
+    {
+      "id": "crown_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run+tail"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "deck"
+        }
+      }
+    },
+    {
+      "id": "crown",
+      "type": "translate",
+      "inputs": {
+        "shape": "crown_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "(tail-run)*.5"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(height-deck)+((deck)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "foot_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run+tail"
+        },
+        "d": {
+          "expr": "width*.26"
+        },
+        "h": {
+          "expr": "height-deck*.6"
+        }
+      }
+    },
+    {
+      "id": "foot_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "foot_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "(tail-run)*.5"
+        },
+        "y": {
+          "expr": "-1*width*.37"
+        },
+        "z": {
+          "expr": "(height-deck*.6)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "bed_0",
+      "type": "union",
+      "inputs": {
+        "a": "crown",
+        "b": "foot_0"
+      }
+    },
+    {
+      "id": "foot_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run+tail"
+        },
+        "d": {
+          "expr": "width*.26"
+        },
+        "h": {
+          "expr": "height-deck*.6"
+        }
+      }
+    },
+    {
+      "id": "foot_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "foot_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "(tail-run)*.5"
+        },
+        "y": {
+          "expr": "1*width*.37"
+        },
+        "z": {
+          "expr": "(height-deck*.6)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "bed_1",
+      "type": "union",
+      "inputs": {
+        "a": "bed_0",
+        "b": "foot_1"
+      }
+    },
+    {
+      "id": "sole_blank",
+      "type": "box",
+      "params": {
+        "w": 2.7,
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "deck*.5"
+        }
+      }
+    },
+    {
+      "id": "sole",
+      "type": "translate",
+      "inputs": {
+        "shape": "sole_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(deck*.5)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "web",
+      "type": "union",
+      "inputs": {
+        "a": "bed_1",
+        "b": "sole"
+      }
+    }
+  ],
+  "outputs": {
+    "bridge": "web"
+  }
+}

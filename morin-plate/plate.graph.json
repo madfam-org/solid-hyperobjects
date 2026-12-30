@@ -1,0 +1,181 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Morin khuur soundboard",
+    "notes": "A pierced wooden soundboard with a free post seat and coupled bridge feet."
+  },
+  "parameters": {
+    "length": {
+      "default": 261
+    },
+    "width": {
+      "default": 269
+    },
+    "upper": {
+      "default": 178
+    },
+    "stock": {
+      "default": 3.33
+    },
+    "opening": {
+      "default": 73
+    }
+  },
+  "nodes": [
+    {
+      "id": "outline",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-upper*.5+0"
+            }
+          ],
+          [
+            {
+              "expr": "length-0"
+            },
+            {
+              "expr": "-width*.5+0"
+            }
+          ],
+          [
+            {
+              "expr": "length-0"
+            },
+            {
+              "expr": "width*.5-0"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "upper*.5-0"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "front",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline"
+      },
+      "params": {
+        "height": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "port_0",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "opening/2"
+        },
+        "ry": {
+          "expr": "opening*.106"
+        },
+        "plane": "XY",
+        "x": {
+          "expr": "length*.455"
+        },
+        "y": {
+          "expr": "-width*.267"
+        }
+      }
+    },
+    {
+      "id": "drill_0_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "port_0"
+      },
+      "params": {
+        "height": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "drill_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "drill_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      }
+    },
+    {
+      "id": "deck_0",
+      "type": "cut",
+      "inputs": {
+        "a": "front",
+        "b": "drill_0"
+      }
+    },
+    {
+      "id": "port_1",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "opening/2"
+        },
+        "ry": {
+          "expr": "opening*.106"
+        },
+        "plane": "XY",
+        "x": {
+          "expr": "length*.455"
+        },
+        "y": {
+          "expr": "width*.267"
+        }
+      }
+    },
+    {
+      "id": "drill_1_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "port_1"
+      },
+      "params": {
+        "height": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "drill_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "drill_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      }
+    },
+    {
+      "id": "deck_1",
+      "type": "cut",
+      "inputs": {
+        "a": "deck_0",
+        "b": "drill_1"
+      }
+    }
+  ],
+  "outputs": {
+    "plate": "deck_1"
+  }
+}

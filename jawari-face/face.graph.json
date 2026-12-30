@@ -1,0 +1,190 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Curved string bearing",
+    "notes": "The string crosses an extended curved face before reaching the anchor. The clearances follow a quadratic relief sampled at twelve intervals. Set the string axis half a gauge above x zero."
+  },
+  "parameters": {
+    "width": {
+      "default": 6
+    },
+    "run": {
+      "default": 22
+    },
+    "height": {
+      "default": 9
+    },
+    "tail": {
+      "default": 4
+    },
+    "approach": {
+      "default": 0.025
+    },
+    "relief": {
+      "default": 0.57
+    }
+  },
+  "nodes": [
+    {
+      "id": "curve",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-run"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "tail"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "tail"
+            },
+            {
+              "expr": "height*.68"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "height"
+            }
+          ],
+          [
+            {
+              "expr": "-run*1/12"
+            },
+            {
+              "expr": "height-run*1/12*approach-relief*1/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*2/12"
+            },
+            {
+              "expr": "height-run*2/12*approach-relief*4/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*3/12"
+            },
+            {
+              "expr": "height-run*3/12*approach-relief*9/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*4/12"
+            },
+            {
+              "expr": "height-run*4/12*approach-relief*16/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*5/12"
+            },
+            {
+              "expr": "height-run*5/12*approach-relief*25/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*6/12"
+            },
+            {
+              "expr": "height-run*6/12*approach-relief*36/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*7/12"
+            },
+            {
+              "expr": "height-run*7/12*approach-relief*49/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*8/12"
+            },
+            {
+              "expr": "height-run*8/12*approach-relief*64/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*9/12"
+            },
+            {
+              "expr": "height-run*9/12*approach-relief*81/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*10/12"
+            },
+            {
+              "expr": "height-run*10/12*approach-relief*100/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*11/12"
+            },
+            {
+              "expr": "height-run*11/12*approach-relief*121/144"
+            }
+          ],
+          [
+            {
+              "expr": "-run*12/12"
+            },
+            {
+              "expr": "height-run*12/12*approach-relief*144/144"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "cap_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "curve"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "cap",
+      "type": "translate",
+      "inputs": {
+        "shape": "cap_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2"
+        },
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "face": "cap"
+  }
+}
