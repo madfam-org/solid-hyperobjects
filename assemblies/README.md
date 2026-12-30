@@ -55,6 +55,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`baglama`](./baglama/) | product | Short-neck bağlama / Bağlama de mástil corto · 56 components · 7 playable targets · unmeasured |
 | [`dombra`](./dombra/) | product | Dombra / Dombra · 37 components · 2 playable targets · unmeasured |
 | [`oud`](./oud/) | product | Oud / Laúd árabe · 53 components · 11 playable targets · unmeasured |
+| [`mandolin`](./mandolin/) | product | Mandolin / Mandolina · 61 components · 27 playable targets · unmeasured |
 
 Rules for a document here:
 
