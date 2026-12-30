@@ -35,6 +35,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`clarinet`](./clarinet/) | product | Clarinet / Clarinete · 36 components · 20 playable targets · unmeasured |
 | [`bassoon`](./bassoon/) | product | Bassoon / Fagot · 48 components · 22 playable targets · unmeasured |
 | [`saxophone`](./saxophone/) | product | Tenor saxophone / Saxofón tenor · 49 components · 21 playable targets · unmeasured |
+| [`horn`](./horn/) | product | French horn / Corno francés · 28 components · 4 playable targets · unmeasured |
 
 Rules for a document here:
 
