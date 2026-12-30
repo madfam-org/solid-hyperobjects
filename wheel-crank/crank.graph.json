@@ -1,0 +1,279 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Wheel crank",
+    "notes": "The straight throw holds a rounded grip beyond the end of the spindle. The socket passes through both faces."
+  },
+  "parameters": {
+    "stock": {
+      "default": 12
+    },
+    "throw": {
+      "default": 75
+    },
+    "reach": {
+      "default": 54
+    }
+  },
+  "nodes": [
+    {
+      "id": "bar_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "stock"
+        },
+        "d": {
+          "expr": "throw"
+        },
+        "h": 21
+      }
+    },
+    {
+      "id": "bar",
+      "type": "translate",
+      "inputs": {
+        "shape": "bar_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "stock/2"
+        },
+        "y": {
+          "expr": "throw/2"
+        },
+        "z": 0.0
+      }
+    },
+    {
+      "id": "boss_0_stock_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 10.5,
+        "h": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "boss_0_stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "boss_0_stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(stock)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "boss_0_axis",
+      "type": "rotate",
+      "inputs": {
+        "shape": "boss_0_stock"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "boss_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "boss_0_axis"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "bar_0",
+      "type": "union",
+      "inputs": {
+        "a": "bar",
+        "b": "boss_0"
+      }
+    },
+    {
+      "id": "boss_1_stock_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 10.5,
+        "h": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "boss_1_stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "boss_1_stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(stock)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "boss_1_axis",
+      "type": "rotate",
+      "inputs": {
+        "shape": "boss_1_stock"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "boss_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "boss_1_axis"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "throw"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "bar_1",
+      "type": "union",
+      "inputs": {
+        "a": "bar_0",
+        "b": "boss_1"
+      }
+    },
+    {
+      "id": "bore_stock_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 4.03,
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "bore_stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(stock+2)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "bore_axis",
+      "type": "rotate",
+      "inputs": {
+        "shape": "bore_stock"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "bore",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_axis"
+      },
+      "params": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "socket",
+      "type": "cut",
+      "inputs": {
+        "a": "bar_1",
+        "b": "bore"
+      }
+    },
+    {
+      "id": "grip_stock_blank",
+      "type": "cylinder",
+      "params": {
+        "r": 12.4,
+        "h": {
+          "expr": "reach"
+        }
+      }
+    },
+    {
+      "id": "grip_stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "grip_stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(reach)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "grip_axis",
+      "type": "rotate",
+      "inputs": {
+        "shape": "grip_stock"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "grip",
+      "type": "translate",
+      "inputs": {
+        "shape": "grip_axis"
+      },
+      "params": {
+        "x": {
+          "expr": "stock-1"
+        },
+        "y": {
+          "expr": "throw"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "handle",
+      "type": "union",
+      "inputs": {
+        "a": "socket",
+        "b": "grip"
+      }
+    }
+  ],
+  "outputs": {
+    "crank": "handle"
+  }
+}
