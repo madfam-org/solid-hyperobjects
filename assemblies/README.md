@@ -15,6 +15,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`fpv-5in-freestyle`](./fpv-5in-freestyle/) | product | a 5-inch X frame (catalog class), four 2207 motors on TPU soft-mount pods, the camera cage (TPU intended) on the side plates with a micro camera in its cradle, stack standoffs, a battery pad, the antenna chain (mount on the rear VTX pattern, SMA jack, antenna) |
 | [`classical-guitar`](./classical-guitar/) | product | the strung 650 mm neck with a lined rim, two plates, 14 braces, an inlay, a tie bridge and a separate saddle. 54 components, 53 mates. Unmeasured. |
 | [`theremin`](./theremin/) | product | Theremin / Theremín · 3 components · 2 playable targets · unmeasured |
+| [`synthesizer`](./synthesizer/) | product | Synthesizer / Sintetizador · 63 components · 37 playable targets · unmeasured |
 
 Rules for a document here:
 
