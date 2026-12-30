@@ -1,0 +1,232 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Slotted peghead",
+    "notes": "A flat or dropped head with two open slots. Each string post is held at the edges of one slot. The offset from the nut is measured horizontally."
+  },
+  "parameters": {
+    "width": {
+      "default": 64
+    },
+    "thickness": {
+      "default": 13
+    },
+    "drop": {
+      "default": 34
+    },
+    "run": {
+      "default": 146
+    },
+    "end": {
+      "default": 13
+    },
+    "slot": {
+      "default": 7.3
+    }
+  },
+  "nodes": [
+    {
+      "id": "angle",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-thickness/2"
+            }
+          ],
+          [
+            {
+              "expr": "base_x"
+            },
+            {
+              "expr": "leg"
+            }
+          ],
+          [
+            {
+              "expr": "base_x-b-end"
+            },
+            {
+              "expr": "leg"
+            }
+          ],
+          [
+            {
+              "expr": "base_x-b-2*end"
+            },
+            {
+              "expr": "leg+thickness*.28"
+            }
+          ],
+          [
+            {
+              "expr": "base_x-b-2*end"
+            },
+            {
+              "expr": "top_z-thickness*.18"
+            }
+          ],
+          [
+            {
+              "expr": "base_x-b-end"
+            },
+            {
+              "expr": "top_z"
+            }
+          ],
+          [
+            {
+              "expr": "base_x"
+            },
+            {
+              "expr": "top_z"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "thickness/2"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "base_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "angle"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "type": "translate",
+      "inputs": {
+        "shape": "base_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "a"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "groove_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "b"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "thickness+2"
+        }
+      }
+    },
+    {
+      "id": "groove_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "groove_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-run*.235-end-b/2"
+        },
+        "y": {
+          "expr": "-width*.27"
+        },
+        "z": {
+          "expr": "(leg-1)+((thickness+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "side_0",
+      "type": "cut",
+      "inputs": {
+        "a": "base",
+        "b": "groove_0"
+      }
+    },
+    {
+      "id": "groove_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "b"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "thickness+2"
+        }
+      }
+    },
+    {
+      "id": "groove_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "groove_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-run*.235-end-b/2"
+        },
+        "y": {
+          "expr": "width*.27"
+        },
+        "z": {
+          "expr": "(leg-1)+((thickness+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "side_1",
+      "type": "cut",
+      "inputs": {
+        "a": "side_0",
+        "b": "groove_1"
+      }
+    }
+  ],
+  "outputs": {
+    "head": "side_1"
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "width/2"
+    },
+    {
+      "id": "base_x",
+      "expr": "-run*.235"
+    },
+    {
+      "id": "b",
+      "expr": "run-2*end"
+    },
+    {
+      "id": "leg",
+      "expr": "-thickness/2-drop"
+    },
+    {
+      "id": "top_z",
+      "expr": "thickness/2-drop"
+    }
+  ]
+}
