@@ -1,0 +1,503 @@
+{
+  "project": {
+    "name": "Pegbox and scroll",
+    "slug": "scrolled-box",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "An open four-peg head and scroll. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Clavijero abierto de cuatro ejes y voluta. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/scrolled-box.webp",
+    "tags": [
+      "bowed",
+      "pegbox",
+      "strings",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "box",
+      "label": {
+        "en": "Pegbox and scroll",
+        "es": "Clavijero y voluta"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "box.graph.json",
+      "parts": [
+        "box"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "box",
+      "label": {
+        "en": "Pegbox and scroll",
+        "es": "Clavijero y voluta"
+      },
+      "render_mode": 0,
+      "color": "#8d4221",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "width",
+      "type": "slider",
+      "label": {
+        "en": "Outside width",
+        "es": "Ancho exterior"
+      },
+      "default": 25,
+      "min": 19,
+      "max": 96,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Outside width (mm)",
+        "es": "Ancho exterior (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "height",
+      "type": "slider",
+      "label": {
+        "en": "Cheek height",
+        "es": "Altura lateral"
+      },
+      "default": 22,
+      "min": 16,
+      "max": 97,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Cheek height (mm)",
+        "es": "Altura lateral (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "wall",
+      "type": "slider",
+      "label": {
+        "en": "Wall",
+        "es": "Pared"
+      },
+      "default": 4.2,
+      "min": 2.7,
+      "max": 16,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Wall (mm)",
+        "es": "Pared (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "spacing",
+      "type": "slider",
+      "label": {
+        "en": "Post pitch",
+        "es": "Paso de clavijas"
+      },
+      "default": 14,
+      "min": 11,
+      "max": 46,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Post pitch (mm)",
+        "es": "Paso de clavijas (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "bore",
+      "type": "slider",
+      "label": {
+        "en": "Peg bore",
+        "es": "Barreno de clavija"
+      },
+      "default": 7.2,
+      "min": 4.8,
+      "max": 21,
+      "step": 0.01,
+      "group": "size",
+      "tooltip": {
+        "en": "Peg bore (mm)",
+        "es": "Barreno de clavija (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "sink",
+      "type": "slider",
+      "label": {
+        "en": "Pegbox drop",
+        "es": "Caída del clavijero"
+      },
+      "default": 19,
+      "min": 8,
+      "max": 81,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Pegbox drop (mm)",
+        "es": "Caída del clavijero (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "curl",
+      "type": "slider",
+      "label": {
+        "en": "Scroll radius",
+        "es": "Radio de voluta"
+      },
+      "default": 13,
+      "min": 8,
+      "max": 49,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Scroll radius (mm)",
+        "es": "Radio de voluta (mm)"
+      },
+      "unit": "mm"
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "width > 2*wall+3",
+      "message": {
+        "en": "Preserve a clear channel.",
+        "es": "Mantén el canal libre."
+      },
+      "severity": "error",
+      "applies_to": [
+        "width",
+        "wall"
+      ]
+    },
+    {
+      "expression": "spacing > wall+bore*.65",
+      "message": {
+        "en": "Separate each post from the end blocks.",
+        "es": "Separa los ejes de los extremos."
+      },
+      "severity": "error",
+      "applies_to": [
+        "spacing",
+        "wall",
+        "bore"
+      ]
+    },
+    {
+      "expression": "height > bore*1.18+wall*2",
+      "message": {
+        "en": "Leave clearance under the pegs.",
+        "es": "Deja espacio bajo las clavijas."
+      },
+      "severity": "error",
+      "applies_to": [
+        "height",
+        "bore",
+        "wall"
+      ]
+    },
+    {
+      "expression": "height > curl*.82",
+      "message": {
+        "en": "Keep the scroll above the underside.",
+        "es": "Conserva material bajo la voluta."
+      },
+      "severity": "error",
+      "applies_to": [
+        "height",
+        "curl"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "end",
+        "label": {
+          "en": "Neck",
+          "es": "Mango"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "height",
+          "width"
+        ],
+        "frame": {
+          "part": "box",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "x_axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "music-case-seam",
+        "symmetry": 1
+      },
+      {
+        "id": "peg_1",
+        "label": {
+          "en": "Peg 1",
+          "es": "Clavija 1"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "spacing",
+          "width",
+          "sink",
+          "bore"
+        ],
+        "frame": {
+          "part": "box",
+          "origin": [
+            "-spacing*1",
+            "-width/2",
+            "-sink*1/5"
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-peg-rail",
+        "symmetry": 1
+      },
+      {
+        "id": "peg_2",
+        "label": {
+          "en": "Peg 2",
+          "es": "Clavija 2"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "spacing",
+          "width",
+          "sink",
+          "bore"
+        ],
+        "frame": {
+          "part": "box",
+          "origin": [
+            "-spacing*2",
+            "width/2",
+            "-sink*2/5"
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-peg-rail",
+        "symmetry": 1
+      },
+      {
+        "id": "peg_3",
+        "label": {
+          "en": "Peg 3",
+          "es": "Clavija 3"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "spacing",
+          "width",
+          "sink",
+          "bore"
+        ],
+        "frame": {
+          "part": "box",
+          "origin": [
+            "-spacing*3",
+            "-width/2",
+            "-sink*3/5"
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-peg-rail",
+        "symmetry": 1
+      },
+      {
+        "id": "peg_4",
+        "label": {
+          "en": "Peg 4",
+          "es": "Clavija 4"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "spacing",
+          "width",
+          "sink",
+          "bore"
+        ],
+        "frame": {
+          "part": "box",
+          "origin": [
+            "-spacing*4",
+            "width/2",
+            "-sink*4/5"
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-peg-rail",
+        "symmetry": 1
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
