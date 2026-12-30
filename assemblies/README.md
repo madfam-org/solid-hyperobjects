@@ -64,6 +64,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`zither`](./zither/) | product | Concert zither / Cítara de concierto · 156 components · 32 playable targets · unmeasured |
 | [`qanun`](./qanun/) | product | Qanun / Qanun · 358 components · 169 playable targets · unmeasured |
 | [`banjo`](./banjo/) | product | Five-string banjo / Banjo de cinco cuerdas · 48 components · 27 playable targets · unmeasured |
+| [`shamisen`](./shamisen/) | product | Shamisen / Shamisen · 20 components · 3 playable targets · unmeasured |
 
 Rules for a document here:
 
