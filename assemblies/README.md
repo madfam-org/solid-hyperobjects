@@ -35,6 +35,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`clarinet`](./clarinet/) | product | Clarinet / Clarinete · 36 components · 20 playable targets · unmeasured |
 | [`bassoon`](./bassoon/) | product | Bassoon / Fagot · 48 components · 22 playable targets · unmeasured |
 | [`saxophone`](./saxophone/) | product | Tenor saxophone / Saxofón tenor · 49 components · 21 playable targets · unmeasured |
+| [`horn`](./horn/) | product | French horn / Corno francés · 28 components · 4 playable targets · unmeasured |
+| [`trumpet`](./trumpet/) | product | Trumpet / Trompeta · 21 components · 4 playable targets · unmeasured |
+| [`trombone`](./trombone/) | product | Trombone / Trombón · 12 components · 2 playable targets · unmeasured |
+| [`euphonium`](./euphonium/) | product | Euphonium / Bombardino · 30 components · 5 playable targets · unmeasured |
+| [`tuba`](./tuba/) | product | Tuba / Tuba · 36 components · 5 playable targets · unmeasured |
+| [`didgeridoo`](./didgeridoo/) | product | Didgeridoo / Didyeridú · 10 components · 1 playable targets · unmeasured |
+| [`bagpipe`](./bagpipe/) | product | Bagpipe / Gaita · 28 components · 9 playable targets · unmeasured |
+| [`pipe-organ`](./pipe-organ/) | product | Pipe organ / Órgano de tubos · 100 components · 49 playable targets · unmeasured |
 
 Rules for a document here:
 
