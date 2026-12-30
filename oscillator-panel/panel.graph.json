@@ -1,0 +1,142 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Oscillator panel",
+    "notes": "A flat control surface behind the keyboard. Three horizontal rows carry the controls."
+  },
+  "parameters": {
+    "width": {
+      "default": 508
+    },
+    "depth": {
+      "default": 181
+    },
+    "height": {
+      "default": 85
+    },
+    "wall": {
+      "default": 7
+    }
+  },
+  "nodes": [
+    {
+      "id": "housing_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "depth"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "housing",
+      "type": "translate",
+      "inputs": {
+        "shape": "housing_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "inside_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "well"
+        },
+        "d": {
+          "expr": "depth-2*wall"
+        },
+        "h": {
+          "expr": "height-2*wall"
+        }
+      }
+    },
+    {
+      "id": "inside",
+      "type": "translate",
+      "inputs": {
+        "shape": "inside_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(wall)+((height-2*wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "walled",
+      "type": "cut",
+      "inputs": {
+        "a": "housing",
+        "b": "inside"
+      }
+    },
+    {
+      "id": "cable_access_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "well*.45"
+        },
+        "d": {
+          "expr": "(depth-2*wall)*.45"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "cable_access",
+      "type": "translate",
+      "inputs": {
+        "shape": "cable_access_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "case",
+      "type": "cut",
+      "inputs": {
+        "a": "walled",
+        "b": "cable_access"
+      }
+    }
+  ],
+  "outputs": {
+    "panel": "case"
+  },
+  "derived": [
+    {
+      "id": "well",
+      "expr": "width-2*wall"
+    }
+  ]
+}
