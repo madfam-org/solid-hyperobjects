@@ -53,6 +53,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`electric-guitar`](./electric-guitar/) | product | Electric guitar / Guitarra eléctrica · 50 components · 28 playable targets · unmeasured |
 | [`balalaika`](./balalaika/) | product | Prima balalaika / Balalaica prima · 44 components · 26 playable targets · unmeasured |
 | [`baglama`](./baglama/) | product | Short-neck bağlama / Bağlama de mástil corto · 56 components · 7 playable targets · unmeasured |
+| [`dombra`](./dombra/) | product | Dombra / Dombra · 37 components · 2 playable targets · unmeasured |
 
 Rules for a document here:
 
