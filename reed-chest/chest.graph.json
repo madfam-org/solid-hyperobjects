@@ -1,0 +1,142 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Reed chest",
+    "notes": "A rectangular reed block open toward the bellows. An outlet in each horizontal face carries a removable row of reeds."
+  },
+  "parameters": {
+    "width": {
+      "default": 344
+    },
+    "height": {
+      "default": 97
+    },
+    "depth": {
+      "default": 65
+    },
+    "wall": {
+      "default": 7
+    }
+  },
+  "nodes": [
+    {
+      "id": "cabinet_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "depth"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "cabinet",
+      "type": "translate",
+      "inputs": {
+        "shape": "cabinet_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "plenum_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "well"
+        },
+        "d": {
+          "expr": "depth-wall+1"
+        },
+        "h": {
+          "expr": "height-2*wall"
+        }
+      }
+    },
+    {
+      "id": "plenum",
+      "type": "translate",
+      "inputs": {
+        "shape": "plenum_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "(depth+wall+1)/2"
+        },
+        "z": {
+          "expr": "(wall)+((height-2*wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "shell",
+      "type": "cut",
+      "inputs": {
+        "a": "cabinet",
+        "b": "plenum"
+      }
+    },
+    {
+      "id": "outlets_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "well"
+        },
+        "d": {
+          "expr": "depth-2*wall"
+        },
+        "h": {
+          "expr": "height+2"
+        }
+      }
+    },
+    {
+      "id": "outlets",
+      "type": "translate",
+      "inputs": {
+        "shape": "outlets_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(-1)+((height+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "chest",
+      "type": "cut",
+      "inputs": {
+        "a": "shell",
+        "b": "outlets"
+      }
+    }
+  ],
+  "outputs": {
+    "chest": "chest"
+  },
+  "derived": [
+    {
+      "id": "well",
+      "expr": "width-2*wall"
+    }
+  ]
+}
