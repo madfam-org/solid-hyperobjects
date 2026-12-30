@@ -74,6 +74,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`celesta`](./celesta/) | product | Celesta / Celesta · 227 components · 113 playable targets · unmeasured |
 | [`harpsichord`](./harpsichord/) | product | Harpsichord / Clave · 247 components · 61 playable targets · unmeasured |
 | [`piano`](./piano/) | product | Piano / Piano · 497 components · 88 playable targets · unmeasured |
+| [`cimbalom`](./cimbalom/) | product | Concert cimbalom / Címbalo de concierto · 747 components · 210 playable targets · unmeasured |
 
 Rules for a document here:
 
