@@ -1,0 +1,274 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bowl drum shell",
+    "notes": "A family of closed shells. End, lower belly, shoulder and bearing radii define the outer wall. The cavity stops above a solid foot."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 171
+    },
+    "depth": {
+      "default": 278
+    },
+    "base_ratio": {
+      "default": 0.93
+    },
+    "belly_ratio": {
+      "default": 1.15
+    },
+    "neck_ratio": {
+      "default": 1.03
+    },
+    "wall": {
+      "default": 14
+    },
+    "foot": {
+      "default": 32
+    }
+  },
+  "nodes": [
+    {
+      "id": "section",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            {
+              "expr": "shoe"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "shoe"
+            },
+            {
+              "expr": "depth*.045"
+            }
+          ],
+          [
+            {
+              "expr": "shoe*.9+belly*.1"
+            },
+            {
+              "expr": "depth*.08"
+            }
+          ],
+          [
+            {
+              "expr": "shoe*.48+belly*.52"
+            },
+            {
+              "expr": "depth*.14"
+            }
+          ],
+          [
+            {
+              "expr": "shoe*.14+belly*.86"
+            },
+            {
+              "expr": "depth*.245"
+            }
+          ],
+          [
+            {
+              "expr": "belly"
+            },
+            {
+              "expr": "depth*.365"
+            }
+          ],
+          [
+            {
+              "expr": "belly*.84+shoulder*.16"
+            },
+            {
+              "expr": "depth*.49"
+            }
+          ],
+          [
+            {
+              "expr": "belly*.42+shoulder*.58"
+            },
+            {
+              "expr": "depth*.65"
+            }
+          ],
+          [
+            {
+              "expr": "shoulder"
+            },
+            {
+              "expr": "depth*.79"
+            }
+          ],
+          [
+            {
+              "expr": "shoulder*.68+r*.32"
+            },
+            {
+              "expr": "depth*.885"
+            }
+          ],
+          [
+            {
+              "expr": "r"
+            },
+            {
+              "expr": "depth*.965"
+            }
+          ],
+          [
+            {
+              "expr": "r"
+            },
+            {
+              "expr": "depth"
+            }
+          ],
+          [
+            {
+              "expr": "r-wall"
+            },
+            {
+              "expr": "depth"
+            }
+          ],
+          [
+            {
+              "expr": "(r)-wall"
+            },
+            {
+              "expr": "(depth*.965)+(1-(depth*.965)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoulder*.68+r*.32)-wall"
+            },
+            {
+              "expr": "(depth*.885)+(1-(depth*.885)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoulder)-wall"
+            },
+            {
+              "expr": "(depth*.79)+(1-(depth*.79)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(belly*.42+shoulder*.58)-wall"
+            },
+            {
+              "expr": "(depth*.65)+(1-(depth*.65)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(belly*.84+shoulder*.16)-wall"
+            },
+            {
+              "expr": "(depth*.49)+(1-(depth*.49)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(belly)-wall"
+            },
+            {
+              "expr": "(depth*.365)+(1-(depth*.365)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoe*.14+belly*.86)-wall"
+            },
+            {
+              "expr": "(depth*.245)+(1-(depth*.245)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoe*.48+belly*.52)-wall"
+            },
+            {
+              "expr": "(depth*.14)+(1-(depth*.14)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoe*.9+belly*.1)-wall"
+            },
+            {
+              "expr": "(depth*.08)+(1-(depth*.08)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoe)-wall"
+            },
+            {
+              "expr": "(depth*.045)+(1-(depth*.045)/depth)*foot"
+            }
+          ],
+          [
+            {
+              "expr": "(shoe)-wall"
+            },
+            {
+              "expr": "(0)+(1-(0)/depth)*foot"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "foot"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "body",
+      "type": "revolve",
+      "inputs": {
+        "profile": "section"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    }
+  ],
+  "outputs": {
+    "bowl": "body"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter/2"
+    },
+    {
+      "id": "shoe",
+      "expr": "r*base_ratio"
+    },
+    {
+      "id": "belly",
+      "expr": "r*belly_ratio"
+    },
+    {
+      "id": "shoulder",
+      "expr": "r*neck_ratio"
+    }
+  ]
+}

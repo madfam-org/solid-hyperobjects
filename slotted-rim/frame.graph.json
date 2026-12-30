@@ -1,0 +1,272 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tambourine frame",
+    "notes": "Eight radial windows interrupt the rim between two continuous bands. Local z is the head normal. Each window has a flat landing for a captive pin."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 254
+    },
+    "depth": {
+      "default": 59
+    },
+    "wall": {
+      "default": 9
+    },
+    "window_height": {
+      "default": 21
+    },
+    "window_width": {
+      "default": 55
+    }
+  },
+  "nodes": [
+    {
+      "id": "outer_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "depth"
+        }
+      }
+    },
+    {
+      "id": "outer",
+      "type": "translate",
+      "inputs": {
+        "shape": "outer_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(depth)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "inner_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r-wall"
+        },
+        "h": {
+          "expr": "depth+2"
+        }
+      }
+    },
+    {
+      "id": "inner",
+      "type": "translate",
+      "inputs": {
+        "shape": "inner_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((depth+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "ring",
+      "type": "cut",
+      "inputs": {
+        "a": "outer",
+        "b": "inner"
+      }
+    },
+    {
+      "id": "window_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "window_width"
+        },
+        "d": {
+          "expr": "wall+36"
+        },
+        "h": {
+          "expr": "window_height"
+        }
+      }
+    },
+    {
+      "id": "window",
+      "type": "translate",
+      "inputs": {
+        "shape": "window_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "radius"
+        },
+        "z": {
+          "expr": "((depth-window_height)/2)+((window_height)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "bent_0",
+      "type": "cut",
+      "inputs": {
+        "a": "ring",
+        "b": "window"
+      }
+    },
+    {
+      "id": "opening_1",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 45
+      }
+    },
+    {
+      "id": "bent_1",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_0",
+        "b": "opening_1"
+      }
+    },
+    {
+      "id": "opening_2",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 90
+      }
+    },
+    {
+      "id": "bent_2",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_1",
+        "b": "opening_2"
+      }
+    },
+    {
+      "id": "opening_3",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 135
+      }
+    },
+    {
+      "id": "bent_3",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_2",
+        "b": "opening_3"
+      }
+    },
+    {
+      "id": "opening_4",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 180
+      }
+    },
+    {
+      "id": "bent_4",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_3",
+        "b": "opening_4"
+      }
+    },
+    {
+      "id": "opening_5",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 225
+      }
+    },
+    {
+      "id": "bent_5",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_4",
+        "b": "opening_5"
+      }
+    },
+    {
+      "id": "opening_6",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 270
+      }
+    },
+    {
+      "id": "bent_6",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_5",
+        "b": "opening_6"
+      }
+    },
+    {
+      "id": "opening_7",
+      "type": "rotate",
+      "inputs": {
+        "shape": "window"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 315
+      }
+    },
+    {
+      "id": "bent_7",
+      "type": "cut",
+      "inputs": {
+        "a": "bent_6",
+        "b": "opening_7"
+      }
+    }
+  ],
+  "outputs": {
+    "frame": "bent_7"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter/2"
+    },
+    {
+      "id": "radius",
+      "expr": "r-wall/2"
+    }
+  ]
+}

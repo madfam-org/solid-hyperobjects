@@ -1,0 +1,138 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Banjo pot",
+    "notes": "The open pot carries the head on an annular land. An integral neck shoe clears the folded edge of the skin. Both air openings and the bridge line remain accessible."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 279.4
+    },
+    "depth": {
+      "default": 76
+    },
+    "wall": {
+      "default": 13
+    },
+    "reach": {
+      "default": 45
+    },
+    "width": {
+      "default": 59
+    },
+    "rabbet": {
+      "default": 9
+    }
+  },
+  "nodes": [
+    {
+      "id": "wood_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "depth"
+        }
+      }
+    },
+    {
+      "id": "wood",
+      "type": "translate",
+      "inputs": {
+        "shape": "wood_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-depth)+((depth)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "inside_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r-wall"
+        },
+        "h": {
+          "expr": "depth+2"
+        }
+      }
+    },
+    {
+      "id": "inside",
+      "type": "translate",
+      "inputs": {
+        "shape": "inside_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-depth-1)+((depth+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "type": "cut",
+      "inputs": {
+        "a": "wood",
+        "b": "inside"
+      }
+    },
+    {
+      "id": "shoe_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "reach+wall*.76"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "depth-rabbet"
+        }
+      }
+    },
+    {
+      "id": "shoe",
+      "type": "translate",
+      "inputs": {
+        "shape": "shoe_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-r-(reach-wall*.76)*.5"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(-depth)+((depth-rabbet)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "pot",
+      "type": "union",
+      "inputs": {
+        "a": "rim",
+        "b": "shoe"
+      }
+    }
+  ],
+  "outputs": {
+    "pot": "pot"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter*.5"
+    }
+  ]
+}
