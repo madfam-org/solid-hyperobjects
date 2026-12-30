@@ -1,0 +1,214 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Cup mouthpiece",
+    "notes": "Radial section from the lip seat through a constricted throat and an expanding backbore. Positive z points into the instrument."
+  },
+  "parameters": {
+    "length": {
+      "default": 68
+    },
+    "depth": {
+      "default": 15.8
+    },
+    "bore": {
+      "default": 10.8
+    },
+    "throat": {
+      "default": 3.8
+    },
+    "cup": {
+      "default": 16.7
+    },
+    "rim": {
+      "default": 4.2
+    },
+    "shank": {
+      "default": 1.75
+    }
+  },
+  "nodes": [
+    {
+      "id": "cup_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "edge"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "edge-.025*k"
+            },
+            {
+              "expr": "depth*.19"
+            }
+          ],
+          [
+            {
+              "expr": "edge-.12*k"
+            },
+            {
+              "expr": "depth*.4"
+            }
+          ],
+          [
+            {
+              "expr": "edge-.29*k"
+            },
+            {
+              "expr": "depth*.60"
+            }
+          ],
+          [
+            {
+              "expr": "edge-.58*k"
+            },
+            {
+              "expr": "depth*.82"
+            }
+          ],
+          [
+            {
+              "expr": "edge-.89*k"
+            },
+            {
+              "expr": "depth*.943"
+            }
+          ],
+          [
+            {
+              "expr": "r"
+            },
+            {
+              "expr": "depth"
+            }
+          ],
+          [
+            {
+              "expr": "r"
+            },
+            {
+              "expr": "u"
+            }
+          ],
+          [
+            {
+              "expr": "r+.22*(bore/2-r)"
+            },
+            {
+              "expr": "u+(length-u)*.48"
+            }
+          ],
+          [
+            {
+              "expr": "bore/2"
+            },
+            {
+              "expr": "length"
+            }
+          ],
+          [
+            {
+              "expr": "stem"
+            },
+            {
+              "expr": "length"
+            }
+          ],
+          [
+            {
+              "expr": "stem+1.05"
+            },
+            {
+              "expr": "u"
+            }
+          ],
+          [
+            {
+              "expr": "s*.87"
+            },
+            {
+              "expr": "depth*.88"
+            }
+          ],
+          [
+            {
+              "expr": "s-.6"
+            },
+            {
+              "expr": "depth*.48"
+            }
+          ],
+          [
+            {
+              "expr": "s"
+            },
+            {
+              "expr": "depth*.22"
+            }
+          ],
+          [
+            {
+              "expr": "s"
+            },
+            {
+              "expr": "rim*.18"
+            }
+          ],
+          [
+            {
+              "expr": "s-rim*.2"
+            },
+            0
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "mouthpiece",
+      "type": "revolve",
+      "inputs": {
+        "profile": "cup_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    }
+  ],
+  "outputs": {
+    "cup": "mouthpiece"
+  },
+  "derived": [
+    {
+      "id": "edge",
+      "expr": "cup/2"
+    },
+    {
+      "id": "s",
+      "expr": "edge+rim"
+    },
+    {
+      "id": "r",
+      "expr": "throat/2"
+    },
+    {
+      "id": "stem",
+      "expr": "bore/2+shank"
+    },
+    {
+      "id": "k",
+      "expr": "edge-r"
+    },
+    {
+      "id": "u",
+      "expr": "depth+length*.08"
+    }
+  ]
+}
