@@ -1,0 +1,119 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Free reed",
+    "notes": "Thin strip in its resting set. The root is flat. The free segment slopes gently up from the plate."
+  },
+  "parameters": {
+    "length": {
+      "default": 14.5
+    },
+    "grip": {
+      "default": 2
+    },
+    "width": {
+      "default": 2
+    },
+    "stock": {
+      "default": 0.155
+    },
+    "lift": {
+      "default": 0.38
+    }
+  },
+  "nodes": [
+    {
+      "id": "edge",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-front"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "front"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "tip"
+            },
+            {
+              "expr": "lift"
+            }
+          ],
+          [
+            {
+              "expr": "tip"
+            },
+            {
+              "expr": "lift+stock"
+            }
+          ],
+          [
+            {
+              "expr": "front"
+            },
+            {
+              "expr": "stock"
+            }
+          ],
+          [
+            {
+              "expr": "-front"
+            },
+            {
+              "expr": "stock"
+            }
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "strip_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "edge"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "strip",
+      "type": "translate",
+      "inputs": {
+        "shape": "strip_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width/2"
+        },
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "reed": "strip"
+  },
+  "derived": [
+    {
+      "id": "front",
+      "expr": "grip/2"
+    },
+    {
+      "id": "tip",
+      "expr": "front+length"
+    }
+  ]
+}
