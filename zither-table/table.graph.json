@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Zither table",
+    "notes": "The lid bears on the shell ledge. Each string course has its own bearing datum and can slide along the projected length of the wire."
+  },
+  "parameters": {
+    "left_a": {
+      "default": 454
+    },
+    "left_b": {
+      "default": 742
+    },
+    "right_a": {
+      "default": 36
+    },
+    "right_b": {
+      "default": 36
+    },
+    "width": {
+      "default": 319
+    },
+    "stock": {
+      "default": 3.4
+    },
+    "hole": {
+      "default": 56
+    },
+    "port_x": {
+      "default": -214
+    }
+  },
+  "nodes": [
+    {
+      "id": "contour",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-left_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_b"
+            },
+            {
+              "expr": "width"
+            }
+          ],
+          [
+            {
+              "expr": "-left_b"
+            },
+            {
+              "expr": "width"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "plate",
+      "type": "extrude",
+      "inputs": {
+        "profile": "contour"
+      },
+      "params": {
+        "height": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "drill_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "hole*.5"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "drill",
+      "type": "translate",
+      "inputs": {
+        "shape": "drill_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "port_x"
+        },
+        "y": {
+          "expr": "width/2"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "sound_port",
+      "type": "cut",
+      "inputs": {
+        "a": "plate",
+        "b": "drill"
+      }
+    }
+  ],
+  "outputs": {
+    "table": "sound_port"
+  }
+}
