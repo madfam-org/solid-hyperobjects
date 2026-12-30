@@ -1,0 +1,444 @@
+{
+  "project": {
+    "name": "String course neck",
+    "slug": "course-neck",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "Tapered grip with an independent nut seat for each string. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Mástil ahusado con apoyo de cejuela independiente para cada cuerda. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/course-neck.webp",
+    "tags": [
+      "strings",
+      "neck",
+      "courses",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "neck",
+      "label": {
+        "en": "String course neck",
+        "es": "Mástil para órdenes"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "neck.graph.json",
+      "parts": [
+        "neck"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "neck",
+      "label": {
+        "en": "String course neck",
+        "es": "Mástil para órdenes"
+      },
+      "render_mode": 0,
+      "color": "#874827",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "type": "slider",
+      "label": {
+        "en": "Run to joint",
+        "es": "Largo hasta la unión"
+      },
+      "default": 248,
+      "min": 67,
+      "max": 592,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Run to joint (mm)",
+        "es": "Largo hasta la unión (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "nut_width",
+      "type": "slider",
+      "label": {
+        "en": "Nut width",
+        "es": "Ancho de cejuela"
+      },
+      "default": 49,
+      "min": 17,
+      "max": 127,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Nut width (mm)",
+        "es": "Ancho de cejuela (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "heel_width",
+      "type": "slider",
+      "label": {
+        "en": "End width",
+        "es": "Ancho final"
+      },
+      "default": 61,
+      "min": 27,
+      "max": 143,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "End width (mm)",
+        "es": "Ancho final (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "depth",
+      "type": "slider",
+      "label": {
+        "en": "Grip depth",
+        "es": "Espesor del mástil"
+      },
+      "default": 16,
+      "min": 8,
+      "max": 46,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Grip depth (mm)",
+        "es": "Espesor del mástil (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "joint_depth",
+      "type": "slider",
+      "label": {
+        "en": "Heel depth",
+        "es": "Fondo del talón"
+      },
+      "default": 49,
+      "min": 25,
+      "max": 176,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Heel depth (mm)",
+        "es": "Fondo del talón (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "heel",
+      "type": "slider",
+      "label": {
+        "en": "Heel run",
+        "es": "Largo del talón"
+      },
+      "default": 37,
+      "min": 14,
+      "max": 87,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Heel run (mm)",
+        "es": "Largo del talón (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "shelf",
+      "type": "slider",
+      "label": {
+        "en": "Nut depth",
+        "es": "Fondo de cejuela"
+      },
+      "default": 5.6,
+      "min": 2.5,
+      "max": 16,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Nut depth (mm)",
+        "es": "Fondo de cejuela (mm)"
+      },
+      "unit": "mm"
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "heel_width>=nut_width",
+      "message": {
+        "en": "Keep the nut within the heel width.",
+        "es": "Limita la cejuela al ancho del talón."
+      },
+      "severity": "error",
+      "applies_to": [
+        "nut_width",
+        "heel_width"
+      ]
+    },
+    {
+      "expression": "joint_depth>depth*1.24 && heel<length*.5",
+      "message": {
+        "en": "Leave room for the heel.",
+        "es": "Deja espacio para el talón."
+      },
+      "severity": "error",
+      "applies_to": [
+        "length",
+        "depth",
+        "heel",
+        "joint_depth"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "body_joint",
+        "label": {
+          "en": "Heel",
+          "es": "Talón"
+        },
+        "geometry_type": "flange",
+        "standard": "internal",
+        "parameters": [
+          "length",
+          "depth",
+          "joint_depth"
+        ],
+        "frame": {
+          "part": "neck",
+          "origin": [
+            "length",
+            0,
+            "-(depth+joint_depth)/2"
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "x_axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "guitar-heel-joint",
+        "symmetry": 1
+      },
+      {
+        "id": "board_seat",
+        "label": {
+          "en": "Fingerboard",
+          "es": "Diapasón"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "length"
+        ],
+        "frame": {
+          "part": "neck",
+          "origin": [
+            20,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "fingerboard-glue-face",
+        "symmetry": 1
+      },
+      {
+        "id": "head",
+        "label": {
+          "en": "Peghead",
+          "es": "Clavijero"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "shelf",
+          "depth"
+        ],
+        "frame": {
+          "part": "neck",
+          "origin": [
+            "-shelf",
+            0,
+            "-depth*.4"
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "x_axis": [
+            0,
+            1,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-case-seam",
+        "symmetry": 1
+      },
+      {
+        "id": "rail",
+        "label": {
+          "en": "Nut",
+          "es": "Cejuela"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "shelf",
+          "nut_width"
+        ],
+        "frame": {
+          "part": "neck",
+          "origin": [
+            "-shelf/2",
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-string-bearing",
+        "symmetry": 1,
+        "travel": {
+          "axis": "y",
+          "range": [
+            "-(nut_width)/2",
+            "(nut_width)/2"
+          ]
+        }
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
