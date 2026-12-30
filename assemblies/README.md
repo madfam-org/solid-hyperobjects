@@ -25,6 +25,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`cymbal`](./cymbal/) | product | Hand cymbal / Platillo de choque · 2 components · 1 playable targets · unmeasured |
 | [`tambourine`](./tambourine/) | product | Tambourine / Pandereta · 11 components · 1 playable targets · unmeasured |
 | [`tabla`](./tabla/) | product | Tabla / Tabla · 9 components · 4 playable targets · unmeasured |
+| [`timpani`](./timpani/) | product | Timpani / Timbales sinfónicos · 4 components · 1 playable targets · unmeasured |
 
 Rules for a document here:
 
