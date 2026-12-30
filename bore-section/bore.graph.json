@@ -1,0 +1,75 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bore section",
+    "notes": "Straight-sided bore with independent entrance and exit diameters. Equal values give a cylinder."
+  },
+  "parameters": {
+    "length": {
+      "default": 191
+    },
+    "bore": {
+      "default": 16
+    },
+    "exit_diameter": {
+      "default": 19.3
+    },
+    "wall": {
+      "default": 1.5
+    }
+  },
+  "nodes": [
+    {
+      "id": "pipe_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "bore/2"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "(bore/2)+(wall)"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "(exit_diameter/2)+(wall)"
+            },
+            {
+              "expr": "length"
+            }
+          ],
+          [
+            {
+              "expr": "exit_diameter/2"
+            },
+            {
+              "expr": "length"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "pipe",
+      "type": "revolve",
+      "inputs": {
+        "profile": "pipe_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    }
+  ],
+  "outputs": {
+    "bore": "pipe"
+  }
+}

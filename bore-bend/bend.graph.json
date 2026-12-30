@@ -1,0 +1,120 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bore bend",
+    "notes": "An arc swept by a circular annulus. The centre of curvature is on the negative x axis. The first tangent is positive z."
+  },
+  "parameters": {
+    "bore": {
+      "default": 16
+    },
+    "wall": {
+      "default": 1
+    },
+    "radius": {
+      "default": 47
+    },
+    "turn": {
+      "default": 115
+    }
+  },
+  "nodes": [
+    {
+      "id": "outside_section",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r+wall"
+        },
+        "plane": "XZ",
+        "x": {
+          "expr": "radius"
+        },
+        "y": 0
+      }
+    },
+    {
+      "id": "outside",
+      "type": "revolve",
+      "inputs": {
+        "profile": "outside_section"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "turn"
+        }
+      }
+    },
+    {
+      "id": "inner_section",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XZ",
+        "x": {
+          "expr": "radius"
+        },
+        "y": 0
+      }
+    },
+    {
+      "id": "inner",
+      "type": "revolve",
+      "inputs": {
+        "profile": "inner_section"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "turn"
+        }
+      }
+    },
+    {
+      "id": "bend",
+      "type": "cut",
+      "inputs": {
+        "a": "outside",
+        "b": "inner"
+      }
+    },
+    {
+      "id": "upright",
+      "type": "rotate",
+      "inputs": {
+        "shape": "bend"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "elbow",
+      "type": "translate",
+      "inputs": {
+        "shape": "upright"
+      },
+      "params": {
+        "x": {
+          "expr": "-radius"
+        },
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "bend": "elbow"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    }
+  ]
+}

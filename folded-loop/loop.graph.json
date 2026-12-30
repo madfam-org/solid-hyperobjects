@@ -1,0 +1,307 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Folded valve loop",
+    "notes": "Constant bore. Two unequal quarter turns tip a parallel tuning slide through ninety degrees. The open ends stand in the same plane."
+  },
+  "parameters": {
+    "bore": {
+      "default": 19.2
+    },
+    "wall": {
+      "default": 0.95
+    },
+    "radius": {
+      "default": 25.9
+    },
+    "leg": {
+      "default": 85
+    },
+    "offset": {
+      "default": 38
+    },
+    "run": {
+      "default": 389
+    }
+  },
+  "nodes": [
+    {
+      "id": "skin_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "outer"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "skin",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "skin_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "s*(k-1)"
+              },
+              {
+                "expr": "leg+s*k"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-s"
+              },
+              {
+                "expr": "leg+s"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "a"
+              },
+              {
+                "expr": "leg+s"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "a-radius"
+              },
+              {
+                "expr": "leg+offset+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "a"
+              },
+              {
+                "expr": "leg+offset"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-s"
+              },
+              {
+                "expr": "leg+offset"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-s+k*offset"
+              },
+              {
+                "expr": "leg+k*offset"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-2*radius"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-2*radius"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "passage_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "passage",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "passage_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "s*(k-1)"
+              },
+              {
+                "expr": "leg+s*k"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-s"
+              },
+              {
+                "expr": "leg+s"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "a"
+              },
+              {
+                "expr": "leg+s"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "a-radius"
+              },
+              {
+                "expr": "leg+offset+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "a"
+              },
+              {
+                "expr": "leg+offset"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-s"
+              },
+              {
+                "expr": "leg+offset"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-s+k*offset"
+              },
+              {
+                "expr": "leg+k*offset"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-2*radius"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-2*radius"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "loop",
+      "type": "cut",
+      "inputs": {
+        "a": "skin",
+        "b": "passage"
+      }
+    }
+  ],
+  "outputs": {
+    "loop": "loop"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outer",
+      "expr": "r+wall"
+    },
+    {
+      "id": "s",
+      "expr": "offset+2*radius"
+    },
+    {
+      "id": "a",
+      "expr": "-s-run"
+    },
+    {
+      "id": "k",
+      "expr": "0.7071067811865476"
+    }
+  ]
+}

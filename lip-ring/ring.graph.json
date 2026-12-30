@@ -1,0 +1,130 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Rounded lip ring",
+    "notes": "Annular seat for lip vibration. Two rounded radial shoulders lead into a smooth throat."
+  },
+  "parameters": {
+    "bore": {
+      "default": 33
+    },
+    "wall": {
+      "default": 7
+    },
+    "length": {
+      "default": 22
+    }
+  },
+  "nodes": [
+    {
+      "id": "rim_profile",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "s-roll"
+              },
+              0
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "s-roll*.29"
+              },
+              {
+                "expr": "roll*.29"
+              }
+            ],
+            "to": [
+              {
+                "expr": "s"
+              },
+              {
+                "expr": "roll"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "s"
+              },
+              {
+                "expr": "length"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "r"
+              },
+              {
+                "expr": "length"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "r"
+              },
+              {
+                "expr": "roll"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "r+roll*.29"
+              },
+              {
+                "expr": "roll*.29"
+              }
+            ],
+            "to": [
+              {
+                "expr": "r+roll"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "rim",
+      "type": "revolve",
+      "inputs": {
+        "profile": "rim_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    }
+  ],
+  "outputs": {
+    "ring": "rim"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "s",
+      "expr": "r+wall"
+    },
+    {
+      "id": "roll",
+      "expr": "wall*.36"
+    }
+  ]
+}
