@@ -1,0 +1,268 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tone hole and chimney",
+    "notes": "Radial vent opening toward the player. A short cylindrical chimney joins the outer wall at the midpoint of the taper."
+  },
+  "parameters": {
+    "length": {
+      "default": 33
+    },
+    "bore": {
+      "default": 17
+    },
+    "exit_diameter": {
+      "default": 17.6
+    },
+    "wall": {
+      "default": 2
+    },
+    "hole": {
+      "default": 7.4
+    },
+    "chimney": {
+      "default": 2
+    },
+    "land": {
+      "default": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "blank_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            {
+              "expr": "r+wall"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "s+wall"
+            },
+            {
+              "expr": "length"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "length"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "sleeve",
+      "type": "revolve",
+      "inputs": {
+        "profile": "blank_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    },
+    {
+      "id": "socket_blank_y_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "rim"
+        },
+        "h": {
+          "expr": "extent"
+        }
+      }
+    },
+    {
+      "id": "socket_blank_y",
+      "type": "translate",
+      "inputs": {
+        "shape": "socket_blank_y_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(extent)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "socket_across",
+      "type": "rotate",
+      "inputs": {
+        "shape": "socket_blank_y"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "socket",
+      "type": "translate",
+      "inputs": {
+        "shape": "socket_across"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "length/2"
+        }
+      }
+    },
+    {
+      "id": "full",
+      "type": "union",
+      "inputs": {
+        "a": "sleeve",
+        "b": "socket"
+      }
+    },
+    {
+      "id": "air_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            -0.5
+          ],
+          [
+            {
+              "expr": "r-(s-r)*.5/length"
+            },
+            -0.5
+          ],
+          [
+            {
+              "expr": "s+(s-r)*.5/length"
+            },
+            {
+              "expr": "length+.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "length+.5"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "core",
+      "type": "revolve",
+      "inputs": {
+        "profile": "air_profile"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    },
+    {
+      "id": "bored",
+      "type": "cut",
+      "inputs": {
+        "a": "full",
+        "b": "core"
+      }
+    },
+    {
+      "id": "aperture_blank_y_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "hole/2"
+        },
+        "h": {
+          "expr": "extent+1"
+        }
+      }
+    },
+    {
+      "id": "aperture_blank_y",
+      "type": "translate",
+      "inputs": {
+        "shape": "aperture_blank_y_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(extent+1)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "aperture_across",
+      "type": "rotate",
+      "inputs": {
+        "shape": "aperture_blank_y"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "aperture",
+      "type": "translate",
+      "inputs": {
+        "shape": "aperture_across"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "length/2"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "type": "cut",
+      "inputs": {
+        "a": "bored",
+        "b": "aperture"
+      }
+    }
+  ],
+  "outputs": {
+    "vent": "open"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "s",
+      "expr": "exit_diameter/2"
+    },
+    {
+      "id": "extent",
+      "expr": "(r+s)/2+wall+chimney"
+    },
+    {
+      "id": "rim",
+      "expr": "hole/2+land"
+    }
+  ]
+}
