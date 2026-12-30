@@ -85,3 +85,49 @@ def test_main_requires_a_checker(tmp_path):
     assert ac.main(["--root", str(tmp_path), "--"]) == 2
     write_doc(tmp_path, "a-one")
     assert ac.main(["--root", str(tmp_path), "--", *fake_checker()]) == 0
+
+def test_two_workers_keep_all_checks_and_group_order(tmp_path, capsys):
+    for name in ("c-three", "a-one", "b-two"):
+        write_doc(tmp_path, name)
+    code = """import pathlib, sys
+s = pathlib.Path(sys.argv[-1]).parent.name
+print('start-' + s, flush=True)
+print('end-' + s, file=sys.stderr)
+sys.exit({'a-one': 1, 'b-two': 2}.get(s, 0))
+"""
+    status = ac.main(["--root", str(tmp_path), "--workers", "2", "--",
+                      sys.executable, "-c", code])
+    assert status == 1
+    log = capsys.readouterr().out
+    assert "checked=3 failed=2 layout_problems=0" in log
+    assert "a-one/assembly.json (exit 1)" in log
+    assert "b-two/assembly.json (exit 2)" in log
+    assert log.index("end-a-one") < log.index("start-b-two") < log.index("start-c-three")
+    for name in ("c-three", "a-one", "b-two"):
+        assert log.count("start-" + name) == 1
+        assert f"start-{name}\nend-{name}\n::endgroup::" in log
+
+
+def test_two_workers_do_not_ignore_layout_or_launch_failure(tmp_path, capsys):
+    write_doc(tmp_path, "one")
+    (tmp_path / "assemblies" / "two").mkdir()
+    assert ac.run_checks(tmp_path, [str(tmp_path / "missing-checker")], workers=2) == 1
+    assert "checked=1 failed=1 layout_problems=1" in capsys.readouterr().out
+
+
+
+def test_worker_limits_and_serial_default(tmp_path, monkeypatch):
+    jobs = []
+    monkeypatch.setattr(ac, "run_checks",
+                        lambda root, checker, workers=1: jobs.append(workers) or 0)
+    args = ["--root", str(tmp_path)]
+    assert ac.main([*args, "--", "checker"]) == 0
+    assert ac.main([*args, "--workers", "2", "--", "checker"]) == 0
+    for workers in ["0", "3", "-1"]:
+        try:
+            ac.main([*args, "--workers", workers, "--", "checker"])
+        except SystemExit as problem:
+            assert problem.code == 2
+        else:
+            raise AssertionError("accepted invalid worker count")
+    assert jobs == [1, 2]
