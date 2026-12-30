@@ -73,6 +73,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`glockenspiel`](./glockenspiel/) | product | Glockenspiel / Glockenspiel · 65 components · 32 playable targets · unmeasured |
 | [`celesta`](./celesta/) | product | Celesta / Celesta · 227 components · 113 playable targets · unmeasured |
 | [`harpsichord`](./harpsichord/) | product | Harpsichord / Clave · 247 components · 61 playable targets · unmeasured |
+| [`piano`](./piano/) | product | Piano / Piano · 497 components · 88 playable targets · unmeasured |
 
 Rules for a document here:
 
