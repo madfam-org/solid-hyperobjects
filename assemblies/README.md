@@ -14,6 +14,12 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`fretted-neck-assembly`](./fretted-neck-assembly/) | product | the neck of a guitar of classical size: the neck, the fingerboard and the nut, with 19 frets, six strings and six tuning machines from the standard-parts catalogue. 34 components, 33 mates; unmeasured |
 | [`fpv-5in-freestyle`](./fpv-5in-freestyle/) | product | a 5-inch X frame (catalog class), four 2207 motors on TPU soft-mount pods, the camera cage (TPU intended) on the side plates with a micro camera in its cradle, stack standoffs, a battery pad, the antenna chain (mount on the rear VTX pattern, SMA jack, antenna) |
 | [`classical-guitar`](./classical-guitar/) | product | the strung 650 mm neck with a lined rim, two plates, 14 braces, an inlay, a tie bridge and a separate saddle. 54 components, 53 mates. Unmeasured. |
+| [`theremin`](./theremin/) | product | Theremin / Theremín · 3 components · 2 playable targets · unmeasured |
+| [`synthesizer`](./synthesizer/) | product | Synthesizer / Sintetizador · 63 components · 37 playable targets · unmeasured |
+| [`jaw-harp`](./jaw-harp/) | product | Jaw harp / Birimbao · 2 components · 1 playable targets · unmeasured |
+| [`harmonica`](./harmonica/) | product | Harmonica / Armónica · 41 components · 10 playable targets · unmeasured |
+| [`accordion`](./accordion/) | product | Accordion / Acordeón · 189 components · 37 playable targets · unmeasured |
+| [`reed-organ`](./reed-organ/) | product | Reed organ / Armonio · 249 components · 49 playable targets · unmeasured |
 
 Rules for a document here:
 
