@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Piano key",
+    "notes": "A continuous wooden lever. Positive x is toward the treble, positive y away from the player. The balance is on the underside at the origin."
+  },
+  "parameters": {
+    "face_width": {
+      "default": 22.85
+    },
+    "tail_width": {
+      "default": 12.7
+    },
+    "face_offset": {
+      "default": 0
+    },
+    "reach": {
+      "default": 151
+    },
+    "cutback": {
+      "default": 93
+    },
+    "heel": {
+      "default": 63
+    },
+    "thickness": {
+      "default": 20
+    }
+  },
+  "nodes": [
+    {
+      "id": "shoulders",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "x0"
+            },
+            {
+              "expr": "-reach"
+            }
+          ],
+          [
+            {
+              "expr": "x1"
+            },
+            {
+              "expr": "-reach"
+            }
+          ],
+          [
+            {
+              "expr": "x1"
+            },
+            {
+              "expr": "-cutback"
+            }
+          ],
+          [
+            {
+              "expr": "rx"
+            },
+            {
+              "expr": "-cutback"
+            }
+          ],
+          [
+            {
+              "expr": "rx"
+            },
+            {
+              "expr": "heel"
+            }
+          ],
+          [
+            {
+              "expr": "lx"
+            },
+            {
+              "expr": "heel"
+            }
+          ],
+          [
+            {
+              "expr": "lx"
+            },
+            {
+              "expr": "-cutback"
+            }
+          ],
+          [
+            {
+              "expr": "x0"
+            },
+            {
+              "expr": "-cutback"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "lever",
+      "type": "extrude",
+      "inputs": {
+        "profile": "shoulders"
+      },
+      "params": {
+        "height": {
+          "expr": "thickness"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "key": "lever"
+  },
+  "derived": [
+    {
+      "id": "lx",
+      "expr": "-tail_width/2"
+    },
+    {
+      "id": "rx",
+      "expr": "tail_width/2"
+    },
+    {
+      "id": "x0",
+      "expr": "face_offset-face_width/2"
+    },
+    {
+      "id": "x1",
+      "expr": "face_offset+face_width/2"
+    }
+  ]
+}
