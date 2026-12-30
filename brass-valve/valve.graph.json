@@ -1,0 +1,417 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Brass valve housing",
+    "notes": "One changeover valve at rest. The straight bore is open and the side circuit has two blind seats. Both are perpendicular to the finger stem."
+  },
+  "parameters": {
+    "bore": {
+      "default": 11.8
+    },
+    "wall": {
+      "default": 0.81
+    },
+    "length": {
+      "default": 29
+    },
+    "radius": {
+      "default": 16
+    },
+    "reach": {
+      "default": 16
+    }
+  },
+  "nodes": [
+    {
+      "id": "piston_blank_y_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "shell"
+        },
+        "h": {
+          "expr": "2*top"
+        }
+      }
+    },
+    {
+      "id": "piston_blank_y",
+      "type": "translate",
+      "inputs": {
+        "shape": "piston_blank_y_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(2*top)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "piston_across",
+      "type": "rotate",
+      "inputs": {
+        "shape": "piston_blank_y"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "piston",
+      "type": "translate",
+      "inputs": {
+        "shape": "piston_across"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "top"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "trunk_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "h": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "trunk",
+      "type": "translate",
+      "inputs": {
+        "shape": "trunk_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(length)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "case",
+      "type": "union",
+      "inputs": {
+        "a": "piston",
+        "b": "trunk"
+      }
+    },
+    {
+      "id": "low_foot_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "h": {
+          "expr": "reach"
+        }
+      }
+    },
+    {
+      "id": "low_foot",
+      "type": "translate",
+      "inputs": {
+        "shape": "low_foot_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(reach)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "low_side",
+      "type": "rotate",
+      "inputs": {
+        "shape": "low_foot"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "low_seat",
+      "type": "translate",
+      "inputs": {
+        "shape": "low_side"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-1*radius"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "with_low",
+      "type": "union",
+      "inputs": {
+        "a": "case",
+        "b": "low_seat"
+      }
+    },
+    {
+      "id": "high_foot_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "h": {
+          "expr": "reach"
+        }
+      }
+    },
+    {
+      "id": "high_foot",
+      "type": "translate",
+      "inputs": {
+        "shape": "high_foot_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(reach)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "high_side",
+      "type": "rotate",
+      "inputs": {
+        "shape": "high_foot"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "high_seat",
+      "type": "translate",
+      "inputs": {
+        "shape": "high_side"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "1*radius"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "with_high",
+      "type": "union",
+      "inputs": {
+        "a": "with_low",
+        "b": "high_seat"
+      }
+    },
+    {
+      "id": "wind_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "length+2"
+        }
+      }
+    },
+    {
+      "id": "wind",
+      "type": "translate",
+      "inputs": {
+        "shape": "wind_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((length+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "straight",
+      "type": "cut",
+      "inputs": {
+        "a": "with_high",
+        "b": "wind"
+      }
+    },
+    {
+      "id": "low_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "reach+1"
+        }
+      }
+    },
+    {
+      "id": "low_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "low_tool_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(reach+1)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "low_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "low_tool"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "low_channel",
+      "type": "translate",
+      "inputs": {
+        "shape": "low_turned"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-1*radius"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "low_closed",
+      "type": "cut",
+      "inputs": {
+        "a": "straight",
+        "b": "low_channel"
+      }
+    },
+    {
+      "id": "high_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "reach+1"
+        }
+      }
+    },
+    {
+      "id": "high_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "high_tool_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(reach+1)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "high_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "high_tool"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "high_channel",
+      "type": "translate",
+      "inputs": {
+        "shape": "high_turned"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "1*radius"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "high_closed",
+      "type": "cut",
+      "inputs": {
+        "a": "low_closed",
+        "b": "high_channel"
+      }
+    }
+  ],
+  "outputs": {
+    "valve": "high_closed"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "s",
+      "expr": "r+wall"
+    },
+    {
+      "id": "shell",
+      "expr": "r+wall*3.4"
+    },
+    {
+      "id": "top",
+      "expr": "radius+s+4"
+    },
+    {
+      "id": "mid",
+      "expr": "length/2"
+    }
+  ]
+}
