@@ -69,6 +69,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`sitar`](./sitar/) | product | Sitar / Sitar · 110 components · 20 playable targets · unmeasured |
 | [`marimba`](./marimba/) | product | Marimba / Marimba · 123 components · 61 playable targets · unmeasured |
 | [`xylophone`](./xylophone/) | product | Xylophone / Xilófono · 89 components · 44 playable targets · unmeasured |
+| [`vibraphone`](./vibraphone/) | product | Vibraphone / Vibráfono · 75 components · 37 playable targets · unmeasured |
 
 Rules for a document here:
 
