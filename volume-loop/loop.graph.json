@@ -1,0 +1,135 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Volume loop",
+    "notes": "A single circular loop. Local y points up in the instrument. Local z points out toward the volume hand."
+  },
+  "parameters": {
+    "radius": {
+      "default": 84
+    },
+    "wire": {
+      "default": 7
+    },
+    "arm": {
+      "default": 43
+    }
+  },
+  "nodes": [
+    {
+      "id": "torus_blank",
+      "type": "torus",
+      "params": {
+        "major": {
+          "expr": "radius"
+        },
+        "minor": {
+          "expr": "wire/2"
+        }
+      }
+    },
+    {
+      "id": "upright",
+      "type": "rotate",
+      "inputs": {
+        "shape": "torus_blank"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "hoop",
+      "type": "translate",
+      "inputs": {
+        "shape": "upright"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "at"
+        }
+      }
+    },
+    {
+      "id": "stalk_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "wire*.34"
+        },
+        "h": {
+          "expr": "arm+wire*.08"
+        }
+      }
+    },
+    {
+      "id": "stalk",
+      "type": "translate",
+      "inputs": {
+        "shape": "stalk_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(arm+wire*.08)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "seat_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "wire/2+.5"
+        },
+        "h": {
+          "expr": "wire*.8"
+        }
+      }
+    },
+    {
+      "id": "seat",
+      "type": "translate",
+      "inputs": {
+        "shape": "seat_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(wire*.8)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "bracket",
+      "type": "union",
+      "inputs": {
+        "a": "stalk",
+        "b": "seat"
+      }
+    },
+    {
+      "id": "aerial",
+      "type": "union",
+      "inputs": {
+        "a": "bracket",
+        "b": "hoop"
+      }
+    }
+  ],
+  "outputs": {
+    "loop": "aerial"
+  },
+  "derived": [
+    {
+      "id": "at",
+      "expr": "arm+radius"
+    }
+  ]
+}
