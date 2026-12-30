@@ -1,0 +1,101 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Mandal",
+    "notes": "The movable crown sits below the three strings of one course. Its upward stroke takes up the rest clearance. The assembly sets its x position from the chosen interval."
+  },
+  "parameters": {
+    "width": {
+      "default": 10
+    },
+    "base": {
+      "default": 2.45
+    },
+    "height": {
+      "default": 9
+    }
+  },
+  "nodes": [
+    {
+      "id": "crown",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-base/2"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-base/2"
+              },
+              {
+                "expr": "height-base/2"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "height"
+              }
+            ],
+            "to": [
+              {
+                "expr": "base/2"
+              },
+              {
+                "expr": "height-base/2"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "base/2"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "tooth_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "crown"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "tooth",
+      "type": "translate",
+      "inputs": {
+        "shape": "tooth_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2"
+        },
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "crown": "tooth"
+  }
+}

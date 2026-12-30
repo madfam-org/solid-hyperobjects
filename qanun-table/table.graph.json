@@ -1,0 +1,285 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Qanun table",
+    "notes": "The lid bears on the shell ledge. Each string course has its own bearing datum and can slide along the projected length of the wire."
+  },
+  "parameters": {
+    "left_a": {
+      "default": 873
+    },
+    "left_b": {
+      "default": 192
+    },
+    "right_a": {
+      "default": 54
+    },
+    "right_b": {
+      "default": 54
+    },
+    "width": {
+      "default": 391
+    },
+    "stock": {
+      "default": 2.7
+    },
+    "hole": {
+      "default": 56
+    },
+    "port_x": {
+      "default": -214
+    },
+    "window": {
+      "default": 42
+    }
+  },
+  "nodes": [
+    {
+      "id": "contour",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-left_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_b"
+            },
+            {
+              "expr": "width"
+            }
+          ],
+          [
+            {
+              "expr": "-left_b"
+            },
+            {
+              "expr": "width"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "plate",
+      "type": "extrude",
+      "inputs": {
+        "profile": "contour"
+      },
+      "params": {
+        "height": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "drill_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "hole*.5"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "drill",
+      "type": "translate",
+      "inputs": {
+        "shape": "drill_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "port_x"
+        },
+        "y": {
+          "expr": "width/2"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "sound_port",
+      "type": "cut",
+      "inputs": {
+        "a": "plate",
+        "b": "drill"
+      }
+    },
+    {
+      "id": "slot_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "window"
+        },
+        "d": {
+          "expr": "width*.19"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "slot_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width*1/8"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "opening_0",
+      "type": "cut",
+      "inputs": {
+        "a": "sound_port",
+        "b": "slot_0"
+      }
+    },
+    {
+      "id": "slot_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "window"
+        },
+        "d": {
+          "expr": "width*.19"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "slot_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width*3/8"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "opening_1",
+      "type": "cut",
+      "inputs": {
+        "a": "opening_0",
+        "b": "slot_1"
+      }
+    },
+    {
+      "id": "slot_2_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "window"
+        },
+        "d": {
+          "expr": "width*.19"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "slot_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_2_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width*5/8"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "opening_2",
+      "type": "cut",
+      "inputs": {
+        "a": "opening_1",
+        "b": "slot_2"
+      }
+    },
+    {
+      "id": "slot_3_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "window"
+        },
+        "d": {
+          "expr": "width*.19"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "slot_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_3_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width*7/8"
+        },
+        "z": {
+          "expr": "(-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "opening_3",
+      "type": "cut",
+      "inputs": {
+        "a": "opening_2",
+        "b": "slot_3"
+      }
+    }
+  ],
+  "outputs": {
+    "table": "opening_3"
+  }
+}
