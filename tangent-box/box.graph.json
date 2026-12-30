@@ -1,0 +1,181 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tangent box",
+    "notes": "Two perforated rails support the tangents on their lower lips. A cover joins the side walls and leaves an uninterrupted route for both chanters."
+  },
+  "parameters": {
+    "span": {
+      "default": 44
+    },
+    "run": {
+      "default": 280
+    },
+    "slot": {
+      "default": 6.8
+    },
+    "wall": {
+      "default": 5.2
+    },
+    "height": {
+      "default": 51
+    },
+    "floor": {
+      "default": 10
+    }
+  },
+  "nodes": [
+    {
+      "id": "carcass_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run"
+        },
+        "d": {
+          "expr": "span+wall"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "carcass",
+      "type": "translate",
+      "inputs": {
+        "shape": "carcass_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "run/2+4"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "channel_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run+2"
+        },
+        "d": {
+          "expr": "span-wall"
+        },
+        "h": {
+          "expr": "height+2"
+        }
+      }
+    },
+    {
+      "id": "channel",
+      "type": "translate",
+      "inputs": {
+        "shape": "channel_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "run/2+4"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((height+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "walls",
+      "type": "cut",
+      "inputs": {
+        "a": "carcass",
+        "b": "channel"
+      }
+    },
+    {
+      "id": "light_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run-13"
+        },
+        "d": {
+          "expr": "span+wall+3"
+        },
+        "h": {
+          "expr": "slot"
+        }
+      }
+    },
+    {
+      "id": "light",
+      "type": "translate",
+      "inputs": {
+        "shape": "light_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "run/2+4"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(floor)+((slot)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "slotted",
+      "type": "cut",
+      "inputs": {
+        "a": "walls",
+        "b": "light"
+      }
+    },
+    {
+      "id": "lid_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "run"
+        },
+        "d": {
+          "expr": "span+wall+2"
+        },
+        "h": {
+          "expr": "wall"
+        }
+      }
+    },
+    {
+      "id": "lid",
+      "type": "translate",
+      "inputs": {
+        "shape": "lid_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "run/2+4"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(height-1)+((wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "case",
+      "type": "union",
+      "inputs": {
+        "a": "slotted",
+        "b": "lid"
+      }
+    }
+  ],
+  "outputs": {
+    "box": "case"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tangent key",
+    "notes": "The outer cap rests beyond both drone wires. The two pins stand on a common slider and meet the chanters only after moving through the free stroke."
+  },
+  "parameters": {
+    "reach": {
+      "default": 82
+    },
+    "stock": {
+      "default": 3.87
+    },
+    "face": {
+      "default": 5
+    },
+    "pitch": {
+      "default": 14
+    },
+    "pin_height": {
+      "default": 35
+    },
+    "height": {
+      "default": 4
+    },
+    "stroke": {
+      "default": 4.5
+    },
+    "gauge": {
+      "default": 0.79
+    }
+  },
+  "nodes": [
+    {
+      "id": "bar_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "stock"
+        },
+        "d": {
+          "expr": "reach+27"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "bar",
+      "type": "translate",
+      "inputs": {
+        "shape": "bar_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "(27-reach)/2"
+        },
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "tip_0_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "stock*.407"
+        },
+        "h": {
+          "expr": "pin_height"
+        }
+      }
+    },
+    {
+      "id": "tip_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "tip_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-1*pitch*.5-stroke-stock*.407-gauge*.5"
+        },
+        "z": {
+          "expr": "(pin_height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "actuator_0",
+      "type": "union",
+      "inputs": {
+        "a": "bar",
+        "b": "tip_0"
+      }
+    },
+    {
+      "id": "tip_1_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "stock*.407"
+        },
+        "h": {
+          "expr": "pin_height"
+        }
+      }
+    },
+    {
+      "id": "tip_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "tip_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "1*pitch*.5-stroke-stock*.407-gauge*.5"
+        },
+        "z": {
+          "expr": "(pin_height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "actuator_1",
+      "type": "union",
+      "inputs": {
+        "a": "actuator_0",
+        "b": "tip_1"
+      }
+    },
+    {
+      "id": "cap_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "face"
+        },
+        "d": 8,
+        "h": {
+          "expr": "height+2"
+        }
+      }
+    },
+    {
+      "id": "cap",
+      "type": "translate",
+      "inputs": {
+        "shape": "cap_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "4-reach"
+        },
+        "z": {
+          "expr": "(-0.5)+((height+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "key",
+      "type": "union",
+      "inputs": {
+        "a": "actuator_1",
+        "b": "cap"
+      }
+    }
+  ],
+  "outputs": {
+    "key": "key"
+  }
+}

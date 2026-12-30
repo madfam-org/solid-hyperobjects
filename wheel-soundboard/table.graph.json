@@ -1,0 +1,320 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Wheel fiddle table",
+    "notes": "Two round air ports flank the key box. The wheel enters through a transverse slot. Opposed rails carry independent string bearings on either side of the wheel."
+  },
+  "parameters": {
+    "scale": {
+      "default": 360
+    },
+    "tail": {
+      "default": 78
+    },
+    "head": {
+      "default": 69
+    },
+    "width": {
+      "default": 281
+    },
+    "table": {
+      "default": 3.13
+    },
+    "slot": {
+      "default": 17
+    },
+    "opening": {
+      "default": 180
+    },
+    "setback": {
+      "default": 50
+    },
+    "port": {
+      "default": 36
+    }
+  },
+  "nodes": [
+    {
+      "id": "edge",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-head+0"
+              },
+              {
+                "expr": "(width-2*0)*.186"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.066"
+              },
+              {
+                "expr": "(width-2*0)*.389"
+              }
+            ],
+            "to": [
+              {
+                "expr": "scale*.385"
+              },
+              {
+                "expr": "(width-2*0)*.297"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.55"
+              },
+              {
+                "expr": "(width-2*0)*.274"
+              }
+            ],
+            "to": [
+              {
+                "expr": "scale*.68"
+              },
+              {
+                "expr": "(width-2*0)*.419"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.921"
+              },
+              {
+                "expr": "(width-2*0)*.502"
+              }
+            ],
+            "to": [
+              {
+                "expr": "scale+tail-0"
+              },
+              {
+                "expr": "(width-2*0)*.244"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "scale+tail-0"
+              },
+              {
+                "expr": "-(width-2*0)*.244"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.921"
+              },
+              {
+                "expr": "-(width-2*0)*.502"
+              }
+            ],
+            "to": [
+              {
+                "expr": "scale*.68"
+              },
+              {
+                "expr": "-(width-2*0)*.419"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.55"
+              },
+              {
+                "expr": "-(width-2*0)*.274"
+              }
+            ],
+            "to": [
+              {
+                "expr": "scale*.385"
+              },
+              {
+                "expr": "-(width-2*0)*.297"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "scale*.066"
+              },
+              {
+                "expr": "-(width-2*0)*.389"
+              }
+            ],
+            "to": [
+              {
+                "expr": "-head+0"
+              },
+              {
+                "expr": "-(width-2*0)*.186"
+              }
+            ]
+          }
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "deck_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "edge"
+      },
+      "params": {
+        "height": {
+          "expr": "table"
+        }
+      }
+    },
+    {
+      "id": "deck",
+      "type": "translate",
+      "inputs": {
+        "shape": "deck_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-table"
+        }
+      }
+    },
+    {
+      "id": "relief_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot"
+        },
+        "d": {
+          "expr": "opening"
+        },
+        "h": {
+          "expr": "table+2"
+        }
+      }
+    },
+    {
+      "id": "relief",
+      "type": "translate",
+      "inputs": {
+        "shape": "relief_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "scale-setback"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(-table-1)+((table+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "slotted",
+      "type": "cut",
+      "inputs": {
+        "a": "deck",
+        "b": "relief"
+      }
+    },
+    {
+      "id": "port_0_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "port/2"
+        },
+        "h": {
+          "expr": "table+2"
+        }
+      }
+    },
+    {
+      "id": "port_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "port_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "scale*.39"
+        },
+        "y": {
+          "expr": "width*-1*.19"
+        },
+        "z": {
+          "expr": "(-table-1)+((table+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "cut_0",
+      "type": "cut",
+      "inputs": {
+        "a": "slotted",
+        "b": "port_0"
+      }
+    },
+    {
+      "id": "port_1_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "port/2"
+        },
+        "h": {
+          "expr": "table+2"
+        }
+      }
+    },
+    {
+      "id": "port_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "port_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "scale*.39"
+        },
+        "y": {
+          "expr": "width*1*.19"
+        },
+        "z": {
+          "expr": "(-table-1)+((table+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "cut_1",
+      "type": "cut",
+      "inputs": {
+        "a": "cut_0",
+        "b": "port_1"
+      }
+    }
+  ],
+  "outputs": {
+    "table": "cut_1"
+  }
+}
