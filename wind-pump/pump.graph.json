@@ -1,0 +1,207 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bellows pump board",
+    "notes": "Back plate of a pressure bellows. The rectangular port represents an open intake. A rail on the outside gives the hand a purchase on the board."
+  },
+  "parameters": {
+    "width": {
+      "default": 644
+    },
+    "height": {
+      "default": 105
+    },
+    "stock": {
+      "default": 13
+    },
+    "reach": {
+      "default": 36
+    },
+    "grip_span": {
+      "default": 133
+    }
+  },
+  "nodes": [
+    {
+      "id": "plate_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "stock"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "plate",
+      "type": "translate",
+      "inputs": {
+        "shape": "plate_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "stock/2"
+        },
+        "z": {
+          "expr": "(-height/2)+((height)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "port_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.15"
+        },
+        "d": {
+          "expr": "stock+2"
+        },
+        "h": {
+          "expr": "height*.43"
+        }
+      }
+    },
+    {
+      "id": "port",
+      "type": "translate",
+      "inputs": {
+        "shape": "port_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "width*.26"
+        },
+        "y": {
+          "expr": "stock/2"
+        },
+        "z": {
+          "expr": "(-height*.18)+((height*.43)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "inlet",
+      "type": "cut",
+      "inputs": {
+        "a": "plate",
+        "b": "port"
+      }
+    },
+    {
+      "id": "support_0_blank",
+      "type": "box",
+      "params": {
+        "w": 12,
+        "d": {
+          "expr": "reach"
+        },
+        "h": 18
+      }
+    },
+    {
+      "id": "support_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "support_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width*.19+-grip_span/2"
+        },
+        "y": {
+          "expr": "stock+reach/2"
+        },
+        "z": 0.0
+      }
+    },
+    {
+      "id": "root_0",
+      "type": "union",
+      "inputs": {
+        "a": "inlet",
+        "b": "support_0"
+      }
+    },
+    {
+      "id": "support_1_blank",
+      "type": "box",
+      "params": {
+        "w": 12,
+        "d": {
+          "expr": "reach"
+        },
+        "h": 18
+      }
+    },
+    {
+      "id": "support_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "support_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width*.19+grip_span/2"
+        },
+        "y": {
+          "expr": "stock+reach/2"
+        },
+        "z": 0.0
+      }
+    },
+    {
+      "id": "root_1",
+      "type": "union",
+      "inputs": {
+        "a": "root_0",
+        "b": "support_1"
+      }
+    },
+    {
+      "id": "grip_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "grip_span+12"
+        },
+        "d": 13,
+        "h": 18
+      }
+    },
+    {
+      "id": "grip",
+      "type": "translate",
+      "inputs": {
+        "shape": "grip_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width*.19"
+        },
+        "y": {
+          "expr": "stock+reach+6.5"
+        },
+        "z": 0.0
+      }
+    },
+    {
+      "id": "pump",
+      "type": "union",
+      "inputs": {
+        "a": "root_1",
+        "b": "grip"
+      }
+    }
+  ],
+  "outputs": {
+    "pump": "pump"
+  }
+}
