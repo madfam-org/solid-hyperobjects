@@ -1,0 +1,143 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Twin blade pickup",
+    "notes": "Two long pole blades over a common coil envelope. The blade width and separation set the spatial sampling of the moving strings."
+  },
+  "parameters": {
+    "depth": {
+      "default": 22
+    },
+    "width": {
+      "default": 77
+    },
+    "height": {
+      "default": 20.5
+    },
+    "lift": {
+      "default": 1.25
+    },
+    "pitch": {
+      "default": 11.8
+    },
+    "blade": {
+      "default": 3.2
+    },
+    "span": {
+      "default": 63
+    }
+  },
+  "nodes": [
+    {
+      "id": "coil_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "depth"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "coil",
+      "type": "translate",
+      "inputs": {
+        "shape": "coil_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "pole_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "blade"
+        },
+        "d": {
+          "expr": "span"
+        },
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pole_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "pole_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-pitch/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(height)+((lift)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "rail_0",
+      "type": "union",
+      "inputs": {
+        "a": "coil",
+        "b": "pole_0"
+      }
+    },
+    {
+      "id": "pole_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "blade"
+        },
+        "d": {
+          "expr": "span"
+        },
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pole_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "pole_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "pitch/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(height)+((lift)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "rail_1",
+      "type": "union",
+      "inputs": {
+        "a": "rail_0",
+        "b": "pole_1"
+      }
+    }
+  ],
+  "outputs": {
+    "pickup": "rail_1"
+  }
+}
