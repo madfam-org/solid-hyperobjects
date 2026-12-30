@@ -67,6 +67,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`shamisen`](./shamisen/) | product | Shamisen / Shamisen · 20 components · 3 playable targets · unmeasured |
 | [`veena`](./veena/) | product | Sarasvati veena / Vina Sarasvati · 61 components · 7 playable targets · unmeasured |
 | [`sitar`](./sitar/) | product | Sitar / Sitar · 110 components · 20 playable targets · unmeasured |
+| [`marimba`](./marimba/) | product | Marimba / Marimba · 123 components · 61 playable targets · unmeasured |
+| [`xylophone`](./xylophone/) | product | Xylophone / Xilófono · 89 components · 44 playable targets · unmeasured |
+| [`vibraphone`](./vibraphone/) | product | Vibraphone / Vibráfono · 75 components · 37 playable targets · unmeasured |
+| [`glockenspiel`](./glockenspiel/) | product | Glockenspiel / Glockenspiel · 65 components · 32 playable targets · unmeasured |
+| [`celesta`](./celesta/) | product | Celesta / Celesta · 227 components · 113 playable targets · unmeasured |
+| [`harpsichord`](./harpsichord/) | product | Harpsichord / Clave · 247 components · 61 playable targets · unmeasured |
+| [`piano`](./piano/) | product | Piano / Piano · 497 components · 88 playable targets · unmeasured |
+| [`cimbalom`](./cimbalom/) | product | Concert cimbalom / Címbalo de concierto · 747 components · 210 playable targets · unmeasured |
 
 Rules for a document here:
 
