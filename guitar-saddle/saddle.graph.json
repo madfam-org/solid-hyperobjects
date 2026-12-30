@@ -1,0 +1,554 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Saddle (native graph)",
+    "notes": "A crowned profile with six bearing lands. Their individual gauges refer to the straight string envelopes in the classical 650 mm assembly."
+  },
+  "parameters": {
+    "slot_length": {
+      "default": 78.0
+    },
+    "slot_width": {
+      "default": 3.0
+    },
+    "string_spread": {
+      "default": 58.0
+    },
+    "axis_height": {
+      "default": 8.5
+    },
+    "gauge_1": {
+      "default": 0.711
+    },
+    "gauge_2": {
+      "default": 0.813
+    },
+    "gauge_3": {
+      "default": 1.016
+    },
+    "gauge_4": {
+      "default": 0.762
+    },
+    "gauge_5": {
+      "default": 0.889
+    },
+    "gauge_6": {
+      "default": 1.092
+    }
+  },
+  "derived": [
+    {
+      "id": "half",
+      "expr": "slot_width / 2"
+    },
+    {
+      "id": "top",
+      "expr": "axis_height - 0.1"
+    },
+    {
+      "id": "projection",
+      "expr": "1.000039809858475"
+    },
+    {
+      "id": "z_1",
+      "expr": "axis_height - gauge_1 * 0.5 * projection"
+    },
+    {
+      "id": "z_2",
+      "expr": "axis_height - gauge_2 * 0.5 * projection"
+    },
+    {
+      "id": "z_3",
+      "expr": "axis_height - gauge_3 * 0.5 * projection"
+    },
+    {
+      "id": "z_4",
+      "expr": "axis_height - gauge_4 * 0.5 * projection"
+    },
+    {
+      "id": "z_5",
+      "expr": "axis_height - gauge_5 * 0.5 * projection"
+    },
+    {
+      "id": "z_6",
+      "expr": "axis_height - gauge_6 * 0.5 * projection"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "crest",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "-half"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "half"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "half"
+            },
+            {
+              "expr": "top - 0.5 * half"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "top"
+            }
+          ],
+          [
+            {
+              "expr": "-half"
+            },
+            {
+              "expr": "top - 0.5 * half"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ridge",
+      "type": "extrude",
+      "inputs": {
+        "profile": "crest"
+      },
+      "params": {
+        "height": {
+          "expr": "slot_length"
+        }
+      }
+    },
+    {
+      "id": "blank",
+      "type": "translate",
+      "inputs": {
+        "shape": "ridge"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "slot_length / 2"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "notch_1",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_1 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_1"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_1 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_1",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_1"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_1"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 0 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_1",
+      "type": "cut",
+      "inputs": {
+        "a": "blank",
+        "b": "position_1"
+      }
+    },
+    {
+      "id": "notch_2",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_2 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_2"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_2 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_2",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_2"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_2"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 1 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_2",
+      "type": "cut",
+      "inputs": {
+        "a": "land_1",
+        "b": "position_2"
+      }
+    },
+    {
+      "id": "notch_3",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_3 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_3"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_3 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_3",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_3"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_3"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 2 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_3",
+      "type": "cut",
+      "inputs": {
+        "a": "land_2",
+        "b": "position_3"
+      }
+    },
+    {
+      "id": "notch_4",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_4 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_4"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_4 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_4",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_4"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_4"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 3 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_4",
+      "type": "cut",
+      "inputs": {
+        "a": "land_3",
+        "b": "position_4"
+      }
+    },
+    {
+      "id": "notch_5",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_5 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_5"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_5 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_5",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_5"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_5",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_5"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 4 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_5",
+      "type": "cut",
+      "inputs": {
+        "a": "land_4",
+        "b": "position_5"
+      }
+    },
+    {
+      "id": "notch_6",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -3,
+            {
+              "expr": "z_6 - 1.5"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "z_6"
+            }
+          ],
+          [
+            3,
+            {
+              "expr": "z_6 - 1.5"
+            }
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            -3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "id": "file_6",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_6"
+      },
+      "params": {
+        "height": 2
+      }
+    },
+    {
+      "id": "position_6",
+      "type": "translate",
+      "inputs": {
+        "shape": "file_6"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "string_spread * (0.5 - 5 / 5) + 1"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "land_6",
+      "type": "cut",
+      "inputs": {
+        "a": "land_5",
+        "b": "position_6"
+      }
+    }
+  ],
+  "outputs": {
+    "saddle": "land_6"
+  }
+}
