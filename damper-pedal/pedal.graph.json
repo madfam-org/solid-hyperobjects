@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Damper pedal",
+    "notes": "An inclined lever in its released position. The remote damper mechanism uses the vertical component of the toe stroke."
+  },
+  "parameters": {
+    "width": {
+      "default": 68
+    },
+    "reach": {
+      "default": 215
+    },
+    "rise": {
+      "default": 48
+    }
+  },
+  "nodes": [
+    {
+      "id": "slope",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            -16,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "rise-9"
+            }
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "rise"
+            }
+          ],
+          [
+            {
+              "expr": "reach*.68"
+            },
+            {
+              "expr": "rise"
+            }
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            -16,
+            10
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "lever_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "slope"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "lever",
+      "type": "translate",
+      "inputs": {
+        "shape": "lever_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width/2"
+        },
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "pedal": "lever"
+  }
+}
