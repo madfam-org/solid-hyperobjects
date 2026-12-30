@@ -1,0 +1,129 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Indexed dial",
+    "notes": "A rotary control standing on a mounting flange. The index is a cast ridge above the grip."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 26
+    },
+    "rise": {
+      "default": 20
+    }
+  },
+  "nodes": [
+    {
+      "id": "base_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r*1.15"
+        },
+        "h": {
+          "expr": "rise*.23"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "type": "translate",
+      "inputs": {
+        "shape": "base_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(rise*.23)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "taper_blank",
+      "type": "cone",
+      "params": {
+        "r1": {
+          "expr": "r"
+        },
+        "r2": {
+          "expr": "r*.82"
+        },
+        "h": {
+          "expr": "rise*.82"
+        }
+      }
+    },
+    {
+      "id": "taper",
+      "type": "translate",
+      "inputs": {
+        "shape": "taper_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(rise*.18)+((rise*.82)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "grip",
+      "type": "union",
+      "inputs": {
+        "a": "base",
+        "b": "taper"
+      }
+    },
+    {
+      "id": "pointer_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "diameter*.075"
+        },
+        "d": {
+          "expr": "r*.87"
+        },
+        "h": {
+          "expr": "rise*.165"
+        }
+      }
+    },
+    {
+      "id": "pointer",
+      "type": "translate",
+      "inputs": {
+        "shape": "pointer_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "r*.45"
+        },
+        "z": {
+          "expr": "(rise*.935)+((rise*.165)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "knob",
+      "type": "union",
+      "inputs": {
+        "a": "grip",
+        "b": "pointer"
+      }
+    }
+  ],
+  "outputs": {
+    "dial": "knob"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter/2"
+    }
+  ]
+}
