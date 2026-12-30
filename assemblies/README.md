@@ -30,6 +30,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`ocarina`](./ocarina/) | product | Ocarina / Ocarina · 3 components · 11 playable targets · unmeasured |
 | [`pan-flute`](./pan-flute/) | product | Pan flute / Flauta de Pan · 44 components · 22 playable targets · unmeasured |
 | [`flute`](./flute/) | product | Transverse flute / Flauta travesera · 33 components · 16 playable targets · unmeasured |
+| [`recorder`](./recorder/) | product | Recorder / Flauta dulce · 11 components · 9 playable targets · unmeasured |
 
 Rules for a document here:
 
