@@ -1,0 +1,527 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Ocarina top",
+    "notes": "One open half of a vessel flute. The seam is the ellipse in the z = 0 plane. Each tone hole passes through the flat roof into the air space."
+  },
+  "parameters": {
+    "length": {
+      "default": 158
+    },
+    "depth": {
+      "default": 85
+    },
+    "height": {
+      "default": 21
+    },
+    "wall": {
+      "default": 3.5
+    },
+    "aperture": {
+      "default": 9.5
+    },
+    "window": {
+      "default": 8.706696
+    },
+    "drill_1": {
+      "default": 7.264517
+    },
+    "drill_2": {
+      "default": 7.887012
+    },
+    "drill_3": {
+      "default": 10.356015
+    },
+    "drill_4": {
+      "default": 11.735244
+    },
+    "drill_5": {
+      "default": 9.180231
+    },
+    "drill_6": {
+      "default": 3.578862
+    },
+    "drill_7": {
+      "default": 2.665369
+    },
+    "drill_8": {
+      "default": 2.315536
+    }
+  },
+  "nodes": [
+    {
+      "id": "joint",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a"
+        },
+        "ry": {
+          "expr": "b"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "face",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.84"
+        },
+        "ry": {
+          "expr": "b*.82"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "bowl_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "joint",
+        "upper": "face"
+      },
+      "params": {
+        "height": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "bowl",
+      "type": "loft",
+      "inputs": {
+        "profile": "bowl_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "open_seam",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a-wall"
+        },
+        "ry": {
+          "expr": "b-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "roof",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.84-wall"
+        },
+        "ry": {
+          "expr": "b*.82-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "air_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "open_seam",
+        "upper": "roof"
+      },
+      "params": {
+        "height": {
+          "expr": "inner"
+        }
+      }
+    },
+    {
+      "id": "air",
+      "type": "loft",
+      "inputs": {
+        "profile": "air_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "dome",
+      "type": "cut",
+      "inputs": {
+        "a": "bowl",
+        "b": "air"
+      }
+    },
+    {
+      "id": "hole_1_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_1/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_1_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_1_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.3*length"
+        },
+        "y": {
+          "expr": "0.016*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_1",
+      "type": "cut",
+      "inputs": {
+        "a": "dome",
+        "b": "hole_1_tool"
+      }
+    },
+    {
+      "id": "hole_2_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_2/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_2_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_2_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.214*length"
+        },
+        "y": {
+          "expr": "0.122*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_2",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_1",
+        "b": "hole_2_tool"
+      }
+    },
+    {
+      "id": "hole_3_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_3/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_3_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_3_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.124*length"
+        },
+        "y": {
+          "expr": "0.185*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_3",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_2",
+        "b": "hole_3_tool"
+      }
+    },
+    {
+      "id": "hole_4_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_4/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_4_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_4_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.06*length"
+        },
+        "y": {
+          "expr": "0.003*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_4",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_3",
+        "b": "hole_4_tool"
+      }
+    },
+    {
+      "id": "hole_5_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_5/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_5_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_5_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.067*length"
+        },
+        "y": {
+          "expr": "0.003*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_5",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_4",
+        "b": "hole_5_tool"
+      }
+    },
+    {
+      "id": "hole_6_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_6/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_6_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_6_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.137*length"
+        },
+        "y": {
+          "expr": "0.183*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_6",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_5",
+        "b": "hole_6_tool"
+      }
+    },
+    {
+      "id": "hole_7_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_7/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_7_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_7_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.224*length"
+        },
+        "y": {
+          "expr": "0.134*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_7",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_6",
+        "b": "hole_7_tool"
+      }
+    },
+    {
+      "id": "hole_8_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_8/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_8_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_8_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.312*length"
+        },
+        "y": {
+          "expr": "0.019*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_8",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_7",
+        "b": "hole_8_tool"
+      }
+    },
+    {
+      "id": "port_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "window/2"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "port_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "port_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0*length"
+        },
+        "y": {
+          "expr": "-0.204*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_port",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_8",
+        "b": "port_tool"
+      }
+    }
+  ],
+  "outputs": {
+    "top": "with_port"
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "length/2"
+    },
+    {
+      "id": "b",
+      "expr": "depth/2"
+    },
+    {
+      "id": "inner",
+      "expr": "height-wall"
+    }
+  ]
+}
