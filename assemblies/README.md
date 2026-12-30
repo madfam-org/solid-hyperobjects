@@ -27,6 +27,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`tabla`](./tabla/) | product | Tabla / Tabla · 9 components · 4 playable targets · unmeasured |
 | [`timpani`](./timpani/) | product | Timpani / Timbales sinfónicos · 4 components · 1 playable targets · unmeasured |
 | [`drum-kit`](./drum-kit/) | product | Drum kit / Batería · 42 components · 10 playable targets · unmeasured |
+| [`ocarina`](./ocarina/) | product | Ocarina / Ocarina · 3 components · 11 playable targets · unmeasured |
+| [`pan-flute`](./pan-flute/) | product | Pan flute / Flauta de Pan · 44 components · 22 playable targets · unmeasured |
+| [`flute`](./flute/) | product | Transverse flute / Flauta travesera · 33 components · 16 playable targets · unmeasured |
+| [`recorder`](./recorder/) | product | Recorder / Flauta dulce · 11 components · 9 playable targets · unmeasured |
+| [`oboe`](./oboe/) | product | Oboe / Oboe · 38 components · 18 playable targets · unmeasured |
+| [`clarinet`](./clarinet/) | product | Clarinet / Clarinete · 36 components · 20 playable targets · unmeasured |
+| [`bassoon`](./bassoon/) | product | Bassoon / Fagot · 48 components · 22 playable targets · unmeasured |
+| [`saxophone`](./saxophone/) | product | Tenor saxophone / Saxofón tenor · 49 components · 21 playable targets · unmeasured |
 
 Rules for a document here:
 
