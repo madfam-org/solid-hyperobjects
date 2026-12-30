@@ -1,0 +1,174 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Trapezoidal fiddle body",
+    "notes": "A trapezoidal rim with a flat integral back and a landing for the neck."
+  },
+  "parameters": {
+    "length": {
+      "default": 261
+    },
+    "width": {
+      "default": 269
+    },
+    "upper": {
+      "default": 178
+    },
+    "wall": {
+      "default": 7.6
+    },
+    "depth": {
+      "default": 98
+    },
+    "front": {
+      "default": 3.33
+    },
+    "back": {
+      "default": 4.52
+    }
+  },
+  "nodes": [
+    {
+      "id": "contour",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-upper*.5+0"
+            }
+          ],
+          [
+            {
+              "expr": "length-0"
+            },
+            {
+              "expr": "-width*.5+0"
+            }
+          ],
+          [
+            {
+              "expr": "length-0"
+            },
+            {
+              "expr": "width*.5-0"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "upper*.5-0"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "inside",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "wall"
+            },
+            {
+              "expr": "-upper*.5+wall"
+            }
+          ],
+          [
+            {
+              "expr": "length-wall"
+            },
+            {
+              "expr": "-width*.5+wall"
+            }
+          ],
+          [
+            {
+              "expr": "length-wall"
+            },
+            {
+              "expr": "width*.5-wall"
+            }
+          ],
+          [
+            {
+              "expr": "wall"
+            },
+            {
+              "expr": "upper*.5-wall"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "wood_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "contour"
+      },
+      "params": {
+        "height": {
+          "expr": "depth-front"
+        }
+      }
+    },
+    {
+      "id": "wood",
+      "type": "translate",
+      "inputs": {
+        "shape": "wood_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-depth"
+        }
+      }
+    },
+    {
+      "id": "air_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "inside"
+      },
+      "params": {
+        "height": {
+          "expr": "depth+2"
+        }
+      }
+    },
+    {
+      "id": "air",
+      "type": "translate",
+      "inputs": {
+        "shape": "air_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "back-depth"
+        }
+      }
+    },
+    {
+      "id": "rim",
+      "type": "cut",
+      "inputs": {
+        "a": "wood",
+        "b": "air"
+      }
+    }
+  ],
+  "outputs": {
+    "rim": "rim"
+  }
+}
