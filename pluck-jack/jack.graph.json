@@ -1,0 +1,133 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Plucking jack",
+    "notes": "A rectangular jack carrying a thin wedge-shaped, sprung tongue."
+  },
+  "parameters": {
+    "reach": {
+      "default": 46
+    },
+    "depth": {
+      "default": 3
+    },
+    "width": {
+      "default": 8
+    },
+    "height": {
+      "default": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "stem_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width/2"
+        },
+        "d": {
+          "expr": "depth"
+        },
+        "h": {
+          "expr": "reach-height/2"
+        }
+      }
+    },
+    {
+      "id": "stem",
+      "type": "translate",
+      "inputs": {
+        "shape": "stem_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width/4"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(reach-height/2)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "wedge",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-width/2"
+            },
+            {
+              "expr": "reach-height"
+            }
+          ],
+          [
+            {
+              "expr": "width/2"
+            },
+            {
+              "expr": "reach-height*.37"
+            }
+          ],
+          [
+            {
+              "expr": "width/2"
+            },
+            {
+              "expr": "reach"
+            }
+          ],
+          [
+            {
+              "expr": "-width/2"
+            },
+            {
+              "expr": "reach"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "quill_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "wedge"
+      },
+      "params": {
+        "height": {
+          "expr": "depth*.52"
+        }
+      }
+    },
+    {
+      "id": "quill",
+      "type": "translate",
+      "inputs": {
+        "shape": "quill_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth*.26"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "jack",
+      "type": "union",
+      "inputs": {
+        "a": "stem",
+        "b": "quill"
+      }
+    }
+  ],
+  "outputs": {
+    "jack": "jack"
+  }
+}
