@@ -59,6 +59,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`lute`](./lute/) | product | Six-course lute / Laúd de seis órdenes · 63 components · 11 playable targets · unmeasured |
 | [`ukulele`](./ukulele/) | product | Ukulele / Ukelele · 42 components · 22 playable targets · unmeasured |
 | [`charango`](./charango/) | product | Charango / Charango · 68 components · 27 playable targets · unmeasured |
+| [`harp`](./harp/) | product | Pedal harp / Arpa de pedales · 152 components · 54 playable targets · unmeasured |
+| [`lyre`](./lyre/) | product | Seven-string lyre / Lira de siete cuerdas · 25 components · 7 playable targets · unmeasured |
+| [`zither`](./zither/) | product | Concert zither / Cítara de concierto · 156 components · 32 playable targets · unmeasured |
+| [`qanun`](./qanun/) | product | Qanun / Qanun · 358 components · 169 playable targets · unmeasured |
+| [`banjo`](./banjo/) | product | Five-string banjo / Banjo de cinco cuerdas · 48 components · 27 playable targets · unmeasured |
+| [`shamisen`](./shamisen/) | product | Shamisen / Shamisen · 20 components · 3 playable targets · unmeasured |
+| [`veena`](./veena/) | product | Sarasvati veena / Vina Sarasvati · 61 components · 7 playable targets · unmeasured |
+| [`sitar`](./sitar/) | product | Sitar / Sitar · 110 components · 20 playable targets · unmeasured |
 
 Rules for a document here:
 
