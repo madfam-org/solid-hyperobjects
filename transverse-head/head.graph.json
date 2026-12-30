@@ -1,0 +1,225 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Transverse flute head",
+    "notes": "Side-blown flute. A closed crown precedes the embouchure. The blowing edge is in the upper lip of an oval opening."
+  },
+  "parameters": {
+    "length": {
+      "default": 211
+    },
+    "bore": {
+      "default": 19
+    },
+    "wall": {
+      "default": 0.75
+    },
+    "plug": {
+      "default": 21
+    },
+    "setback": {
+      "default": 17.1
+    },
+    "across": {
+      "default": 11.8
+    },
+    "span": {
+      "default": 10.2
+    },
+    "lift": {
+      "default": 3.1
+    }
+  },
+  "nodes": [
+    {
+      "id": "sleeve_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "outer"
+        },
+        "h": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "sleeve",
+      "type": "translate",
+      "inputs": {
+        "shape": "sleeve_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(length)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "crown_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "outer+1.3"
+        },
+        "h": {
+          "expr": "wall*1.5"
+        }
+      }
+    },
+    {
+      "id": "crown",
+      "type": "translate",
+      "inputs": {
+        "shape": "crown_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(wall*1.5)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "head",
+      "type": "union",
+      "inputs": {
+        "a": "crown",
+        "b": "sleeve"
+      }
+    },
+    {
+      "id": "outline",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "across*.91"
+        },
+        "ry": {
+          "expr": "span*1.28"
+        },
+        "plane": "XZ",
+        "x": 0,
+        "y": {
+          "expr": "center"
+        }
+      }
+    },
+    {
+      "id": "lip",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline"
+      },
+      "params": {
+        "height": {
+          "expr": "rise"
+        }
+      }
+    },
+    {
+      "id": "padded",
+      "type": "union",
+      "inputs": {
+        "a": "head",
+        "b": "lip"
+      }
+    },
+    {
+      "id": "duct_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "length-plug+1"
+        }
+      }
+    },
+    {
+      "id": "duct",
+      "type": "translate",
+      "inputs": {
+        "shape": "duct_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(plug)+((length-plug+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "airway",
+      "type": "cut",
+      "inputs": {
+        "a": "padded",
+        "b": "duct"
+      }
+    },
+    {
+      "id": "window",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "across/2"
+        },
+        "ry": {
+          "expr": "span/2"
+        },
+        "plane": "XZ",
+        "x": 0,
+        "y": {
+          "expr": "center"
+        }
+      }
+    },
+    {
+      "id": "hole",
+      "type": "extrude",
+      "inputs": {
+        "profile": "window"
+      },
+      "params": {
+        "height": {
+          "expr": "rise+1"
+        }
+      }
+    },
+    {
+      "id": "head_joint",
+      "type": "cut",
+      "inputs": {
+        "a": "airway",
+        "b": "hole"
+      }
+    }
+  ],
+  "outputs": {
+    "head": "head_joint"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outer",
+      "expr": "r+wall"
+    },
+    {
+      "id": "rise",
+      "expr": "outer+lift"
+    },
+    {
+      "id": "center",
+      "expr": "plug+setback"
+    }
+  ]
+}
