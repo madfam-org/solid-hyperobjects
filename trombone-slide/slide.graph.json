@@ -1,0 +1,223 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Trombone slide",
+    "notes": "Two parallel legs joined by one semicircular return. Both cut faces are in the z = 0 plane."
+  },
+  "parameters": {
+    "bore": {
+      "default": 13.9
+    },
+    "wall": {
+      "default": 0.84
+    },
+    "radius": {
+      "default": 49
+    },
+    "leg": {
+      "default": 646
+    },
+    "brace": {
+      "default": 12
+    }
+  },
+  "nodes": [
+    {
+      "id": "skin_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "outer"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "skin",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "skin_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-radius"
+              },
+              {
+                "expr": "leg+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "other"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "other"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "passage_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "passage",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "passage_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-radius"
+              },
+              {
+                "expr": "leg+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "other"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "other"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "grip_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "2*radius"
+        },
+        "d": {
+          "expr": "bore*.7"
+        },
+        "h": {
+          "expr": "brace"
+        }
+      }
+    },
+    {
+      "id": "grip",
+      "type": "translate",
+      "inputs": {
+        "shape": "grip_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-radius"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(brace)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "braced",
+      "type": "union",
+      "inputs": {
+        "a": "skin",
+        "b": "grip"
+      }
+    },
+    {
+      "id": "bow",
+      "type": "cut",
+      "inputs": {
+        "a": "braced",
+        "b": "passage"
+      }
+    }
+  ],
+  "outputs": {
+    "slide": "bow"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outer",
+      "expr": "r+wall"
+    },
+    {
+      "id": "other",
+      "expr": "-2*radius"
+    }
+  ]
+}
