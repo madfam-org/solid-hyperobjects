@@ -1,0 +1,290 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Jaw harp frame",
+    "notes": "Two parallel jaws open into a curved bow. The tongue seat occupies the bottom half of the narrow root crossbar."
+  },
+  "parameters": {
+    "width": {
+      "default": 33
+    },
+    "rod": {
+      "default": 5.7
+    },
+    "run": {
+      "default": 78
+    },
+    "bow": {
+      "default": 39
+    },
+    "gap": {
+      "default": 4.2
+    }
+  },
+  "nodes": [
+    {
+      "id": "bend",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "run"
+            },
+            {
+              "expr": "t"
+            }
+          ],
+          [
+            {
+              "expr": "run"
+            },
+            {
+              "expr": "t+rod"
+            }
+          ],
+          [
+            {
+              "expr": "bow"
+            },
+            {
+              "expr": "t+rod"
+            }
+          ],
+          [
+            {
+              "expr": "bow*.71"
+            },
+            {
+              "expr": "a*.8"
+            }
+          ],
+          [
+            {
+              "expr": "u"
+            },
+            {
+              "expr": "a"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "a"
+            }
+          ],
+          [
+            {
+              "expr": "-rod"
+            },
+            {
+              "expr": "a-rod*.45"
+            }
+          ],
+          [
+            {
+              "expr": "-rod"
+            },
+            {
+              "expr": "-a+rod*.45"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "-a"
+            }
+          ],
+          [
+            {
+              "expr": "u"
+            },
+            {
+              "expr": "-a"
+            }
+          ],
+          [
+            {
+              "expr": "bow*.71"
+            },
+            {
+              "expr": "-a*.8"
+            }
+          ],
+          [
+            {
+              "expr": "bow"
+            },
+            {
+              "expr": "-t-rod"
+            }
+          ],
+          [
+            {
+              "expr": "run"
+            },
+            {
+              "expr": "-t-rod"
+            }
+          ],
+          [
+            {
+              "expr": "run"
+            },
+            {
+              "expr": "-t"
+            }
+          ],
+          [
+            {
+              "expr": "bow-rod*.4"
+            },
+            {
+              "expr": "-t"
+            }
+          ],
+          [
+            {
+              "expr": "bow*.71-rod*.34"
+            },
+            {
+              "expr": "-b*.8"
+            }
+          ],
+          [
+            {
+              "expr": "u"
+            },
+            {
+              "expr": "-b"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "-b"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "b"
+            }
+          ],
+          [
+            {
+              "expr": "u"
+            },
+            {
+              "expr": "b"
+            }
+          ],
+          [
+            {
+              "expr": "bow*.71-rod*.34"
+            },
+            {
+              "expr": "b*.8"
+            }
+          ],
+          [
+            {
+              "expr": "bow-rod*.4"
+            },
+            {
+              "expr": "t"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "fork_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "bend"
+      },
+      "params": {
+        "height": {
+          "expr": "rod"
+        }
+      }
+    },
+    {
+      "id": "fork",
+      "type": "translate",
+      "inputs": {
+        "shape": "fork_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-rod/2"
+        }
+      }
+    },
+    {
+      "id": "seat_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "rod+2"
+        },
+        "d": {
+          "expr": "gap"
+        },
+        "h": {
+          "expr": "rod/2+1"
+        }
+      }
+    },
+    {
+      "id": "seat",
+      "type": "translate",
+      "inputs": {
+        "shape": "seat_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-rod/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(rod/2+1)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "frame",
+      "type": "cut",
+      "inputs": {
+        "a": "fork",
+        "b": "seat"
+      }
+    }
+  ],
+  "outputs": {
+    "frame": "frame"
+  },
+  "derived": [
+    {
+      "id": "t",
+      "expr": "gap/2"
+    },
+    {
+      "id": "a",
+      "expr": "width/2"
+    },
+    {
+      "id": "b",
+      "expr": "a-rod"
+    },
+    {
+      "id": "u",
+      "expr": "bow*.40"
+    }
+  ]
+}
