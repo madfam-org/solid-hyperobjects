@@ -66,6 +66,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`banjo`](./banjo/) | product | Five-string banjo / Banjo de cinco cuerdas · 48 components · 27 playable targets · unmeasured |
 | [`shamisen`](./shamisen/) | product | Shamisen / Shamisen · 20 components · 3 playable targets · unmeasured |
 | [`veena`](./veena/) | product | Sarasvati veena / Vina Sarasvati · 61 components · 7 playable targets · unmeasured |
+| [`sitar`](./sitar/) | product | Sitar / Sitar · 110 components · 20 playable targets · unmeasured |
 
 Rules for a document here:
 
