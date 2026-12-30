@@ -1,0 +1,278 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tailpiece and end fitting",
+    "notes": "The end fitting rises from the end block. A tapered tailpiece continues over the belly. Its level upper face carries four short string segments."
+  },
+  "parameters": {
+    "width": {
+      "default": 35
+    },
+    "gauge": {
+      "default": 5
+    },
+    "depth": {
+      "default": 31
+    },
+    "height": {
+      "default": 26
+    },
+    "stock": {
+      "default": 6
+    },
+    "reach": {
+      "default": 96
+    }
+  },
+  "nodes": [
+    {
+      "id": "crook",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-d*.36"
+            }
+          ],
+          [
+            {
+              "expr": "stock"
+            },
+            {
+              "expr": "-d*.36"
+            }
+          ],
+          [
+            {
+              "expr": "stock"
+            },
+            {
+              "expr": "d/2+h*.54"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "d/2+h*.54"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "cap_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "crook"
+      },
+      "params": {
+        "height": {
+          "expr": "width*.643"
+        }
+      }
+    },
+    {
+      "id": "cap",
+      "type": "translate",
+      "inputs": {
+        "shape": "cap_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-width*.3215+width*.643"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "shield",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            0,
+            {
+              "expr": "-w*.64"
+            }
+          ],
+          [
+            {
+              "expr": "-reach*.72"
+            },
+            {
+              "expr": "-w*.83"
+            }
+          ],
+          [
+            {
+              "expr": "-reach"
+            },
+            {
+              "expr": "-w"
+            }
+          ],
+          [
+            {
+              "expr": "-reach"
+            },
+            {
+              "expr": "w"
+            }
+          ],
+          [
+            {
+              "expr": "-reach*.72"
+            },
+            {
+              "expr": "w*.83"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "w*.64"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "web_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "shield"
+      },
+      "params": {
+        "height": {
+          "expr": "gauge"
+        }
+      }
+    },
+    {
+      "id": "web",
+      "type": "translate",
+      "inputs": {
+        "shape": "web_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "depth/2+height-gauge"
+        }
+      }
+    },
+    {
+      "id": "curve",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "stock"
+            },
+            {
+              "expr": "d/2+h*.54"
+            }
+          ],
+          [
+            {
+              "expr": "stock"
+            },
+            {
+              "expr": "d/2+h"
+            }
+          ],
+          [
+            {
+              "expr": "-stock"
+            },
+            {
+              "expr": "d/2+h"
+            }
+          ],
+          [
+            {
+              "expr": "-stock"
+            },
+            {
+              "expr": "d/2+h-gauge"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "d/2+h*.54"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "collar_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "curve"
+      },
+      "params": {
+        "height": {
+          "expr": "width*.51"
+        }
+      }
+    },
+    {
+      "id": "collar",
+      "type": "translate",
+      "inputs": {
+        "shape": "collar_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width*.255"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "end",
+      "type": "union",
+      "inputs": {
+        "a": "cap",
+        "b": "collar"
+      }
+    },
+    {
+      "id": "assembly",
+      "type": "union",
+      "inputs": {
+        "a": "end",
+        "b": "web"
+      }
+    }
+  ],
+  "outputs": {
+    "tail": "assembly"
+  },
+  "derived": [
+    {
+      "id": "w",
+      "expr": "width/2"
+    },
+    {
+      "id": "h",
+      "expr": "height"
+    },
+    {
+      "id": "d",
+      "expr": "depth"
+    }
+  ]
+}

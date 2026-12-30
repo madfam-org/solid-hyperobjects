@@ -1,0 +1,426 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Pegbox and scroll",
+    "notes": "A hollow pegbox with stepped side walls, turned end scroll and four cross-bored seats. The cheek at x zero meets the end of the neck."
+  },
+  "parameters": {
+    "width": {
+      "default": 25
+    },
+    "height": {
+      "default": 22
+    },
+    "wall": {
+      "default": 4.2
+    },
+    "spacing": {
+      "default": 14
+    },
+    "bore": {
+      "default": 7.2
+    },
+    "sink": {
+      "default": 19
+    },
+    "curl": {
+      "default": 13
+    }
+  },
+  "nodes": [
+    {
+      "id": "scroll",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              0,
+              {
+                "expr": "-h"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "h"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-back"
+              },
+              {
+                "expr": "crest"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "dx"
+              },
+              {
+                "expr": "crest+.79*curl"
+              }
+            ],
+            "to": [
+              {
+                "expr": "dx-curl"
+              },
+              {
+                "expr": "crest-.15*curl"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "dx"
+              },
+              {
+                "expr": "crest-1.31*curl"
+              }
+            ],
+            "to": [
+              {
+                "expr": "dx+.54*curl"
+              },
+              {
+                "expr": "crest-.98*curl"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-back"
+              },
+              {
+                "expr": "-h-sink"
+              }
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "plank_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "scroll"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "plank",
+      "type": "translate",
+      "inputs": {
+        "shape": "plank_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "recess",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-wall"
+            },
+            {
+              "expr": "-h+wall"
+            }
+          ],
+          [
+            {
+              "expr": "-back+wall"
+            },
+            {
+              "expr": "-sink-h+wall"
+            }
+          ],
+          [
+            {
+              "expr": "-back+wall"
+            },
+            {
+              "expr": "h+3"
+            }
+          ],
+          [
+            {
+              "expr": "-wall"
+            },
+            {
+              "expr": "h+3"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "channel_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "recess"
+      },
+      "params": {
+        "height": {
+          "expr": "width-2*wall"
+        }
+      }
+    },
+    {
+      "id": "channel",
+      "type": "translate",
+      "inputs": {
+        "shape": "channel_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "width/2-wall"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "cheeks",
+      "type": "cut",
+      "inputs": {
+        "a": "plank",
+        "b": "channel"
+      }
+    },
+    {
+      "id": "hub_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "curl*.515"
+        },
+        "h": {
+          "expr": "width+wall"
+        }
+      }
+    },
+    {
+      "id": "hub",
+      "type": "translate",
+      "inputs": {
+        "shape": "hub_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "dx"
+        },
+        "y": {
+          "expr": "crest-.177*curl"
+        },
+        "z": {
+          "expr": "(-width/2-wall/2)+((width+wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "boss",
+      "type": "rotate",
+      "inputs": {
+        "shape": "hub"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "volute",
+      "type": "union",
+      "inputs": {
+        "a": "cheeks",
+        "b": "boss"
+      }
+    },
+    {
+      "id": "tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bore/2"
+        },
+        "h": {
+          "expr": "width+2"
+        }
+      }
+    },
+    {
+      "id": "tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "tool_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(width+2)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "through",
+      "type": "rotate",
+      "inputs": {
+        "shape": "tool"
+      },
+      "params": {
+        "axis": "x",
+        "angle": -90
+      }
+    },
+    {
+      "id": "pass_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "through"
+      },
+      "params": {
+        "x": {
+          "expr": "-spacing*1"
+        },
+        "y": {
+          "expr": "-width/2-1"
+        },
+        "z": {
+          "expr": "-sink*1/5"
+        }
+      }
+    },
+    {
+      "id": "peg_1",
+      "type": "cut",
+      "inputs": {
+        "a": "volute",
+        "b": "pass_1"
+      }
+    },
+    {
+      "id": "pass_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "through"
+      },
+      "params": {
+        "x": {
+          "expr": "-spacing*2"
+        },
+        "y": {
+          "expr": "-width/2-1"
+        },
+        "z": {
+          "expr": "-sink*2/5"
+        }
+      }
+    },
+    {
+      "id": "peg_2",
+      "type": "cut",
+      "inputs": {
+        "a": "peg_1",
+        "b": "pass_2"
+      }
+    },
+    {
+      "id": "pass_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "through"
+      },
+      "params": {
+        "x": {
+          "expr": "-spacing*3"
+        },
+        "y": {
+          "expr": "-width/2-1"
+        },
+        "z": {
+          "expr": "-sink*3/5"
+        }
+      }
+    },
+    {
+      "id": "peg_3",
+      "type": "cut",
+      "inputs": {
+        "a": "peg_2",
+        "b": "pass_3"
+      }
+    },
+    {
+      "id": "pass_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "through"
+      },
+      "params": {
+        "x": {
+          "expr": "-spacing*4"
+        },
+        "y": {
+          "expr": "-width/2-1"
+        },
+        "z": {
+          "expr": "-sink*4/5"
+        }
+      }
+    },
+    {
+      "id": "peg_4",
+      "type": "cut",
+      "inputs": {
+        "a": "peg_3",
+        "b": "pass_4"
+      }
+    }
+  ],
+  "outputs": {
+    "box": "peg_4"
+  },
+  "derived": [
+    {
+      "id": "back",
+      "expr": "spacing*5"
+    },
+    {
+      "id": "h",
+      "expr": "height/2"
+    },
+    {
+      "id": "dx",
+      "expr": "-back-1.18*curl"
+    },
+    {
+      "id": "crest",
+      "expr": "h-sink"
+    }
+  ]
+}

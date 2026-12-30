@@ -1,0 +1,208 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "String peg",
+    "notes": "A single turned shaft with a collar, a short extension and an elliptical paddle. The collar meets the outside cheek."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 7.1
+    },
+    "reach": {
+      "default": 28
+    },
+    "length": {
+      "default": 24
+    },
+    "wing": {
+      "default": 20
+    },
+    "thickness": {
+      "default": 6
+    }
+  },
+  "nodes": [
+    {
+      "id": "post_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter/2"
+        },
+        "h": {
+          "expr": "reach"
+        }
+      }
+    },
+    {
+      "id": "post",
+      "type": "translate",
+      "inputs": {
+        "shape": "post_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-reach)+((reach)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "shaft",
+      "type": "rotate",
+      "inputs": {
+        "shape": "post"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "collar_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter*.72"
+        },
+        "h": {
+          "expr": "diameter*.53"
+        }
+      }
+    },
+    {
+      "id": "collar",
+      "type": "translate",
+      "inputs": {
+        "shape": "collar_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(diameter*.53)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "flare",
+      "type": "rotate",
+      "inputs": {
+        "shape": "collar"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "stalk_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "diameter*.42"
+        },
+        "h": {
+          "expr": "length*.59"
+        }
+      }
+    },
+    {
+      "id": "stalk",
+      "type": "translate",
+      "inputs": {
+        "shape": "stalk_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(length*.59)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "link",
+      "type": "rotate",
+      "inputs": {
+        "shape": "stalk"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "oval",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "wing/2"
+        },
+        "ry": {
+          "expr": "length*.32"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": {
+          "expr": "-length*.68"
+        }
+      }
+    },
+    {
+      "id": "hand_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "oval"
+      },
+      "params": {
+        "height": {
+          "expr": "thickness"
+        }
+      }
+    },
+    {
+      "id": "hand",
+      "type": "translate",
+      "inputs": {
+        "shape": "hand_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-thickness/2"
+        }
+      }
+    },
+    {
+      "id": "shaft_cap",
+      "type": "union",
+      "inputs": {
+        "a": "shaft",
+        "b": "flare"
+      }
+    },
+    {
+      "id": "tab",
+      "type": "union",
+      "inputs": {
+        "a": "link",
+        "b": "hand"
+      }
+    },
+    {
+      "id": "peg",
+      "type": "union",
+      "inputs": {
+        "a": "shaft_cap",
+        "b": "tab"
+      }
+    }
+  ],
+  "outputs": {
+    "peg": "peg"
+  }
+}
