@@ -16,6 +16,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`classical-guitar`](./classical-guitar/) | product | the strung 650 mm neck with a lined rim, two plates, 14 braces, an inlay, a tie bridge and a separate saddle. 54 components, 53 mates. Unmeasured. |
 | [`theremin`](./theremin/) | product | Theremin / Theremín · 3 components · 2 playable targets · unmeasured |
 | [`synthesizer`](./synthesizer/) | product | Synthesizer / Sintetizador · 63 components · 37 playable targets · unmeasured |
+| [`jaw-harp`](./jaw-harp/) | product | Jaw harp / Birimbao · 2 components · 1 playable targets · unmeasured |
 
 Rules for a document here:
 
