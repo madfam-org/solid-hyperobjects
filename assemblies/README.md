@@ -63,6 +63,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`lyre`](./lyre/) | product | Seven-string lyre / Lira de siete cuerdas · 25 components · 7 playable targets · unmeasured |
 | [`zither`](./zither/) | product | Concert zither / Cítara de concierto · 156 components · 32 playable targets · unmeasured |
 | [`qanun`](./qanun/) | product | Qanun / Qanun · 358 components · 169 playable targets · unmeasured |
+| [`banjo`](./banjo/) | product | Five-string banjo / Banjo de cinco cuerdas · 48 components · 27 playable targets · unmeasured |
 
 Rules for a document here:
 
