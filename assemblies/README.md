@@ -49,6 +49,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`double-bass`](./double-bass/) | product | Double bass / Contrabajo · 34 components · 4 playable targets · unmeasured |
 | [`morin-khuur`](./morin-khuur/) | product | Morin khuur / Morin khuur · 14 components · 2 playable targets · unmeasured |
 | [`hurdy-gurdy`](./hurdy-gurdy/) | product | Hurdy-gurdy / Zanfona · 50 components · 30 playable targets · unmeasured |
+| [`bass-guitar`](./bass-guitar/) | product | Electric bass / Bajo eléctrico · 44 components · 26 playable targets · unmeasured |
 
 Rules for a document here:
 
