@@ -18,6 +18,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`synthesizer`](./synthesizer/) | product | Synthesizer / Sintetizador · 63 components · 37 playable targets · unmeasured |
 | [`jaw-harp`](./jaw-harp/) | product | Jaw harp / Birimbao · 2 components · 1 playable targets · unmeasured |
 | [`harmonica`](./harmonica/) | product | Harmonica / Armónica · 41 components · 10 playable targets · unmeasured |
+| [`accordion`](./accordion/) | product | Accordion / Acordeón · 189 components · 37 playable targets · unmeasured |
 
 Rules for a document here:
 
