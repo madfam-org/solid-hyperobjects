@@ -21,6 +21,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`accordion`](./accordion/) | product | Accordion / Acordeón · 189 components · 37 playable targets · unmeasured |
 | [`reed-organ`](./reed-organ/) | product | Reed organ / Armonio · 249 components · 49 playable targets · unmeasured |
 | [`gong`](./gong/) | product | Gong / Gong · 2 components · 2 playable targets · unmeasured |
+| [`bell`](./bell/) | product | Handbell / Campana de mano · 3 components · 1 playable targets · unmeasured |
 
 Rules for a document here:
 
