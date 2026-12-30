@@ -1,0 +1,213 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Course bearing",
+    "notes": "The two bearing crowns and their web form one longitudinal support. The origin is at the foot of the near crown."
+  },
+  "parameters": {
+    "length": {
+      "default": 660
+    },
+    "width": {
+      "default": 11.8
+    },
+    "pad": {
+      "default": 6
+    },
+    "height": {
+      "default": 59
+    },
+    "base": {
+      "default": 3
+    }
+  },
+  "nodes": [
+    {
+      "id": "web_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "length+pad"
+        },
+        "h": {
+          "expr": "base"
+        }
+      }
+    },
+    {
+      "id": "web",
+      "type": "translate",
+      "inputs": {
+        "shape": "web_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "length/2"
+        },
+        "z": {
+          "expr": "(base)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "near_base_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "pad"
+        },
+        "h": {
+          "expr": "height-base/2-2"
+        }
+      }
+    },
+    {
+      "id": "near_base",
+      "type": "translate",
+      "inputs": {
+        "shape": "near_base_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(base/2)+((height-base/2-2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "near_edge_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "1"
+        },
+        "h": {
+          "expr": "3"
+        }
+      }
+    },
+    {
+      "id": "near_edge",
+      "type": "translate",
+      "inputs": {
+        "shape": "near_edge_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(height-3)+((3)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "near_seat",
+      "type": "union",
+      "inputs": {
+        "a": "near_base",
+        "b": "near_edge"
+      }
+    },
+    {
+      "id": "with_near",
+      "type": "union",
+      "inputs": {
+        "a": "web",
+        "b": "near_seat"
+      }
+    },
+    {
+      "id": "far_base_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "pad"
+        },
+        "h": {
+          "expr": "height-base/2-2"
+        }
+      }
+    },
+    {
+      "id": "far_base",
+      "type": "translate",
+      "inputs": {
+        "shape": "far_base_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "length"
+        },
+        "z": {
+          "expr": "(base/2)+((height-base/2-2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "far_edge_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "1"
+        },
+        "h": {
+          "expr": "3"
+        }
+      }
+    },
+    {
+      "id": "far_edge",
+      "type": "translate",
+      "inputs": {
+        "shape": "far_edge_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "length"
+        },
+        "z": {
+          "expr": "(height-3)+((3)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "far_seat",
+      "type": "union",
+      "inputs": {
+        "a": "far_base",
+        "b": "far_edge"
+      }
+    },
+    {
+      "id": "with_far",
+      "type": "union",
+      "inputs": {
+        "a": "with_near",
+        "b": "far_seat"
+      }
+    }
+  ],
+  "outputs": {
+    "support": "with_far"
+  }
+}
