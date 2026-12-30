@@ -51,6 +51,14 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`hurdy-gurdy`](./hurdy-gurdy/) | product | Hurdy-gurdy / Zanfona · 50 components · 30 playable targets · unmeasured |
 | [`bass-guitar`](./bass-guitar/) | product | Electric bass / Bajo eléctrico · 44 components · 26 playable targets · unmeasured |
 | [`electric-guitar`](./electric-guitar/) | product | Electric guitar / Guitarra eléctrica · 50 components · 28 playable targets · unmeasured |
+| [`balalaika`](./balalaika/) | product | Prima balalaika / Balalaica prima · 44 components · 26 playable targets · unmeasured |
+| [`baglama`](./baglama/) | product | Short-neck bağlama / Bağlama de mástil corto · 56 components · 7 playable targets · unmeasured |
+| [`dombra`](./dombra/) | product | Dombra / Dombra · 37 components · 2 playable targets · unmeasured |
+| [`oud`](./oud/) | product | Oud / Laúd árabe · 53 components · 11 playable targets · unmeasured |
+| [`mandolin`](./mandolin/) | product | Mandolin / Mandolina · 61 components · 27 playable targets · unmeasured |
+| [`lute`](./lute/) | product | Six-course lute / Laúd de seis órdenes · 63 components · 11 playable targets · unmeasured |
+| [`ukulele`](./ukulele/) | product | Ukulele / Ukelele · 42 components · 22 playable targets · unmeasured |
+| [`charango`](./charango/) | product | Charango / Charango · 68 components · 27 playable targets · unmeasured |
 
 Rules for a document here:
 
