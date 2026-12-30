@@ -1,0 +1,378 @@
+{
+  "project": {
+    "name": "Slotted reed plate",
+    "slug": "reed-plate",
+    "version": "1.0.0",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "advanced",
+    "description": {
+      "en": "Replaceable metal plate with a single rectangular slot. Unmeasured design.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Placa metálica intercambiable con una ranura rectangular. Diseño sin medir.\n\nVisualizador y configurador oficial: Yantra4D"
+    },
+    "thumbnail": "/projects/reed-plate.webp",
+    "tags": [
+      "harmonica",
+      "accordion",
+      "reed",
+      "instrument",
+      "music",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Slotted reed plate",
+        "es": "Placa de lengüeta ranurada"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "graph_file": "plate.graph.json",
+      "parts": [
+        "plate"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 2,
+        "per_part": 10
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Slotted reed plate",
+        "es": "Placa de lengüeta ranurada"
+      },
+      "render_mode": 0,
+      "color": "#b99351",
+      "look": "wood"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "size",
+      "label": {
+        "en": "Dimensions",
+        "es": "Dimensiones"
+      }
+    },
+    {
+      "id": "mount",
+      "label": {
+        "en": "Mount",
+        "es": "Montaje"
+      }
+    },
+    {
+      "id": "cut",
+      "label": {
+        "en": "Relief",
+        "es": "Rebaje"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "type": "slider",
+      "label": {
+        "en": "Reed span",
+        "es": "Longitud libre"
+      },
+      "default": 14.5,
+      "min": 4.8,
+      "max": 82,
+      "step": 0.001,
+      "group": "size",
+      "tooltip": {
+        "en": "Reed span (mm)",
+        "es": "Longitud libre (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "width",
+      "type": "slider",
+      "label": {
+        "en": "Channel pitch",
+        "es": "Paso de canal"
+      },
+      "default": 9,
+      "min": 5,
+      "max": 40,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Channel pitch (mm)",
+        "es": "Paso de canal (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "depth",
+      "type": "slider",
+      "label": {
+        "en": "Plate length",
+        "es": "Longitud de la placa"
+      },
+      "default": 31,
+      "min": 14,
+      "max": 112,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Plate length (mm)",
+        "es": "Longitud de la placa (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "stock",
+      "type": "slider",
+      "label": {
+        "en": "Plate thickness",
+        "es": "Espesor de placa"
+      },
+      "default": 0.95,
+      "min": 0.4,
+      "max": 5,
+      "step": 0.05,
+      "group": "size",
+      "tooltip": {
+        "en": "Plate thickness (mm)",
+        "es": "Espesor de placa (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "tongue",
+      "type": "slider",
+      "label": {
+        "en": "Tongue width",
+        "es": "Ancho de lengüeta"
+      },
+      "default": 2,
+      "min": 1.1,
+      "max": 7,
+      "step": 0.01,
+      "group": "size",
+      "tooltip": {
+        "en": "Tongue width (mm)",
+        "es": "Ancho de lengüeta (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "clearance",
+      "type": "slider",
+      "label": {
+        "en": "Clearance per side",
+        "es": "Holgura por lado"
+      },
+      "default": 0.115,
+      "min": 0.025,
+      "max": 0.4,
+      "step": 0.005,
+      "group": "cut",
+      "tooltip": {
+        "en": "Clearance per side (mm)",
+        "es": "Holgura por lado (mm)"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "grip",
+      "type": "slider",
+      "label": {
+        "en": "Clamped length",
+        "es": "Longitud sujeta"
+      },
+      "default": 2,
+      "min": 1.2,
+      "max": 8,
+      "step": 0.1,
+      "group": "mount",
+      "tooltip": {
+        "en": "Clamped length (mm)",
+        "es": "Longitud sujeta (mm)"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Clamp station on the plate. / Posición de la sujeción."
+      }
+    }
+  ],
+  "presets": [],
+  "constraints": [
+    {
+      "expression": "length+clearance+2*grip < depth && width > tongue+2*clearance+.4",
+      "message": {
+        "en": "Leave stock around the slot and enough length for the clamp.",
+        "es": "Deja margen alrededor de la ranura y espacio para la sujeción."
+      },
+      "severity": "error",
+      "applies_to": [
+        "length",
+        "depth",
+        "width",
+        "grip",
+        "tongue",
+        "clearance"
+      ]
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        60,
+        -60,
+        45
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Front",
+        "es": "Frontal"
+      },
+      "position": [
+        90,
+        0,
+        10
+      ]
+    }
+  ],
+  "export_formats": [
+    "stl",
+    "3mf",
+    "step",
+    "glb",
+    "gltf",
+    "obj"
+  ],
+  "estimate_constants": {
+    "base_time": 10,
+    "per_unit": 2,
+    "per_part": 10,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "music",
+    "cdg_interfaces": [
+      {
+        "id": "base",
+        "label": {
+          "en": "Air channel",
+          "es": "Canal"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "width",
+          "depth"
+        ],
+        "frame": {
+          "part": "plate",
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "male",
+        "size_key": "music-wind-chest",
+        "symmetry": 1
+      },
+      {
+        "id": "clamp",
+        "label": {
+          "en": "Root seat",
+          "es": "Asiento de raíz"
+        },
+        "geometry_type": "surface",
+        "standard": "internal",
+        "parameters": [
+          "length",
+          "clearance",
+          "grip",
+          "stock"
+        ],
+        "frame": {
+          "part": "plate",
+          "origin": [
+            0,
+            "-(length+clearance+grip)/2",
+            "stock"
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "x_axis": [
+            1,
+            0,
+            0
+          ]
+        },
+        "polarity": "female",
+        "size_key": "music-reed-bed",
+        "symmetry": 1
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Check the fit before making a part for a player.",
+      "es": "Comprueba el ajuste antes de fabricar una pieza para un intérprete."
+    },
+    "commons_license": "CERN-OHL-W-2.0"
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
