@@ -27,6 +27,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`tabla`](./tabla/) | product | Tabla / Tabla · 9 components · 4 playable targets · unmeasured |
 | [`timpani`](./timpani/) | product | Timpani / Timbales sinfónicos · 4 components · 1 playable targets · unmeasured |
 | [`drum-kit`](./drum-kit/) | product | Drum kit / Batería · 42 components · 10 playable targets · unmeasured |
+| [`ocarina`](./ocarina/) | product | Ocarina / Ocarina · 3 components · 11 playable targets · unmeasured |
 
 Rules for a document here:
 
