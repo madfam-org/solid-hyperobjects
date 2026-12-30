@@ -1,0 +1,256 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Celesta resonator",
+    "notes": "The channel between two end supports carries a port. Its length through solid wood equals the panel thickness. The rectangular air space below it is independent of the full shelf length."
+  },
+  "parameters": {
+    "width": {
+      "default": 27.5
+    },
+    "reach": {
+      "default": 225
+    },
+    "stock": {
+      "default": 5
+    },
+    "wall": {
+      "default": 2.5
+    },
+    "radius": {
+      "default": 4
+    },
+    "opening": {
+      "default": 20
+    },
+    "channel": {
+      "default": 135
+    },
+    "hollow": {
+      "default": 76
+    },
+    "lift": {
+      "default": 8
+    },
+    "support": {
+      "default": 96
+    }
+  },
+  "nodes": [
+    {
+      "id": "panel_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "reach*2"
+        },
+        "h": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "panel",
+      "type": "translate",
+      "inputs": {
+        "shape": "panel_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-stock)+((stock)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "walls_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "opening+2*wall"
+        },
+        "d": {
+          "expr": "channel+2*wall"
+        },
+        "h": {
+          "expr": "hollow+wall"
+        }
+      }
+    },
+    {
+      "id": "walls",
+      "type": "translate",
+      "inputs": {
+        "shape": "walls_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-stock-hollow-wall)+((hollow+wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "cavity_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "opening"
+        },
+        "d": {
+          "expr": "channel"
+        },
+        "h": {
+          "expr": "hollow"
+        }
+      }
+    },
+    {
+      "id": "cavity",
+      "type": "translate",
+      "inputs": {
+        "shape": "cavity_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-stock-hollow)+((hollow)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "closed",
+      "type": "union",
+      "inputs": {
+        "a": "panel",
+        "b": "walls"
+      }
+    },
+    {
+      "id": "box",
+      "type": "cut",
+      "inputs": {
+        "a": "closed",
+        "b": "cavity"
+      }
+    },
+    {
+      "id": "mouth_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "radius"
+        },
+        "h": {
+          "expr": "stock+2"
+        }
+      }
+    },
+    {
+      "id": "mouth",
+      "type": "translate",
+      "inputs": {
+        "shape": "mouth_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-stock-1)+((stock+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "vented",
+      "type": "cut",
+      "inputs": {
+        "a": "box",
+        "b": "mouth"
+      }
+    },
+    {
+      "id": "pad_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.62"
+        },
+        "d": 2.3,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_0",
+      "type": "union",
+      "inputs": {
+        "a": "vented",
+        "b": "pad_0"
+      }
+    },
+    {
+      "id": "pad_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.62"
+        },
+        "d": 2.3,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_1",
+      "type": "union",
+      "inputs": {
+        "a": "rest_0",
+        "b": "pad_1"
+      }
+    }
+  ],
+  "outputs": {
+    "cell": "rest_1"
+  }
+}

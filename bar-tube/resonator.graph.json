@@ -1,0 +1,213 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tone bar resonator",
+    "notes": "A bridge strip ties the two supports together. The air column opens through its centre. The cavity closes against a bottom wall."
+  },
+  "parameters": {
+    "width": {
+      "default": 48
+    },
+    "reach": {
+      "default": 371
+    },
+    "aperture": {
+      "default": 0.795
+    },
+    "wall": {
+      "default": 1.2
+    },
+    "column": {
+      "default": 285
+    },
+    "support": {
+      "default": 135
+    },
+    "lift": {
+      "default": 9
+    }
+  },
+  "nodes": [
+    {
+      "id": "strip_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "2*reach"
+        },
+        "h": 8
+      }
+    },
+    {
+      "id": "strip",
+      "type": "translate",
+      "inputs": {
+        "shape": "strip_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": -4.0
+      }
+    },
+    {
+      "id": "pipe_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r+wall"
+        },
+        "h": {
+          "expr": "column+wall"
+        }
+      }
+    },
+    {
+      "id": "pipe",
+      "type": "translate",
+      "inputs": {
+        "shape": "pipe_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-column-wall)+((column+wall)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "air_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "column+1"
+        }
+      }
+    },
+    {
+      "id": "air",
+      "type": "translate",
+      "inputs": {
+        "shape": "air_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-column)+((column+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "type": "union",
+      "inputs": {
+        "a": "strip",
+        "b": "pipe"
+      }
+    },
+    {
+      "id": "sounding_well",
+      "type": "cut",
+      "inputs": {
+        "a": "base",
+        "b": "air"
+      }
+    },
+    {
+      "id": "pad_0_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.63"
+        },
+        "d": 2.4,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_0",
+      "type": "union",
+      "inputs": {
+        "a": "sounding_well",
+        "b": "pad_0"
+      }
+    },
+    {
+      "id": "pad_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.63"
+        },
+        "d": 2.4,
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "support"
+        },
+        "z": {
+          "expr": "(lift)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "rest_1",
+      "type": "union",
+      "inputs": {
+        "a": "rest_0",
+        "b": "pad_1"
+      }
+    }
+  ],
+  "outputs": {
+    "resonator": "rest_1"
+  },
+  "derived": [
+    {
+      "id": "bore",
+      "expr": "width*aperture"
+    },
+    {
+      "id": "r",
+      "expr": "bore/2"
+    }
+  ]
+}
