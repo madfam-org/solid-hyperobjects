@@ -47,6 +47,7 @@ in the document's `allowed_overlaps`; any other overlap fails.
 | [`viola`](./viola/) | product | Viola / Viola · 34 components · 4 playable targets · unmeasured |
 | [`cello`](./cello/) | product | Cello / Violonchelo · 34 components · 4 playable targets · unmeasured |
 | [`double-bass`](./double-bass/) | product | Double bass / Contrabajo · 34 components · 4 playable targets · unmeasured |
+| [`morin-khuur`](./morin-khuur/) | product | Morin khuur / Morin khuur · 14 components · 2 playable targets · unmeasured |
 
 Rules for a document here:
 
