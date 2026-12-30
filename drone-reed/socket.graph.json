@@ -1,0 +1,221 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Drone reed",
+    "notes": "A beating reed socket. The side opening is shorter than the raised tongue. Both ends connect to the internal airway."
+  },
+  "parameters": {
+    "bore": {
+      "default": 8.6
+    },
+    "wall": {
+      "default": 2.15
+    },
+    "length": {
+      "default": 57
+    },
+    "span": {
+      "default": 37
+    },
+    "stock": {
+      "default": 0.57
+    },
+    "gap": {
+      "default": 0.63
+    }
+  },
+  "nodes": [
+    {
+      "id": "wood_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "s"
+        },
+        "h": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "wood",
+      "type": "translate",
+      "inputs": {
+        "shape": "wood_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(length)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "passage_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "length+2"
+        }
+      }
+    },
+    {
+      "id": "passage",
+      "type": "translate",
+      "inputs": {
+        "shape": "passage_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((length+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "channel",
+      "type": "cut",
+      "inputs": {
+        "a": "wood",
+        "b": "passage"
+      }
+    },
+    {
+      "id": "slot_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "w"
+        },
+        "d": {
+          "expr": "s+2"
+        },
+        "h": {
+          "expr": "span*.78"
+        }
+      }
+    },
+    {
+      "id": "slot",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-s/2"
+        },
+        "z": {
+          "expr": "(length*.26)+((span*.78)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "opening",
+      "type": "cut",
+      "inputs": {
+        "a": "channel",
+        "b": "slot"
+      }
+    },
+    {
+      "id": "leaf_profile",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-s+.37"
+            },
+            {
+              "expr": "length*.16"
+            }
+          ],
+          [
+            {
+              "expr": "-s-stock"
+            },
+            {
+              "expr": "length*.16"
+            }
+          ],
+          [
+            {
+              "expr": "-s-stock-gap"
+            },
+            {
+              "expr": "length*.16+span"
+            }
+          ],
+          [
+            {
+              "expr": "-s-gap"
+            },
+            {
+              "expr": "length*.16+span"
+            }
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "tongue_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "leaf_profile"
+      },
+      "params": {
+        "height": {
+          "expr": "w+.81"
+        }
+      }
+    },
+    {
+      "id": "tongue",
+      "type": "translate",
+      "inputs": {
+        "shape": "tongue_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-(w+.81)/2"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "socket",
+      "type": "union",
+      "inputs": {
+        "a": "opening",
+        "b": "tongue"
+      }
+    }
+  ],
+  "outputs": {
+    "socket": "socket"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "s",
+      "expr": "r+wall"
+    },
+    {
+      "id": "w",
+      "expr": "bore*.51"
+    }
+  ]
+}
