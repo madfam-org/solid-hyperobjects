@@ -1,0 +1,169 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Pan flute pipe",
+    "notes": "The rim lies in z = 0. The vertical faces meet on a tangent to the curved row. Each face is inclined by 1.35 degrees from the tangent normal."
+  },
+  "parameters": {
+    "bore": {
+      "default": 14
+    },
+    "wall": {
+      "default": 2.1
+    },
+    "length": {
+      "default": 174
+    }
+  },
+  "nodes": [
+    {
+      "id": "ring",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "b"
+            },
+            {
+              "expr": "-length"
+            }
+          ],
+          [
+            {
+              "expr": "outer"
+            },
+            {
+              "expr": "-length"
+            }
+          ],
+          [
+            {
+              "expr": "outer"
+            },
+            {
+              "expr": "-wall*.52"
+            }
+          ],
+          [
+            {
+              "expr": "outer-wall*.46"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "b"
+            },
+            0
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "cane",
+      "type": "revolve",
+      "inputs": {
+        "profile": "ring"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    },
+    {
+      "id": "limits",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-(seat+outer*2*0.02355976483361)/0.999722430218001"
+            },
+            {
+              "expr": "-outer*2"
+            }
+          ],
+          [
+            {
+              "expr": "(seat+outer*2*0.02355976483361)/0.999722430218001"
+            },
+            {
+              "expr": "-outer*2"
+            }
+          ],
+          [
+            {
+              "expr": "(seat-outer*2*0.02355976483361)/0.999722430218001"
+            },
+            {
+              "expr": "outer*2"
+            }
+          ],
+          [
+            {
+              "expr": "-(seat-outer*2*0.02355976483361)/0.999722430218001"
+            },
+            {
+              "expr": "outer*2"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "slab_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "limits"
+      },
+      "params": {
+        "height": {
+          "expr": "length+2"
+        }
+      }
+    },
+    {
+      "id": "slab",
+      "type": "translate",
+      "inputs": {
+        "shape": "slab_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-length-1"
+        }
+      }
+    },
+    {
+      "id": "pipe",
+      "type": "intersect",
+      "inputs": {
+        "a": "cane",
+        "b": "slab"
+      }
+    }
+  ],
+  "outputs": {
+    "pipe": "pipe"
+  },
+  "derived": [
+    {
+      "id": "b",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outer",
+      "expr": "b+wall"
+    },
+    {
+      "id": "seat",
+      "expr": "outer-wall*.28"
+    }
+  ]
+}

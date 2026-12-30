@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tuning stop",
+    "notes": "The thin flange closes against the cut end of the cane. The wax protrudes into the bore. Increasing this height raises the pitch."
+  },
+  "parameters": {
+    "bore": {
+      "default": 14
+    },
+    "land": {
+      "default": 0.7
+    },
+    "heel": {
+      "default": 1.4
+    },
+    "rise": {
+      "default": 7
+    }
+  },
+  "nodes": [
+    {
+      "id": "shoulder_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bore*.5+land"
+        },
+        "h": {
+          "expr": "heel"
+        }
+      }
+    },
+    {
+      "id": "shoulder",
+      "type": "translate",
+      "inputs": {
+        "shape": "shoulder_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-heel)+((heel)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "wax_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "bore*.5"
+        },
+        "h": {
+          "expr": "rise"
+        }
+      }
+    },
+    {
+      "id": "wax",
+      "type": "translate",
+      "inputs": {
+        "shape": "wax_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(rise)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "type": "union",
+      "inputs": {
+        "a": "shoulder",
+        "b": "wax"
+      }
+    }
+  ],
+  "outputs": {
+    "stop": "stop"
+  }
+}

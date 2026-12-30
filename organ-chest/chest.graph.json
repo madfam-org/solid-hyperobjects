@@ -1,0 +1,262 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Organ wind chest",
+    "notes": "An open underside feeds a hollow chest. Four long outlet channels run across the upper face, behind the key bed."
+  },
+  "parameters": {
+    "width": {
+      "default": 1570
+    },
+    "spacing": {
+      "default": 129
+    },
+    "height": {
+      "default": 126
+    },
+    "wall": {
+      "default": 14
+    },
+    "slot": {
+      "default": 8
+    }
+  },
+  "nodes": [
+    {
+      "id": "stock_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "depth"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "cavity_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width-2*wall"
+        },
+        "d": {
+          "expr": "depth-2*wall"
+        },
+        "h": {
+          "expr": "height-wall+1"
+        }
+      }
+    },
+    {
+      "id": "cavity",
+      "type": "translate",
+      "inputs": {
+        "shape": "cavity_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "depth/2"
+        },
+        "z": {
+          "expr": "(-1)+((height-wall+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "plenum",
+      "type": "cut",
+      "inputs": {
+        "a": "stock",
+        "b": "cavity"
+      }
+    },
+    {
+      "id": "passage_1_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width-wall*3"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "passage_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "passage_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "spacing*0.5"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_1",
+      "type": "cut",
+      "inputs": {
+        "a": "plenum",
+        "b": "passage_1"
+      }
+    },
+    {
+      "id": "passage_2_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width-wall*3"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "passage_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "passage_2_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "spacing*1.5"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_2",
+      "type": "cut",
+      "inputs": {
+        "a": "with_1",
+        "b": "passage_2"
+      }
+    },
+    {
+      "id": "passage_3_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width-wall*3"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "passage_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "passage_3_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "spacing*2.5"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_3",
+      "type": "cut",
+      "inputs": {
+        "a": "with_2",
+        "b": "passage_3"
+      }
+    },
+    {
+      "id": "passage_4_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width-wall*3"
+        },
+        "d": {
+          "expr": "slot"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "passage_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "passage_4_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "spacing*3.5"
+        },
+        "z": {
+          "expr": "(height-wall-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_4",
+      "type": "cut",
+      "inputs": {
+        "a": "with_3",
+        "b": "passage_4"
+      }
+    }
+  ],
+  "outputs": {
+    "chest": "with_4"
+  },
+  "derived": [
+    {
+      "id": "depth",
+      "expr": "spacing*4"
+    }
+  ]
+}

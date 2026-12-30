@@ -1,0 +1,167 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Ocarina windway",
+    "notes": "A low rectangular jet aimed along positive y. Its outlet is flush with the near edge of the vessel window."
+  },
+  "parameters": {
+    "width": {
+      "default": 14.2
+    },
+    "length": {
+      "default": 49
+    },
+    "height": {
+      "default": 11
+    },
+    "sill": {
+      "default": 0.86
+    },
+    "gap": {
+      "default": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "stock_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width"
+        },
+        "d": {
+          "expr": "length"
+        },
+        "h": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "type": "translate",
+      "inputs": {
+        "shape": "stock_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-length/2"
+        },
+        "z": {
+          "expr": "(height)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "airway_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "width*.58"
+        },
+        "d": {
+          "expr": "length+2"
+        },
+        "h": {
+          "expr": "gap"
+        }
+      }
+    },
+    {
+      "id": "airway",
+      "type": "translate",
+      "inputs": {
+        "shape": "airway_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-length/2"
+        },
+        "z": {
+          "expr": "(sill)+((gap)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "channel",
+      "type": "cut",
+      "inputs": {
+        "a": "stock",
+        "b": "airway"
+      }
+    },
+    {
+      "id": "bevel",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-length-1"
+            },
+            {
+              "expr": "height*.58"
+            }
+          ],
+          [
+            {
+              "expr": "-length*.32"
+            },
+            {
+              "expr": "height+.1"
+            }
+          ],
+          [
+            {
+              "expr": "-length-1"
+            },
+            {
+              "expr": "height+1"
+            }
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "plane_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "bevel"
+      },
+      "params": {
+        "height": {
+          "expr": "width+2"
+        }
+      }
+    },
+    {
+      "id": "plane",
+      "type": "translate",
+      "inputs": {
+        "shape": "plane_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width/2-1"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "duct",
+      "type": "cut",
+      "inputs": {
+        "a": "channel",
+        "b": "plane"
+      }
+    }
+  ],
+  "outputs": {
+    "channel": "duct"
+  }
+}

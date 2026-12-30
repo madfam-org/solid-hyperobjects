@@ -1,0 +1,240 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Ocarina back",
+    "notes": "One open half of a vessel flute. The seam is the ellipse in the z = 0 plane. Each tone hole passes through the flat roof into the air space."
+  },
+  "parameters": {
+    "length": {
+      "default": 158
+    },
+    "depth": {
+      "default": 85
+    },
+    "height": {
+      "default": 23
+    },
+    "wall": {
+      "default": 3.5
+    },
+    "aperture": {
+      "default": 9.5
+    },
+    "drill_1": {
+      "default": 11.984072
+    },
+    "drill_2": {
+      "default": 12.02187
+    }
+  },
+  "nodes": [
+    {
+      "id": "joint",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a"
+        },
+        "ry": {
+          "expr": "b"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "face",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.84"
+        },
+        "ry": {
+          "expr": "b*.82"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "bowl_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "joint",
+        "upper": "face"
+      },
+      "params": {
+        "height": {
+          "expr": "height"
+        }
+      }
+    },
+    {
+      "id": "bowl",
+      "type": "loft",
+      "inputs": {
+        "profile": "bowl_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "open_seam",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a-wall"
+        },
+        "ry": {
+          "expr": "b-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "roof",
+      "type": "profile_ellipse",
+      "params": {
+        "rx": {
+          "expr": "a*.84-wall"
+        },
+        "ry": {
+          "expr": "b*.82-wall"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "air_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "open_seam",
+        "upper": "roof"
+      },
+      "params": {
+        "height": {
+          "expr": "inner"
+        }
+      }
+    },
+    {
+      "id": "air",
+      "type": "loft",
+      "inputs": {
+        "profile": "air_station_1"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "dome",
+      "type": "cut",
+      "inputs": {
+        "a": "bowl",
+        "b": "air"
+      }
+    },
+    {
+      "id": "hole_1_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_1/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_1_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_1_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-0.143*length"
+        },
+        "y": {
+          "expr": "0.019*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_1",
+      "type": "cut",
+      "inputs": {
+        "a": "dome",
+        "b": "hole_1_tool"
+      }
+    },
+    {
+      "id": "hole_2_tool_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "aperture*drill_2/19"
+        },
+        "h": {
+          "expr": "wall+2"
+        }
+      }
+    },
+    {
+      "id": "hole_2_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_2_tool_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "0.127*length"
+        },
+        "y": {
+          "expr": "0.014*depth"
+        },
+        "z": {
+          "expr": "(inner-1)+((wall+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_hole_2",
+      "type": "cut",
+      "inputs": {
+        "a": "with_hole_1",
+        "b": "hole_2_tool"
+      }
+    }
+  ],
+  "outputs": {
+    "back": "with_hole_2"
+  },
+  "derived": [
+    {
+      "id": "a",
+      "expr": "length/2"
+    },
+    {
+      "id": "b",
+      "expr": "depth/2"
+    },
+    {
+      "id": "inner",
+      "expr": "height-wall"
+    }
+  ]
+}
