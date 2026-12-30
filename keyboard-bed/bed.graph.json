@@ -1,0 +1,241 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Keyboard bed",
+    "notes": "The top of the bed is z = 0. The balance rail is centred at y = 0. The rear join is the vertical end of the bed."
+  },
+  "parameters": {
+    "clear_width": {
+      "default": 1227
+    },
+    "front": {
+      "default": 164
+    },
+    "rear": {
+      "default": 98
+    },
+    "stock": {
+      "default": 24
+    },
+    "lift": {
+      "default": 12
+    },
+    "rail_width": {
+      "default": 11
+    },
+    "cheek": {
+      "default": 38
+    },
+    "rise": {
+      "default": 55
+    },
+    "lip": {
+      "default": 19
+    }
+  },
+  "nodes": [
+    {
+      "id": "base_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "outside"
+        },
+        "d": {
+          "expr": "front+rear"
+        },
+        "h": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "type": "translate",
+      "inputs": {
+        "shape": "base_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "center"
+        },
+        "z": {
+          "expr": "(-stock)+((stock)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "beam_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "clear_width+cheek"
+        },
+        "d": {
+          "expr": "rail_width"
+        },
+        "h": {
+          "expr": "lift+1"
+        }
+      }
+    },
+    {
+      "id": "beam",
+      "type": "translate",
+      "inputs": {
+        "shape": "beam_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((lift+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "bed_rail",
+      "type": "union",
+      "inputs": {
+        "a": "base",
+        "b": "beam"
+      }
+    },
+    {
+      "id": "bass_cheek_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "cheek"
+        },
+        "d": {
+          "expr": "front+rear"
+        },
+        "h": {
+          "expr": "rise+1"
+        }
+      }
+    },
+    {
+      "id": "bass_cheek",
+      "type": "translate",
+      "inputs": {
+        "shape": "bass_cheek_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-1*(clear_width+cheek)/2"
+        },
+        "y": {
+          "expr": "center"
+        },
+        "z": {
+          "expr": "(-1)+((rise+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_bass",
+      "type": "union",
+      "inputs": {
+        "a": "bed_rail",
+        "b": "bass_cheek"
+      }
+    },
+    {
+      "id": "treble_cheek_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "cheek"
+        },
+        "d": {
+          "expr": "front+rear"
+        },
+        "h": {
+          "expr": "rise+1"
+        }
+      }
+    },
+    {
+      "id": "treble_cheek",
+      "type": "translate",
+      "inputs": {
+        "shape": "treble_cheek_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "1*(clear_width+cheek)/2"
+        },
+        "y": {
+          "expr": "center"
+        },
+        "z": {
+          "expr": "(-1)+((rise+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "with_treble",
+      "type": "union",
+      "inputs": {
+        "a": "with_bass",
+        "b": "treble_cheek"
+      }
+    },
+    {
+      "id": "fallboard_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "clear_width+cheek"
+        },
+        "d": {
+          "expr": "lip"
+        },
+        "h": {
+          "expr": "rise+1"
+        }
+      }
+    },
+    {
+      "id": "fallboard",
+      "type": "translate",
+      "inputs": {
+        "shape": "fallboard_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "rear-lip/2"
+        },
+        "z": {
+          "expr": "(-1)+((rise+1)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "case",
+      "type": "union",
+      "inputs": {
+        "a": "with_treble",
+        "b": "fallboard"
+      }
+    }
+  ],
+  "outputs": {
+    "bed": "case"
+  },
+  "derived": [
+    {
+      "id": "outside",
+      "expr": "clear_width+2*cheek"
+    },
+    {
+      "id": "center",
+      "expr": "(rear-front)/2"
+    }
+  ]
+}
