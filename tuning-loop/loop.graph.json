@@ -1,0 +1,181 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Tuning loop",
+    "notes": "Two parallel legs joined by one semicircular return. Both cut faces are in the z = 0 plane."
+  },
+  "parameters": {
+    "bore": {
+      "default": 11.8
+    },
+    "wall": {
+      "default": 0.84
+    },
+    "radius": {
+      "default": 16
+    },
+    "leg": {
+      "default": 49
+    }
+  },
+  "nodes": [
+    {
+      "id": "skin_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "outer"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "skin",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "skin_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-radius"
+              },
+              {
+                "expr": "leg+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "other"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "other"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "passage_circle",
+      "type": "profile_circle",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "plane": "XY",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "passage",
+      "type": "sweep_path",
+      "inputs": {
+        "profile": "passage_circle"
+      },
+      "params": {
+        "path": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "-radius"
+              },
+              {
+                "expr": "leg+radius"
+              }
+            ],
+            "to": [
+              {
+                "expr": "other"
+              },
+              {
+                "expr": "leg"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "other"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XZ",
+        "corners": "right",
+        "frenet": false
+      }
+    },
+    {
+      "id": "bow",
+      "type": "cut",
+      "inputs": {
+        "a": "skin",
+        "b": "passage"
+      }
+    }
+  ],
+  "outputs": {
+    "loop": "bow"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "bore/2"
+    },
+    {
+      "id": "outer",
+      "expr": "r+wall"
+    },
+    {
+      "id": "other",
+      "expr": "-2*radius"
+    }
+  ]
+}
