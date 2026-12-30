@@ -1,0 +1,103 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Multi-string bridge rail",
+    "notes": "The flat base supports a row of separate saddle blocks. A raised rear bar carries the returning ends. The strings depart from the assembly datum at x zero."
+  },
+  "parameters": {
+    "width": {
+      "default": 76
+    },
+    "floor": {
+      "default": 3.5
+    },
+    "approach": {
+      "default": 8
+    },
+    "run": {
+      "default": 28
+    },
+    "lip": {
+      "default": 4
+    },
+    "rise": {
+      "default": 8.1
+    }
+  },
+  "nodes": [
+    {
+      "id": "deck_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "approach+run"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "floor"
+        }
+      }
+    },
+    {
+      "id": "deck",
+      "type": "translate",
+      "inputs": {
+        "shape": "deck_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "(run-approach)/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(floor)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "stop_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "lip"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "rise"
+        }
+      }
+    },
+    {
+      "id": "stop",
+      "type": "translate",
+      "inputs": {
+        "shape": "stop_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "run-lip/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(floor)+((rise)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "union",
+      "inputs": {
+        "a": "deck",
+        "b": "stop"
+      }
+    }
+  ],
+  "outputs": {
+    "bridge": "bridge"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "String course neck",
+    "notes": "A tapered neck supporting a separate board and a rail of individual string bearings. The last section meets a flat heel. The pegbox starts behind the nut shelf."
+  },
+  "parameters": {
+    "length": {
+      "default": 248
+    },
+    "nut_width": {
+      "default": 49
+    },
+    "heel_width": {
+      "default": 61
+    },
+    "depth": {
+      "default": 16
+    },
+    "joint_depth": {
+      "default": 49
+    },
+    "heel": {
+      "default": 37
+    },
+    "shelf": {
+      "default": 5.6
+    }
+  },
+  "nodes": [
+    {
+      "id": "grip_0",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-(half)"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-(half)"
+              },
+              {
+                "expr": "-.44*depth"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "-depth"
+              }
+            ],
+            "to": [
+              {
+                "expr": "half"
+              },
+              {
+                "expr": "-.44*depth"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "half"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "grip_1",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-(last)"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-(last)"
+              },
+              {
+                "expr": "-.44*depth*1.11"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "-depth*1.11"
+              }
+            ],
+            "to": [
+              {
+                "expr": "last"
+              },
+              {
+                "expr": "-.44*depth*1.11"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "last"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "grip_2",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "-(w)"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "-(w)"
+              },
+              {
+                "expr": "-.44*depth*1.14"
+              }
+            ]
+          },
+          {
+            "via": [
+              0,
+              {
+                "expr": "-depth*1.14"
+              }
+            ],
+            "to": [
+              {
+                "expr": "w"
+              },
+              {
+                "expr": "-.44*depth*1.14"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "w"
+              },
+              0
+            ]
+          }
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "neck_station_1",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "grip_0",
+        "upper": "grip_1"
+      },
+      "params": {
+        "height": {
+          "expr": "length-knee"
+        }
+      }
+    },
+    {
+      "id": "neck_station_2",
+      "type": "profile_stack",
+      "inputs": {
+        "lower": "neck_station_1",
+        "upper": "grip_2"
+      },
+      "params": {
+        "height": {
+          "expr": "length"
+        }
+      }
+    },
+    {
+      "id": "neck",
+      "type": "loft",
+      "inputs": {
+        "profile": "neck_station_2"
+      },
+      "params": {
+        "ruled": true
+      }
+    },
+    {
+      "id": "grip_across",
+      "type": "rotate",
+      "inputs": {
+        "shape": "neck"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 90
+      }
+    },
+    {
+      "id": "grip",
+      "type": "rotate",
+      "inputs": {
+        "shape": "grip_across"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 90
+      }
+    },
+    {
+      "id": "heel_outline",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "length-heel"
+            },
+            {
+              "expr": "-depth*.44"
+            }
+          ],
+          [
+            {
+              "expr": "length-heel*.49"
+            },
+            {
+              "expr": "-joint_depth"
+            }
+          ],
+          [
+            {
+              "expr": "length"
+            },
+            {
+              "expr": "-joint_depth"
+            }
+          ],
+          [
+            {
+              "expr": "length"
+            },
+            {
+              "expr": "-depth*.44"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "block_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "heel_outline"
+      },
+      "params": {
+        "height": {
+          "expr": "heel_width*.647"
+        }
+      }
+    },
+    {
+      "id": "block",
+      "type": "translate",
+      "inputs": {
+        "shape": "block_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "heel_width*.3235"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "joint",
+      "type": "union",
+      "inputs": {
+        "a": "grip",
+        "b": "block"
+      }
+    },
+    {
+      "id": "shelf_piece_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "shelf"
+        },
+        "d": {
+          "expr": "nut_width"
+        },
+        "h": {
+          "expr": "depth*.8"
+        }
+      }
+    },
+    {
+      "id": "shelf_piece",
+      "type": "translate",
+      "inputs": {
+        "shape": "shelf_piece_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-shelf/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(-depth*.8)+((depth*.8)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "wood",
+      "type": "union",
+      "inputs": {
+        "a": "joint",
+        "b": "shelf_piece"
+      }
+    }
+  ],
+  "outputs": {
+    "neck": "wood"
+  },
+  "derived": [
+    {
+      "id": "half",
+      "expr": "nut_width/2"
+    },
+    {
+      "id": "w",
+      "expr": "heel_width/2"
+    },
+    {
+      "id": "knee",
+      "expr": "heel*.81"
+    },
+    {
+      "id": "last",
+      "expr": "w-(w-half)*knee/length"
+    }
+  ]
+}
