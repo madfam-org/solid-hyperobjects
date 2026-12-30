@@ -1,0 +1,371 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Bridge (native graph)",
+    "notes": "A transverse wing profile, a saddle rail with a blind slot, and six through bores in the tie block. Positive x points away from the nut."
+  },
+  "parameters": {
+    "bridge_span": {
+      "default": 184.0
+    },
+    "wing_tip": {
+      "default": 1.9
+    },
+    "wing_root": {
+      "default": 3.2
+    },
+    "rail_height": {
+      "default": 8.6
+    },
+    "tie_height": {
+      "default": 9.5
+    },
+    "tie_spread": {
+      "default": 58.0
+    },
+    "slot_floor": {
+      "default": 5.0
+    },
+    "slot_length": {
+      "default": 78.0
+    },
+    "slot_width": {
+      "default": 3.0
+    }
+  },
+  "derived": [
+    {
+      "id": "half",
+      "expr": "bridge_span / 2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "section",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "YZ",
+        "points": [
+          [
+            {
+              "expr": "-half"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "half"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "half"
+            },
+            {
+              "expr": "wing_tip"
+            }
+          ],
+          [
+            42,
+            {
+              "expr": "wing_root"
+            }
+          ],
+          [
+            -42,
+            {
+              "expr": "wing_root"
+            }
+          ],
+          [
+            {
+              "expr": "-half"
+            },
+            {
+              "expr": "wing_tip"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "section"
+      },
+      "params": {
+        "height": 29
+      }
+    },
+    {
+      "id": "wings",
+      "type": "translate",
+      "inputs": {
+        "shape": "blank"
+      },
+      "params": {
+        "x": -6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "rail_stock",
+      "type": "box",
+      "params": {
+        "w": 12,
+        "d": 84,
+        "h": {
+          "expr": "rail_height"
+        }
+      }
+    },
+    {
+      "id": "rail",
+      "type": "translate",
+      "inputs": {
+        "shape": "rail_stock"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "rail_height / 2"
+        }
+      }
+    },
+    {
+      "id": "tie_stock",
+      "type": "box",
+      "params": {
+        "w": 12,
+        "d": 84,
+        "h": {
+          "expr": "tie_height"
+        }
+      }
+    },
+    {
+      "id": "tie",
+      "type": "translate",
+      "inputs": {
+        "shape": "tie_stock"
+      },
+      "params": {
+        "x": 17,
+        "y": 0,
+        "z": {
+          "expr": "tie_height / 2"
+        }
+      }
+    },
+    {
+      "id": "seat_stock",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "slot_width"
+        },
+        "d": {
+          "expr": "slot_length"
+        },
+        "h": 16
+      }
+    },
+    {
+      "id": "seat",
+      "type": "translate",
+      "inputs": {
+        "shape": "seat_stock"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "slot_floor + 8"
+        }
+      }
+    },
+    {
+      "id": "front",
+      "type": "union",
+      "inputs": {
+        "a": "wings",
+        "b": "rail"
+      }
+    },
+    {
+      "id": "stock",
+      "type": "union",
+      "inputs": {
+        "a": "front",
+        "b": "tie"
+      }
+    },
+    {
+      "id": "slotted",
+      "type": "cut",
+      "inputs": {
+        "a": "stock",
+        "b": "seat"
+      }
+    },
+    {
+      "id": "bit",
+      "type": "cylinder",
+      "params": {
+        "r": 0.9,
+        "h": 14
+      }
+    },
+    {
+      "id": "bore_along_x",
+      "type": "rotate",
+      "inputs": {
+        "shape": "bit"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "position_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 0 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_1",
+      "type": "cut",
+      "inputs": {
+        "a": "slotted",
+        "b": "position_1"
+      }
+    },
+    {
+      "id": "position_2",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 1 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_2",
+      "type": "cut",
+      "inputs": {
+        "a": "hole_1",
+        "b": "position_2"
+      }
+    },
+    {
+      "id": "position_3",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 2 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_3",
+      "type": "cut",
+      "inputs": {
+        "a": "hole_2",
+        "b": "position_3"
+      }
+    },
+    {
+      "id": "position_4",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 3 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_4",
+      "type": "cut",
+      "inputs": {
+        "a": "hole_3",
+        "b": "position_4"
+      }
+    },
+    {
+      "id": "position_5",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 4 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_5",
+      "type": "cut",
+      "inputs": {
+        "a": "hole_4",
+        "b": "position_5"
+      }
+    },
+    {
+      "id": "position_6",
+      "type": "translate",
+      "inputs": {
+        "shape": "bore_along_x"
+      },
+      "params": {
+        "x": 17,
+        "y": {
+          "expr": "(0.5 - 5 / 5) * tie_spread"
+        },
+        "z": 6.7
+      }
+    },
+    {
+      "id": "hole_6",
+      "type": "cut",
+      "inputs": {
+        "a": "hole_5",
+        "b": "position_6"
+      }
+    }
+  ],
+  "outputs": {
+    "bridge": "hole_6"
+  }
+}

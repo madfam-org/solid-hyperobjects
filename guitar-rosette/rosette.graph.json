@@ -1,0 +1,88 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Rosette (native graph)",
+    "notes": "An annular inlay with its own wood, seated in the soundboard. The inner radius clears the port by 3 mm."
+  },
+  "parameters": {
+    "hole_diameter": {
+      "default": 87.0
+    },
+    "ring_width": {
+      "default": 6.0
+    },
+    "ring_depth": {
+      "default": 0.7
+    }
+  },
+  "derived": [
+    {
+      "id": "lip",
+      "expr": "hole_diameter / 2 + 3"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outer_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "lip + ring_width"
+        },
+        "h": {
+          "expr": "ring_depth"
+        }
+      }
+    },
+    {
+      "id": "outer",
+      "type": "translate",
+      "inputs": {
+        "shape": "outer_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "ring_depth / 2"
+        }
+      }
+    },
+    {
+      "id": "inner_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "lip"
+        },
+        "h": {
+          "expr": "ring_depth + 2"
+        }
+      }
+    },
+    {
+      "id": "inner",
+      "type": "translate",
+      "inputs": {
+        "shape": "inner_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "rosette",
+      "type": "cut",
+      "inputs": {
+        "a": "outer",
+        "b": "inner"
+      }
+    }
+  ],
+  "outputs": {
+    "rosette": "rosette"
+  }
+}

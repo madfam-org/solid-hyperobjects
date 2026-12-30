@@ -1,0 +1,698 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Sides and end blocks (native graph)",
+    "notes": "Four tangent circle joins and two flats. Arcs on each inset keep their centres. Dimensions in mm from the neck end, positive x toward the tail."
+  },
+  "parameters": {
+    "body_length": {
+      "default": 490.0
+    },
+    "body_width": {
+      "default": 370.0
+    },
+    "body_depth": {
+      "default": 99.0
+    },
+    "top_thickness": {
+      "default": 2.7
+    },
+    "back_thickness": {
+      "default": 2.6
+    },
+    "wall": {
+      "default": 2.1
+    },
+    "lining_width": {
+      "default": 5.5
+    },
+    "lining_height": {
+      "default": 9.0
+    }
+  },
+  "derived": [
+    {
+      "id": "upper_r",
+      "expr": "103 * body_length / 490"
+    },
+    {
+      "id": "lower_r",
+      "expr": "140 * body_length / 490"
+    },
+    {
+      "id": "upper_sin",
+      "expr": "0.5150380749100542"
+    },
+    {
+      "id": "upper_cos",
+      "expr": "0.8571673007021123"
+    },
+    {
+      "id": "lower_sin",
+      "expr": "0.7431448254773942"
+    },
+    {
+      "id": "lower_cos",
+      "expr": "0.6691306063588582"
+    },
+    {
+      "id": "waist_r",
+      "expr": "(body_length - upper_r * (1 + upper_sin) - lower_r * (1 + lower_sin)) / (upper_sin + lower_sin)"
+    },
+    {
+      "id": "tail_c",
+      "expr": "body_width / 2 - lower_r"
+    },
+    {
+      "id": "waist_x",
+      "expr": "upper_r + (upper_r + waist_r) * upper_sin"
+    },
+    {
+      "id": "waist_y",
+      "expr": "tail_c + (lower_r + waist_r) * lower_cos"
+    },
+    {
+      "id": "heel_c",
+      "expr": "waist_y - (upper_r + waist_r) * upper_cos"
+    },
+    {
+      "id": "span",
+      "expr": "body_depth - top_thickness - back_thickness"
+    },
+    {
+      "id": "ledge",
+      "expr": "wall + lining_width"
+    },
+    {
+      "id": "stock_u",
+      "expr": "upper_r - 0"
+    },
+    {
+      "id": "stock_l",
+      "expr": "lower_r - 0"
+    },
+    {
+      "id": "stock_w",
+      "expr": "waist_r + 0"
+    },
+    {
+      "id": "cavity_u",
+      "expr": "upper_r - ledge"
+    },
+    {
+      "id": "cavity_l",
+      "expr": "lower_r - ledge"
+    },
+    {
+      "id": "cavity_w",
+      "expr": "waist_r + ledge"
+    },
+    {
+      "id": "middle_u",
+      "expr": "upper_r - wall"
+    },
+    {
+      "id": "middle_l",
+      "expr": "lower_r - wall"
+    },
+    {
+      "id": "middle_w",
+      "expr": "waist_r + wall"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "stock_path",
+      "type": "profile_path",
+      "params": {
+        "plane": "XY",
+        "segments": [
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "-heel_c - stock_u"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + stock_u * upper_sin"
+              },
+              {
+                "expr": "-heel_c - stock_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "-waist_y + stock_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - stock_l * lower_sin"
+              },
+              {
+                "expr": "-tail_c - stock_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "-tail_c - stock_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - 0"
+              },
+              {
+                "expr": "-tail_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "body_length - 0"
+              },
+              {
+                "expr": "tail_c"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "tail_c + stock_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - stock_l * lower_sin"
+              },
+              {
+                "expr": "tail_c + stock_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "waist_y - stock_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + stock_u * upper_sin"
+              },
+              {
+                "expr": "heel_c + stock_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "heel_c + stock_u"
+              }
+            ],
+            "to": [
+              0,
+              {
+                "expr": "heel_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "-heel_c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "stock",
+      "type": "extrude",
+      "inputs": {
+        "profile": "stock_path"
+      },
+      "params": {
+        "height": {
+          "expr": "span"
+        }
+      }
+    },
+    {
+      "id": "cavity_path",
+      "type": "profile_path",
+      "params": {
+        "plane": "XY",
+        "segments": [
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "-heel_c - cavity_u"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + cavity_u * upper_sin"
+              },
+              {
+                "expr": "-heel_c - cavity_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "-waist_y + cavity_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - cavity_l * lower_sin"
+              },
+              {
+                "expr": "-tail_c - cavity_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "-tail_c - cavity_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - ledge"
+              },
+              {
+                "expr": "-tail_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "body_length - ledge"
+              },
+              {
+                "expr": "tail_c"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "tail_c + cavity_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - cavity_l * lower_sin"
+              },
+              {
+                "expr": "tail_c + cavity_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "waist_y - cavity_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + cavity_u * upper_sin"
+              },
+              {
+                "expr": "heel_c + cavity_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "heel_c + cavity_u"
+              }
+            ],
+            "to": [
+              {
+                "expr": "ledge"
+              },
+              {
+                "expr": "heel_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "ledge"
+              },
+              {
+                "expr": "-heel_c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cavity",
+      "type": "extrude",
+      "inputs": {
+        "profile": "cavity_path"
+      },
+      "params": {
+        "height": {
+          "expr": "span + 2"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "type": "translate",
+      "inputs": {
+        "shape": "cavity"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      }
+    },
+    {
+      "id": "lined",
+      "type": "cut",
+      "inputs": {
+        "a": "stock",
+        "b": "open"
+      }
+    },
+    {
+      "id": "middle_path",
+      "type": "profile_path",
+      "params": {
+        "plane": "XY",
+        "segments": [
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "-heel_c - middle_u"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + middle_u * upper_sin"
+              },
+              {
+                "expr": "-heel_c - middle_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "-waist_y + middle_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - middle_l * lower_sin"
+              },
+              {
+                "expr": "-tail_c - middle_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "-tail_c - middle_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - wall"
+              },
+              {
+                "expr": "-tail_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "body_length - wall"
+              },
+              {
+                "expr": "tail_c"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "body_length - lower_r"
+              },
+              {
+                "expr": "tail_c + middle_l"
+              }
+            ],
+            "to": [
+              {
+                "expr": "body_length - lower_r - middle_l * lower_sin"
+              },
+              {
+                "expr": "tail_c + middle_l * lower_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "waist_x"
+              },
+              {
+                "expr": "waist_y - middle_w"
+              }
+            ],
+            "to": [
+              {
+                "expr": "upper_r + middle_u * upper_sin"
+              },
+              {
+                "expr": "heel_c + middle_u * upper_cos"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "upper_r"
+              },
+              {
+                "expr": "heel_c + middle_u"
+              }
+            ],
+            "to": [
+              {
+                "expr": "wall"
+              },
+              {
+                "expr": "heel_c"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "wall"
+              },
+              {
+                "expr": "-heel_c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "middle",
+      "type": "extrude",
+      "inputs": {
+        "profile": "middle_path"
+      },
+      "params": {
+        "height": {
+          "expr": "span - 2 * lining_height"
+        }
+      }
+    },
+    {
+      "id": "relief",
+      "type": "translate",
+      "inputs": {
+        "shape": "middle"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "lining_height"
+        }
+      }
+    },
+    {
+      "id": "sides",
+      "type": "cut",
+      "inputs": {
+        "a": "lined",
+        "b": "relief"
+      }
+    },
+    {
+      "id": "head_stock",
+      "type": "box",
+      "params": {
+        "w": 21,
+        "d": 62,
+        "h": {
+          "expr": "span"
+        }
+      }
+    },
+    {
+      "id": "head",
+      "type": "translate",
+      "inputs": {
+        "shape": "head_stock"
+      },
+      "params": {
+        "x": {
+          "expr": "wall + 9.5"
+        },
+        "y": 0,
+        "z": {
+          "expr": "span / 2"
+        }
+      }
+    },
+    {
+      "id": "end_stock",
+      "type": "box",
+      "params": {
+        "w": 15,
+        "d": 48,
+        "h": {
+          "expr": "span"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "translate",
+      "inputs": {
+        "shape": "end_stock"
+      },
+      "params": {
+        "x": {
+          "expr": "body_length - wall - 6.5"
+        },
+        "y": 0,
+        "z": {
+          "expr": "span / 2"
+        }
+      }
+    },
+    {
+      "id": "heel",
+      "type": "union",
+      "inputs": {
+        "a": "sides",
+        "b": "head"
+      }
+    },
+    {
+      "id": "blocks",
+      "type": "union",
+      "inputs": {
+        "a": "heel",
+        "b": "end"
+      }
+    },
+    {
+      "id": "rim",
+      "type": "translate",
+      "inputs": {
+        "shape": "blocks"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "back_thickness - body_depth"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "rim": "rim"
+  }
+}
