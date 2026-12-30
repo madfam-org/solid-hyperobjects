@@ -1,0 +1,177 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Table zither rim",
+    "notes": "An integral back and rim. Independent left and right slopes can follow the path of both bass and treble courses. The upper ledge is at zero."
+  },
+  "parameters": {
+    "left_a": {
+      "default": 873
+    },
+    "left_b": {
+      "default": 192
+    },
+    "right_a": {
+      "default": 54
+    },
+    "right_b": {
+      "default": 54
+    },
+    "width": {
+      "default": 391
+    },
+    "depth": {
+      "default": 47
+    },
+    "wall": {
+      "default": 11
+    },
+    "back": {
+      "default": 3.9
+    }
+  },
+  "nodes": [
+    {
+      "id": "perimeter",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-left_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_a"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "right_b"
+            },
+            {
+              "expr": "width"
+            }
+          ],
+          [
+            {
+              "expr": "-left_b"
+            },
+            {
+              "expr": "width"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "blank_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "perimeter"
+      },
+      "params": {
+        "height": {
+          "expr": "depth"
+        }
+      }
+    },
+    {
+      "id": "blank",
+      "type": "translate",
+      "inputs": {
+        "shape": "blank_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-depth"
+        }
+      }
+    },
+    {
+      "id": "inside",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-(left_a+(left_b-left_a)*wall/width-wall)"
+            },
+            {
+              "expr": "wall"
+            }
+          ],
+          [
+            {
+              "expr": "(right_a+(right_b-right_a)*wall/width-wall)"
+            },
+            {
+              "expr": "wall"
+            }
+          ],
+          [
+            {
+              "expr": "(right_b+(right_a-right_b)*wall/width-wall)"
+            },
+            {
+              "expr": "width-wall"
+            }
+          ],
+          [
+            {
+              "expr": "-(left_b+(left_a-left_b)*wall/width-wall)"
+            },
+            {
+              "expr": "width-wall"
+            }
+          ]
+        ],
+        "plane": "XY"
+      }
+    },
+    {
+      "id": "cavity_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "inside"
+      },
+      "params": {
+        "height": {
+          "expr": "depth+1"
+        }
+      }
+    },
+    {
+      "id": "cavity",
+      "type": "translate",
+      "inputs": {
+        "shape": "cavity_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "back-depth"
+        }
+      }
+    },
+    {
+      "id": "vessel",
+      "type": "cut",
+      "inputs": {
+        "a": "blank",
+        "b": "cavity"
+      }
+    }
+  ],
+  "outputs": {
+    "rim": "vessel"
+  }
+}
