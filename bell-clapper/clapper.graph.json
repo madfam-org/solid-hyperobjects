@@ -1,0 +1,110 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Clapper",
+    "notes": "A central suspended stem and its rounded impact mass. Length is measured from the underside of the crown to the centre of the ball."
+  },
+  "parameters": {
+    "length": {
+      "default": 108
+    },
+    "radius": {
+      "default": 14.2
+    },
+    "stem": {
+      "default": 2.35
+    }
+  },
+  "nodes": [
+    {
+      "id": "swing",
+      "type": "profile_path",
+      "params": {
+        "segments": [
+          {
+            "to": [
+              {
+                "expr": "stem"
+              },
+              0
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "stem"
+              },
+              {
+                "expr": "seat"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "radius*.5"
+              },
+              {
+                "expr": "seat"
+              }
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "radius"
+              },
+              {
+                "expr": "-length"
+              }
+            ],
+            "to": [
+              {
+                "expr": "radius*.10"
+              },
+              {
+                "expr": "-length-radius*.994987437107"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              {
+                "expr": "-length-radius*.994987437107"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              0
+            ]
+          }
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "clapper",
+      "type": "revolve",
+      "inputs": {
+        "profile": "swing"
+      },
+      "params": {
+        "axis": "z",
+        "angle": 360
+      }
+    }
+  ],
+  "outputs": {
+    "clapper": "clapper"
+  },
+  "derived": [
+    {
+      "id": "seat",
+      "expr": "-length+radius*.866025403784"
+    }
+  ]
+}
