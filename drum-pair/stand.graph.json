@@ -1,0 +1,137 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Paired drum base",
+    "notes": "A low rectangular support with two round seating cushions and an open gap between them."
+  },
+  "parameters": {
+    "length": {
+      "default": 649
+    },
+    "width": {
+      "default": 314
+    },
+    "stock": {
+      "default": 15
+    },
+    "spacing": {
+      "default": 321
+    },
+    "left_seat": {
+      "default": 84
+    },
+    "right_seat": {
+      "default": 67
+    },
+    "lift": {
+      "default": 18
+    }
+  },
+  "nodes": [
+    {
+      "id": "board_blank",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "length"
+        },
+        "d": {
+          "expr": "width"
+        },
+        "h": {
+          "expr": "stock"
+        }
+      }
+    },
+    {
+      "id": "board",
+      "type": "translate",
+      "inputs": {
+        "shape": "board_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(stock)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "pad_0_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "left_seat"
+        },
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_0_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-spacing/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(stock)+((lift)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "seat_0",
+      "type": "union",
+      "inputs": {
+        "a": "board",
+        "b": "pad_0"
+      }
+    },
+    {
+      "id": "pad_1_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "right_seat"
+        },
+        "h": {
+          "expr": "lift"
+        }
+      }
+    },
+    {
+      "id": "pad_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "pad_1_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "spacing/2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "(stock)+((lift)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "seat_1",
+      "type": "union",
+      "inputs": {
+        "a": "seat_0",
+        "b": "pad_1"
+      }
+    }
+  ],
+  "outputs": {
+    "stand": "seat_1"
+  }
+}

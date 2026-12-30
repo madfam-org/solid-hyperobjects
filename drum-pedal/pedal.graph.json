@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Drum pedal",
+    "notes": "Side profile of an inclined treadle, with the hinge at the heel. The toe presses down to control a remote beater or clutch."
+  },
+  "parameters": {
+    "width": {
+      "default": 74
+    },
+    "reach": {
+      "default": 225
+    },
+    "rise": {
+      "default": 47
+    }
+  },
+  "nodes": [
+    {
+      "id": "slope",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            -16,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "rise-9"
+            }
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "rise"
+            }
+          ],
+          [
+            {
+              "expr": "reach*.68"
+            },
+            {
+              "expr": "rise"
+            }
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            -16,
+            10
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "treadle_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "slope"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "treadle",
+      "type": "translate",
+      "inputs": {
+        "shape": "treadle_blank"
+      },
+      "params": {
+        "x": {
+          "expr": "-width/2"
+        },
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "outputs": {
+    "pedal": "treadle"
+  }
+}

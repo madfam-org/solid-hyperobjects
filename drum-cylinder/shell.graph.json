@@ -1,0 +1,220 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Vented drum shell",
+    "notes": "Z follows the cylinder axis. The hollow wall is vented. Two opposed radial shoes give a choice of vertical or horizontal mount."
+  },
+  "parameters": {
+    "diameter": {
+      "default": 355.6
+    },
+    "depth": {
+      "default": 139.7
+    },
+    "wall": {
+      "default": 6
+    },
+    "vent": {
+      "default": 10
+    }
+  },
+  "nodes": [
+    {
+      "id": "blank_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r"
+        },
+        "h": {
+          "expr": "depth"
+        }
+      }
+    },
+    {
+      "id": "blank",
+      "type": "translate",
+      "inputs": {
+        "shape": "blank_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(depth)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "inside_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "r-wall"
+        },
+        "h": {
+          "expr": "depth+2"
+        }
+      }
+    },
+    {
+      "id": "inside",
+      "type": "translate",
+      "inputs": {
+        "shape": "inside_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(-1)+((depth+2)*(0.5))"
+        }
+      }
+    },
+    {
+      "id": "shell",
+      "type": "cut",
+      "inputs": {
+        "a": "blank",
+        "b": "inside"
+      }
+    },
+    {
+      "id": "block_0_blank",
+      "type": "box",
+      "params": {
+        "w": 30,
+        "d": 22,
+        "h": 42
+      }
+    },
+    {
+      "id": "block_0",
+      "type": "translate",
+      "inputs": {
+        "shape": "block_0_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "-r-7"
+        },
+        "z": {
+          "expr": "(depth/2-21)+(21.0)"
+        }
+      }
+    },
+    {
+      "id": "bearing_0",
+      "type": "union",
+      "inputs": {
+        "a": "shell",
+        "b": "block_0"
+      }
+    },
+    {
+      "id": "block_1_blank",
+      "type": "box",
+      "params": {
+        "w": 30,
+        "d": 22,
+        "h": 42
+      }
+    },
+    {
+      "id": "block_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "block_1_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "r+7"
+        },
+        "z": {
+          "expr": "(depth/2-21)+(21.0)"
+        }
+      }
+    },
+    {
+      "id": "bearing_1",
+      "type": "union",
+      "inputs": {
+        "a": "bearing_0",
+        "b": "block_1"
+      }
+    },
+    {
+      "id": "drill_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "vent/2"
+        },
+        "h": {
+          "expr": "wall+4"
+        }
+      }
+    },
+    {
+      "id": "drill",
+      "type": "translate",
+      "inputs": {
+        "shape": "drill_blank"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(wall+4)*(0.5)"
+        }
+      }
+    },
+    {
+      "id": "vent_x",
+      "type": "rotate",
+      "inputs": {
+        "shape": "drill"
+      },
+      "params": {
+        "axis": "y",
+        "angle": 90
+      }
+    },
+    {
+      "id": "side_air",
+      "type": "translate",
+      "inputs": {
+        "shape": "vent_x"
+      },
+      "params": {
+        "x": {
+          "expr": "r-wall-2"
+        },
+        "y": 0,
+        "z": {
+          "expr": "depth*.55"
+        }
+      }
+    },
+    {
+      "id": "vented",
+      "type": "cut",
+      "inputs": {
+        "a": "bearing_1",
+        "b": "side_air"
+      }
+    }
+  ],
+  "outputs": {
+    "shell": "vented"
+  },
+  "derived": [
+    {
+      "id": "r",
+      "expr": "diameter/2"
+    }
+  ]
+}
