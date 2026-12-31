@@ -291,7 +291,10 @@ def _soften(body):
     """Round exposed vertical edges a touch for comfort; non-fatal on failure."""
     r = min(1.2, wall * 0.3)
     try:
-        body = body.edges("|Z").fillet(r)
+        rounded = body.edges("|Z").fillet(r)
+        # The kernel can return a broken solid without raising an exception.
+        if rounded.val().isValid():
+            body = rounded
     except Exception:
         pass
     return body
