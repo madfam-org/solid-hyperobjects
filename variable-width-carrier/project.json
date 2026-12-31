@@ -1,0 +1,407 @@
+{
+  "project": {
+    "slug": "variable-width-carrier",
+    "name": "Variable Width Carrier",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "beginner",
+    "thumbnail": "/projects/variable-width-carrier.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "tray",
+      "carrier",
+      "locator",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "A plate with a four-hole interface and a removable two-pin front stop. Set the plate dimensions and center a loose inert sample for checking clearances.",
+      "es": "Placa con cuatro orificios y un tope frontal desmontable con dos espigas. Ajusta las dimensiones de la placa y centra una muestra inerte para comprobar holguras."
+    }
+  },
+  "modes": [
+    {
+      "id": "kit",
+      "label": {
+        "en": "Plate and stop",
+        "es": "Placa y tope"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "plate",
+        "heel"
+      ],
+      "estimate": {
+        "base_time": 5,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Plate",
+        "es": "Placa"
+      },
+      "color": "#245066",
+      "render_mode": 0
+    },
+    {
+      "id": "heel",
+      "label": {
+        "en": "Front stop",
+        "es": "Tope frontal"
+      },
+      "color": "#BD8E56",
+      "render_mode": 1
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Plate",
+        "es": "Placa"
+      }
+    },
+    {
+      "id": "sample",
+      "label": {
+        "en": "Sample and stop",
+        "es": "Muestra y tope"
+      }
+    },
+    {
+      "id": "pattern",
+      "label": {
+        "en": "Hole layout",
+        "es": "Patrón de orificios"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "plate_w",
+      "group": "plate",
+      "type": "slider",
+      "min": 80,
+      "max": 340,
+      "step": 1,
+      "default": 140,
+      "label": {
+        "en": "Plate width (mm)",
+        "es": "Ancho de placa (mm)"
+      }
+    },
+    {
+      "id": "plate_d",
+      "group": "plate",
+      "type": "slider",
+      "min": 110,
+      "max": 260,
+      "step": 1,
+      "default": 170,
+      "label": {
+        "en": "Plate depth (mm)",
+        "es": "Fondo de placa (mm)"
+      }
+    },
+    {
+      "id": "plate_t",
+      "group": "plate",
+      "type": "slider",
+      "min": 5,
+      "max": 12,
+      "step": 0.5,
+      "default": 7,
+      "label": {
+        "en": "Plate thickness (mm)",
+        "es": "Espesor de placa (mm)"
+      }
+    },
+    {
+      "id": "object_depth",
+      "group": "sample",
+      "type": "slider",
+      "min": 36,
+      "max": 230,
+      "step": 1,
+      "default": 110,
+      "label": {
+        "en": "Sample depth (mm)",
+        "es": "Fondo de muestra (mm)"
+      }
+    },
+    {
+      "id": "stop_gap",
+      "group": "sample",
+      "type": "slider",
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "default": 2,
+      "label": {
+        "en": "Front clearance (mm)",
+        "es": "Holgura frontal (mm)"
+      }
+    },
+    {
+      "id": "stop_height",
+      "group": "sample",
+      "type": "slider",
+      "min": 6,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "label": {
+        "en": "Stop height above plate (mm)",
+        "es": "Altura del tope sobre la placa (mm)"
+      }
+    },
+    {
+      "id": "pitch_x",
+      "group": "pattern",
+      "type": "slider",
+      "min": 30,
+      "max": 260,
+      "step": 1,
+      "default": 64,
+      "label": {
+        "en": "Horizontal hole spacing (mm)",
+        "es": "Separación horizontal (mm)"
+      }
+    },
+    {
+      "id": "pitch_y",
+      "group": "pattern",
+      "type": "slider",
+      "min": 50,
+      "max": 210,
+      "step": 1,
+      "default": 90,
+      "label": {
+        "en": "Longitudinal hole spacing (mm)",
+        "es": "Separación longitudinal (mm)"
+      }
+    },
+    {
+      "id": "hole_d",
+      "group": "pattern",
+      "type": "slider",
+      "min": 3,
+      "max": 6,
+      "step": 0.1,
+      "default": 4,
+      "label": {
+        "en": "Hole diameter (mm)",
+        "es": "Diámetro de orificio (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "object_depth + 2 * stop_gap + 20 <= plate_d",
+      "applies_to": [
+        "object_depth",
+        "stop_gap",
+        "plate_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave enough plate ahead of the stop.",
+        "es": "Deja margen delante del tope."
+      }
+    },
+    {
+      "rule": "pitch_x + 30 <= plate_w && pitch_y + 24 <= plate_d",
+      "applies_to": [
+        "pitch_x",
+        "pitch_y",
+        "plate_w",
+        "plate_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Move the mounting pattern away from the edges.",
+        "es": "Aleja los orificios de los bordes."
+      }
+    },
+    {
+      "rule": "(object_depth + 2 * stop_gap + 8 - pitch_y) * (object_depth + 2 * stop_gap + 8 - pitch_y) >= 100",
+      "applies_to": [
+        "object_depth",
+        "stop_gap",
+        "pitch_y"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Keep the stop center at least 5 mm from the front row.",
+        "es": "Deja al menos 5 mm del centro del tope a la fila frontal."
+      }
+    },
+    {
+      "rule": "(plate_w - 28 - pitch_x) * (plate_w - 28 - pitch_x) + (object_depth + 2 * stop_gap + 8 - pitch_y) * (object_depth + 2 * stop_gap + 8 - pitch_y) >= 400",
+      "applies_to": [
+        "object_depth",
+        "stop_gap",
+        "pitch_y",
+        "pitch_x",
+        "plate_w"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Separate pin and mounting centers by 10 mm or more.",
+        "es": "Separa los centros de espiga y montaje al menos 10 mm."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "mini",
+      "mode": "kit",
+      "label": {
+        "en": "Short plate",
+        "es": "Placa corta"
+      },
+      "values": {
+        "plate_w": 104,
+        "plate_d": 128,
+        "plate_t": 6,
+        "object_depth": 68,
+        "stop_gap": 2,
+        "stop_height": 8,
+        "pitch_x": 44,
+        "pitch_y": 68,
+        "hole_d": 3.5
+      }
+    },
+    {
+      "id": "long",
+      "mode": "kit",
+      "label": {
+        "en": "Wide plate",
+        "es": "Placa ancha"
+      },
+      "values": {
+        "plate_w": 226,
+        "plate_d": 212,
+        "plate_t": 8,
+        "object_depth": 144,
+        "stop_gap": 4,
+        "stop_height": 15,
+        "pitch_x": 106,
+        "pitch_y": 122,
+        "hole_d": 5
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        120,
+        -180,
+        190
+      ]
+    },
+    {
+      "id": "top",
+      "label": {
+        "en": "Plan",
+        "es": "Planta"
+      },
+      "position": [
+        0,
+        0,
+        250
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 5,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "household",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "apertures",
+        "label": {
+          "en": "Mounting pattern",
+          "es": "Patrón de montaje"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "pitch_x",
+          "pitch_y",
+          "hole_d"
+        ]
+      },
+      {
+        "id": "pins",
+        "label": {
+          "en": "Front stop",
+          "es": "Tope frontal"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "plate_w",
+          "plate_d",
+          "plate_t",
+          "object_depth",
+          "stop_gap",
+          "stop_height"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "A tray that only fits one object is thrown away with it. A plate with its size, its holes and its front stop set by the user can be drawn again for the next object, and the stop lifts out for cleaning.",
+      "es": "Una charola que solo sirve para un objeto se tira con él. Una placa cuyo tamaño, barrenos y tope frontal define el usuario se puede volver a dibujar para el siguiente objeto, y el tope se retira para limpiar."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
