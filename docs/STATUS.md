@@ -1,4 +1,4 @@
-# solid-hyperobjects: status as of 2026-12-19
+# solid-hyperobjects: status as of 2026-12-31
 
 A dated snapshot for someone resuming from a fresh clone. **The
 [open-PR list](https://github.com/madfam-org/solid-hyperobjects/pulls) is
@@ -9,8 +9,10 @@ pin bump on its side.
 
 ## Where it stands
 
-- `main` is `38ecea17`, with 625 cartridges; `SPEC_PIN` is the keystone at `3d7e5ca6`
-  (hyperobjects-spec 0.25.0). The soft and sheet commons and Pliego pin the same commit.
+- `main` is `b7525340`, with 878 cartridges, 154 of them in the `music` domain, and 65
+  assemblies; `SPEC_PIN` is the keystone at `e303c166`.
+- yantra4d mounts this repository at `da1730be`. The designs in [#477](https://github.com/madfam-org/solid-hyperobjects/pull/477) to [#511](https://github.com/madfam-org/solid-hyperobjects/pull/511) are not on the
+  platform until that pin moves.
 - **Assembly A**, the Voron 2.4-class 350 motion system, is a posable kinematic
   twin: 235 components, 292/292 mates, 25 joints, 10 belt paths, 23/23 poses.
   Its ten printed cartridges carry graph twins.
@@ -25,28 +27,42 @@ pin bump on its side.
 
 | PR | What it did |
 |---|---|
-| [#274](https://github.com/madfam-org/solid-hyperobjects/pull/274), [#275](https://github.com/madfam-org/solid-hyperobjects/pull/275), [#276](https://github.com/madfam-org/solid-hyperobjects/pull/276) | `string-nut`, `fingerboard` and `fretted-neck`, for guitar, bass and ukulele |
-| [#278](https://github.com/madfam-org/solid-hyperobjects/pull/278) | `SPEC_PIN` to hyperobjects-spec 0.25.0, after a full sweep with findings identical to the old pin |
-| [#277](https://github.com/madfam-org/solid-hyperobjects/pull/277) | Assembly C; its three cartridges move to `music` and take their size keys |
+| [#477](https://github.com/madfam-org/solid-hyperobjects/pull/477) to [#511](https://github.com/madfam-org/solid-hyperobjects/pull/511) | 34 small workshop and household cartridges, and a third mode, `flanged`, for `koozie-adapter`. One design per PR. Rendered and checked; no physical specimen has been measured |
+| [#446](https://github.com/madfam-org/solid-hyperobjects/pull/446) to [#476](https://github.com/madfam-org/solid-hyperobjects/pull/476) | The instrument parts and assemblies of 2026-12-30 ([#468](https://github.com/madfam-org/solid-hyperobjects/pull/468) bounds the assembly checks) |
+| [#445](https://github.com/madfam-org/solid-hyperobjects/pull/445) | `SPEC_PIN` to `e303c166`, for the instrument assembly and analysis tools |
+
+## Kept off main
+
+Three branches hold work from the same source. None of them is to be merged.
+
+| Branch | Why |
+|---|---|
+| `not-admitted/four-hole-plinth` | The same family as `mounting-panel`. That cartridge would need a thickness up to 24 mm and device holes up to 22 mm |
+| `not-admitted/inset-end-spigot` | The same family as `tube-end-plug`. That cartridge would need a flange up to 90 mm, an insert up to 100 mm, and a plain solid insert with rounded corners |
+| `archive/snapshot-previews-1231` | Preview images of 36 designs. The catalog reads previews from yantra4d, not from here |
 
 ## Open PRs
 
-None of them deploys.
+None of them deploys. The [list on GitHub](https://github.com/madfam-org/solid-hyperobjects/pulls) has them all.
 
 | PR | Purpose | State |
 |---|---|---|
-| [#259](https://github.com/madfam-org/solid-hyperobjects/pull/259) | `mini-workstation`: a parametric desktop diorama | Open |
-| [#253](https://github.com/madfam-org/solid-hyperobjects/pull/253) | `candybar-handheld`: a handheld with every control a named part | Draft |
-| [#82](https://github.com/madfam-org/solid-hyperobjects/pull/82) | `flange-plate`: bolt spacing derived from the count | Older draft |
+| [#367](https://github.com/madfam-org/solid-hyperobjects/pull/367) to [#390](https://github.com/madfam-org/solid-hyperobjects/pull/390) | Clock and watch cartridges, and the shared modules they use | Drafts |
+| [#404](https://github.com/madfam-org/solid-hyperobjects/pull/404), [#405](https://github.com/madfam-org/solid-hyperobjects/pull/405), [#406](https://github.com/madfam-org/solid-hyperobjects/pull/406) | `going-train`, `drum-shell`, `string-bridge` | [#404](https://github.com/madfam-org/solid-hyperobjects/pull/404) is open, the others are drafts |
+| [#413](https://github.com/madfam-org/solid-hyperobjects/pull/413), [#420](https://github.com/madfam-org/solid-hyperobjects/pull/420) | Two repairs to earlier cartridges | Drafts |
+| [#410](https://github.com/madfam-org/solid-hyperobjects/pull/410) | A `SPEC_PIN` bump to `99c799fe`, opened before `main` moved to `e303c166` | Open |
+| [#399](https://github.com/madfam-org/solid-hyperobjects/pull/399) | One line of this page, for the merge of [#259](https://github.com/madfam-org/solid-hyperobjects/pull/259); this snapshot already covers it | Open |
+| [#253](https://github.com/madfam-org/solid-hyperobjects/pull/253), [#82](https://github.com/madfam-org/solid-hyperobjects/pull/82) | `candybar-handheld`; `flange-plate` with bolt spacing derived from the count | Drafts |
 
 ## Next steps
 
-1. **yantra4d's commons bump** past #277 needs the `music` domain in the platform's own
-   manifest schema first ([yantra4d#358](https://github.com/madfam-org/yantra4d/pull/358)).
-2. **Instrument accessories to `music`**: `capo`, `drum-hardware`, `instrument-hook`,
+1. **Extend `mounting-panel` and `tube-end-plug`** with the ranges in *Kept off main*.
+2. **Previews in yantra4d** for the new cartridges. Their manifests already name
+   `/projects/<slug>.webp`, and that file does not exist there yet.
+3. **Instrument accessories to `music`**: `capo`, `drum-hardware`, `instrument-hook`,
    `pick-holder`, `string-winder`, `reed-cap`, `pedal-mount` and `anklet-bell-shell` still
    declare other domains.
-3. **Carried over from 2026-10-05, not rechecked for this snapshot:** the default drift in
+4. **Carried over from 2026-10-05, not rechecked for this snapshot:** the default drift in
    `gears`, `rubiks` and `microscope-slide-holder`, and whether CI here publishes A's
    compiled kinematic model for the platform to serve.
 
