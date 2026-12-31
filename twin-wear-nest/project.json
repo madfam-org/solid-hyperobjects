@@ -1,0 +1,338 @@
+{
+  "project": {
+    "slug": "twin-wear-nest",
+    "name": "Twin Wear Nest",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/twin-wear-nest.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "fixture",
+      "wear",
+      "comparison",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Compare two rectangular strips in open channels on a shared floor.",
+      "es": "Compara dos tiras rectangulares en canales abiertos con un fondo común."
+    }
+  },
+  "modes": [
+    {
+      "id": "compare",
+      "label": {
+        "en": "Compare strips",
+        "es": "Comparar tiras"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "nest",
+        "samples"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "nest",
+      "render_mode": 0,
+      "label": {
+        "en": "Open nest",
+        "es": "Base abierta"
+      },
+      "color": "#347A89"
+    },
+    {
+      "id": "samples",
+      "render_mode": 1,
+      "label": {
+        "en": "Two strips",
+        "es": "Dos tiras"
+      },
+      "color": "#CA9850"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "sample",
+      "label": {
+        "en": "Strips",
+        "es": "Tiras"
+      }
+    },
+    {
+      "id": "body",
+      "label": {
+        "en": "Nest",
+        "es": "Base"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "width_x",
+      "group": "sample",
+      "type": "slider",
+      "label": {
+        "en": "Width (mm)",
+        "es": "Ancho (mm)"
+      },
+      "min": 6,
+      "max": 55,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "id": "length_y",
+      "group": "sample",
+      "type": "slider",
+      "label": {
+        "en": "Length (mm)",
+        "es": "Largo (mm)"
+      },
+      "min": 10,
+      "max": 110,
+      "step": 1,
+      "default": 35
+    },
+    {
+      "id": "reference",
+      "group": "sample",
+      "type": "slider",
+      "label": {
+        "en": "Reference thickness (mm)",
+        "es": "Espesor de referencia (mm)"
+      },
+      "min": 1,
+      "max": 10,
+      "step": 0.1,
+      "default": 3
+    },
+    {
+      "id": "loss",
+      "group": "sample",
+      "type": "slider",
+      "label": {
+        "en": "Uniform loss (mm)",
+        "es": "Desgaste uniforme (mm)"
+      },
+      "min": 0,
+      "max": 6,
+      "step": 0.05,
+      "default": 0.4
+    },
+    {
+      "id": "depth",
+      "group": "body",
+      "type": "slider",
+      "label": {
+        "en": "Lane depth (mm)",
+        "es": "Profundidad del canal (mm)"
+      },
+      "min": 0.5,
+      "max": 8,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "id": "gap",
+      "group": "body",
+      "type": "slider",
+      "label": {
+        "en": "Side gap (mm)",
+        "es": "Holgura lateral (mm)"
+      },
+      "min": 0.1,
+      "max": 2,
+      "step": 0.05,
+      "default": 0.3
+    },
+    {
+      "id": "land",
+      "group": "body",
+      "type": "slider",
+      "label": {
+        "en": "Land width (mm)",
+        "es": "Ancho del apoyo (mm)"
+      },
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "id": "floor_z",
+      "group": "body",
+      "type": "slider",
+      "label": {
+        "en": "Floor thickness (mm)",
+        "es": "Espesor del fondo (mm)"
+      },
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "reference - loss >= depth + 0.09999999",
+      "applies_to": [
+        "reference",
+        "loss",
+        "depth"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave at least 0.1 mm exposed.",
+        "es": "Deja al menos 0.1 mm expuesto."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "label": {
+        "en": "Thin pair",
+        "es": "Par delgado"
+      },
+      "mode": "compare",
+      "values": {
+        "width_x": 10,
+        "length_y": 22,
+        "reference": 1.5,
+        "loss": 0,
+        "depth": 0.8,
+        "gap": 0.2,
+        "land": 5,
+        "floor_z": 4
+      }
+    },
+    {
+      "id": "wide",
+      "label": {
+        "en": "Thick pair",
+        "es": "Par grueso"
+      },
+      "mode": "compare",
+      "values": {
+        "width_x": 34,
+        "length_y": 65,
+        "reference": 7,
+        "loss": 2,
+        "depth": 4,
+        "gap": 0.6,
+        "land": 12,
+        "floor_z": 10
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        -75,
+        -120,
+        120
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "End view",
+        "es": "Vista de extremo"
+      },
+      "position": [
+        -230,
+        0,
+        0
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "strip",
+        "label": {
+          "en": "Strip seat",
+          "es": "Asiento de tira"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "width_x",
+          "length_y",
+          "gap",
+          "depth"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Deciding when a strip is worn out is easier beside a new one. Two lanes on one floor let a small shop compare both with the same instrument and replace parts by measurement instead of by date.",
+      "es": "Decidir cuándo una tira está gastada es más fácil junto a una nueva. Dos carriles sobre un mismo piso permiten a un taller pequeño comparar ambas con el mismo instrumento y reemplazar piezas por medición y no por fecha."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    },
+    "mode_overrides": {
+      "compare": {
+        "part_overrides": {
+          "samples": {
+            "geometry.body_count": {
+              "expected": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}
