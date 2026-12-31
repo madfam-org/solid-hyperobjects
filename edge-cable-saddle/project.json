@@ -1,0 +1,319 @@
+{
+  "project": {
+    "name": "Edge Cable Saddle",
+    "slug": "edge-cable-saddle",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "thumbnail": "/projects/edge-cable-saddle.webp",
+    "difficulty": "beginner",
+    "description": {
+      "en": "Route one loose cord around the edge of a test panel using two quarter turns and an open groove. A removable fit study for inert samples only.",
+      "es": "Guía un cordón suelto alrededor del canto de un panel de prueba con dos cuartos de vuelta y una ranura abierta. Estudio de ajuste desmontable para muestras inertes."
+    },
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "cable",
+      "edge",
+      "routing",
+      "fit",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "saddle",
+      "label": {
+        "en": "Open saddle",
+        "es": "Guía abierta"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "saddle"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "saddle",
+      "render_mode": 0,
+      "color": "#376D73",
+      "label": {
+        "en": "Edge guide",
+        "es": "Guía de canto"
+      }
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "panel",
+      "label": {
+        "en": "Panel fit",
+        "es": "Ajuste al panel"
+      }
+    },
+    {
+      "id": "route",
+      "label": {
+        "en": "Cord path",
+        "es": "Trayectoria del cordón"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "edge_t",
+      "type": "slider",
+      "group": "panel",
+      "default": 24,
+      "min": 8,
+      "max": 65,
+      "step": 1,
+      "label": {
+        "en": "Panel thickness (mm)",
+        "es": "Espesor del panel (mm)"
+      }
+    },
+    {
+      "id": "fit",
+      "type": "slider",
+      "group": "panel",
+      "default": 1.2,
+      "min": 0.4,
+      "max": 3,
+      "step": 0.1,
+      "label": {
+        "en": "Gap below and behind (mm)",
+        "es": "Holgura inferior y trasera (mm)"
+      }
+    },
+    {
+      "id": "reach",
+      "type": "slider",
+      "group": "panel",
+      "default": 38,
+      "min": 20,
+      "max": 90,
+      "step": 1,
+      "label": {
+        "en": "Reach onto panel (mm)",
+        "es": "Alcance sobre el panel (mm)"
+      }
+    },
+    {
+      "id": "cable_dia",
+      "type": "slider",
+      "group": "route",
+      "default": 5,
+      "min": 2,
+      "max": 12,
+      "step": 0.5,
+      "label": {
+        "en": "Cord diameter (mm)",
+        "es": "Diámetro del cordón (mm)"
+      }
+    },
+    {
+      "id": "clearance",
+      "type": "slider",
+      "group": "route",
+      "default": 0.6,
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.1,
+      "label": {
+        "en": "Clearance per side (mm)",
+        "es": "Holgura por lado (mm)"
+      }
+    },
+    {
+      "id": "bend_radius",
+      "type": "slider",
+      "group": "route",
+      "default": 18,
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "label": {
+        "en": "Centerline radius (mm)",
+        "es": "Radio al eje (mm)"
+      }
+    },
+    {
+      "id": "wall",
+      "type": "slider",
+      "group": "route",
+      "default": 2.4,
+      "min": 1.6,
+      "max": 4,
+      "step": 0.2,
+      "label": {
+        "en": "Floor and outer wall (mm)",
+        "es": "Fondo y pared exterior (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "bend_radius >= cable_dia / 2 + clearance + fit + wall",
+      "severity": "error",
+      "applies_to": [
+        "bend_radius",
+        "cable_dia",
+        "clearance",
+        "fit",
+        "wall"
+      ],
+      "message": {
+        "en": "Increase the bend radius to leave a full wall behind the panel.",
+        "es": "Aumenta el radio para conservar el espesor de pared detrás del panel."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "light_panel",
+      "mode": "saddle",
+      "label": {
+        "en": "12 mm panel and 3 mm cord",
+        "es": "Panel de 12 mm y cordón de 3 mm"
+      },
+      "values": {
+        "edge_t": 12,
+        "fit": 0.8,
+        "reach": 25,
+        "cable_dia": 3,
+        "clearance": 0.5,
+        "bend_radius": 12,
+        "wall": 2
+      }
+    },
+    {
+      "id": "thick_shelf",
+      "mode": "saddle",
+      "label": {
+        "en": "40 mm shelf and 9 mm cord",
+        "es": "Repisa de 40 mm y cordón de 9 mm"
+      },
+      "values": {
+        "edge_t": 40,
+        "fit": 2,
+        "reach": 55,
+        "cable_dia": 9,
+        "clearance": 1,
+        "bend_radius": 28,
+        "wall": 3
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        80,
+        -100,
+        120
+      ]
+    },
+    {
+      "id": "profile",
+      "label": {
+        "en": "Groove",
+        "es": "Ranura"
+      },
+      "position": [
+        0,
+        0,
+        150
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "household",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "edge_seat",
+        "label": {
+          "en": "Panel seat",
+          "es": "Asiento del panel"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "edge_t",
+          "fit",
+          "reach"
+        ]
+      },
+      {
+        "id": "open_return",
+        "label": {
+          "en": "Cord turn",
+          "es": "Retorno del cordón"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "cable_dia",
+          "clearance",
+          "bend_radius",
+          "wall"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Cords that pass over a sharp board edge kink there. A guide drawn from the board and the cord in hand shows the gentlest turn that fits, and can be tried on scrap before it is used anywhere.",
+      "es": "Los cordones que pasan sobre un canto vivo se doblan justo ahí. Una guía dibujada a partir del tablero y del cordón disponibles muestra la curva más suave que cabe, y se puede probar en un retal antes de usarla."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
