@@ -1,0 +1,234 @@
+{
+  "project": {
+    "slug": "shaft-station-comb",
+    "name": "Shaft Station Comb",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/shaft-station-comb.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "inspection",
+      "shaft",
+      "fixture",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Three sight marks and a locating lip for recording shaft inspection positions.",
+      "es": "Tres marcas visuales y un labio de referencia para registrar posiciones de inspección del eje."
+    }
+  },
+  "modes": [
+    {
+      "id": "comb",
+      "label": {
+        "en": "Station comb",
+        "es": "Peine de referencia"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "comb"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "comb",
+      "label": {
+        "en": "Station comb",
+        "es": "Peine de referencia"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "geometry",
+      "label": {
+        "en": "Witness geometry",
+        "es": "Geometría de las marcas"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch_mm",
+      "type": "slider",
+      "label": {
+        "en": "Station pitch (mm)",
+        "es": "Paso entre marcas (mm)"
+      },
+      "group": "geometry",
+      "default": 14.5,
+      "min": 8,
+      "max": 24,
+      "step": 0.5
+    },
+    {
+      "id": "height_mm",
+      "type": "slider",
+      "label": {
+        "en": "Witness height (mm)",
+        "es": "Altura de marca (mm)"
+      },
+      "group": "geometry",
+      "default": 16,
+      "min": 10,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "id": "lip_mm",
+      "type": "slider",
+      "label": {
+        "en": "Lip drop (mm)",
+        "es": "Altura de labio (mm)"
+      },
+      "group": "geometry",
+      "default": 5,
+      "min": 3,
+      "max": 9,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact",
+        "es": "Compacto"
+      },
+      "mode": "comb",
+      "values": {
+        "pitch_mm": 8,
+        "height_mm": 10,
+        "lip_mm": 3
+      }
+    },
+    {
+      "id": "wide",
+      "label": {
+        "en": "Wide span",
+        "es": "Extendido"
+      },
+      "mode": "comb",
+      "values": {
+        "pitch_mm": 24,
+        "height_mm": 24,
+        "lip_mm": 9
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        38,
+        -85,
+        38
+      ]
+    },
+    {
+      "id": "face",
+      "label": {
+        "en": "Front view",
+        "es": "Vista frontal"
+      },
+      "position": [
+        0,
+        -80,
+        8
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Inspection marks",
+          "es": "Marcas de inspección"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "pitch_mm",
+          "height_mm",
+          "lip_mm"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Two measurements of a shaft can only be compared if they were taken at the same places. Three plain marks beside the shaft make the positions repeatable without writing on the part.",
+      "es": "Dos mediciones de un eje solo se pueden comparar si se tomaron en los mismos lugares. Tres marcas sencillas junto al eje hacen repetibles las posiciones sin escribir sobre la pieza."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "pitch_mm - 5 >= 3",
+      "severity": "error",
+      "message": {
+        "en": "Keep at least 3 mm of flat edge between neighboring marks.",
+        "es": "Deja al menos 3 mm de borde recto entre marcas vecinas."
+      },
+      "applies_to": [
+        "pitch_mm"
+      ]
+    }
+  ]
+}
