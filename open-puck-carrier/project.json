@@ -1,0 +1,333 @@
+{
+  "project": {
+    "slug": "open-puck-carrier",
+    "name": "Open Puck Carrier",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "beginner",
+    "thumbnail": "/projects/open-puck-carrier.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "puck",
+      "adapter",
+      "carrier",
+      "insert",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Swap a keyed open ring in a common through-frame to compare inert round blanks on a flat surface. The shared channel opens to one side.",
+      "es": "Cambia el anillo abierto con lengüeta en un marco pasante para comparar discos inertes sobre una superficie plana. El canal común tiene salida lateral."
+    }
+  },
+  "modes": [
+    {
+      "id": "kit",
+      "label": {
+        "en": "Frame and insert",
+        "es": "Marco e inserto"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "carrier",
+        "insert"
+      ],
+      "estimate": {
+        "base_time": 5,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "carrier",
+      "label": {
+        "en": "Through-frame",
+        "es": "Marco pasante"
+      },
+      "color": "#376574",
+      "render_mode": 0
+    },
+    {
+      "id": "insert",
+      "label": {
+        "en": "Keyed ring",
+        "es": "Anillo con lengüeta"
+      },
+      "color": "#AF8248",
+      "render_mode": 1
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "interface",
+      "label": {
+        "en": "Shared interface",
+        "es": "Interfaz común"
+      }
+    },
+    {
+      "id": "sample",
+      "label": {
+        "en": "Blank and fit",
+        "es": "Disco y ajuste"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "insert_d",
+      "group": "interface",
+      "type": "slider",
+      "min": 56,
+      "max": 110,
+      "step": 1,
+      "default": 72,
+      "label": {
+        "en": "Insert outside diameter (mm)",
+        "es": "Diámetro exterior del inserto (mm)"
+      }
+    },
+    {
+      "id": "thickness",
+      "group": "interface",
+      "type": "slider",
+      "min": 3,
+      "max": 9,
+      "step": 0.5,
+      "default": 4,
+      "label": {
+        "en": "Shared thickness (mm)",
+        "es": "Espesor común (mm)"
+      }
+    },
+    {
+      "id": "key_gap",
+      "group": "interface",
+      "type": "slider",
+      "min": 0.2,
+      "max": 0.8,
+      "step": 0.1,
+      "default": 0.4,
+      "label": {
+        "en": "Frame gap per side (mm)",
+        "es": "Holgura lateral del marco (mm)"
+      }
+    },
+    {
+      "id": "hole_d",
+      "group": "interface",
+      "type": "slider",
+      "min": 3,
+      "max": 6,
+      "step": 0.1,
+      "default": 4.2,
+      "label": {
+        "en": "Locator hole diameter (mm)",
+        "es": "Diámetro de los orificios guía (mm)"
+      }
+    },
+    {
+      "id": "exit_w",
+      "group": "interface",
+      "type": "slider",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 12,
+      "label": {
+        "en": "Ring exit width (mm)",
+        "es": "Ancho de salida del anillo (mm)"
+      }
+    },
+    {
+      "id": "blank_d",
+      "group": "sample",
+      "type": "slider",
+      "min": 30,
+      "max": 90,
+      "step": 1,
+      "default": 52,
+      "label": {
+        "en": "Blank diameter (mm)",
+        "es": "Diámetro del disco (mm)"
+      }
+    },
+    {
+      "id": "radial_gap",
+      "group": "sample",
+      "type": "slider",
+      "min": 0.2,
+      "max": 1.2,
+      "step": 0.1,
+      "default": 0.6,
+      "label": {
+        "en": "Blank radial gap (mm)",
+        "es": "Holgura radial del disco (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "blank_d + 2 * radial_gap + 8 <= insert_d",
+      "applies_to": [
+        "blank_d",
+        "radial_gap",
+        "insert_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave a ring wall of at least 4 mm.",
+        "es": "Deja al menos 4 mm de pared en el anillo."
+      }
+    },
+    {
+      "rule": "2 * exit_w <= blank_d",
+      "applies_to": [
+        "exit_w",
+        "blank_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Keep the exit within half the blank diameter.",
+        "es": "Limita la salida a la mitad del diámetro del disco."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "small",
+      "mode": "kit",
+      "label": {
+        "en": "Small disk in the same frame",
+        "es": "Disco pequeño en el mismo marco"
+      },
+      "values": {
+        "blank_d": 38
+      }
+    },
+    {
+      "id": "wide",
+      "mode": "kit",
+      "label": {
+        "en": "Wide frame",
+        "es": "Marco ancho"
+      },
+      "values": {
+        "insert_d": 96,
+        "thickness": 6,
+        "key_gap": 0.6,
+        "hole_d": 5,
+        "exit_w": 16,
+        "blank_d": 76,
+        "radial_gap": 1
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        90,
+        -150,
+        170
+      ]
+    },
+    {
+      "id": "top",
+      "label": {
+        "en": "Plan",
+        "es": "Planta"
+      },
+      "position": [
+        0,
+        0,
+        190
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 5,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "household",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "keyed_bore",
+        "label": {
+          "en": "Keyed aperture",
+          "es": "Abertura con guía"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "insert_d",
+          "thickness",
+          "key_gap",
+          "hole_d",
+          "exit_w"
+        ]
+      },
+      {
+        "id": "round_blank",
+        "label": {
+          "en": "Round disk",
+          "es": "Disco redondo"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "blank_d",
+          "radial_gap"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Round devices change size with every generation and their stands are thrown away with them. A common frame with a ring that can be swapped keeps the frame in use and replaces only the small part.",
+      "es": "Los dispositivos redondos cambian de tamaño en cada generación y sus bases se tiran con ellos. Un marco común con un anillo intercambiable conserva el marco y solo reemplaza la pieza pequeña."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
