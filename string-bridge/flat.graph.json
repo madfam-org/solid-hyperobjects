@@ -1,0 +1,751 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Glued flat bridge and saddle (native graph)",
+    "notes": "The same solid as main.py from the same settings; y4d-spec --parity compares the two."
+  },
+  "parameters": {
+    "scale_length": {
+      "default": 650.0
+    },
+    "string_count": {
+      "default": 6
+    },
+    "course_size": {
+      "default": 1
+    },
+    "course_spacing": {
+      "default": 2.5
+    },
+    "string_spread_saddle": {
+      "default": 58.0
+    },
+    "string_height_saddle": {
+      "default": 13.5
+    },
+    "top_level": {
+      "default": 0.0
+    },
+    "compensation_treble": {
+      "default": 1.0
+    },
+    "compensation_bass": {
+      "default": 2.5
+    },
+    "saddle_thickness": {
+      "default": 3.0
+    },
+    "crest_radius": {
+      "default": 0.0
+    },
+    "slot_width": {
+      "default": 1.2
+    },
+    "slot_depth": {
+      "default": 0.5
+    },
+    "saddle_width": {
+      "default": 80.0
+    },
+    "saddle_seat": {
+      "default": 6.0
+    },
+    "saddle_clearance": {
+      "default": 0.1
+    },
+    "base_width": {
+      "default": 190.0
+    },
+    "base_length": {
+      "default": 28.0
+    },
+    "base_thickness": {
+      "default": 8.5
+    },
+    "wing_thickness": {
+      "default": 3.5
+    },
+    "front_margin": {
+      "default": 8.0
+    },
+    "corner_radius": {
+      "default": 3.0
+    },
+    "hole_offset": {
+      "default": 12.0
+    },
+    "string_hole": {
+      "default": 2.0
+    }
+  },
+  "derived": [
+    {
+      "id": "slot_z",
+      "expr": "string_height_saddle - slot_width / 2"
+    },
+    {
+      "id": "crest_z",
+      "expr": "slot_z + slot_depth"
+    },
+    {
+      "id": "centre_x",
+      "expr": "scale_length + (compensation_treble + compensation_bass) / 2"
+    },
+    {
+      "id": "slant",
+      "expr": "(compensation_bass - compensation_treble) / string_spread_saddle"
+    },
+    {
+      "id": "slant_deg",
+      "expr": "57.29577951308232 * slant * (1 - slant * slant / 3 + slant * slant * slant * slant / 5 - slant * slant * slant * slant * slant * slant / 7)"
+    },
+    {
+      "id": "courses",
+      "expr": "(string_count - string_count % course_size) / course_size"
+    },
+    {
+      "id": "pair",
+      "expr": "(course_size - 1) * course_spacing"
+    },
+    {
+      "id": "course_pitch",
+      "expr": "(string_spread_saddle - pair) / (courses > 1 ? courses - 1 : 1)"
+    },
+    {
+      "id": "first_y",
+      "expr": "courses > 1 ? string_spread_saddle / 2 : pair / 2"
+    },
+    {
+      "id": "rear",
+      "expr": "saddle_thickness / 2 + 1"
+    },
+    {
+      "id": "round_r",
+      "expr": "crest_radius < 15 ? 100 : crest_radius"
+    },
+    {
+      "id": "base_top",
+      "expr": "top_level + base_thickness"
+    },
+    {
+      "id": "seat_z",
+      "expr": "base_top - saddle_seat"
+    },
+    {
+      "id": "middle",
+      "expr": "centre_x - front_margin + base_length / 2"
+    },
+    {
+      "id": "break_raw",
+      "expr": "(slot_z - base_top) / hole_offset"
+    },
+    {
+      "id": "break_slope",
+      "expr": "break_raw > 1 ? 1 : (break_raw < 0 ? 0 : break_raw)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "wing_plate",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "base_length"
+        },
+        "d": {
+          "expr": "base_width"
+        },
+        "h": {
+          "expr": "wing_thickness"
+        }
+      }
+    },
+    {
+      "id": "wing_round",
+      "type": "fillet",
+      "inputs": {
+        "shape": "wing_plate"
+      },
+      "params": {
+        "edges": "|Z",
+        "radius": {
+          "expr": "corner_radius"
+        }
+      }
+    },
+    {
+      "id": "wings",
+      "type": "translate",
+      "inputs": {
+        "shape": "wing_round"
+      },
+      "params": {
+        "x": {
+          "expr": "middle"
+        },
+        "y": 0,
+        "z": {
+          "expr": "top_level + wing_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "block_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "base_length"
+        },
+        "d": {
+          "expr": "saddle_width + 12"
+        },
+        "h": {
+          "expr": "base_thickness"
+        }
+      }
+    },
+    {
+      "id": "block",
+      "type": "translate",
+      "inputs": {
+        "shape": "block_box"
+      },
+      "params": {
+        "x": {
+          "expr": "middle"
+        },
+        "y": 0,
+        "z": {
+          "expr": "top_level + base_thickness / 2"
+        }
+      }
+    },
+    {
+      "id": "base",
+      "type": "union",
+      "inputs": {
+        "a": "wings",
+        "b": "block"
+      }
+    },
+    {
+      "id": "slot_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "saddle_thickness + 2 * saddle_clearance"
+        },
+        "d": {
+          "expr": "saddle_width + 2 * saddle_clearance"
+        },
+        "h": 40
+      }
+    },
+    {
+      "id": "slot_up",
+      "type": "translate",
+      "inputs": {
+        "shape": "slot_box"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "seat_z + 20"
+        }
+      }
+    },
+    {
+      "id": "saddle_slot_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "slot_up"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "saddle_slot_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "saddle_slot_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "slotted_base",
+      "type": "cut",
+      "inputs": {
+        "a": "base",
+        "b": "saddle_slot_set"
+      }
+    },
+    {
+      "id": "hole_pin",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "string_hole > 0 ? string_hole / 2 : 0.5"
+        },
+        "h": 80
+      }
+    },
+    {
+      "id": "hole_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "hole_pin"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x - slant * first_y + hole_offset"
+        },
+        "y": {
+          "expr": "first_y"
+        },
+        "z": {
+          "expr": "top_level"
+        }
+      }
+    },
+    {
+      "id": "course_holes",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "hole_1"
+      },
+      "params": {
+        "count": {
+          "expr": "course_size"
+        },
+        "dx": {
+          "expr": "slant * course_spacing"
+        },
+        "dy": {
+          "expr": "-course_spacing"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "all_holes",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "course_holes"
+      },
+      "params": {
+        "count": {
+          "expr": "courses"
+        },
+        "dx": {
+          "expr": "slant * course_pitch"
+        },
+        "dy": {
+          "expr": "-course_pitch"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "bored_base",
+      "type": "cut",
+      "inputs": {
+        "a": "slotted_base",
+        "b": "all_holes"
+      }
+    },
+    {
+      "id": "bridge",
+      "type": "select",
+      "inputs": {
+        "if_true": "bored_base",
+        "if_false": "slotted_base"
+      },
+      "params": {
+        "when": {
+          "expr": "string_hole > 0"
+        }
+      }
+    },
+    {
+      "id": "bar_box",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "saddle_thickness"
+        },
+        "d": {
+          "expr": "saddle_width"
+        },
+        "h": {
+          "expr": "crest_z + 1 - seat_z"
+        }
+      }
+    },
+    {
+      "id": "bar",
+      "type": "translate",
+      "inputs": {
+        "shape": "bar_box"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "(crest_z + 1 + seat_z) / 2"
+        }
+      }
+    },
+    {
+      "id": "flat_crest_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -45,
+            -400
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            -400
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            {
+              "expr": "-rear * break_slope"
+            }
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -45,
+            -4.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "flat_crest_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "flat_crest_side"
+      },
+      "params": {
+        "height": 400
+      }
+    },
+    {
+      "id": "flat_crest",
+      "type": "translate",
+      "inputs": {
+        "shape": "flat_crest_long"
+      },
+      "params": {
+        "x": 0,
+        "y": 200,
+        "z": 0
+      }
+    },
+    {
+      "id": "round_crest_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -45,
+            0
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            {
+              "expr": "round_r - rear * break_slope"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "round_r"
+            }
+          ],
+          [
+            -45,
+            {
+              "expr": "round_r - 4.5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "round_crest_disc",
+      "type": "revolve",
+      "inputs": {
+        "profile": "round_crest_side"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 360
+      }
+    },
+    {
+      "id": "round_crest_block",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "45 + rear"
+        },
+        "d": 400,
+        "h": 400
+      }
+    },
+    {
+      "id": "round_crest_below",
+      "type": "translate",
+      "inputs": {
+        "shape": "round_crest_block"
+      },
+      "params": {
+        "x": {
+          "expr": "(rear - 45) / 2"
+        },
+        "y": 0,
+        "z": -200
+      }
+    },
+    {
+      "id": "round_crest_whole",
+      "type": "union",
+      "inputs": {
+        "a": "round_crest_disc",
+        "b": "round_crest_below"
+      }
+    },
+    {
+      "id": "round_crest",
+      "type": "translate",
+      "inputs": {
+        "shape": "round_crest_whole"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-round_r"
+        }
+      }
+    },
+    {
+      "id": "crest",
+      "type": "select",
+      "inputs": {
+        "if_true": "flat_crest",
+        "if_false": "round_crest"
+      },
+      "params": {
+        "when": {
+          "expr": "crest_radius < 15"
+        }
+      }
+    },
+    {
+      "id": "floor_low",
+      "type": "translate",
+      "inputs": {
+        "shape": "crest"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "slot_z"
+        }
+      }
+    },
+    {
+      "id": "floor_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "floor_low"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "floor_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "floor_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "string_bar",
+      "type": "box",
+      "params": {
+        "w": 80,
+        "d": {
+          "expr": "slot_width"
+        },
+        "h": 80
+      }
+    },
+    {
+      "id": "string_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "string_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": {
+          "expr": "first_y"
+        },
+        "z": {
+          "expr": "crest_z + 20"
+        }
+      }
+    },
+    {
+      "id": "course_1",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "string_1"
+      },
+      "params": {
+        "count": {
+          "expr": "course_size"
+        },
+        "dx": 0,
+        "dy": {
+          "expr": "-course_spacing"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "all_strings",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "course_1"
+      },
+      "params": {
+        "count": {
+          "expr": "courses"
+        },
+        "dx": 0,
+        "dy": {
+          "expr": "-course_pitch"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "slots",
+      "type": "cut",
+      "inputs": {
+        "a": "all_strings",
+        "b": "floor_set"
+      }
+    },
+    {
+      "id": "crest_high",
+      "type": "translate",
+      "inputs": {
+        "shape": "crest"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "crest_z"
+        }
+      }
+    },
+    {
+      "id": "saddle_shaped",
+      "type": "intersect",
+      "inputs": {
+        "a": "bar",
+        "b": "crest_high"
+      }
+    },
+    {
+      "id": "saddle_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "saddle_shaped"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "saddle_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "saddle_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "saddle_bar",
+      "type": "cut",
+      "inputs": {
+        "a": "saddle_set",
+        "b": "slots"
+      }
+    }
+  ],
+  "outputs": {
+    "bridge": "bridge",
+    "saddle": "saddle_bar"
+  }
+}

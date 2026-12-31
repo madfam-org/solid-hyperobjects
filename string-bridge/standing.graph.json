@@ -1,0 +1,1009 @@
+{
+  "version": "1.1.0",
+  "units": "mm",
+  "meta": {
+    "title": "Standing bridges, arched and movable (native graph)",
+    "notes": "The same solid as main.py from the same settings; y4d-spec --parity compares the two."
+  },
+  "parameters": {
+    "scale_length": {
+      "default": 650.0
+    },
+    "string_count": {
+      "default": 6
+    },
+    "course_size": {
+      "default": 1
+    },
+    "course_spacing": {
+      "default": 2.5
+    },
+    "string_spread_saddle": {
+      "default": 58.0
+    },
+    "string_height_saddle": {
+      "default": 13.5
+    },
+    "top_level": {
+      "default": 0.0
+    },
+    "compensation_treble": {
+      "default": 1.0
+    },
+    "compensation_bass": {
+      "default": 2.5
+    },
+    "saddle_thickness": {
+      "default": 3.0
+    },
+    "crest_radius": {
+      "default": 0.0
+    },
+    "slot_width": {
+      "default": 1.2
+    },
+    "slot_depth": {
+      "default": 0.5
+    },
+    "anchor_offset": {
+      "default": 70.0
+    },
+    "anchor_drop": {
+      "default": 10.0
+    },
+    "foot_length": {
+      "default": 6.0
+    },
+    "foot_span": {
+      "default": 72.0
+    },
+    "foot_width": {
+      "default": 12.0
+    },
+    "arch_height": {
+      "default": 4.0
+    },
+    "waist_width": {
+      "default": 56.0
+    },
+    "foot_count": {
+      "default": 3
+    }
+  },
+  "derived": [
+    {
+      "id": "slot_z",
+      "expr": "string_height_saddle - slot_width / 2"
+    },
+    {
+      "id": "crest_z",
+      "expr": "slot_z + slot_depth"
+    },
+    {
+      "id": "centre_x",
+      "expr": "scale_length + (compensation_treble + compensation_bass) / 2"
+    },
+    {
+      "id": "slant",
+      "expr": "(compensation_bass - compensation_treble) / string_spread_saddle"
+    },
+    {
+      "id": "slant_deg",
+      "expr": "57.29577951308232 * slant * (1 - slant * slant / 3 + slant * slant * slant * slant / 5 - slant * slant * slant * slant * slant * slant / 7)"
+    },
+    {
+      "id": "courses",
+      "expr": "(string_count - string_count % course_size) / course_size"
+    },
+    {
+      "id": "pair",
+      "expr": "(course_size - 1) * course_spacing"
+    },
+    {
+      "id": "course_pitch",
+      "expr": "(string_spread_saddle - pair) / (courses > 1 ? courses - 1 : 1)"
+    },
+    {
+      "id": "first_y",
+      "expr": "courses > 1 ? string_spread_saddle / 2 : pair / 2"
+    },
+    {
+      "id": "rear",
+      "expr": "saddle_thickness / 2 + 1"
+    },
+    {
+      "id": "round_r",
+      "expr": "crest_radius < 15 ? 100 : crest_radius"
+    },
+    {
+      "id": "break_slope",
+      "expr": "anchor_drop > anchor_offset ? 1 : anchor_drop / anchor_offset"
+    },
+    {
+      "id": "half_crest",
+      "expr": "string_spread_saddle / 2 + slot_width / 2 + 3"
+    },
+    {
+      "id": "tall",
+      "expr": "crest_z - top_level"
+    },
+    {
+      "id": "side_z",
+      "expr": "top_level + 0.12 * tall"
+    },
+    {
+      "id": "waist_z",
+      "expr": "top_level + tall / 2"
+    },
+    {
+      "id": "notch",
+      "expr": "0.16 * tall"
+    },
+    {
+      "id": "wide_gap",
+      "expr": "foot_span - 2 * foot_width"
+    },
+    {
+      "id": "gap",
+      "expr": "(foot_span - foot_count * foot_width) / (foot_count > 1 ? foot_count - 1 : 1)"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outline_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "YZ",
+        "points": [
+          [
+            {
+              "expr": "-foot_span / 2"
+            },
+            {
+              "expr": "top_level"
+            }
+          ],
+          [
+            {
+              "expr": "foot_span / 2"
+            },
+            {
+              "expr": "top_level"
+            }
+          ],
+          [
+            {
+              "expr": "foot_span / 2"
+            },
+            {
+              "expr": "side_z"
+            }
+          ],
+          [
+            {
+              "expr": "half_crest"
+            },
+            {
+              "expr": "crest_z"
+            }
+          ],
+          [
+            {
+              "expr": "half_crest"
+            },
+            {
+              "expr": "crest_z + 1"
+            }
+          ],
+          [
+            {
+              "expr": "-half_crest"
+            },
+            {
+              "expr": "crest_z + 1"
+            }
+          ],
+          [
+            {
+              "expr": "-half_crest"
+            },
+            {
+              "expr": "crest_z"
+            }
+          ],
+          [
+            {
+              "expr": "-foot_span / 2"
+            },
+            {
+              "expr": "side_z"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "outline_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "outline_side"
+      },
+      "params": {
+        "height": 100
+      }
+    },
+    {
+      "id": "outline",
+      "type": "translate",
+      "inputs": {
+        "shape": "outline_long"
+      },
+      "params": {
+        "x": -50,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "taper_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "saddle_thickness / 2 - foot_length"
+            },
+            {
+              "expr": "top_level"
+            }
+          ],
+          [
+            {
+              "expr": "saddle_thickness / 2"
+            },
+            {
+              "expr": "top_level"
+            }
+          ],
+          [
+            {
+              "expr": "saddle_thickness / 2"
+            },
+            {
+              "expr": "crest_z + 1"
+            }
+          ],
+          [
+            {
+              "expr": "-saddle_thickness / 2"
+            },
+            {
+              "expr": "crest_z + 1"
+            }
+          ],
+          [
+            {
+              "expr": "-saddle_thickness / 2"
+            },
+            {
+              "expr": "crest_z"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "taper_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "taper_side"
+      },
+      "params": {
+        "height": 400
+      }
+    },
+    {
+      "id": "taper",
+      "type": "translate",
+      "inputs": {
+        "shape": "taper_long"
+      },
+      "params": {
+        "x": 0,
+        "y": 200,
+        "z": 0
+      }
+    },
+    {
+      "id": "plate",
+      "type": "intersect",
+      "inputs": {
+        "a": "outline",
+        "b": "taper"
+      }
+    },
+    {
+      "id": "wide_opening_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "YZ",
+        "points": [
+          [
+            {
+              "expr": "-wide_gap / 2"
+            },
+            {
+              "expr": "top_level - 5"
+            }
+          ],
+          [
+            {
+              "expr": "wide_gap / 2"
+            },
+            {
+              "expr": "top_level - 5"
+            }
+          ],
+          [
+            {
+              "expr": "wide_gap / 2"
+            },
+            {
+              "expr": "top_level + arch_height / 2"
+            }
+          ],
+          [
+            {
+              "expr": "wide_gap / 4"
+            },
+            {
+              "expr": "top_level + arch_height"
+            }
+          ],
+          [
+            {
+              "expr": "-wide_gap / 4"
+            },
+            {
+              "expr": "top_level + arch_height"
+            }
+          ],
+          [
+            {
+              "expr": "-wide_gap / 2"
+            },
+            {
+              "expr": "top_level + arch_height / 2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wide_opening_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "wide_opening_side"
+      },
+      "params": {
+        "height": 100
+      }
+    },
+    {
+      "id": "wide_opening",
+      "type": "translate",
+      "inputs": {
+        "shape": "wide_opening_long"
+      },
+      "params": {
+        "x": -50,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "two_feet",
+      "type": "cut",
+      "inputs": {
+        "a": "plate",
+        "b": "wide_opening"
+      }
+    },
+    {
+      "id": "notch_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "YZ",
+        "points": [
+          [
+            {
+              "expr": "waist_width / 2"
+            },
+            {
+              "expr": "waist_z - 0.4 * notch"
+            }
+          ],
+          [
+            {
+              "expr": "waist_width / 2 + notch"
+            },
+            {
+              "expr": "waist_z - notch"
+            }
+          ],
+          [
+            150,
+            {
+              "expr": "waist_z - notch"
+            }
+          ],
+          [
+            150,
+            {
+              "expr": "waist_z + notch"
+            }
+          ],
+          [
+            {
+              "expr": "waist_width / 2 + notch"
+            },
+            {
+              "expr": "waist_z + notch"
+            }
+          ],
+          [
+            {
+              "expr": "waist_width / 2"
+            },
+            {
+              "expr": "waist_z + 0.4 * notch"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "notch_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "notch_side"
+      },
+      "params": {
+        "height": 100
+      }
+    },
+    {
+      "id": "notch_one",
+      "type": "translate",
+      "inputs": {
+        "shape": "notch_long"
+      },
+      "params": {
+        "x": -50,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "notches",
+      "type": "mirror",
+      "inputs": {
+        "shape": "notch_one"
+      },
+      "params": {
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "arched_plate",
+      "type": "cut",
+      "inputs": {
+        "a": "two_feet",
+        "b": "notches"
+      }
+    },
+    {
+      "id": "opening_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "YZ",
+        "points": [
+          [
+            {
+              "expr": "-gap / 2"
+            },
+            {
+              "expr": "top_level - 5"
+            }
+          ],
+          [
+            {
+              "expr": "gap / 2"
+            },
+            {
+              "expr": "top_level - 5"
+            }
+          ],
+          [
+            {
+              "expr": "gap / 2"
+            },
+            {
+              "expr": "top_level + arch_height / 2"
+            }
+          ],
+          [
+            {
+              "expr": "gap / 4"
+            },
+            {
+              "expr": "top_level + arch_height"
+            }
+          ],
+          [
+            {
+              "expr": "-gap / 4"
+            },
+            {
+              "expr": "top_level + arch_height"
+            }
+          ],
+          [
+            {
+              "expr": "-gap / 2"
+            },
+            {
+              "expr": "top_level + arch_height / 2"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "opening_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "opening_side"
+      },
+      "params": {
+        "height": 100
+      }
+    },
+    {
+      "id": "opening_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "opening_long"
+      },
+      "params": {
+        "x": -50,
+        "y": {
+          "expr": "-(foot_count > 2 ? foot_count - 2 : 0) / 2 * (gap + foot_width)"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "openings",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "opening_1"
+      },
+      "params": {
+        "count": {
+          "expr": "foot_count > 1 ? foot_count - 1 : 1"
+        },
+        "dx": 0,
+        "dy": {
+          "expr": "gap + foot_width"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "many_feet",
+      "type": "cut",
+      "inputs": {
+        "a": "plate",
+        "b": "openings"
+      }
+    },
+    {
+      "id": "movable_plate",
+      "type": "select",
+      "inputs": {
+        "if_true": "many_feet",
+        "if_false": "plate"
+      },
+      "params": {
+        "when": {
+          "expr": "foot_count > 1"
+        }
+      }
+    },
+    {
+      "id": "flat_crest_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -45,
+            -400
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            -400
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            {
+              "expr": "-rear * break_slope"
+            }
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -45,
+            -4.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "flat_crest_long",
+      "type": "extrude",
+      "inputs": {
+        "profile": "flat_crest_side"
+      },
+      "params": {
+        "height": 400
+      }
+    },
+    {
+      "id": "flat_crest",
+      "type": "translate",
+      "inputs": {
+        "shape": "flat_crest_long"
+      },
+      "params": {
+        "x": 0,
+        "y": 200,
+        "z": 0
+      }
+    },
+    {
+      "id": "round_crest_side",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            -45,
+            0
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            0
+          ],
+          [
+            {
+              "expr": "rear"
+            },
+            {
+              "expr": "round_r - rear * break_slope"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "round_r"
+            }
+          ],
+          [
+            -45,
+            {
+              "expr": "round_r - 4.5"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "round_crest_disc",
+      "type": "revolve",
+      "inputs": {
+        "profile": "round_crest_side"
+      },
+      "params": {
+        "axis": "x",
+        "angle": 360
+      }
+    },
+    {
+      "id": "round_crest_block",
+      "type": "box",
+      "params": {
+        "w": {
+          "expr": "45 + rear"
+        },
+        "d": 400,
+        "h": 400
+      }
+    },
+    {
+      "id": "round_crest_below",
+      "type": "translate",
+      "inputs": {
+        "shape": "round_crest_block"
+      },
+      "params": {
+        "x": {
+          "expr": "(rear - 45) / 2"
+        },
+        "y": 0,
+        "z": -200
+      }
+    },
+    {
+      "id": "round_crest_whole",
+      "type": "union",
+      "inputs": {
+        "a": "round_crest_disc",
+        "b": "round_crest_below"
+      }
+    },
+    {
+      "id": "round_crest",
+      "type": "translate",
+      "inputs": {
+        "shape": "round_crest_whole"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "-round_r"
+        }
+      }
+    },
+    {
+      "id": "crest",
+      "type": "select",
+      "inputs": {
+        "if_true": "flat_crest",
+        "if_false": "round_crest"
+      },
+      "params": {
+        "when": {
+          "expr": "crest_radius < 15"
+        }
+      }
+    },
+    {
+      "id": "floor_low",
+      "type": "translate",
+      "inputs": {
+        "shape": "crest"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "slot_z"
+        }
+      }
+    },
+    {
+      "id": "floor_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "floor_low"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "floor_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "floor_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "string_bar",
+      "type": "box",
+      "params": {
+        "w": 80,
+        "d": {
+          "expr": "slot_width"
+        },
+        "h": 80
+      }
+    },
+    {
+      "id": "string_1",
+      "type": "translate",
+      "inputs": {
+        "shape": "string_bar"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": {
+          "expr": "first_y"
+        },
+        "z": {
+          "expr": "crest_z + 20"
+        }
+      }
+    },
+    {
+      "id": "course_1",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "string_1"
+      },
+      "params": {
+        "count": {
+          "expr": "course_size"
+        },
+        "dx": 0,
+        "dy": {
+          "expr": "-course_spacing"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "all_strings",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "course_1"
+      },
+      "params": {
+        "count": {
+          "expr": "courses"
+        },
+        "dx": 0,
+        "dy": {
+          "expr": "-course_pitch"
+        },
+        "dz": 0
+      }
+    },
+    {
+      "id": "slots",
+      "type": "cut",
+      "inputs": {
+        "a": "all_strings",
+        "b": "floor_set"
+      }
+    },
+    {
+      "id": "crest_high",
+      "type": "translate",
+      "inputs": {
+        "shape": "crest"
+      },
+      "params": {
+        "x": 0,
+        "y": 0,
+        "z": {
+          "expr": "crest_z"
+        }
+      }
+    },
+    {
+      "id": "arched_shaped",
+      "type": "intersect",
+      "inputs": {
+        "a": "arched_plate",
+        "b": "crest_high"
+      }
+    },
+    {
+      "id": "arched_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "arched_shaped"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "arched_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "arched_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "arched_bridge",
+      "type": "cut",
+      "inputs": {
+        "a": "arched_set",
+        "b": "slots"
+      }
+    },
+    {
+      "id": "movable_shaped",
+      "type": "intersect",
+      "inputs": {
+        "a": "movable_plate",
+        "b": "crest_high"
+      }
+    },
+    {
+      "id": "movable_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "movable_shaped"
+      },
+      "params": {
+        "axis": "z",
+        "angle": {
+          "expr": "slant_deg"
+        }
+      }
+    },
+    {
+      "id": "movable_set",
+      "type": "translate",
+      "inputs": {
+        "shape": "movable_turned"
+      },
+      "params": {
+        "x": {
+          "expr": "centre_x"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "movable_bridge",
+      "type": "cut",
+      "inputs": {
+        "a": "movable_set",
+        "b": "slots"
+      }
+    }
+  ],
+  "outputs": {
+    "arched_bridge": "arched_bridge",
+    "movable_bridge": "movable_bridge"
+  }
+}
