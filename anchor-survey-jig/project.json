@@ -1,0 +1,235 @@
+{
+  "project": {
+    "slug": "anchor-survey-jig",
+    "name": "Anchor Survey Jig",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/anchor-survey-jig.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "inspection",
+      "datum",
+      "jig",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Open survey frame with four target apertures and an asymmetric datum pair.",
+      "es": "Marco abierto con cuatro orificios y dos referencias asimétricas para levantamiento."
+    }
+  },
+  "modes": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Survey frame",
+        "es": "Marco de referencia"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "plate"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Survey frame",
+        "es": "Marco de referencia"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "geometry",
+      "label": {
+        "en": "Anchor pattern",
+        "es": "Patrón de anclajes"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "span_mm",
+      "type": "slider",
+      "label": {
+        "en": "Horizontal spacing (mm)",
+        "es": "Paso horizontal (mm)"
+      },
+      "group": "geometry",
+      "default": 160,
+      "min": 90,
+      "max": 260,
+      "step": 1
+    },
+    {
+      "id": "pitch_mm",
+      "type": "slider",
+      "label": {
+        "en": "Vertical spacing (mm)",
+        "es": "Paso vertical (mm)"
+      },
+      "group": "geometry",
+      "default": 140,
+      "min": 90,
+      "max": 240,
+      "step": 1
+    },
+    {
+      "id": "height_mm",
+      "type": "slider",
+      "label": {
+        "en": "Frame thickness (mm)",
+        "es": "Espesor (mm)"
+      },
+      "group": "geometry",
+      "default": 6,
+      "min": 4,
+      "max": 10,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact",
+        "es": "Compacto"
+      },
+      "mode": "plate",
+      "values": {
+        "span_mm": 90,
+        "pitch_mm": 90,
+        "height_mm": 4
+      }
+    },
+    {
+      "id": "wide",
+      "label": {
+        "en": "Wide span",
+        "es": "Extendido"
+      },
+      "mode": "plate",
+      "values": {
+        "span_mm": 260,
+        "pitch_mm": 240,
+        "height_mm": 10
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        148,
+        -211,
+        212
+      ]
+    },
+    {
+      "id": "face",
+      "label": {
+        "en": "Top view",
+        "es": "Vista superior"
+      },
+      "position": [
+        0,
+        -1,
+        300
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "construction",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Reference frame",
+          "es": "Marco de referencia"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "span_mm",
+          "pitch_mm",
+          "height_mm"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Four anchor points that are slightly off cost a drilled hole each. An open frame with sight apertures at the planned corners lets a small crew see the whole pattern on the floor before anyone drills, and record how far each mark is from its target.",
+      "es": "Cuatro puntos de anclaje apenas desviados cuestan un barreno cada uno. Un marco abierto con mirillas en las esquinas previstas permite que una cuadrilla pequeña vea el patrón completo en el piso antes de perforar y registre cuánto se aparta cada marca."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "span_mm + 36 <= 256 && pitch_mm + 36 <= 256",
+      "severity": "warning",
+      "message": {
+        "en": "Longer than 256 mm: it will not lie flat on a common printer bed. Cut it from sheet or split it.",
+        "es": "Más de 256 mm: no cabe plana en una cama de impresión común. Córtala de lámina o divídela."
+      },
+      "applies_to": [
+        "span_mm",
+        "pitch_mm"
+      ]
+    }
+  ]
+}
