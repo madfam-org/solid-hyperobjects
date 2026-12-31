@@ -1,0 +1,247 @@
+{
+  "project": {
+    "slug": "journal-v-cradle",
+    "name": "Two-land Journal V Cradle",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/journal-v-cradle.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "inspection",
+      "shaft",
+      "fixture",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Two 90-degree V supports for a cylindrical specimen.",
+      "es": "Dos soportes en V de 90 grados para una muestra cilíndrica."
+    }
+  },
+  "modes": [
+    {
+      "id": "cradle",
+      "label": {
+        "en": "Journal cradle",
+        "es": "Cuna en V"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "cradle"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "cradle",
+      "label": {
+        "en": "Journal cradle",
+        "es": "Cuna en V"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "geometry",
+      "label": {
+        "en": "Cradle geometry",
+        "es": "Geometría de la cuna"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "diameter_mm",
+      "type": "slider",
+      "label": {
+        "en": "Specimen (mm)",
+        "es": "Muestra (mm)"
+      },
+      "group": "geometry",
+      "default": 12,
+      "min": 8,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "id": "pitch_mm",
+      "type": "slider",
+      "label": {
+        "en": "Land spacing (mm)",
+        "es": "Entre centros (mm)"
+      },
+      "group": "geometry",
+      "default": 56,
+      "min": 36,
+      "max": 90,
+      "step": 2
+    },
+    {
+      "id": "width_mm",
+      "type": "slider",
+      "label": {
+        "en": "Land width (mm)",
+        "es": "Ancho del apoyo (mm)"
+      },
+      "group": "geometry",
+      "default": 8,
+      "min": 5,
+      "max": 12,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact",
+        "es": "Compacta"
+      },
+      "mode": "cradle",
+      "values": {
+        "diameter_mm": 8,
+        "pitch_mm": 36,
+        "width_mm": 6
+      }
+    },
+    {
+      "id": "wide",
+      "label": {
+        "en": "Wide span",
+        "es": "Larga"
+      },
+      "mode": "cradle",
+      "values": {
+        "diameter_mm": 24,
+        "pitch_mm": 90,
+        "width_mm": 12
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        78,
+        108,
+        84
+      ]
+    },
+    {
+      "id": "face",
+      "label": {
+        "en": "End view",
+        "es": "Vista de extremo"
+      },
+      "position": [
+        140,
+        0,
+        18
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Specimen and supports",
+          "es": "Muestra y apoyos"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "diameter_mm",
+          "pitch_mm",
+          "width_mm"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Looking at a worn shaft starts with holding it still in the same place twice. Two open Vs on one base are the simplest way, and a repair shop can make a pair for the diameter in front of it.",
+      "es": "Revisar un eje gastado empieza por sostenerlo dos veces en el mismo lugar. Dos V abiertas sobre una base son la forma más simple, y un taller de reparación puede hacerlas para el diámetro que tiene enfrente."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "pitch_mm - width_mm >= 2 * width_mm",
+      "severity": "error",
+      "message": {
+        "en": "Keep two land widths clear between the supports.",
+        "es": "Deja libre el ancho de dos apoyos entre los soportes."
+      },
+      "applies_to": [
+        "pitch_mm",
+        "width_mm"
+      ]
+    },
+    {
+      "rule": "pitch_mm >= 2 * diameter_mm",
+      "severity": "warning",
+      "message": {
+        "en": "The supports are closer than two diameters: the axis is poorly defined.",
+        "es": "Los apoyos están a menos de dos diámetros: el eje queda mal definido."
+      },
+      "applies_to": [
+        "pitch_mm",
+        "diameter_mm"
+      ]
+    }
+  ]
+}
