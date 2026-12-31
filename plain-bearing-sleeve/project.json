@@ -1,0 +1,235 @@
+{
+  "project": {
+    "slug": "plain-bearing-sleeve",
+    "name": "Straight Plain Bearing Sleeve",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/plain-bearing-sleeve.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "bearing",
+      "shaft",
+      "sleeve",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Nominal cylindrical sleeve for checking a shaft and housing layout.",
+      "es": "Casquillo cilíndrico nominal para verificar la distribución de eje y alojamiento."
+    }
+  },
+  "modes": [
+    {
+      "id": "sleeve",
+      "label": {
+        "en": "Plain sleeve",
+        "es": "Casquillo liso"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "sleeve"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "sleeve",
+      "label": {
+        "en": "Plain sleeve",
+        "es": "Casquillo liso"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "geometry",
+      "label": {
+        "en": "Sleeve geometry",
+        "es": "Geometría del casquillo"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bore_mm",
+      "type": "slider",
+      "label": {
+        "en": "Bore (mm)",
+        "es": "Diámetro interior (mm)"
+      },
+      "group": "geometry",
+      "default": 12,
+      "min": 4,
+      "max": 40,
+      "step": 1
+    },
+    {
+      "id": "wall_mm",
+      "type": "slider",
+      "label": {
+        "en": "Wall (mm)",
+        "es": "Espesor de pared (mm)"
+      },
+      "group": "geometry",
+      "default": 1,
+      "min": 0.5,
+      "max": 4,
+      "step": 0.5
+    },
+    {
+      "id": "length_mm",
+      "type": "slider",
+      "label": {
+        "en": "Length (mm)",
+        "es": "Longitud (mm)"
+      },
+      "group": "geometry",
+      "default": 15,
+      "min": 4,
+      "max": 60,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "thin",
+      "label": {
+        "en": "Thin sleeve",
+        "es": "Casquillo fino"
+      },
+      "mode": "sleeve",
+      "values": {
+        "bore_mm": 6,
+        "wall_mm": 0.5,
+        "length_mm": 8
+      }
+    },
+    {
+      "id": "long",
+      "label": {
+        "en": "Long sleeve",
+        "es": "Casquillo largo"
+      },
+      "mode": "sleeve",
+      "values": {
+        "bore_mm": 24,
+        "wall_mm": 2,
+        "length_mm": 40
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        24,
+        24,
+        28
+      ]
+    },
+    {
+      "id": "face",
+      "label": {
+        "en": "End view",
+        "es": "Vista de extremo"
+      },
+      "position": [
+        0,
+        0,
+        44
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Shaft and housing",
+          "es": "Eje y alojamiento"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "bore_mm",
+          "wall_mm",
+          "length_mm"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "A plain bearing is a cheap wearing part that keeps a machine in service. A correct envelope in the drawing leaves room for a part anyone can buy, instead of a shaft running in the frame itself.",
+      "es": "Un buje liso es una pieza de desgaste barata que mantiene en servicio una máquina. Un volumen correcto en el dibujo deja lugar para una pieza que cualquiera puede comprar, en vez de un eje que gira en el propio bastidor."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "bore_mm <= 30 * wall_mm",
+      "severity": "warning",
+      "message": {
+        "en": "The wall is thinner than one thirtieth of the bore: it can lose its roundness when pressed in.",
+        "es": "La pared mide menos de un treintavo del diámetro: puede perder redondez al insertarse."
+      },
+      "applies_to": [
+        "bore_mm",
+        "wall_mm"
+      ]
+    }
+  ]
+}
