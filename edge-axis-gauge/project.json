@@ -1,0 +1,311 @@
+{
+  "project": {
+    "slug": "edge-axis-gauge",
+    "name": "Edge Axis Gauge",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/edge-axis-gauge.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "gauge",
+      "clearance",
+      "fixture",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Reserve opposed contact patches and a raised outboard axis at a straight panel edge. Check clearance with a loose gauge only.",
+      "es": "Reserva huellas de contacto opuestas y un eje exterior elevado en el canto recto de un tablero. Comprueba el espacio con una galga suelta."
+    }
+  },
+  "modes": [
+    {
+      "id": "gauge",
+      "label": {
+        "en": "Edge check",
+        "es": "Control de canto"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "gauge"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "gauge",
+      "label": {
+        "en": "Space gauge",
+        "es": "Galga de espacio"
+      },
+      "color": "#347A89",
+      "render_mode": 0
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "panel",
+      "label": {
+        "en": "Panel and pads",
+        "es": "Tablero y almohadillas"
+      }
+    },
+    {
+      "id": "axis",
+      "label": {
+        "en": "Outer axis",
+        "es": "Eje exterior"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "gap",
+      "group": "panel",
+      "type": "slider",
+      "min": 8,
+      "max": 80,
+      "step": 1,
+      "default": 30,
+      "label": {
+        "en": "Panel thickness (mm)",
+        "es": "Espesor del tablero (mm)"
+      }
+    },
+    {
+      "id": "pad_reach",
+      "group": "panel",
+      "type": "slider",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "default": 48,
+      "label": {
+        "en": "Inward reach (mm)",
+        "es": "Alcance interior (mm)"
+      }
+    },
+    {
+      "id": "jaw_width",
+      "group": "panel",
+      "type": "slider",
+      "min": 32,
+      "max": 100,
+      "step": 1,
+      "default": 56,
+      "label": {
+        "en": "Plate width (mm)",
+        "es": "Ancho de placa (mm)"
+      }
+    },
+    {
+      "id": "axis_offset",
+      "group": "axis",
+      "type": "slider",
+      "min": 14,
+      "max": 60,
+      "step": 1,
+      "default": 26,
+      "label": {
+        "en": "Axis from edge (mm)",
+        "es": "Distancia del eje al canto (mm)"
+      }
+    },
+    {
+      "id": "boss_d",
+      "group": "axis",
+      "type": "slider",
+      "min": 12,
+      "max": 60,
+      "step": 1,
+      "default": 32,
+      "label": {
+        "en": "Witness diameter (mm)",
+        "es": "Diámetro del testigo (mm)"
+      }
+    },
+    {
+      "id": "boss_top",
+      "group": "axis",
+      "type": "slider",
+      "min": 22,
+      "max": 80,
+      "step": 1,
+      "default": 38,
+      "label": {
+        "en": "Top elevation (mm)",
+        "es": "Altura superior (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "2 * axis_offset >= boss_d + 16",
+      "applies_to": [
+        "axis_offset",
+        "boss_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave 8 mm between the witness and the panel edge.",
+        "es": "Deja 8 mm entre el testigo y el canto."
+      }
+    },
+    {
+      "rule": "jaw_width >= boss_d + 4",
+      "applies_to": [
+        "jaw_width",
+        "boss_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave 2 mm per side around the witness.",
+        "es": "Deja 2 mm por lado alrededor del testigo."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "narrow",
+      "mode": "gauge",
+      "label": {
+        "en": "Narrow shelf",
+        "es": "Repisa angosta"
+      },
+      "values": {
+        "gap": 16,
+        "pad_reach": 33,
+        "jaw_width": 38,
+        "axis_offset": 19,
+        "boss_d": 20,
+        "boss_top": 25
+      }
+    },
+    {
+      "id": "deep",
+      "mode": "gauge",
+      "label": {
+        "en": "Deep worktop",
+        "es": "Cubierta gruesa"
+      },
+      "values": {
+        "gap": 66,
+        "pad_reach": 72,
+        "jaw_width": 85,
+        "axis_offset": 42,
+        "boss_d": 54,
+        "boss_top": 55
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        -130,
+        -200,
+        110
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Profile",
+        "es": "Perfil"
+      },
+      "position": [
+        0,
+        -230,
+        0
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "panel_seat",
+        "label": {
+          "en": "Pad footprints",
+          "es": "Huellas de contacto"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "gap",
+          "pad_reach",
+          "jaw_width"
+        ]
+      },
+      {
+        "id": "axis_face",
+        "label": {
+          "en": "Axis witness",
+          "es": "Testigo de eje"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "axis_offset",
+          "boss_d",
+          "boss_top"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Clamps and arms for panel edges are often bought and returned because something under the edge was in the way. A printable stand-in for the space they take lets anyone check first.",
+      "es": "Las prensas y brazos para cantos de tablero suelen comprarse y devolverse porque algo estorbaba bajo el canto. Un sustituto imprimible del espacio que ocupan permite comprobarlo antes."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
