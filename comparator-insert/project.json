@@ -1,0 +1,265 @@
+{
+  "project": {
+    "slug": "comparator-insert",
+    "name": "Comparator Insert",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "metrology",
+      "probe",
+      "insert",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Four inline displacement sensors on a separate, indexed support insert.",
+      "es": "Cuatro sensores de desplazamiento alineados en un inserto independiente con marca de orientación."
+    },
+    "thumbnail": "/projects/comparator-insert.webp"
+  },
+  "modes": [
+    {
+      "id": "insert",
+      "label": {
+        "en": "Insert",
+        "es": "Inserto"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "insert"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "insert",
+      "label": {
+        "en": "Insert",
+        "es": "Inserto"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "fit",
+      "label": {
+        "en": "Fit",
+        "es": "Ajuste"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "type": "slider",
+      "label": {
+        "en": "Pitch (mm)",
+        "es": "Paso (mm)"
+      },
+      "group": "fit",
+      "default": 12,
+      "min": 9,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "id": "breadth",
+      "type": "slider",
+      "label": {
+        "en": "Width (mm)",
+        "es": "Ancho (mm)"
+      },
+      "group": "fit",
+      "default": 14,
+      "min": 12,
+      "max": 26,
+      "step": 1
+    },
+    {
+      "id": "thickness",
+      "type": "slider",
+      "label": {
+        "en": "Thickness (mm)",
+        "es": "Espesor (mm)"
+      },
+      "group": "fit",
+      "default": 12,
+      "min": 6,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "bore_tenths",
+      "type": "slider",
+      "label": {
+        "en": "Bore (0.1 mm)",
+        "es": "Orificio (0.1 mm)"
+      },
+      "group": "fit",
+      "default": 41,
+      "min": 32,
+      "max": 52,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "small",
+      "label": {
+        "en": "Small",
+        "es": "Pequeña"
+      },
+      "mode": "insert",
+      "values": {
+        "pitch": 9,
+        "breadth": 12,
+        "thickness": 6,
+        "bore_tenths": 32
+      }
+    },
+    {
+      "id": "large",
+      "label": {
+        "en": "Large",
+        "es": "Grande"
+      },
+      "mode": "insert",
+      "values": {
+        "pitch": 24,
+        "breadth": 26,
+        "thickness": 20,
+        "bore_tenths": 52
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        180,
+        -240,
+        170
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "End",
+        "es": "Extremo",
+        "fr": "Bout",
+        "pt": "Extremidade"
+      },
+      "position": [
+        -240,
+        0,
+        0
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "fit",
+        "label": {
+          "en": "Probe pattern",
+          "es": "Patrón de sondas"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "pitch",
+          "breadth",
+          "thickness",
+          "bore_tenths"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Comparing heights at four points needs the four sensors at known spacing, and commercial holders cost more than the sensors. A removable insert lets a small lab change the spacing by making one simple part.",
+      "es": "Comparar alturas en cuatro puntos exige que los cuatro sensores estén a distancias conocidas, y los soportes comerciales cuestan más que los sensores. Un inserto desmontable permite a un laboratorio pequeño cambiar la separación fabricando una sola pieza simple."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "pitch - bore_tenths / 10 >= 3",
+      "severity": "error",
+      "message": {
+        "en": "Keep at least 3 mm between neighboring seats.",
+        "es": "Deja al menos 3 mm entre asientos vecinos."
+      },
+      "applies_to": [
+        "pitch",
+        "bore_tenths"
+      ]
+    },
+    {
+      "rule": "breadth - bore_tenths / 10 >= 6",
+      "severity": "error",
+      "message": {
+        "en": "Keep at least 3 mm beside each seat.",
+        "es": "Deja al menos 3 mm a cada lado de los asientos."
+      },
+      "applies_to": [
+        "breadth",
+        "bore_tenths"
+      ]
+    }
+  ]
+}
