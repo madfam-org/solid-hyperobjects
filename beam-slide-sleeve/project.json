@@ -1,0 +1,286 @@
+{
+  "project": {
+    "slug": "beam-slide-sleeve",
+    "name": "Square Beam Slide Sleeve",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/beam-slide-sleeve.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "sleeve",
+      "square-beam",
+      "clearance",
+      "gauge",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Compare a square through opening against a beam while keeping the exterior size and flat landing faces fixed. Loose fit gauge only.",
+      "es": "Compara un paso cuadrado con una barra sin cambiar el tamaño exterior ni las caras planas de apoyo. Solo para comprobar el ajuste sin carga."
+    }
+  },
+  "modes": [
+    {
+      "id": "sleeve",
+      "label": {
+        "en": "Square opening",
+        "es": "Paso cuadrado"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "sleeve"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "sleeve",
+      "label": {
+        "en": "Slide sleeve",
+        "es": "Manguito deslizante"
+      },
+      "color": "#347A89",
+      "render_mode": 0
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "fit",
+      "label": {
+        "en": "Square opening",
+        "es": "Paso cuadrado"
+      }
+    },
+    {
+      "id": "body",
+      "label": {
+        "en": "Outside profile",
+        "es": "Perfil exterior"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "beam_size",
+      "group": "fit",
+      "type": "slider",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "default": 30,
+      "label": {
+        "en": "Beam side (mm)",
+        "es": "Lado de barra (mm)"
+      }
+    },
+    {
+      "id": "face_gap",
+      "group": "fit",
+      "type": "slider",
+      "min": 0.1,
+      "max": 4,
+      "step": 0.1,
+      "default": 0.6,
+      "label": {
+        "en": "Gap per face (mm)",
+        "es": "Holgura por cara (mm)"
+      }
+    },
+    {
+      "id": "outer_size",
+      "group": "body",
+      "type": "slider",
+      "min": 18,
+      "max": 120,
+      "step": 1,
+      "default": 46,
+      "label": {
+        "en": "Outside side (mm)",
+        "es": "Lado exterior (mm)"
+      }
+    },
+    {
+      "id": "span_x",
+      "group": "body",
+      "type": "slider",
+      "min": 12,
+      "max": 200,
+      "step": 1,
+      "default": 56,
+      "label": {
+        "en": "Sleeve length (mm)",
+        "es": "Largo del manguito (mm)"
+      }
+    },
+    {
+      "id": "corner_r",
+      "group": "body",
+      "type": "slider",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 3,
+      "label": {
+        "en": "Outer radius (mm)",
+        "es": "Radio exterior (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "outer_size >= beam_size + 2 * face_gap + 2 * corner_r + 2",
+      "applies_to": [
+        "beam_size",
+        "face_gap",
+        "outer_size",
+        "corner_r"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave at least the outer radius plus 1 mm of wall on each side.",
+        "es": "Deja en cada lado una pared de al menos el radio exterior más 1 mm."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "mode": "sleeve",
+      "values": {
+        "beam_size": 16,
+        "face_gap": 0.3,
+        "outer_size": 26,
+        "span_x": 32,
+        "corner_r": 2
+      },
+      "label": {
+        "en": "Compact sample",
+        "es": "Muestra compacta"
+      }
+    },
+    {
+      "id": "wide",
+      "mode": "sleeve",
+      "values": {
+        "beam_size": 60,
+        "face_gap": 1.2,
+        "outer_size": 88,
+        "span_x": 96,
+        "corner_r": 7
+      },
+      "label": {
+        "en": "Wide sample",
+        "es": "Muestra ancha"
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        -200,
+        -100,
+        60
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "End view",
+        "es": "Vista de extremo"
+      },
+      "position": [
+        -230,
+        0,
+        0
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "opening",
+        "label": {
+          "en": "Square passage",
+          "es": "Paso cuadrado"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "beam_size",
+          "face_gap"
+        ]
+      },
+      {
+        "id": "landing",
+        "label": {
+          "en": "Flat landing",
+          "es": "Cara de apoyo"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "outer_size",
+          "span_x",
+          "corner_r"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "How much clearance a sleeve needs on square bar depends on the bar in hand. A short loose gauge with fixed outer faces lets a builder compare several gaps cheaply before committing a long part to one of them.",
+      "es": "La holgura que necesita un manguito sobre barra cuadrada depende de la barra disponible. Una galga corta y suelta, con caras exteriores fijas, permite comparar varias holguras a bajo costo antes de fabricar una pieza larga."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
