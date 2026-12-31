@@ -1,0 +1,253 @@
+{
+  "project": {
+    "slug": "reference-array-plate",
+    "name": "Reference Array Plate",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "metrology",
+      "probe",
+      "plate",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Four inline probe guides with four outboard guides for monitoring reference motion.",
+      "es": "Cuatro guías de sonda en línea y cuatro guías exteriores para medir el movimiento de referencia."
+    },
+    "thumbnail": "/projects/reference-array-plate.webp"
+  },
+  "modes": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Plate",
+        "es": "Placa"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "plate"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Plate",
+        "es": "Placa"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "fit",
+      "label": {
+        "en": "Fit",
+        "es": "Ajuste"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "type": "slider",
+      "label": {
+        "en": "Signal pitch (mm)",
+        "es": "Paso de señal (mm)"
+      },
+      "group": "fit",
+      "default": 12,
+      "min": 10,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "id": "offset",
+      "type": "slider",
+      "label": {
+        "en": "Reference offset (mm)",
+        "es": "Distancia de referencia (mm)"
+      },
+      "group": "fit",
+      "default": 64,
+      "min": 44,
+      "max": 86,
+      "step": 1
+    },
+    {
+      "id": "thickness",
+      "type": "slider",
+      "label": {
+        "en": "Thickness (mm)",
+        "es": "Espesor (mm)"
+      },
+      "group": "fit",
+      "default": 12,
+      "min": 8,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "id": "bore_tenths",
+      "type": "slider",
+      "label": {
+        "en": "Guide diameter (0.1 mm)",
+        "es": "Diámetro de guía (0.1 mm)"
+      },
+      "group": "fit",
+      "default": 82,
+      "min": 52,
+      "max": 86,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "small",
+      "label": {
+        "en": "Small",
+        "es": "Pequeña"
+      },
+      "mode": "plate",
+      "values": {
+        "pitch": 10,
+        "offset": 44,
+        "thickness": 8,
+        "bore_tenths": 52
+      }
+    },
+    {
+      "id": "large",
+      "label": {
+        "en": "Large",
+        "es": "Grande"
+      },
+      "mode": "plate",
+      "values": {
+        "pitch": 24,
+        "offset": 86,
+        "thickness": 20,
+        "bore_tenths": 86
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        180,
+        -240,
+        170
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "End",
+        "es": "Extremo",
+        "fr": "Bout",
+        "pt": "Extremidade"
+      },
+      "position": [
+        -240,
+        0,
+        0
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "fit",
+        "label": {
+          "en": "Probe pattern",
+          "es": "Patrón de sondas"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "pitch",
+          "offset",
+          "thickness",
+          "bore_tenths"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Measuring a small movement means little if the reference moved too. A layout that watches the reference on both sides at the same time teaches that check and lets a small lab repeat it.",
+      "es": "Medir un movimiento pequeño dice poco si la referencia también se movió. Una distribución que vigila la referencia por ambos lados al mismo tiempo enseña esa comprobación y permite repetirla en un laboratorio pequeño."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "pitch - bore_tenths / 10 >= 3",
+      "severity": "warning",
+      "message": {
+        "en": "Less than 3 mm remain between neighboring guides.",
+        "es": "Quedan menos de 3 mm entre guías vecinas."
+      },
+      "applies_to": [
+        "pitch",
+        "bore_tenths"
+      ]
+    }
+  ]
+}
