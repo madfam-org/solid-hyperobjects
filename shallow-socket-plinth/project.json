@@ -1,0 +1,358 @@
+{
+  "project": {
+    "name": "Shallow Socket Plinth",
+    "slug": "shallow-socket-plinth",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "thumbnail": "/projects/shallow-socket-plinth.webp",
+    "difficulty": "beginner",
+    "description": {
+      "en": "Trial adapter for a straight round recess and a rectangular foot. A shoulder rests on the rim and a shallow seat locates the foot. Loose placement for inert bench samples only.",
+      "es": "Adaptador de prueba entre una cavidad cilíndrica y un pie rectangular. La pestaña se apoya en el borde y el rebaje centra el pie. Ajuste libre para muestras inertes de banco."
+    },
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "plinth",
+      "socket",
+      "fit",
+      "adapter",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    }
+  },
+  "modes": [
+    {
+      "id": "plinth",
+      "label": {
+        "en": "Shallow socket",
+        "es": "Cavidad poco profunda"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "plinth"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plinth",
+      "render_mode": 0,
+      "color": "#B38C50",
+      "label": {
+        "en": "Plinth",
+        "es": "Base"
+      }
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "base",
+      "label": {
+        "en": "Spigot and flange",
+        "es": "Espiga y pestaña"
+      }
+    },
+    {
+      "id": "seat",
+      "label": {
+        "en": "Foot seat",
+        "es": "Asiento del pie"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spigot_d",
+      "type": "slider",
+      "group": "base",
+      "default": 68,
+      "min": 32,
+      "max": 150,
+      "step": 0.5,
+      "label": {
+        "en": "Spigot diameter (mm)",
+        "es": "Diámetro de espiga (mm)"
+      }
+    },
+    {
+      "id": "spigot_h",
+      "type": "slider",
+      "group": "base",
+      "default": 9,
+      "min": 4,
+      "max": 28,
+      "step": 0.5,
+      "label": {
+        "en": "Spigot length (mm)",
+        "es": "Longitud de espiga (mm)"
+      }
+    },
+    {
+      "id": "flange_d",
+      "type": "slider",
+      "group": "base",
+      "default": 84,
+      "min": 40,
+      "max": 180,
+      "step": 0.5,
+      "label": {
+        "en": "Flange diameter (mm)",
+        "es": "Diámetro de pestaña (mm)"
+      }
+    },
+    {
+      "id": "flange_h",
+      "type": "slider",
+      "group": "base",
+      "default": 8,
+      "min": 4,
+      "max": 20,
+      "step": 0.5,
+      "label": {
+        "en": "Flange thickness (mm)",
+        "es": "Espesor de pestaña (mm)"
+      }
+    },
+    {
+      "id": "foot_w",
+      "type": "slider",
+      "group": "seat",
+      "default": 36,
+      "min": 8,
+      "max": 120,
+      "step": 0.5,
+      "label": {
+        "en": "Foot width along X (mm)",
+        "es": "Ancho del pie en X (mm)"
+      }
+    },
+    {
+      "id": "foot_d",
+      "type": "slider",
+      "group": "seat",
+      "default": 44,
+      "min": 8,
+      "max": 120,
+      "step": 0.5,
+      "label": {
+        "en": "Foot depth along Y (mm)",
+        "es": "Fondo del pie en Y (mm)"
+      }
+    },
+    {
+      "id": "clearance",
+      "type": "slider",
+      "group": "seat",
+      "default": 0.5,
+      "min": 0.1,
+      "max": 2,
+      "step": 0.1,
+      "label": {
+        "en": "Seat gap per side (mm)",
+        "es": "Holgura lateral por lado (mm)"
+      }
+    },
+    {
+      "id": "seat_depth",
+      "type": "slider",
+      "group": "seat",
+      "default": 3,
+      "min": 1,
+      "max": 12,
+      "step": 0.5,
+      "label": {
+        "en": "Pocket depth (mm)",
+        "es": "Profundidad del rebaje (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "flange_d >= spigot_d + 8",
+      "applies_to": [
+        "flange_d",
+        "spigot_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Keep a radial shoulder of at least 4 mm.",
+        "es": "Deja al menos 4 mm de apoyo radial."
+      }
+    },
+    {
+      "rule": "flange_h >= seat_depth + 2",
+      "applies_to": [
+        "flange_h",
+        "seat_depth"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Keep at least 2 mm of flange below the pocket.",
+        "es": "Deja al menos 2 mm de pestaña bajo el rebaje."
+      }
+    },
+    {
+      "rule": "(foot_w + 2 * clearance) * (foot_w + 2 * clearance) + (foot_d + 2 * clearance) * (foot_d + 2 * clearance) <= (flange_d - 6) * (flange_d - 6)",
+      "applies_to": [
+        "foot_w",
+        "foot_d",
+        "clearance",
+        "flange_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave 3 mm or more between the seat corners and the perimeter.",
+        "es": "Deja al menos 3 mm entre las esquinas del asiento y el perímetro."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "mode": "plinth",
+      "label": {
+        "en": "Compact foot",
+        "es": "Pie compacto"
+      },
+      "values": {
+        "spigot_d": 46,
+        "spigot_h": 6,
+        "flange_d": 58,
+        "flange_h": 6,
+        "foot_w": 22,
+        "foot_d": 28,
+        "clearance": 0.4,
+        "seat_depth": 2
+      }
+    },
+    {
+      "id": "broad",
+      "mode": "plinth",
+      "label": {
+        "en": "Wide foot",
+        "es": "Pie ancho"
+      },
+      "values": {
+        "spigot_d": 90,
+        "spigot_h": 12,
+        "flange_d": 112,
+        "flange_h": 12,
+        "foot_w": 64,
+        "foot_d": 58,
+        "clearance": 0.8,
+        "seat_depth": 5
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        120,
+        -140,
+        120
+      ]
+    },
+    {
+      "id": "top",
+      "label": {
+        "en": "Seat",
+        "es": "Asiento"
+      },
+      "position": [
+        0,
+        0,
+        160
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "household",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "round_base",
+        "label": {
+          "en": "Cylindrical base",
+          "es": "Base cilíndrica"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "spigot_d",
+          "spigot_h",
+          "flange_d",
+          "flange_h"
+        ]
+      },
+      {
+        "id": "foot_seat",
+        "label": {
+          "en": "Rectangular seat",
+          "es": "Asiento rectangular"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "foot_w",
+          "foot_d",
+          "clearance",
+          "seat_depth"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Bases and stands are thrown away when the thing on them changes. An adapter between a round recess and a rectangular foot gives an existing base a second use, after a trial on the bench.",
+      "es": "Las bases se tiran cuando cambia el objeto que sostienen. Un adaptador entre una cavidad redonda y un pie rectangular da un segundo uso a una base existente, después de una prueba en el banco."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
