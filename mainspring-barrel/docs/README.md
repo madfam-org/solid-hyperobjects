@@ -16,11 +16,11 @@ The frame: millimetres, every part on the arbor's axis and at the height it work
 
 ## How the parts go together
 
-All five parts share one frame, so they go together as they come. The arbor stands in the floor; the ribbon's inner end hooks on the core and its outer end on the drum's wall; the cover closes the drum and carries the other journal.
+All five parts share one frame, so they go together as they come. The arbor stands in the floor; each end of the ribbon has an eye, the inner one for the core's hook and the outer one for the hook in the drum's wall; the cover closes the drum and carries the other journal.
 
 Wound and run down, the ribbon takes up the same area, half the room between core and wall. That is an old rule, and it is the one that gives the most turns. `family.py` works out how many turns that makes round the core and how many against the wall: the difference is what the barrel can give.
 
-The drum turns with the train while the arbor stands still, held by its ratchet. Winding turns the arbor and leaves the drum alone, so the watch goes on while it is wound.
+The drum turns with the train while the arbor stands still, held by its ratchet. Winding turns the arbor clockwise, seen from its square, and leaves the drum alone, so the watch goes on while it is wound. The drum follows in the same direction.
 
 ## Parameters
 
@@ -36,6 +36,8 @@ The drum turns with the train while the arbor stands still, held by its ratchet.
 | `air` | 0.4 | 0.2–1.2 mm | Air between turns: so that the drawn turns do not touch |
 | `core_dia` | 14 | 6–40 mm | Core: the ribbon winds on it: at least a third of the drum in most watches |
 | `journal_dia` | 7 | 3–20 mm | Journals: where the drum turns on the arbor |
+| `journal_low` | 3 | 1–80 mm | Below the drum: how far the lower journal stands out |
+| `journal_high` | 3 | 1–80 mm | Above the drum: how far the upper journal stands out, before the square |
 | `square` | 4.5 | 2–14 mm | Winding square: across its flats |
 
 ## Reproduction
@@ -64,11 +66,11 @@ El marco: milímetros, todas las piezas en el eje del árbol y a la altura a la 
 
 ### Cómo van juntas las piezas
 
-Las cinco piezas comparten un solo marco, así que van juntas tal como salen. El árbol se apoya en el fondo; el extremo interior de la cinta se engancha en el núcleo y el exterior en la pared del tambor; la tapa cierra el tambor y lleva el otro muñón.
+Las cinco piezas comparten un solo marco, así que van juntas tal como salen. El árbol se apoya en el fondo; cada extremo de la cinta tiene un ojo, el interior para el gancho del núcleo y el exterior para el de la pared del tambor; la tapa cierra el tambor y lleva el otro muñón.
 
 Con cuerda y sin ella, la cinta ocupa la misma área, la mitad del espacio entre el núcleo y la pared. Es una regla antigua, y es la que da más vueltas. `family.py` calcula cuántas vueltas caben alrededor del núcleo y cuántas contra la pared: la diferencia es lo que puede dar el barrilete.
 
-El tambor gira con el rodaje mientras el árbol está quieto, detenido por su trinquete. Al dar cuerda gira el árbol y el tambor no, y por eso el reloj sigue andando mientras se le da cuerda.
+El tambor gira con el rodaje mientras el árbol está quieto, detenido por su trinquete. Al dar cuerda gira el árbol, en el sentido del reloj visto desde el cuadrado, y el tambor no, y por eso el reloj sigue andando mientras se le da cuerda. El tambor lo sigue en el mismo sentido.
 
 | Parámetro | Valor | Rango | Significado |
 | --- | ---: | --- | --- |
@@ -82,4 +84,6 @@ El tambor gira con el rodaje mientras el árbol está quieto, detenido por su tr
 | `air` | 0.4 | 0.2–1.2 mm | Aire entre vueltas: para que las vueltas dibujadas no se toquen |
 | `core_dia` | 14 | 6–40 mm | Núcleo: la cinta se enrolla en él: al menos un tercio del tambor en casi todos los relojes |
 | `journal_dia` | 7 | 3–20 mm | Muñones: donde el tambor gira sobre el árbol |
+| `journal_low` | 3 | 1–80 mm | Bajo el tambor: cuánto sale el muñón de abajo |
+| `journal_high` | 3 | 1–80 mm | Sobre el tambor: cuánto sale el muñón de arriba, antes del cuadrado |
 | `square` | 4.5 | 2–14 mm | Cuadrado de cuerda: entre caras |

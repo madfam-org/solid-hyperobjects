@@ -52,6 +52,8 @@ ribbon = float(PARAM(lambda: ribbon, 0.8))
 air = float(PARAM(lambda: air, 0.4))
 core_dia = float(PARAM(lambda: core_dia, 14))
 journal_dia = float(PARAM(lambda: journal_dia, 7))
+journal_low = float(PARAM(lambda: journal_low, 3))
+journal_high = float(PARAM(lambda: journal_high, 3))
 square = float(PARAM(lambda: square, 4.5))
 
 # inline-parts: clock_teeth clock_wheels clock_springs
@@ -398,7 +400,13 @@ MIDDLE = math.sqrt((ROOM ** 2 + CORE ** 2) / 2.0)    # the ribbon fills half the
 INSIDE = height - 2.0 * wall                  # between floor and cover
 NEAR = CORE + 0.35 + ribbon / 2.0             # the ribbon's two ends
 FAR = ROOM - 0.25 - ribbon / 2.0
-HOOK = 0.8 * ribbon + 0.5
+PEG, TALL = 1.6, 0.4 * INSIDE                 # width and height of the hooks
+EYE = 0.4                                     # the hooks begin this far from the ribbon's ends
+
+
+def hook_at(inner, outer, first):
+    """A peg through the ribbon's eye. A wound ribbon pulls on its two ends, so each hook stands inside the ribbon, not behind it."""
+    return cq.Workplane("XY").box(outer - inner, PEG, TALL, centered=(False, False, True)).translate((inner, first, height / 2.0))
 
 
 def even(count):
@@ -410,7 +418,14 @@ DOWN = even(2.0 * (ROOM - MIDDLE) / STEP)     # half turns against the wall, run
 
 
 def ribbon_of(distances):
-    return coil(distances, ribbon, INSIDE - 0.8, wall + 0.4)
+    """The spiral, a little ribbon beyond each hook, and the two eyes."""
+    high, half = INSIDE - 0.8, ribbon / 2.0
+    more = math.degrees(2.2 / NEAR), math.degrees(2.2 / FAR)
+    body = coil(distances, ribbon, high, wall + 0.4)
+    body = body.union(sector(NEAR - half, NEAR + half, -more[0], 0.01, high, wall + 0.4)).union(sector(FAR - half, FAR + half, -0.01, more[1], high, wall + 0.4))
+    for x, y in ((NEAR, EYE - 0.2), (FAR, -EYE - PEG - 0.2)):
+        body = body.cut(cq.Workplane("XY").box(2.0 * ribbon + 1.0, PEG + 0.4, TALL + 0.4, centered=(True, False, True)).translate((x, y, height / 2.0)))
+    return body
 
 
 def spring_wound():
@@ -426,8 +441,7 @@ def spring_down():
 def barrel():
     body = flat(clock_wheel_outline(barrel_teeth, module, leaves), face).union(disc(2.0 * DRUM, height - face / 2.0, face / 2.0))
     body = body.cut(disc(2.0 * ROOM, height, wall)).cut(disc(2.0 * ROOM + wall, height, height - wall))
-    hook = cq.Workplane("XY").box(HOOK + 1.0, 1.6, INSIDE + 0.2, centered=(False, False, False)).translate((ROOM - HOOK, 0.3, wall - 0.2))
-    return drill(body.union(hook), journal_dia + 0.3)
+    return drill(body.union(hook_at(FAR - 0.4 * ribbon, ROOM + 0.5 * wall, -EYE - PEG)), journal_dia + 0.3)
 
 
 def cover():
@@ -437,12 +451,9 @@ def cover():
 
 
 def core():
-    reach = 1.5 * wall
-    body = arbor([(journal_dia, wall + reach + 0.2), (core_dia, INSIDE - 0.4), (journal_dia, wall + reach + 0.2)], -reach)
-    # The hook stands behind the ribbon's inner end.
-    hook = cq.Workplane("XY").box(CORE - 0.25 * journal_dia, 1.6, 0.4 * INSIDE, centered=(False, False, True)).translate((0.25 * journal_dia + 0.35 + 0.8 * ribbon, -1.9, height / 2.0))
-    body = body.union(hook.intersect(disc(2.0 * (NEAR + 0.3 * ribbon), height)))
-    return body.union(cq.Workplane("XY").rect(square, square).extrude(2.0 * square + 0.5).translate((0, 0, height + reach - 0.5)))
+    body = arbor([(journal_dia, wall + journal_low + 0.2), (core_dia, INSIDE - 0.4), (journal_dia, wall + journal_high + 0.2)], -journal_low)
+    body = body.union(hook_at(0.25 * journal_dia, NEAR + 0.4 * ribbon, EYE).intersect(disc(2.0 * (NEAR + 0.4 * ribbon), height)))
+    return body.union(cq.Workplane("XY").rect(square, square).extrude(2.0 * square + 0.5).translate((0, 0, height + journal_high - 0.5)))
 
 
 MAKERS = {"barrel": barrel, "cover": cover, "core": core, "spring_wound": spring_wound, "spring_down": spring_down}
