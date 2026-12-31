@@ -1,0 +1,354 @@
+{
+  "project": {
+    "slug": "cross-pin-retainer",
+    "name": "Cross Pin Retainer",
+    "version": "0.1.0",
+    "engine": "cadquery",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/cross-pin-retainer.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "fixture",
+      "stud",
+      "pin",
+      "hyperobject",
+      "commons"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "A pair of cross-drilled studs shares one removable transverse rod. Check geometric capture and withdrawal in an inert bench fixture. The rod itself is loose.",
+      "es": "Dos espigas con taladros transversales comparten una varilla extraíble. Comprueba el bloqueo geométrico y la extracción en un banco de prueba inerte. La varilla queda suelta."
+    }
+  },
+  "modes": [
+    {
+      "id": "kit",
+      "label": {
+        "en": "Stud and rod",
+        "es": "Espiga y varilla"
+      },
+      "scad_file": "main.py",
+      "cq_file": "main.py",
+      "parts": [
+        "stud",
+        "rod"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "stud",
+      "label": {
+        "en": "Stud, use two",
+        "es": "Espiga, usar dos"
+      },
+      "color": "#245066",
+      "render_mode": 0
+    },
+    {
+      "id": "rod",
+      "label": {
+        "en": "Pull rod",
+        "es": "Varilla extraíble"
+      },
+      "color": "#BD8E56",
+      "render_mode": 1
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "stud",
+      "label": {
+        "en": "Stud",
+        "es": "Espiga"
+      }
+    },
+    {
+      "id": "rod",
+      "label": {
+        "en": "Withdrawal",
+        "es": "Extracción"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "stud_d",
+      "group": "stud",
+      "type": "slider",
+      "min": 4,
+      "max": 12,
+      "step": 0.5,
+      "default": 6,
+      "label": {
+        "en": "Stud diameter (mm)",
+        "es": "Diámetro de espiga (mm)"
+      }
+    },
+    {
+      "id": "head_d",
+      "group": "stud",
+      "type": "slider",
+      "min": 8,
+      "max": 26,
+      "step": 0.5,
+      "default": 13,
+      "label": {
+        "en": "Head diameter (mm)",
+        "es": "Diámetro de cabeza (mm)"
+      }
+    },
+    {
+      "id": "stack_h",
+      "group": "stud",
+      "type": "slider",
+      "min": 8,
+      "max": 55,
+      "step": 0.5,
+      "default": 19,
+      "label": {
+        "en": "Total stack depth (mm)",
+        "es": "Espesor total (mm)"
+      }
+    },
+    {
+      "id": "rod_d",
+      "group": "rod",
+      "type": "slider",
+      "min": 1.2,
+      "max": 6,
+      "step": 0.2,
+      "default": 2.4,
+      "label": {
+        "en": "Rod diameter (mm)",
+        "es": "Diámetro de varilla (mm)"
+      }
+    },
+    {
+      "id": "cross_gap",
+      "group": "rod",
+      "type": "slider",
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.1,
+      "default": 0.2,
+      "label": {
+        "en": "Bore radial clearance (mm)",
+        "es": "Holgura radial del taladro (mm)"
+      }
+    },
+    {
+      "id": "under_gap",
+      "group": "rod",
+      "type": "slider",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "default": 1,
+      "label": {
+        "en": "Vertical gap below stack (mm)",
+        "es": "Holgura inferior (mm)"
+      }
+    },
+    {
+      "id": "pitch_y",
+      "group": "rod",
+      "type": "slider",
+      "min": 25,
+      "max": 180,
+      "step": 1,
+      "default": 70,
+      "label": {
+        "en": "Stud spacing (mm)",
+        "es": "Separación de espigas (mm)"
+      }
+    },
+    {
+      "id": "tail",
+      "group": "rod",
+      "type": "slider",
+      "min": 15,
+      "max": 100,
+      "step": 1,
+      "default": 48,
+      "label": {
+        "en": "Grip offset after second stud (mm)",
+        "es": "Distancia del mango tras la segunda espiga (mm)"
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "rule": "head_d >= stud_d + 4",
+      "applies_to": [
+        "head_d",
+        "stud_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave 2 mm of shoulder on each side.",
+        "es": "Deja 2 mm de hombro a cada lado."
+      }
+    },
+    {
+      "rule": "rod_d + 2 * cross_gap + 2 <= stud_d",
+      "applies_to": [
+        "rod_d",
+        "cross_gap",
+        "stud_d"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave 1 mm on each side of the cross bore.",
+        "es": "Deja 1 mm a cada lado del taladro transversal."
+      }
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "mode": "kit",
+      "label": {
+        "en": "Compact fixture",
+        "es": "Plantilla compacta"
+      },
+      "values": {
+        "stud_d": 5,
+        "head_d": 11,
+        "stack_h": 14,
+        "rod_d": 2,
+        "cross_gap": 0.2,
+        "under_gap": 0.8,
+        "pitch_y": 45,
+        "tail": 24
+      }
+    },
+    {
+      "id": "wide",
+      "mode": "kit",
+      "label": {
+        "en": "Wide fixture",
+        "es": "Plantilla ancha"
+      },
+      "values": {
+        "stud_d": 9,
+        "head_d": 18,
+        "stack_h": 32,
+        "rod_d": 4,
+        "cross_gap": 0.3,
+        "under_gap": 1.5,
+        "pitch_y": 105,
+        "tail": 60
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica"
+      },
+      "position": [
+        145,
+        160,
+        125
+      ]
+    },
+    {
+      "id": "front",
+      "label": {
+        "en": "Profile",
+        "es": "Perfil"
+      },
+      "position": [
+        180,
+        0,
+        15
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "stud_head",
+        "label": {
+          "en": "Stud seat",
+          "es": "Asiento de espiga"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "stud_d",
+          "head_d",
+          "stack_h"
+        ]
+      },
+      {
+        "id": "cross_bore",
+        "label": {
+          "en": "Cross bore",
+          "es": "Taladro transversal"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "rod_d",
+          "cross_gap",
+          "under_gap",
+          "pitch_y",
+          "tail"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "One rod through two studs is an old, readable way to hold a stack without threads. A bench model of it lets a student or a maker see how the clearances add up before trusting any real joint.",
+      "es": "Una varilla que atraviesa dos espigas es una forma antigua y fácil de entender de retener un conjunto sin roscas. Un modelo de banco permite a estudiantes y talleres ver cómo se suman las holguras antes de confiar en una unión real."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  }
+}
