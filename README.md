@@ -1,6 +1,6 @@
 # solid-hyperobjects
 
-Last Updated: 2026-10-05
+Last Updated: 2026-12-31
 
 The **solid** half of the MADFAM hyperobjects commons: parametric cartridges for
 printed and machined bodies, rendered from CadQuery (B-Rep) or OpenSCAD (CSG).
@@ -11,15 +11,14 @@ source that turns a parameter point into geometry. Every cartridge is verified
 fail-closed — each `(mode, part)` pair must render watertight, positive-volume
 and free of inverted bodies, at its defaults **and** at every preset it ships.
 
-**625 cartridges** (counted 2026-12-19) — the five slugs once withdrawn for licence reasons have all
+**878 cartridges** (counted 2026-12-31) — the five slugs once withdrawn for licence reasons have all
 returned as clean-room re-creations (see [`NOTICE.md`](./NOTICE.md)). Licensed
 CERN-OHL-W-2.0, with the carve-outs recorded there.
 
-Measured on 2026-10-05: 512 manifests · **512/512** with a declared body
-count · **509/512** carrying at least
-one feasibility constraint · **20** animated assemblies · **5** cartridges with a
-reasoned cross-kernel parity exemption or widened tolerance (the count of 2026-09-29;
-the cartridges added since agree at the parity bar).
+Measured on 2026-12-31, from the manifests: **878/878** with a declared body count ·
+**796/878** carrying at least one feasibility constraint · **41** animated
+cartridges · **5** cartridges with a reasoned cross-kernel parity exemption or
+widened tolerance.
 
 ## The four-repo topology
 
