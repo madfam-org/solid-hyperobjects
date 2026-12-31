@@ -2,15 +2,15 @@
   "project": {
     "name": "Bottle / Can Koozie Adapter",
     "slug": "koozie-adapter",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
     },
     "engine": "cadquery",
     "description": {
-      "en": "A sleeve or adapter that fits a small can or bottle into a larger cup holder, and insulates it. Choose a straight or tapered sleeve, or a stepping adapter whose bore matches the vessel and whose outside matches the holder. Sized by real vessel and holder diameters with a tunable fit clearance.\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "Una funda o adaptador que ajusta una lata o botella pequeña en un portavasos más grande, y la aísla. Elige una funda recta o cónica, o un adaptador escalonado cuyo interior coincide con el recipiente y cuyo exterior coincide con el portavasos. Dimensionado por diámetros reales de recipiente y portavasos con holgura de ajuste ajustable.\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "A sleeve or adapter that fits a small can or bottle into a larger cup holder, and insulates it. Choose a straight or tapered sleeve, or a stepping adapter whose bore matches the vessel and whose outside matches the holder. Sized by real vessel and holder diameters with a tunable fit clearance. A removable flanged insert rests on the rim of a holder and leaves two openings for the fingers.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "Una funda o adaptador que ajusta una lata o botella pequeña en un portavasos más grande, y la aísla. Elige una funda recta o cónica, o un adaptador escalonado cuyo interior coincide con el recipiente y cuyo exterior coincide con el portavasos. Dimensionado por diámetros reales de recipiente y portavasos con holgura de ajuste ajustable. Un inserto extraíble con brida se apoya en el borde del portavasos y deja dos aberturas para los dedos.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/koozie-adapter.webp",
     "difficulty": "beginner",
@@ -34,28 +34,61 @@
       "cq_file": "main.py",
       "parts": ["adapter"],
       "estimate": { "base_time": 10, "per_unit": 3, "per_part": 12 }
+    },
+    {
+      "id": "flanged",
+      "label": {
+        "en": "Flanged insert",
+        "es": "Inserto con brida"
+      },
+      "scad_file": "flanged.py",
+      "cq_file": "flanged.py",
+      "parts": [
+        "flanged"
+      ],
+      "estimate": {
+        "base_time": 10,
+        "per_unit": 3,
+        "per_part": 12
+      }
     }
   ],
   "parts": [
     { "id": "sleeve", "label": { "en": "Sleeve", "es": "Funda" }, "render_mode": 0, "color": "#b05b7a" },
-    { "id": "adapter", "label": { "en": "Stepping Adapter", "es": "Adaptador Escalonado" }, "render_mode": 0, "color": "#c97a9a" }
+    { "id": "adapter", "label": { "en": "Stepping Adapter", "es": "Adaptador Escalonado" }, "render_mode": 0, "color": "#c97a9a" },
+    {
+      "id": "flanged",
+      "label": {
+        "en": "Flanged insert",
+        "es": "Inserto con brida"
+      },
+      "render_mode": 0,
+      "color": "#245066"
+    }
   ],
   "parameter_groups": [
     { "id": "diameters", "label": { "en": "Diameters", "es": "Diámetros" } },
     { "id": "shape", "label": { "en": "Shape & Fit", "es": "Forma y Ajuste" } },
-    { "id": "base", "label": { "en": "Base", "es": "Base" } }
+    { "id": "base", "label": { "en": "Base", "es": "Base" } },
+    {
+      "id": "seat",
+      "label": {
+        "en": "Rim and grip",
+        "es": "Brida y agarre"
+      }
+    }
   ],
   "parameters": [
     {
       "id": "inner_dia", "type": "slider", "default": 66, "min": 30, "max": 110, "step": 1,
-      "group": "diameters", "modes": ["sleeve", "adapter"],
+      "group": "diameters", "modes": ["sleeve", "adapter", "flanged"],
       "label": { "en": "Vessel Ø (mm)", "es": "Ø del Recipiente (mm)" },
       "tooltip": { "en": "Diameter of the can/bottle the bore must hold (66 ≈ 355 ml can)", "es": "Diámetro de la lata/botella que sostiene el interior (66 ≈ lata de 355 ml)" },
       "preview_hint": { "type": "axis_scale", "axis": "radial", "scale_factor": 0.5 }
     },
     {
       "id": "outer_dia", "type": "slider", "default": 90, "min": 40, "max": 130, "step": 1,
-      "group": "diameters", "modes": ["sleeve", "adapter"],
+      "group": "diameters", "modes": ["sleeve", "adapter", "flanged"],
       "label": { "en": "Holder Ø (mm)", "es": "Ø del Portavasos (mm)" },
       "tooltip": { "en": "Diameter of the cup holder the outside must fill", "es": "Diámetro del portavasos que llena el exterior" },
       "preview_hint": { "type": "axis_scale", "axis": "radial", "scale_factor": 0.5 }
@@ -75,7 +108,7 @@
     },
     {
       "id": "wall", "type": "slider", "default": 3.0, "min": 1.2, "max": 8.0, "step": 0.2,
-      "group": "shape", "modes": ["sleeve", "adapter"],
+      "group": "shape", "modes": ["sleeve", "adapter", "flanged"],
       "label": { "en": "Wall Thickness (mm)", "es": "Grosor de Pared (mm)" },
       "tooltip": { "en": "Minimum wall thickness (also the insulating thickness)", "es": "Grosor mínimo de pared (también el grosor aislante)" }
     },
@@ -93,9 +126,129 @@
     },
     {
       "id": "base_th", "type": "slider", "default": 3.0, "min": 1.0, "max": 10.0, "step": 0.5,
-      "group": "base", "modes": ["sleeve", "adapter"], "advanced": true,
+      "group": "base", "modes": ["sleeve", "adapter", "flanged"], "advanced": true,
       "label": { "en": "Base Thickness (mm)", "es": "Grosor de Base (mm)" },
       "tooltip": { "en": "Thickness of the closed base", "es": "Grosor de la base cerrada" }
+    },
+    {
+      "id": "liner_clear",
+      "type": "slider",
+      "default": 1,
+      "min": 0.2,
+      "max": 2,
+      "step": 0.1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Diametral clearance at each fit (mm)",
+        "es": "Holgura diametral de cada ajuste (mm)"
+      },
+      "tooltip": {
+        "en": "Total play across the diameter, once in the holder and once around the vessel",
+        "es": "Juego total en el diámetro, una vez en el portavasos y otra alrededor del recipiente"
+      }
+    },
+    {
+      "id": "seat_h",
+      "type": "slider",
+      "default": 18,
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Height below flange (mm)",
+        "es": "Altura bajo la brida (mm)"
+      },
+      "tooltip": {
+        "en": "How far the insert goes down into the holder",
+        "es": "Cuánto entra el inserto en el portavasos"
+      }
+    },
+    {
+      "id": "flange_out",
+      "type": "slider",
+      "default": 7,
+      "min": 3,
+      "max": 15,
+      "step": 1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Radial flange extension (mm)",
+        "es": "Extensión radial de la brida (mm)"
+      },
+      "tooltip": {
+        "en": "How far the flange reaches past the straight outside",
+        "es": "Cuánto sobresale la brida del exterior recto"
+      }
+    },
+    {
+      "id": "flange_th",
+      "type": "slider",
+      "default": 4,
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Flange thickness (mm)",
+        "es": "Espesor de la brida (mm)"
+      },
+      "tooltip": {
+        "en": "Thickness of the flange that rests on the rim",
+        "es": "Espesor de la brida que se apoya en el borde"
+      }
+    },
+    {
+      "id": "lip_web",
+      "type": "slider",
+      "default": 6,
+      "min": 2,
+      "max": 35,
+      "step": 1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Web above flange (mm)",
+        "es": "Altura entre brida y abertura (mm)"
+      },
+      "tooltip": {
+        "en": "Closed wall between the flange and the finger openings",
+        "es": "Pared cerrada entre la brida y las aberturas para los dedos"
+      }
+    },
+    {
+      "id": "thumb_r",
+      "type": "slider",
+      "default": 10,
+      "min": 4,
+      "max": 14,
+      "step": 1,
+      "group": "seat",
+      "modes": [
+        "flanged"
+      ],
+      "label": {
+        "en": "Finger opening radius (mm)",
+        "es": "Radio de la abertura (mm)"
+      },
+      "tooltip": {
+        "en": "Radius of the two half-round openings at the top",
+        "es": "Radio de las dos aberturas semicirculares de arriba"
+      }
     }
   ],
   "presets": [
@@ -113,6 +266,46 @@
       "id": "bottle_insulator", "mode": "sleeve",
       "label": { "en": "Bottle Insulator", "es": "Aislante de Botella" },
       "values": { "inner_dia": 70, "outer_dia": 92, "height": 160, "taper": 4, "wall": 5, "base": true }
+    },
+    {
+      "id": "short_insert",
+      "mode": "flanged",
+      "label": {
+        "en": "Shallow socket",
+        "es": "Alojamiento poco profundo"
+      },
+      "values": {
+        "inner_dia": 60,
+        "outer_dia": 80,
+        "wall": 3,
+        "base_th": 3,
+        "liner_clear": 1,
+        "seat_h": 12,
+        "flange_out": 6,
+        "flange_th": 3,
+        "lip_web": 4,
+        "thumb_r": 8
+      }
+    },
+    {
+      "id": "deep_insert",
+      "mode": "flanged",
+      "label": {
+        "en": "Deep socket",
+        "es": "Alojamiento profundo"
+      },
+      "values": {
+        "inner_dia": 88,
+        "outer_dia": 108,
+        "wall": 4,
+        "base_th": 5,
+        "liner_clear": 1.6,
+        "seat_h": 32,
+        "flange_out": 9,
+        "flange_th": 6,
+        "lip_web": 8,
+        "thumb_r": 13
+      }
     }
   ],
   "constraints": [
@@ -125,6 +318,20 @@
       "expression": "taper <= outer_dia - inner_dia",
       "severity": "warning",
       "message": { "en": "Taper is large relative to the wall thickness", "es": "La conicidad es grande respecto al grosor de pared" }
+    },
+    {
+      "expression": "outer_dia >= inner_dia + 2 * wall + 2 * liner_clear",
+      "applies_to": [
+        "liner_clear",
+        "inner_dia",
+        "outer_dia",
+        "wall"
+      ],
+      "severity": "error",
+      "message": {
+        "en": "Leave enough wall after both liner clearances.",
+        "es": "Deja suficiente pared tras ambas holguras del inserto."
+      }
     }
   ],
   "camera_views": [
@@ -146,6 +353,14 @@
         "geometry_type": "profile",
         "standard": "internal",
         "parameters": ["inner_dia", "outer_dia", "taper", "wall", "fit_clear"]
+      }
+,
+      {
+        "id": "flange",
+        "label": { "en": "Flanged socket", "es": "Alojamiento con brida" },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": ["outer_dia", "inner_dia", "liner_clear", "seat_h", "flange_out", "flange_th"]
       }
     ],
     "material_awareness": {
