@@ -1,0 +1,235 @@
+{
+  "project": {
+    "slug": "bore-datum-plate",
+    "name": "Bore Datum Plate",
+    "version": "0.1.0",
+    "engine": "openscad",
+    "force_backend": true,
+    "difficulty": "intermediate",
+    "thumbnail": "/projects/bore-datum-plate.webp",
+    "attribution": {
+      "author": "Innovaciones MADFAM",
+      "license": "CERN-OHL-W-2.0"
+    },
+    "tags": [
+      "inspection",
+      "datum",
+      "plate",
+      "commons",
+      "hyperobject"
+    ],
+    "hyperobject": {
+      "is_hyperobject": true
+    },
+    "description": {
+      "en": "Four through bores in a rectangle with an asymmetric orientation key for instrument checks.",
+      "es": "Cuatro orificios en rectángulo y una esquina de orientación para comprobar instrumentos."
+    }
+  },
+  "modes": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Datum plate",
+        "es": "Placa de referencia"
+      },
+      "scad_file": "main.scad",
+      "cq_file": "main.py",
+      "parts": [
+        "plate"
+      ],
+      "estimate": {
+        "base_time": 4,
+        "per_unit": 1,
+        "per_part": 3
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "plate",
+      "label": {
+        "en": "Datum plate",
+        "es": "Placa de referencia"
+      },
+      "render_mode": 0,
+      "color": "#347A89"
+    }
+  ],
+  "parameter_groups": [
+    {
+      "id": "geometry",
+      "label": {
+        "en": "Bore pattern",
+        "es": "Patrón de orificios"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "span_mm",
+      "type": "slider",
+      "label": {
+        "en": "Horizontal spacing (mm)",
+        "es": "Paso horizontal (mm)"
+      },
+      "group": "geometry",
+      "default": 56,
+      "min": 32,
+      "max": 96,
+      "step": 1
+    },
+    {
+      "id": "pitch_mm",
+      "type": "slider",
+      "label": {
+        "en": "Vertical spacing (mm)",
+        "es": "Paso vertical (mm)"
+      },
+      "group": "geometry",
+      "default": 16,
+      "min": 16,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "id": "height_mm",
+      "type": "slider",
+      "label": {
+        "en": "Plate thickness (mm)",
+        "es": "Espesor (mm)"
+      },
+      "group": "geometry",
+      "default": 8,
+      "min": 5,
+      "max": 16,
+      "step": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "compact",
+      "label": {
+        "en": "Compact",
+        "es": "Compacto"
+      },
+      "mode": "plate",
+      "values": {
+        "span_mm": 32,
+        "pitch_mm": 16,
+        "height_mm": 5
+      }
+    },
+    {
+      "id": "wide",
+      "label": {
+        "en": "Wide span",
+        "es": "Extendido"
+      },
+      "mode": "plate",
+      "values": {
+        "span_mm": 96,
+        "pitch_mm": 48,
+        "height_mm": 16
+      }
+    }
+  ],
+  "camera_views": [
+    {
+      "id": "iso",
+      "label": {
+        "en": "Isometric",
+        "es": "Isométrica",
+        "fr": "Isométrique",
+        "pt": "Isométrica"
+      },
+      "position": [
+        54,
+        -82,
+        85
+      ]
+    },
+    {
+      "id": "face",
+      "label": {
+        "en": "Top view",
+        "es": "Vista superior"
+      },
+      "position": [
+        0,
+        -1,
+        100
+      ]
+    }
+  ],
+  "export_formats": [
+    "step",
+    "stl"
+  ],
+  "estimate_constants": {
+    "base_time": 4,
+    "per_unit": 1,
+    "per_part": 3,
+    "fn_factor": 32,
+    "wasm_multiplier": 4,
+    "warning_threshold_seconds": 90
+  },
+  "hyperobject": {
+    "domain": "industrial",
+    "commons_license": "CERN-OHL-W-2.0",
+    "cdg_interfaces": [
+      {
+        "id": "profile",
+        "label": {
+          "en": "Reference pattern",
+          "es": "Patrón de referencia"
+        },
+        "geometry_type": "profile",
+        "standard": "internal",
+        "parameters": [
+          "span_mm",
+          "pitch_mm",
+          "height_mm"
+        ]
+      }
+    ],
+    "material_awareness": {
+      "shrinkage_compensation": false,
+      "recycled_material_toggle": false,
+      "tolerance_by_material": false
+    },
+    "societal_benefit": {
+      "en": "Hobby scanners and small measuring machines are often used without knowing how well they hold scale. A keyed plate with four bores gives a workshop one object to measure twice, by the instrument and by a trusted reference, and compare.",
+      "es": "Los escáneres de afición y las máquinas de medir pequeñas suelen usarse sin saber qué tan bien conservan la escala. Una placa con cuatro barrenos y una esquina de orientación da al taller un objeto que medir dos veces, con el instrumento y con una referencia confiable, y comparar."
+    }
+  },
+  "verification": {
+    "stages": {
+      "geometry": {
+        "checks": {
+          "watertight": {
+            "enabled": true
+          },
+          "body_count": {
+            "enabled": true,
+            "expected": 1
+          }
+        }
+      }
+    }
+  },
+  "constraints": [
+    {
+      "rule": "span_mm - 12 >= 4 && pitch_mm - 12 >= 4",
+      "severity": "error",
+      "message": {
+        "en": "Keep at least 4 mm between neighboring bores.",
+        "es": "Deja al menos 4 mm entre barrenos vecinos."
+      },
+      "applies_to": [
+        "span_mm",
+        "pitch_mm"
+      ]
+    }
+  ]
+}
