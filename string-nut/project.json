@@ -2,7 +2,7 @@
   "project": {
     "name": "String Nut",
     "slug": "string-nut",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -11,8 +11,8 @@
     "force_backend": true,
     "difficulty": "advanced",
     "description": {
-      "en": "The nut of a guitar, a bass or a ukulele: the slotted bar at the end of the fingerboard where the vibrating length of every string starts. Strings, width, spread, height and slots are parameters, so it fits the fretted neck of this commons or the one being repaired. No unit has been built from it and nothing is claimed about how it sounds or plays.\n\nOfficial Visualizer and Configurator: Yantra4D",
-      "es": "La cejuela de una guitarra, un bajo o un ukulele: la barra ranurada al extremo del diapasón donde empieza la longitud vibrante de cada cuerda. Las cuerdas, el ancho, la separación, la altura y las ranuras son parámetros, para que ajuste al mástil de estos comunes o al que se repara. No se ha construido ninguna unidad con él y no se afirma nada sobre cómo suena o se toca.\n\nVisualizador y configurador oficial: Yantra4D"
+      "en": "The nut of a guitar, a bass or a ukulele: the slotted bar at the end of the fingerboard where the vibrating length of every string starts. Strings, width, spread, height and slots are parameters, so it fits the fretted neck of this commons or the one being repaired. A fitted preset uses each wire’s diameter, rise and spread to set the bearing heights. No unit has been built from it and nothing is claimed about how it sounds or plays.\n\nOfficial Visualizer and Configurator: Yantra4D",
+      "es": "La cejuela de una guitarra, un bajo o un ukulele: la barra ranurada al extremo del diapasón donde empieza la longitud vibrante de cada cuerda. Las cuerdas, el ancho, la separación, la altura y las ranuras son parámetros, para que ajuste al mástil de estos comunes o al que se repara. Los ajustes individuales usan el calibre, el ascenso y la separación de cada cuerda para definir los apoyos. No se ha construido ninguna unidad con él y no se afirma nada sobre cómo suena o se toca.\n\nVisualizador y configurador oficial: Yantra4D"
     },
     "thumbnail": "/projects/string-nut.webp",
     "tags": [
@@ -75,6 +75,13 @@
       "label": {
         "en": "Slots",
         "es": "Ranuras"
+      }
+    },
+    {
+      "id": "string_fit",
+      "label": {
+        "en": "String fit",
+        "es": "Ajuste de cuerdas"
       }
     }
   ],
@@ -199,10 +206,231 @@
         "es": "Altura del fondo"
       },
       "tooltip": {
-        "en": "From the ledge to the bottom of the slots; file each slot to its string",
-        "es": "De la repisa al fondo de las ranuras; ajusta cada una a su cuerda"
+        "en": "Guide depth measured from the base. For fitted strings, the upper edge of the front bevel.",
+        "es": "Altura de la guía sobre la base. Con apoyos individuales, borde superior del bisel delantero."
       },
       "unit": "mm"
+    },
+    {
+      "id": "fit_strings",
+      "type": "checkbox",
+      "default": false,
+      "group": "string_fit",
+      "label": {
+        "en": "Individual seats",
+        "es": "Apoyos individuales"
+      },
+      "tooltip": {
+        "en": "Set a separate floor for each wire at its nut end.",
+        "es": "Ajusta el fondo de cada ranura a su cuerda."
+      }
+    },
+    {
+      "id": "board_thickness",
+      "type": "slider",
+      "default": 6.0,
+      "min": 4.0,
+      "max": 10.0,
+      "step": 0.01,
+      "group": "string_fit",
+      "label": {
+        "en": "Fingerboard thickness",
+        "es": "Espesor del diapasón"
+      },
+      "tooltip": {
+        "en": "At the centreline",
+        "es": "En la línea central"
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "scale_length",
+      "type": "slider",
+      "default": 650.0,
+      "min": 300.0,
+      "max": 900.0,
+      "step": 0.1,
+      "group": "string_fit",
+      "label": {
+        "en": "Scale length",
+        "es": "Longitud de escala"
+      },
+      "tooltip": {
+        "en": "Projected run from the nut to the saddle.",
+        "es": "Distancia proyectada entre la cejuela y el puente."
+      },
+      "unit": "mm"
+    },
+    {
+      "id": "string_height_nut",
+      "type": "slider",
+      "default": 7.7,
+      "min": 2.0,
+      "max": 16.0,
+      "step": 0.01,
+      "group": "string_fit",
+      "label": {
+        "en": "String height at the nut",
+        "es": "Altura de cuerdas en la cejuela"
+      },
+      "tooltip": {
+        "en": "From the glue face to the axis of the strings",
+        "es": "De la cara de pegado al eje de las cuerdas"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Read by the frames and the instrument declaration, not by the geometry: it places the strings over the neck, and a string is a bought part."
+      }
+    },
+    {
+      "id": "string_height_saddle",
+      "type": "slider",
+      "default": 13.5,
+      "min": 4.0,
+      "max": 40.0,
+      "step": 0.01,
+      "group": "string_fit",
+      "label": {
+        "en": "String height at the saddle",
+        "es": "Altura de cuerdas en el puente"
+      },
+      "tooltip": {
+        "en": "From the glue face to the axis of the strings",
+        "es": "De la cara de pegado al eje de las cuerdas"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Read by the frames and the instrument declaration, not by the geometry: it places the strings over the neck, and a string is a bought part."
+      }
+    },
+    {
+      "id": "string_spread_saddle",
+      "type": "slider",
+      "default": 58.0,
+      "min": 25.0,
+      "max": 90.0,
+      "step": 0.1,
+      "group": "string_fit",
+      "label": {
+        "en": "String spread at the saddle",
+        "es": "Separación total en el puente"
+      },
+      "tooltip": {
+        "en": "Between the first and the last string",
+        "es": "Entre la primera y la última cuerda"
+      },
+      "unit": "mm",
+      "intentionally_unused": {
+        "reason": "Read by the frames and the instrument declaration, not by the geometry: it places the strings over the neck, and a string is a bought part."
+      }
+    },
+    {
+      "id": "gauge_1",
+      "type": "slider",
+      "default": 0.711,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 1 diameter",
+        "es": "Calibre de la cuerda 1"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
+    },
+    {
+      "id": "gauge_2",
+      "type": "slider",
+      "default": 0.813,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 2 diameter",
+        "es": "Calibre de la cuerda 2"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
+    },
+    {
+      "id": "gauge_3",
+      "type": "slider",
+      "default": 1.016,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 3 diameter",
+        "es": "Calibre de la cuerda 3"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
+    },
+    {
+      "id": "gauge_4",
+      "type": "slider",
+      "default": 0.762,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 4 diameter",
+        "es": "Calibre de la cuerda 4"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
+    },
+    {
+      "id": "gauge_5",
+      "type": "slider",
+      "default": 0.889,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 5 diameter",
+        "es": "Calibre de la cuerda 5"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
+    },
+    {
+      "id": "gauge_6",
+      "type": "slider",
+      "default": 1.092,
+      "min": 0.1,
+      "max": 4,
+      "step": 1e-05,
+      "group": "string_fit",
+      "unit": "mm",
+      "label": {
+        "en": "String 6 diameter",
+        "es": "Calibre de la cuerda 6"
+      },
+      "tooltip": {
+        "en": "Outside diameter including any winding.",
+        "es": "Diámetro exterior con el entorchado."
+      }
     }
   ],
   "presets": [
@@ -217,6 +445,118 @@
         "nut_width": 52.0
       },
       "mode": "nut"
+    },
+    {
+      "id": "seated-classical-guitar",
+      "label": {
+        "en": "Classical guitar · fitted",
+        "es": "Guitarra clásica · ajustada"
+      },
+      "mode": "nut",
+      "values": {
+        "nut_height": 9,
+        "nut_thickness": 5,
+        "nut_width": 52,
+        "slot_floor": 7.1,
+        "slot_width": 1.2,
+        "string_count": 6,
+        "string_spread_nut": 43,
+        "fit_strings": true,
+        "board_thickness": 6,
+        "scale_length": 650,
+        "string_height_nut": 7.7,
+        "string_height_saddle": 13.5,
+        "string_spread_saddle": 58,
+        "gauge_1": 0.711,
+        "gauge_2": 0.813,
+        "gauge_3": 1.016,
+        "gauge_4": 0.762,
+        "gauge_5": 0.889,
+        "gauge_6": 1.092
+      }
+    },
+    {
+      "id": "seated-electric-guitar",
+      "label": {
+        "en": "Electric guitar · fitted",
+        "es": "Guitarra eléctrica · ajustada"
+      },
+      "mode": "nut",
+      "values": {
+        "nut_height": 8.72,
+        "nut_thickness": 5,
+        "nut_width": 43,
+        "slot_floor": 7.2605,
+        "slot_width": 1.353,
+        "string_count": 6,
+        "string_spread_nut": 35.3,
+        "fit_strings": true,
+        "board_thickness": 5.92,
+        "scale_length": 647.7,
+        "string_height_nut": 7.85,
+        "string_height_saddle": 9.1,
+        "string_spread_saddle": 52,
+        "gauge_1": 0.254,
+        "gauge_2": 0.3302,
+        "gauge_3": 0.4318,
+        "gauge_4": 0.635,
+        "gauge_5": 0.889,
+        "gauge_6": 1.143
+      }
+    },
+    {
+      "id": "seated-bass-guitar",
+      "label": {
+        "en": "Electric bass · fitted",
+        "es": "Bajo eléctrico · ajustada"
+      },
+      "mode": "nut",
+      "values": {
+        "nut_height": 9.83,
+        "nut_thickness": 5,
+        "nut_width": 41,
+        "slot_floor": 7.6085,
+        "slot_width": 2.877,
+        "string_count": 4,
+        "string_spread_nut": 30.6,
+        "fit_strings": true,
+        "board_thickness": 6.25,
+        "scale_length": 863.6,
+        "string_height_nut": 8.96,
+        "string_height_saddle": 11.61,
+        "string_spread_saddle": 57,
+        "gauge_1": 1.143,
+        "gauge_2": 1.651,
+        "gauge_3": 2.159,
+        "gauge_4": 2.667
+      }
+    },
+    {
+      "id": "seated-ukulele",
+      "label": {
+        "en": "Ukulele · fitted",
+        "es": "Ukelele · ajustada"
+      },
+      "mode": "nut",
+      "values": {
+        "nut_height": 7.96,
+        "nut_thickness": 5,
+        "nut_width": 36,
+        "slot_floor": 6.56019,
+        "slot_width": 1.23362,
+        "string_count": 4,
+        "string_spread_nut": 27.4,
+        "fit_strings": true,
+        "board_thickness": 5,
+        "scale_length": 381,
+        "string_height_nut": 7.09,
+        "string_height_saddle": 9.57,
+        "string_spread_saddle": 39,
+        "gauge_1": 0.7112,
+        "gauge_2": 0.81788,
+        "gauge_3": 1.02362,
+        "gauge_4": 0.7112
+      }
     }
   ],
   "constraints": [
@@ -257,6 +597,78 @@
         "string_count",
         "slot_width"
       ]
+    },
+    {
+      "expression": "!fit_strings || board_thickness < slot_floor && string_height_nut < nut_height",
+      "message": {
+        "en": "Keep the shoulder above the board and the string axes below the top.",
+        "es": "Deja el hombro sobre el diapasón y los ejes de las cuerdas bajo el borde superior."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "board_thickness", "slot_floor", "string_height_nut", "nut_height"]
+    },
+    {
+      "expression": "!fit_strings || string_height_saddle >= string_height_nut",
+      "message": {
+        "en": "Keep the saddle axis level with or above the nut axis.",
+        "es": "Sitúa el eje del puente a la altura del eje de la cejuela o por encima."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_height_nut", "string_height_saddle"]
+    },
+    {
+      "expression": "!fit_strings || gauge_1 < slot_width && string_height_nut - gauge_1/2 > slot_floor",
+      "message": {
+        "en": "String 1 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 1 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_1", "slot_width", "slot_floor", "string_height_nut"]
+    },
+    {
+      "expression": "!fit_strings || gauge_2 < slot_width && string_height_nut - gauge_2/2 > slot_floor",
+      "message": {
+        "en": "String 2 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 2 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_2", "slot_width", "slot_floor", "string_height_nut"]
+    },
+    {
+      "expression": "!fit_strings || gauge_3 < slot_width && string_height_nut - gauge_3/2 > slot_floor",
+      "message": {
+        "en": "String 3 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 3 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_3", "slot_width", "slot_floor", "string_height_nut"]
+    },
+    {
+      "expression": "!fit_strings || gauge_4 < slot_width && string_height_nut - gauge_4/2 > slot_floor",
+      "message": {
+        "en": "String 4 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 4 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_4", "slot_width", "slot_floor", "string_height_nut"]
+    },
+    {
+      "expression": "!fit_strings || string_count < 5 || gauge_5 < slot_width && string_height_nut - gauge_5/2 > slot_floor",
+      "message": {
+        "en": "String 5 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 5 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_5", "slot_width", "slot_floor", "string_height_nut"]
+    },
+    {
+      "expression": "!fit_strings || string_count < 6 || gauge_6 < slot_width && string_height_nut - gauge_6/2 > slot_floor",
+      "message": {
+        "en": "String 6 needs side clearance and a seat above the shoulder.",
+        "es": "La cuerda 6 requiere holgura lateral y un apoyo por encima del hombro."
+      },
+      "severity": "error",
+      "applies_to": ["fit_strings", "string_count", "gauge_6", "slot_width", "slot_floor", "string_height_nut"]
     }
   ],
   "camera_views": [

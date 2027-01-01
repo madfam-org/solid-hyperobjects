@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "String nut (native graph)",
-    "notes": "The same solid as main.py from the same parameters; y4d-spec --parity compares the two at the defaults and at every preset. A slot the string count leaves out is parked away from the nut."
+    "notes": "The guide keeps a common floor. Fitted seats touch the lowest point of each inclined wire end. Park unused slots beyond the blank."
   },
   "parameters": {
     "string_count": {
@@ -26,8 +26,126 @@
     },
     "slot_floor": {
       "default": 7.1
+    },
+    "fit_strings": {
+      "default": false
+    },
+    "board_thickness": {
+      "default": 6.0
+    },
+    "scale_length": {
+      "default": 650.0
+    },
+    "string_height_nut": {
+      "default": 7.7
+    },
+    "string_height_saddle": {
+      "default": 13.5
+    },
+    "string_spread_saddle": {
+      "default": 58.0
+    },
+    "gauge_1": {
+      "default": 0.711
+    },
+    "gauge_2": {
+      "default": 0.813
+    },
+    "gauge_3": {
+      "default": 1.016
+    },
+    "gauge_4": {
+      "default": 0.762
+    },
+    "gauge_5": {
+      "default": 0.889
+    },
+    "gauge_6": {
+      "default": 1.092
     }
   },
+  "derived": [
+    {
+      "id": "rise",
+      "expr": "string_height_saddle - string_height_nut"
+    },
+    {
+      "id": "reach",
+      "expr": "slot_width * 0.5 * rise / scale_length"
+    },
+    {
+      "id": "splay_1",
+      "expr": "(0.5 - 0/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_1",
+      "expr": "scale_length*scale_length + splay_1*splay_1"
+    },
+    {
+      "id": "floor_1",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_1*sqrt(flat_1/(flat_1+rise*rise)) : slot_floor"
+    },
+    {
+      "id": "splay_2",
+      "expr": "(0.5 - 1/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_2",
+      "expr": "scale_length*scale_length + splay_2*splay_2"
+    },
+    {
+      "id": "floor_2",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_2*sqrt(flat_2/(flat_2+rise*rise)) : slot_floor"
+    },
+    {
+      "id": "splay_3",
+      "expr": "(0.5 - 2/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_3",
+      "expr": "scale_length*scale_length + splay_3*splay_3"
+    },
+    {
+      "id": "floor_3",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_3*sqrt(flat_3/(flat_3+rise*rise)) : slot_floor"
+    },
+    {
+      "id": "splay_4",
+      "expr": "(0.5 - 3/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_4",
+      "expr": "scale_length*scale_length + splay_4*splay_4"
+    },
+    {
+      "id": "floor_4",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_4*sqrt(flat_4/(flat_4+rise*rise)) : slot_floor"
+    },
+    {
+      "id": "splay_5",
+      "expr": "(0.5 - 4/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_5",
+      "expr": "scale_length*scale_length + splay_5*splay_5"
+    },
+    {
+      "id": "floor_5",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_5*sqrt(flat_5/(flat_5+rise*rise)) : slot_floor"
+    },
+    {
+      "id": "splay_6",
+      "expr": "(0.5 - 5/(string_count-1)) * (string_spread_saddle - string_spread_nut)"
+    },
+    {
+      "id": "flat_6",
+      "expr": "scale_length*scale_length + splay_6*splay_6"
+    },
+    {
+      "id": "floor_6",
+      "expr": "fit_strings ? string_height_nut - 0.5*gauge_6*sqrt(flat_6/(flat_6+rise*rise)) : slot_floor"
+    }
+  ],
   "nodes": [
     {
       "id": "blank_box",
@@ -45,7 +163,7 @@
       }
     },
     {
-      "id": "blank",
+      "id": "plain",
       "type": "translate",
       "inputs": {
         "shape": "blank_box"
@@ -57,6 +175,94 @@
         "y": 0,
         "z": {
           "expr": "nut_height / 2"
+        }
+      }
+    },
+    {
+      "id": "profile",
+      "type": "profile_polyline",
+      "params": {
+        "plane": "XZ",
+        "points": [
+          [
+            {
+              "expr": "-nut_thickness"
+            },
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            {
+              "expr": "board_thickness"
+            }
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "slot_floor"
+            }
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "nut_height"
+            }
+          ],
+          [
+            {
+              "expr": "-nut_thickness"
+            },
+            {
+              "expr": "nut_height"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "formed",
+      "type": "extrude",
+      "inputs": {
+        "profile": "profile"
+      },
+      "params": {
+        "height": {
+          "expr": "nut_width"
+        }
+      }
+    },
+    {
+      "id": "bevel",
+      "type": "translate",
+      "inputs": {
+        "shape": "formed"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "nut_width/2"
+        },
+        "z": 0
+      }
+    },
+    {
+      "id": "blank",
+      "type": "select",
+      "inputs": {
+        "if_true": "bevel",
+        "if_false": "plain"
+      },
+      "params": {
+        "when": {
+          "expr": "fit_strings && rise > 0"
         }
       }
     },
@@ -83,7 +289,7 @@
           "expr": "1 > string_count ? 500 : (0.5 - 0 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_1 + 20"
         }
       }
     },
@@ -118,7 +324,7 @@
           "expr": "2 > string_count ? 500 : (0.5 - 1 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_2 + 20"
         }
       }
     },
@@ -153,7 +359,7 @@
           "expr": "3 > string_count ? 500 : (0.5 - 2 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_3 + 20"
         }
       }
     },
@@ -188,7 +394,7 @@
           "expr": "4 > string_count ? 500 : (0.5 - 3 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_4 + 20"
         }
       }
     },
@@ -223,7 +429,7 @@
           "expr": "5 > string_count ? 500 : (0.5 - 4 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_5 + 20"
         }
       }
     },
@@ -258,7 +464,7 @@
           "expr": "6 > string_count ? 500 : (0.5 - 5 / (string_count - 1)) * string_spread_nut"
         },
         "z": {
-          "expr": "slot_floor + 20"
+          "expr": "floor_6 + 20"
         }
       }
     },
