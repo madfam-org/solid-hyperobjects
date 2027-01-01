@@ -4,6 +4,8 @@ Three courses over nineteen movable ties. The lower and upper sets each include 
 
 A projected scale of 700 mm. Top to bottom A2+A3, G3+G3 and D3+D4+D4 in one transposition of bağlama düzeni. Five extra crowns start at 150, 350, 650, 850 and 1050 cents. These are editable test points for the instrument. Retie to match a practice or a measured reference. The round port approximates one opening in a ribbed bowl.
 
+The 7 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 56 components · 55 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ A projected scale of 700 mm. Top to bottom A2+A3, G3+G3 and D3+D4+D4 in one tran
 Tres órdenes sobre diecinueve ligaduras móviles. Los órdenes inferior y superior incluyen una cuerda entorchada a la octava.
 
 Escala proyectada de 700 mm. De arriba hacia abajo la2+la3, sol3+sol3 y re3+re4+re4 en una transposición de bağlama düzeni. Cinco coronas extra parten de 150, 350, 650, 850 y 1050 cents. Son puntos de prueba editables. Reubica las ligaduras según la práctica o las medidas. El puerto circular aproxima una abertura de caja de costillas.
+
+Las 7 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

@@ -6,6 +6,8 @@ Kharaj pancham study at C sharp. Main order F♯3 C♯3 G♯2 C♯2 with G♯3 C
 
 The crown heights follow the open strings. They leave a progressively larger clearance toward the bridge and reduce the extra tension from pressing a string. The longitudinal positions retain the stated interval plan.
 
+The 20 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 110 components · 109 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -15,6 +17,8 @@ Cuatro cuerdas melódicas, tres rítmicas y trece simpáticas. Los dos puentes t
 Estudio kharaj pancham en do sostenido. Orden principal fa♯3 do♯3 sol♯2 do♯2 y pulso sol♯3 do♯4 do♯5. Las cuerdas inferiores tienen salidas independientes y pasan bajo veinte trastes móviles a un segundo puente. Se propone una colocación inicial de escala mayor con notas cromáticas adicionales. Ajusta las ligaduras de oído y desplaza la cuerda para las alturas intermedias. El puerto redondo equivalente, unión fija, apoyo superior, espesores, barras, curvatura y omisión de nudos y tramos de clavijas definen el estudio numérico. Compara con un instrumento real antes de inferir radiación direccional o tensión.
 
 Las alturas de los trastes siguen la línea de las cuerdas al aire. La holgura aumenta hacia el puente para limitar la tensión adicional al pisar la cuerda. Las posiciones a lo largo del mástil conservan los intervalos indicados.
+
+Las 20 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

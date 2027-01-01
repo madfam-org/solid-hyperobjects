@@ -6,6 +6,8 @@ Projected scale 350 mm. MIDI courses 55+55 / 62+62 / 69+69 / 76+76. A plus joins
 
 Individual saddle heights and wire lengths set a low action for the model. The setup limits the pitch rise from fretting. A real instrument still requires adjustment of relief and compensation.
 
+The 8 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 61 components · 60 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -15,6 +17,8 @@ Cuatro órdenes al unísono. Un fondo curvo y un travesaño a cada lado de la bo
 Escala proyectada de 350 mm. Órdenes MIDI 55+55 / 62+62 / 69+69 / 76+76. El signo más une cuerdas del mismo orden. Cada cuerda tiene calibre propio y una línea independiente de cejuela a puente. Medidas y materiales corresponden al estudio numérico. Prácticas locales, compensación, tensión, ligaduras y refuerzos requieren observación directa.
 
 Las alturas de las selletas y las longitudes de las cuerdas definen una acción baja que limita la subida de tono al pisar los trastes. Un instrumento real aún requiere ajustes de curvatura y compensación.
+
+Las 8 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

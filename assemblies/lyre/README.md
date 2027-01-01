@@ -4,6 +4,8 @@ Seven unfretted strings fan from a curved frame to a three-foot bridge resting o
 
 A bowl instrument with a separate folded skin and an original seven-note setting from G3 to F4. The crossbar stands 8 mm above the rim. The speaking lines fan over the aperture and end 26 mm past its centre. The model leaves out the thongs, string tails and tuning knots. The pitch row is a test of an unfretted mechanism and makes no claim about historical tuning.
 
+The 7 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 25 components · 24 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ A bowl instrument with a separate folded skin and an original seven-note setting
 Siete cuerdas sin trastes convergen desde un marco curvo hasta un puente de tres pies sobre un cuenco cubierto.
 
 Instrumento de cuenco con parche independiente y un ajuste original de siete notas de sol3 a fa4. El yugo se encuentra a 8 mm sobre el borde. El abanico de cuerdas cruza la abertura y termina 26 mm más allá del centro. Se omiten correas, colas y nudos de afinación. Las notas sirven para ensayar el mecanismo libre y no indican una afinación histórica.
+
+Las 7 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

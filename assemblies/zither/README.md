@@ -6,6 +6,8 @@ Munich arrangement. The melody bank carries A4 A4 D4 G3 C3. The first twelve ope
 
 The crown heights follow the open strings. They leave a progressively larger clearance toward the bridge and reduce the extra tension from pressing a string. The longitudinal positions retain the stated interval plan.
 
+The 32 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 156 components · 155 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -15,6 +17,8 @@ Cinco cuerdas melódicas cruzan veintinueve coronas junto a veintisiete cuerdas 
 Distribución de Múnich. Melodía en la4 la4 re4 sol3 do3. Las doce cuerdas de acompañamiento avanzan por quintas dentro de su registro. Las doce graves suenan una octava más abajo, seguidas de fa1 mi1 mi bemol1. Las coronas independientes del diapasón angosto sólo afectan las cinco cuerdas superiores. Longitudes proyectadas de 366 a 662 mm. Se omiten clavijas, entorchado y tramos posteriores.
 
 Las alturas de los trastes siguen la línea de las cuerdas al aire. La holgura aumenta hacia el puente para limitar la tensión adicional al pisar la cuerda. Las posiciones a lo largo del mástil conservan los intervalos indicados.
+
+Las 32 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

@@ -6,6 +6,8 @@ Sa at D3. D3 A2 D2 A1 and three pulse strings D3 A3 D4. The four main lengths pr
 
 The crown heights follow the open strings. They leave a progressively larger clearance toward the bridge and reduce the extra tension from pressing a string. The longitudinal positions retain the stated interval plan.
 
+The 7 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 61 components · 60 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -15,6 +17,8 @@ Cuatro cuerdas melódicas sobre veinticuatro trastes, tres de pulso al costado y
 Sa en re3. Re3 la2 re2 la1 y pulso re3 la3 re4. Las cuatro longitudes principales proyectan 830 mm. Veinticuatro coronas metálicas parten de semitonos. El resonador auxiliar se aproxima por un cuerpo torneado con abertura de aire. El puente tiene un contacto extendido para cada cuerda. El puerto redondo equivalente, unión fija, apoyo superior, espesores, barras, curvatura y omisión de nudos y tramos de clavijas definen el estudio numérico. Compara con un instrumento real antes de inferir radiación direccional o tensión.
 
 Las alturas de los trastes siguen la línea de las cuerdas al aire. La holgura aumenta hacia el puente para limitar la tensión adicional al pisar la cuerda. Las posiciones a lo largo del mástil conservan los intervalos indicados.
+
+Las 7 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

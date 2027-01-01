@@ -4,6 +4,8 @@ Paired lower courses mix octaves and unisons. The highest course is single. Eigh
 
 Projected scale 600 mm. MIDI courses 43+55 / 48+60 / 53+53 / 57+57 / 62+62 / 67. A plus joins strings within one course. Every string has its own gauge in the assembly and a separate line from nut to bridge. Dimensions and material choices describe this numerical study. Pickup of local practices, fine compensation, tension, tie locations and neck reinforcement require direct observation.
 
+The 11 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 63 components · 62 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ Projected scale 600 mm. MIDI courses 43+55 / 48+60 / 53+53 / 57+57 / 62+62 / 67.
 Los órdenes bajos combinan octavas y unísonos. El agudo es sencillo. Ocho coronas atadas independientes permiten ajustar la escala. El clavijero ranurado aproxima una caja inclinada.
 
 Escala proyectada de 600 mm. Órdenes MIDI 43+55 / 48+60 / 53+53 / 57+57 / 62+62 / 67. El signo más une cuerdas del mismo orden. Cada cuerda tiene calibre propio y una línea independiente de cejuela a puente. Medidas y materiales corresponden al estudio numérico. Prácticas locales, compensación, tensión, ligaduras y refuerzos requieren observación directa.
+
+Las 11 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

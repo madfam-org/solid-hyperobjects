@@ -4,6 +4,8 @@ Two strings a fourth apart. The nineteen movable ties start at equally spaced se
 
 Projected scale 715 mm. MIDI courses 50 / 55. A plus joins strings within one course. Every string has its own gauge in the assembly and a separate line from nut to bridge. Dimensions and material choices describe this numerical study. Pickup of local practices, fine compensation, tension, tie locations and neck reinforcement require direct observation.
 
+The 2 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 37 components · 36 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ Projected scale 715 mm. MIDI courses 50 / 55. A plus joins strings within one co
 Dos cuerdas a distancia de cuarta. Las diecinueve ligaduras móviles parten de semitonos iguales como prueba. Ajusta las ligaduras a los intervalos documentados de la práctica local. El diapasón permite medir posiciones continuas.
 
 Escala proyectada de 715 mm. Órdenes MIDI 50 / 55. El signo más une cuerdas del mismo orden. Cada cuerda tiene calibre propio y una línea independiente de cejuela a puente. Medidas y materiales corresponden al estudio numérico. Prácticas locales, compensación, tensión, ligaduras y refuerzos requieren observación directa.
+
+Las 2 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

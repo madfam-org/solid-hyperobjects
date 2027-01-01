@@ -4,6 +4,8 @@ A four-string instrument with a graduated arch, fitted post, bass bar and two-fo
 
 The body is 355 mm long. Its two arches use 35 transverse sections, with a 15 mm front rise and a 15.5 mm back rise. The neck and body stops are 130 and 195 mm. Four fanned lines measure 328.22 to 328.60 mm between the bearing axes. Designed clearance to the string underside at the end of the board runs from 4.8 mm on the bass side to 3.12 mm on the treble side. Open MIDI keys run 55, 62, 69, 76. The second string from the treble side crosses the bridge at 158 degrees including its lateral displacement. The four short lengths beyond the bridge are extensions of the same strings. A narrow flat area at the arch crest sets the post and bridge seats. The shaft envelopes omit winding, strings beyond the nut, fine tuners and any support for the player.
 
+The 4 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 34 components · 34 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ The body is 355 mm long. Its two arches use 35 transverse sections, with a 15 mm
 Instrumento de cuatro cuerdas con bóveda graduada, alma ajustada, barra armónica y puente de dos pies.
 
 La caja mide 355 mm. Las dos bóvedas usan 35 secciones, con elevaciones de 15 mm en la tapa y 15.5 mm en el fondo. Las mensuras del cuello y de la caja son 130 y 195 mm. Las cuatro líneas abiertas en abanico miden de 328.22 a 328.60 mm entre apoyos. La separación prevista al final del diapasón va de 4.8 mm en los graves a 3.12 mm en los agudos. Las cuerdas al aire usan las notas MIDI 55, 62, 69, 76. La segunda cuerda desde el lado agudo forma un ángulo de 158 grados sobre el puente con el desplazamiento lateral incluido. Los cuatro tramos cortos tras el puente prolongan las mismas cuerdas. Una franja plana en la corona permite asentar alma y puente. Se omiten el entorchado, las cuerdas tras la cejuela, los microafinadores y los apoyos del intérprete.
+
+Las 4 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

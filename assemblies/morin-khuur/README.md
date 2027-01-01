@@ -4,6 +4,8 @@ Two bowed strings above a trapezoidal wooden box. The strings are stopped from t
 
 F3 and B-flat3 over 678 mm projected. Each bundle is represented by its effective outer envelope. An offset post reaches the back. The model uses two oval ports, a geometric horse profile and a modern wooden table. Bow hair, string bundles, local side pressure and tail lengths need measurements.
 
+The 2 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 14 components · 13 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ F3 and B-flat3 over 678 mm projected. Each bundle is represented by its effectiv
 Dos cuerdas frotadas sobre caja trapezoidal de madera. Los dedos acortan las cuerdas por el lado y queda espacio sobre el mástil.
 
 Fa3 y si bemol3 sobre 678 mm proyectados. Cada haz se representa por su envolvente exterior. Un alma desplazada llega al fondo. El modelo lleva dos aberturas ovales, caballo geométrico y tapa moderna de madera. Se deben medir crin, haces, presión lateral y tramos posteriores.
+
+Las 2 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

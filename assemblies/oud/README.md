@@ -4,6 +4,8 @@ A single bass and five paired courses cross a continuous unfretted board. This c
 
 Projected scale 606 mm. MIDI courses 36 / 41+41 / 45+45 / 50+50 / 55+55 / 60+60. A plus joins strings within one course. Every string has its own gauge in the assembly and a separate line from nut to bridge. Dimensions and material choices describe this numerical study. Pickup of local practices, fine compensation, tension, tie locations and neck reinforcement require direct observation.
 
+The 11 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 53 components · 52 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ Projected scale 606 mm. MIDI courses 36 / 41+41 / 45+45 / 50+50 / 55+55 / 60+60.
 Un bajo sencillo y cinco órdenes dobles recorren el diapasón sin trastes. Esta configuración usa una sola boca grande abierta. La influencia de la roseta se puede estudiar por separado.
 
 Escala proyectada de 606 mm. Órdenes MIDI 36 / 41+41 / 45+45 / 50+50 / 55+55 / 60+60. El signo más une cuerdas del mismo orden. Cada cuerda tiene calibre propio y una línea independiente de cejuela a puente. Medidas y materiales corresponden al estudio numérico. Prácticas locales, compensación, tensión, ligaduras y refuerzos requieren observación directa.
+
+Las 11 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 

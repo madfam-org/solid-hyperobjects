@@ -4,6 +4,8 @@ Three continuous playing lengths over two opposed skins, with an adjustable near
 
 Hon chōshi at C3 F3 C4 over a 760 mm projected run. The cross section assumes two skins of 0.546 mm. The ridge below the lowest wire is 12 mm from the nut. Its clearance controls the onset of buzzing. The bachi can also excite the front skin. The model excludes tail loops, the internal tenon and membrane pre-stress.
 
+The 3 [individual nuts](../../start-rider/docs/README.md#rising-strings) support the low rims of the inclined string ends. Match the gauges and speaking lines when changing strings.
+
 [Assembly](assembly.json) · 20 components · 19 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ Hon chōshi at C3 F3 C4 over a 760 mm projected run. The cross section assumes t
 Tres longitudes continuas sobre dos membranas opuestas con contacto regulable bajo la cuerda grave cerca de la cejuela.
 
 Hon chōshi en do3 fa3 do4 sobre 760 mm proyectados. Dos membranas de 0.546 mm. La corona bajo la cuerda grave se sitúa a 12 mm de la cejuela. Su holgura controla la vibración por contacto. El bachi puede golpear el parche. Se omiten lazadas, espiga interior y pretensión.
+
+Las 3 [cejuelas individuales](../../start-rider/docs/README.md#cuerdas-ascendentes) apoyan los bordes inferiores de los extremos inclinados. Al cambiar las cuerdas, ajusta los calibres y las líneas vibrantes.
 
 ## Parts · Piezas
 
