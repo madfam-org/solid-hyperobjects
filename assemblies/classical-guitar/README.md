@@ -20,6 +20,8 @@ Millimetres from the nut, x toward the saddle, y toward string 1, z out of the s
 
 The plates, braces, bridge and saddle use nominal finished dimensions. Strings stop at the bearing line. The drawing does not include the segments beyond the speaking length, knots, a neck stiffener, adhesive, hardware for the heel joint, finish, neck relief or allowances for fitting. The reference assembly is flat and uncompensated. The bridge holes have no strings through them.
 
+Each [nut slot](../../string-nut/docs/README.md#fitted-seats) supports the lower rim of its string at the nominal action. When changing the string set or neck, match the gauges, scale, endpoint heights, spreads and board thickness in the nut settings. Check the loaded action separately.
+
 ## Evidence and inputs
 
 For the full-size preset, [one instrument manufacturer](https://usa.yamaha.com/musical-instruments/guitars-basses-amps/products/classical-nylon-guitars/c-cx/specs.html) and [an independent maker](https://www.salaguitars.com/en/classical-guitares/diane/) both give a 490 mm body length, 370 mm lower bout and 650 mm scale. [Other builds](https://www.andyculpepper.com/contactorder) include 485 × 371 mm at that scale. Only the shared dimensions name the preset. The rest are original design choices. No outline or plan was traced.
@@ -40,7 +42,7 @@ y4d-spec twin build "$src/assembly.json" --commons . \
   --tolerance 0.05 --angular-tolerance 0.16
 ```
 
-The assembly check evaluates the document. The [fit check](verify.py) resolves the preset, evaluates constraints, checks placement and collision, verifies full planar contact on 19 seats including the 14 brace feet, and checks the six saddle contacts. It closes the port at the inner face for the air volume calculation. Cutting the rim, blocks and braces from the prism of the actual back must leave one connected solid. The port slug is excluded from the chamber. The report includes component volumes, reference areas and the resolved assembly digest.
+The assembly check evaluates the document. The [fit check](verify.py) resolves the preset, evaluates constraints, checks placement and collision, verifies full planar contact on 19 seats including the 14 brace feet, and checks the six nut and six saddle contacts. It closes the port at the inner face for the air volume calculation. Cutting the rim, blocks and braces from the prism of the actual back must leave one connected solid. The port slug is excluded from the chamber. The report includes component volumes, reference areas and the resolved assembly digest.
 
 For a reversible study, copy the preset outside this tree, set `brace_fan_4.bar_height` to 4.0 in its `components` block, and pass that copy to both `verify.py --preset` and `twin build --preset`. Check the digest, centre brace volume and free air volume. A separate control is to lower `saddle.axis_height` by 0.3. The six contacts should then fail, even though a gap creates no collision.
 
@@ -48,6 +50,8 @@ For a reversible study, copy the preset outside this tree, set `brace_fan_4.bar_
 
 Guitarra de 650 mm con 54 componentes y 53 uniones. Conserva el mástil encordado. Los aros, las dos placas, la roseta, los catorce refuerzos, el puente y la selleta completan la caja y el apoyo de las seis cuerdas. El origen está en la cejuela. El talón cae en x = 325 mm y la selleta en x = 650 mm.
 
-El programa de comprobación resuelve los parámetros, revisa los apoyos y calcula el aire interior con la boca cerrada en la cara interna. Los contactos de la selleta se comprueban por separado. Un hueco no produce una colisión. Los controles de ejemplo cambian la altura de una vareta y la de la selleta.
+El programa de comprobación resuelve los parámetros, revisa los apoyos y calcula el aire interior con la boca cerrada en la cara interna. Los contactos de la cejuela y la selleta se comprueban por separado. Un hueco no produce una colisión. Los controles de ejemplo cambian la altura de una vareta y la de la selleta.
+
+Cada [ranura de la cejuela](../../string-nut/docs/README.md#apoyos-individuales) sostiene el borde inferior de su cuerda a la altura nominal. Si cambias el encordado o el mástil, ajusta los calibres, la escala, las alturas y separaciones de los extremos y el espesor del diapasón en la cejuela. Comprueba la acción bajo tensión por separado.
 
 **Sin medir.** Las fuentes de la tabla documentan las dimensiones de referencia. Las demás son de diseño. No se representan los nudos, las prolongaciones de las cuerdas, el refuerzo del mástil, la fijación del talón, la cola, el acabado ni los ajustes de fabricación. La comprobación geométrica no acredita resistencia, seguridad bajo tensión, afinación ni sonido.

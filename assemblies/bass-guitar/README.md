@@ -6,6 +6,8 @@ Projected length 863.6 mm, 22 equal-tempered frets, 57 mm bridge spread. Open MI
 
 Individual saddle heights and wire lengths set a low action for the model. The setup limits the pitch rise from fretting. A real instrument still requires adjustment of relief and compensation.
 
+Each [nut slot](../../string-nut/docs/README.md#fitted-seats) supports the lower rim of its string at the nominal action. When changing the string set or neck, match the gauges, scale, endpoint heights, spreads and board thickness in the nut settings. Check the loaded action separately.
+
 [Assembly](assembly.json) · 44 components · 43 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -15,6 +17,8 @@ Cuerpo macizo con mástil ahusado y dos pastillas de cuchilla de posición indep
 Longitud proyectada de 863.6 mm, 22 trastes temperados, separación total de 57 mm en el puente. Las notas MIDI al aire 43, 38, 33, 28 parten del lado agudo. La secuencia de calibres 45, 65, 85, 105 se indica en milésimas de pulgada. Las dos pastillas quedan bajo las cuerdas en abanico, a 164.72 y 60.72 mm del puente. Usa posición y ancho de cada cuchilla para calcular la captación. La cavidad trasera queda abierta. Electrónica, blindaje, tornillería y refuerzo del mástil requieren especificaciones aparte.
 
 Las alturas de las selletas y las longitudes de las cuerdas definen una acción baja que limita la subida de tono al pisar los trastes. Un instrumento real aún requiere ajustes de curvatura y compensación.
+
+Cada [ranura de la cejuela](../../string-nut/docs/README.md#apoyos-individuales) sostiene el borde inferior de su cuerda a la altura nominal. Si cambias el encordado o el mástil, ajusta los calibres, la escala, las alturas y separaciones de los extremos y el espesor del diapasón en la cejuela. Comprueba la acción bajo tensión por separado.
 
 ## Parts · Piezas
 

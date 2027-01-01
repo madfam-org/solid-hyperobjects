@@ -117,16 +117,20 @@ def inspect(s):
     hole_area = cq.Face.makeFromWires(port).Area()
     require(abs(s["rosette"].BoundingBox().zmax) < 1e-5, "Inlay not flush")
     strings = [s[f"string_{i}"] for i in range(1, 7)]
-    gaps = [string.distance(s["saddle"]) for string in strings]
-    overlaps = [sum(v.Volume() for v in string.intersect(s["saddle"]).Solids()) for string in strings]
-    require(max(gaps) < 0.001 and max(overlaps) < 1e-6, f"String seats: {gaps}, {overlaps}")
+    seats = {}
+    for name, gap_limit in (("saddle", 0.001), ("nut", 1e-6)):
+        gaps = [string.distance(s[name]) for string in strings]
+        overlaps = [sum(abs(v.Volume()) for v in string.intersect(s[name]).Solids()) for string in strings]
+        require(max(gaps) < gap_limit and max(overlaps) < 1e-6,
+                f"String seats at {name}: {gaps}, {overlaps}")
+        seats[f"{name}_gaps_mm"] = gaps
+        seats[f"{name}_intersections_mm3"] = overlaps
     return {
         "status": "unmeasured",
         "components": len(s),
         "braces": len(bars),
         "glue_or_seat_mm2": area,
-        "saddle_gaps_mm": gaps,
-        "saddle_intersections_mm3": overlaps,
+        **seats,
         "inside_depth_mm": round(z_top - z_back, 6),
         "outline_mm2": round(outline.Area(), 6),
         "port_mm2": round(hole_area, 6),
