@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Piano key",
-    "notes": "A continuous wooden lever. Positive x is toward the treble, positive y away from the player. The balance is on the underside at the origin."
+    "notes": "A stepped lever relieved under the forward edge of the balance rail. Positive x is toward the treble, positive y away from the player. The pivot lies on the underside at the origin."
   },
   "parameters": {
     "face_width": {
@@ -26,6 +26,9 @@
     },
     "thickness": {
       "default": 20
+    },
+    "dip": {
+      "default": 9.5
     }
   },
   "nodes": [
@@ -113,10 +116,71 @@
           "expr": "thickness"
         }
       }
+    },
+    {
+      "id": "ramp",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            -19,
+            {
+              "expr": "-relief"
+            }
+          ],
+          [
+            -13,
+            {
+              "expr": "relief"
+            }
+          ],
+          [
+            13,
+            {
+              "expr": "-relief"
+            }
+          ]
+        ],
+        "plane": "YZ"
+      }
+    },
+    {
+      "id": "notch",
+      "type": "extrude",
+      "inputs": {
+        "profile": "ramp"
+      },
+      "params": {
+        "height": {
+          "expr": "face_width+2"
+        }
+      }
+    },
+    {
+      "id": "tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "notch"
+      },
+      "params": {
+        "x": {
+          "expr": "x0-1"
+        },
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "rocker",
+      "type": "cut",
+      "inputs": {
+        "a": "lever",
+        "b": "tool"
+      }
     }
   ],
   "outputs": {
-    "key": "lever"
+    "key": "rocker"
   },
   "derived": [
     {
@@ -134,6 +198,10 @@
     {
       "id": "x1",
       "expr": "face_offset+face_width/2"
+    },
+    {
+      "id": "relief",
+      "expr": "13*1.1*dip/(.86*reach)"
     }
   ]
 }
