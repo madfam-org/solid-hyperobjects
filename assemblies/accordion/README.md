@@ -4,6 +4,8 @@ Twenty-five piano keys, a two-way bellows and twelve single basses.
 
 A single voice in each direction. Twelve low buttons follow fifths from D flat through F sharp. Each button sounds one bass. Reeds use a first bending estimate for steel, 202 GPa and 7850 kg/m³ assumed. Both exterior rows are exposed for study. The open bellows sets reservoir volume. The model omits covers, valves, straps and chord linkages.
 
+The bass case uses twelve blind [stem guides](../../reed-chest/docs/README.md). Each leaves 3 mm of the wall intact behind the seat. The treble case keeps a plain face.
+
 [Assembly](assembly.json) · 189 components · 188 mates · CERN-OHL-W-2.0
 
 ## En español
@@ -11,6 +13,8 @@ A single voice in each direction. Twelve low buttons follow fifths from D flat t
 Veinticinco teclas, un fuelle de doble acción y doce bajos simples.
 
 Una voz en cada sentido. Doce botones ordenados por quintas desde re bemol hasta fa sostenido. Cada botón toca un bajo. Las lengüetas usan una estimación de flexión del acero con 202 GPa y 7850 kg/m³ supuestos. Las dos filas exteriores quedan a la vista. La apertura del fuelle determina el volumen. El modelo omite cubiertas, válvulas, correas y mecanismos de acordes.
+
+La caja de bajos lleva doce [guías ciegas para los vástagos](../../reed-chest/docs/README.md). Tras cada alojamiento se conservan 3 mm de pared. La cara de la caja de agudos queda lisa.
 
 ## Parts · Piezas
 

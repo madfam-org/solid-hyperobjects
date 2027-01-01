@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Drum pedal",
-    "notes": "Side profile of an inclined treadle, with the hinge at the heel. The toe presses down to control a remote beater or clutch."
+    "notes": "Side profile of an inclined treadle, with the hinge at the heel. The toe presses down to control a remote beater or clutch. The heel follows a 6 mm arc centred on the hinge."
   },
   "parameters": {
     "width": {
@@ -19,49 +19,81 @@
   "nodes": [
     {
       "id": "slope",
-      "type": "profile_polyline",
+      "type": "profile_path",
       "params": {
-        "points": [
-          [
-            -16,
-            0
-          ],
-          [
-            12,
-            0
-          ],
-          [
-            {
-              "expr": "reach"
-            },
-            {
-              "expr": "rise-9"
-            }
-          ],
-          [
-            {
-              "expr": "reach"
-            },
-            {
-              "expr": "rise"
-            }
-          ],
-          [
-            {
-              "expr": "reach*.68"
-            },
-            {
-              "expr": "rise"
-            }
-          ],
-          [
-            0,
-            13
-          ],
-          [
-            -16,
-            10
-          ]
+        "segments": [
+          {
+            "to": [
+              0,
+              0
+            ]
+          },
+          {
+            "via": [
+              {
+                "expr": "via_y"
+              },
+              {
+                "expr": "via_y*u/2"
+              }
+            ],
+            "to": [
+              {
+                "expr": "end_y"
+              },
+              {
+                "expr": "end_y*u"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "reach"
+              },
+              {
+                "expr": "toe_bottom"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "reach"
+              },
+              {
+                "expr": "rise"
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "expr": "reach*.68"
+              },
+              {
+                "expr": "rise"
+              }
+            ]
+          },
+          {
+            "to": [
+              0,
+              13
+            ]
+          },
+          {
+            "to": [
+              -16,
+              10
+            ]
+          },
+          {
+            "to": [
+              -16,
+              0
+            ]
+          }
         ],
         "plane": "YZ"
       }
@@ -95,5 +127,27 @@
   ],
   "outputs": {
     "pedal": "treadle"
-  }
+  },
+  "derived": [
+    {
+      "id": "u",
+      "expr": ".4*rise/reach"
+    },
+    {
+      "id": "via_y",
+      "expr": "6*u/(1+u*u/4)"
+    },
+    {
+      "id": "end_y",
+      "expr": "12*u/(1+u*u)"
+    },
+    {
+      "id": "gradient",
+      "expr": "2*u/(1-u*u)"
+    },
+    {
+      "id": "toe_bottom",
+      "expr": "end_y*u+(reach-end_y)*gradient"
+    }
+  ]
 }

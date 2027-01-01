@@ -2,7 +2,7 @@
   "project": {
     "name": "Brass valve housing",
     "slug": "brass-valve",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -166,9 +166,88 @@
         "es": "Longitud de rama al eje (mm)"
       },
       "unit": "mm"
+    },
+    {
+      "id": "guide_diameter",
+      "type": "slider",
+      "label": {
+        "en": "Stem guide diameter",
+        "es": "Diámetro de la guía del vástago"
+      },
+      "default": 9,
+      "min": 3,
+      "max": 12,
+      "step": 0.1,
+      "group": "size",
+      "tooltip": {
+        "en": "Blind guide in the finger seat. Leave clearance around the stem.",
+        "es": "Guía ciega en el asiento del pulsador. Deja holgura alrededor del vástago."
+      },
+      "unit": "mm"
     }
   ],
-  "presets": [],
+  "presets": [
+    {
+      "id": "trumpet",
+      "label": {
+        "en": "Trumpet",
+        "es": "Trompeta"
+      },
+      "mode": "valve",
+      "values": {
+        "bore": 12.31855,
+        "radius": 15.5,
+        "reach": 15,
+        "wall": 0.74,
+        "length": 29
+      }
+    },
+    {
+      "id": "horn",
+      "label": {
+        "en": "Horn",
+        "es": "Trompa"
+      },
+      "mode": "valve",
+      "values": {
+        "bore": 12.708817,
+        "radius": 18,
+        "reach": 16.8,
+        "wall": 0.69,
+        "length": 32
+      }
+    },
+    {
+      "id": "euphonium",
+      "label": {
+        "en": "Euphonium",
+        "es": "Bombardino"
+      },
+      "mode": "valve",
+      "values": {
+        "bore": 15.754192,
+        "radius": 20,
+        "reach": 20,
+        "wall": 0.83,
+        "length": 38
+      }
+    },
+    {
+      "id": "tuba",
+      "label": {
+        "en": "Tuba",
+        "es": "Tuba"
+      },
+      "mode": "valve",
+      "values": {
+        "bore": 19.445811,
+        "radius": 25.9,
+        "reach": 24.7,
+        "wall": 0.95,
+        "length": 55
+      }
+    }
+  ],
   "constraints": [
     {
       "expression": "length > bore+7*wall && reach > bore/2+3.5*wall && radius > bore+wall*1.5",
@@ -183,6 +262,19 @@
         "bore",
         "reach",
         "radius"
+      ]
+    },
+    {
+      "expression": "guide_diameter < bore+4.8*wall",
+      "message": {
+        "en": "Leave a full wall outside the stem guide.",
+        "es": "Deja al menos un espesor de pared alrededor de la guía."
+      },
+      "severity": "error",
+      "applies_to": [
+        "guide_diameter",
+        "wall",
+        "bore"
       ]
     }
   ],
@@ -312,7 +404,8 @@
           "radius",
           "bore",
           "wall",
-          "length"
+          "length",
+          "guide_diameter"
         ],
         "frame": {
           "part": "valve",
