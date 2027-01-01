@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Reed chest",
-    "notes": "A rectangular reed block open toward the bellows. An outlet in each horizontal face carries a removable row of reeds."
+    "notes": "A rectangular reed block open toward the bellows. An outlet in each horizontal face carries a removable row of reeds. The optional bass guides are blind and leave the plenum sealed."
   },
   "parameters": {
     "width": {
@@ -17,6 +17,9 @@
     },
     "wall": {
       "default": 7
+    },
+    "bass_guides": {
+      "default": false
     }
   },
   "nodes": [
@@ -128,15 +131,90 @@
         "a": "shell",
         "b": "outlets"
       }
+    },
+    {
+      "id": "blank",
+      "type": "cylinder",
+      "params": {
+        "r": 3.1,
+        "h": 4
+      }
+    },
+    {
+      "id": "turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "blank"
+      },
+      "params": {
+        "axis": "x",
+        "angle": -90
+      }
+    },
+    {
+      "id": "first",
+      "type": "translate",
+      "inputs": {
+        "shape": "turned"
+      },
+      "params": {
+        "x": {
+          "expr": "-5.5*pitch"
+        },
+        "y": 1,
+        "z": {
+          "expr": "height/2"
+        }
+      }
+    },
+    {
+      "id": "guides",
+      "type": "pattern_linear",
+      "inputs": {
+        "shape": "first"
+      },
+      "params": {
+        "count": 12,
+        "dx": {
+          "expr": "pitch"
+        },
+        "dy": 0,
+        "dz": 0
+      }
+    },
+    {
+      "id": "drilled",
+      "type": "cut",
+      "inputs": {
+        "a": "chest",
+        "b": "guides"
+      }
+    },
+    {
+      "id": "result",
+      "type": "select",
+      "inputs": {
+        "if_true": "drilled",
+        "if_false": "chest"
+      },
+      "params": {
+        "when": {
+          "expr": "bass_guides"
+        }
+      }
     }
   ],
   "outputs": {
-    "chest": "chest"
+    "chest": "result"
   },
   "derived": [
     {
       "id": "well",
       "expr": "width-2*wall"
+    },
+    {
+      "id": "pitch",
+      "expr": "width/12"
     }
   ]
 }

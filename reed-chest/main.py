@@ -19,6 +19,7 @@ width = float(PARAM(lambda: width, 344))
 height = float(PARAM(lambda: height, 97))
 depth = float(PARAM(lambda: depth, 65))
 wall = float(PARAM(lambda: wall, 7))
+bass_guides = bool(PARAM(lambda: bass_guides, False))
 
 well = width - 2 * wall
 cabinet_blank = (
@@ -46,4 +47,17 @@ outlets_blank = (
 )
 outlets = outlets_blank.translate((0, depth / 2, (-1) + ((height + 2) * (0.5))))
 chest = shell.cut(outlets)
+# The accordion has twelve bass buttons at the centres of equal divisions.
+# The guides stop 3 mm into the outer wall, short of the wind chamber.
+if bass_guides:
+    pitch = width / 12
+    blank = cq.Workplane("XY").newObject(
+        [cq.Solid.makeCylinder(3.1, 4, cq.Vector(0, 0, -2))]
+    )
+    turned = blank.rotate((0, 0, 0), (1, 0, 0), -90)
+    first = turned.translate((-5.5 * pitch, 1, height / 2))
+    guides = first
+    for i in range(1, 12):
+        guides = guides.union(first.translate((i * pitch, 0, 0)))
+    chest = chest.cut(guides)
 result = chest
