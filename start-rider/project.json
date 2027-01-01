@@ -2,7 +2,7 @@
   "project": {
     "name": "Individual nut",
     "slug": "start-rider",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "attribution": {
       "author": "Innovaciones MADFAM",
       "license": "CERN-OHL-W-2.0"
@@ -116,8 +116,8 @@
       "id": "height",
       "type": "slider",
       "label": {
-        "en": "Height to string underside",
-        "es": "Altura al borde inferior de la cuerda"
+        "en": "Nominal underside height",
+        "es": "Altura inferior nominal"
       },
       "default": 5.8,
       "min": 0.46,
@@ -125,10 +125,24 @@
       "step": 0.001,
       "group": "size",
       "tooltip": {
-        "en": "Height to string underside (mm)",
-        "es": "Altura al borde inferior de la cuerda (mm)"
+        "en": "String axis height minus half the outside diameter (mm).",
+        "es": "Altura del eje menos la mitad del diámetro exterior (mm)."
       },
       "unit": "mm"
+    },
+    {
+      "id": "fit_strings",
+      "type": "checkbox",
+      "default": false,
+      "group": "size",
+      "label": {
+        "en": "Seat a rising string",
+        "es": "Apoyar una cuerda ascendente"
+      },
+      "tooltip": {
+        "en": "Fit a horizontal land to the inclined end without moving the string axis.",
+        "es": "Ajusta un apoyo horizontal al extremo inclinado sin mover el eje de la cuerda."
+      }
     },
     {
       "id": "gauge",
@@ -146,10 +160,7 @@
         "en": "Outside gauge (mm)",
         "es": "Calibre exterior (mm)"
       },
-      "unit": "mm",
-      "intentionally_unused": {
-        "reason": "The string line reads this value. The bearing keeps its own shape. / La línea de cuerda usa este valor. El apoyo conserva su perfil."
-      }
+      "unit": "mm"
     },
     {
       "id": "scale_length",
@@ -167,10 +178,7 @@
         "en": "Run along the axis (mm)",
         "es": "Longitud proyectada (mm)"
       },
-      "unit": "mm",
-      "intentionally_unused": {
-        "reason": "The string line reads this value. The bearing keeps its own shape. / La línea de cuerda usa este valor. El apoyo conserva su perfil."
-      }
+      "unit": "mm"
     },
     {
       "id": "rise",
@@ -188,10 +196,7 @@
         "en": "Vertical change (mm)",
         "es": "Desnivel (mm)"
       },
-      "unit": "mm",
-      "intentionally_unused": {
-        "reason": "The string line reads this value. The bearing keeps its own shape. / La línea de cuerda usa este valor. El apoyo conserva su perfil."
-      }
+      "unit": "mm"
     },
     {
       "id": "splay",
@@ -209,10 +214,7 @@
         "en": "Change across the neck (mm)",
         "es": "Desplazamiento lateral (mm)"
       },
-      "unit": "mm",
-      "intentionally_unused": {
-        "reason": "The string line reads this value. The bearing keeps its own shape. / La línea de cuerda usa este valor. El apoyo conserva su perfil."
-      }
+      "unit": "mm"
     },
     {
       "id": "note_number",
@@ -235,8 +237,160 @@
       }
     }
   ],
-  "presets": [],
-  "constraints": [],
+  "presets": [
+    {
+      "id": "violin-g",
+      "label": {
+        "en": "Violin, bass string",
+        "es": "Violín, cuerda grave"
+      },
+      "mode": "rider",
+      "values": {
+        "width": 4.125,
+        "base": 5.6,
+        "height": 7.7353041,
+        "scale_length": 325,
+        "splay": -8.45,
+        "rise": 47.0882283,
+        "gauge": 0.77,
+        "note_number": 55,
+        "fit_strings": true
+      }
+    },
+    {
+      "id": "morin-treble",
+      "label": {
+        "en": "Morin khuur, treble string",
+        "es": "Morin khuur, cuerda aguda"
+      },
+      "mode": "rider",
+      "values": {
+        "width": 7.3,
+        "base": 5.6,
+        "height": 14.245,
+        "scale_length": 678,
+        "splay": 6.9,
+        "rise": 27,
+        "gauge": 1.51,
+        "note_number": 58,
+        "fit_strings": true
+      }
+    },
+    {
+      "id": "zither-short-land",
+      "label": {
+        "en": "Zither, short seat",
+        "es": "Cítara, apoyo corto"
+      },
+      "mode": "rider",
+      "values": {
+        "width": 6.3,
+        "base": 6,
+        "height": 5.5155,
+        "scale_length": 399.9623281,
+        "splay": 0,
+        "rise": 0.5,
+        "gauge": 0.369,
+        "note_number": 64,
+        "fit_strings": true
+      }
+    },
+    {
+      "id": "sitar-taraf",
+      "label": {
+        "en": "Sitar, sympathetic string",
+        "es": "Sitar, cuerda simpática"
+      },
+      "mode": "rider",
+      "values": {
+        "width": 2.51,
+        "base": 4,
+        "height": 5.596,
+        "gauge": 0.208,
+        "scale_length": 479,
+        "splay": 0,
+        "rise": 5.1,
+        "note_number": 60,
+        "fit_strings": true
+      }
+    },
+    {
+      "id": "level",
+      "label": {
+        "en": "Harp, level string",
+        "es": "Arpa, cuerda horizontal"
+      },
+      "mode": "rider",
+      "values": {
+        "base": 5,
+        "width": 7.2,
+        "height": 9.59,
+        "gauge": 2.82,
+        "rise": 0,
+        "splay": 0,
+        "scale_length": 1362.0,
+        "note_number": 24
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "expression": "!fit_strings || width > gauge",
+      "message": {
+        "en": "The seat must be wider than the wire.",
+        "es": "El apoyo debe ser más ancho que la cuerda."
+      },
+      "severity": "error",
+      "applies_to": [
+        "fit_strings",
+        "width",
+        "gauge"
+      ]
+    },
+    {
+      "expression": "!fit_strings || rise > 0 && rise < scale_length",
+      "message": {
+        "en": "Use the fitted profile for a positive rise smaller than the projected scale.",
+        "es": "Usa el apoyo ajustado para un ascenso positivo inferior a la escala proyectada."
+      },
+      "severity": "error",
+      "applies_to": [
+        "fit_strings",
+        "rise",
+        "scale_length"
+      ]
+    },
+    {
+      "expression": "!fit_strings || gauge * rise < 0.18 * height * scale_length",
+      "message": {
+        "en": "Keep the front bevel above the rear shoulder. Check the rise and gauge.",
+        "es": "Mantén el bisel frontal por encima del hombro posterior. Revisa el ascenso y el calibre."
+      },
+      "severity": "error",
+      "applies_to": [
+        "fit_strings",
+        "gauge",
+        "rise",
+        "height",
+        "scale_length"
+      ]
+    },
+    {
+      "expression": "!fit_strings || gauge*gauge*rise*rise*scale_length*scale_length > 0.00002*0.00002*(scale_length*scale_length+splay*splay)*(scale_length*scale_length+splay*splay+rise*rise)",
+      "message": {
+        "en": "The fitted land must exceed 0.00001 mm for the STEP check.",
+        "es": "El apoyo ajustado debe superar 0.00001 mm para verificar el archivo STEP."
+      },
+      "severity": "error",
+      "applies_to": [
+        "fit_strings",
+        "gauge",
+        "rise",
+        "scale_length",
+        "splay"
+      ]
+    }
+  ],
   "camera_views": [
     {
       "id": "iso",

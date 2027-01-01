@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Individual nut",
-    "notes": "A replaceable witness with a short full-width foot. The inclined cap terminates the string on one edge. The string centre sits half a diameter above that edge."
+    "notes": "Optional horizontal seat for a rising string. The nominal line and the original foot stay fixed."
   },
   "parameters": {
     "base": {
@@ -14,8 +14,41 @@
     },
     "height": {
       "default": 5.8
+    },
+    "gauge": {
+      "default": 0.72
+    },
+    "scale_length": {
+      "default": 325
+    },
+    "rise": {
+      "default": 48
+    },
+    "splay": {
+      "default": -6.7
+    },
+    "fit_strings": {
+      "default": false
     }
   },
+  "derived": [
+    {
+      "id": "planar",
+      "expr": "sqrt(scale_length*scale_length+splay*splay)"
+    },
+    {
+      "id": "length",
+      "expr": "sqrt(planar*planar+rise*rise)"
+    },
+    {
+      "id": "reach",
+      "expr": "fit_strings && rise > 0 ? gauge*rise*scale_length/(2*planar*length) : height*0.09"
+    },
+    {
+      "id": "top",
+      "expr": "fit_strings && rise > 0 ? height+gauge*rise*rise/(2*length*(length+planar)) : height"
+    }
+  ],
   "nodes": [
     {
       "id": "slope",
@@ -59,7 +92,7 @@
       }
     },
     {
-      "id": "witness_blank",
+      "id": "plain_blank",
       "type": "extrude",
       "inputs": {
         "profile": "slope"
@@ -67,6 +100,86 @@
       "params": {
         "height": {
           "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "fitted",
+      "type": "profile_polyline",
+      "params": {
+        "points": [
+          [
+            {
+              "expr": "-base"
+            },
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            {
+              "expr": "top-reach"
+            }
+          ],
+          [
+            {
+              "expr": "reach"
+            },
+            {
+              "expr": "top"
+            }
+          ],
+          [
+            0,
+            {
+              "expr": "top"
+            }
+          ],
+          [
+            {
+              "expr": "-base*.21"
+            },
+            {
+              "expr": "height*.91"
+            }
+          ],
+          [
+            {
+              "expr": "-base"
+            },
+            {
+              "expr": "height*.61"
+            }
+          ]
+        ],
+        "plane": "XZ"
+      }
+    },
+    {
+      "id": "fitted_blank",
+      "type": "extrude",
+      "inputs": {
+        "profile": "fitted"
+      },
+      "params": {
+        "height": {
+          "expr": "width"
+        }
+      }
+    },
+    {
+      "id": "witness_blank",
+      "type": "select",
+      "inputs": {
+        "if_true": "fitted_blank",
+        "if_false": "plain_blank"
+      },
+      "params": {
+        "when": {
+          "expr": "fit_strings && rise > 0"
         }
       }
     },
