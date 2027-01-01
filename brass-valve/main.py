@@ -20,6 +20,7 @@ wall = float(PARAM(lambda: wall, 0.81))
 length = float(PARAM(lambda: length, 29))
 radius = float(PARAM(lambda: radius, 16))
 reach = float(PARAM(lambda: reach, 16))
+guide_diameter = float(PARAM(lambda: guide_diameter, 9))
 
 r = bore / 2
 s = r + wall
@@ -68,6 +69,17 @@ high_tool_blank = cq.Workplane("XY").newObject(
 )
 high_tool = high_tool_blank.translate((0, 0, (reach + 1) * (0.5)))
 high_turned = high_tool.rotate((0, 0, 0), (0, 1, 0), 90)
-high_channel = high_turned.translate((0, 1 * radius, mid))
+# The side socket is closed at rest. Its blind end keeps a full wall
+# between the return and the guide, even when the stem is fully down.
+guide = guide_diameter / 2
+high_channel = high_turned.translate((guide + wall, radius, mid))
 high_closed = low_closed.cut(high_channel)
-result = high_closed
+# The stem enters from +Y. End the cut at y = s so the open bore keeps
+# its wall. The four socket axes and all external seat positions stay put.
+guide_blank = cq.Workplane("XY").newObject(
+    [cq.Solid.makeCylinder(guide, radius + 5, cq.Vector(0, 0, -(radius + 5) / 2))]
+)
+guide_turned = guide_blank.rotate((0, 0, 0), (1, 0, 0), -90)
+guide_tool = guide_turned.translate((0, s + (radius + 5) / 2, mid))
+guided = high_closed.cut(guide_tool)
+result = guided

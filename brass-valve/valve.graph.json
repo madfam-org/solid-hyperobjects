@@ -3,7 +3,7 @@
   "units": "mm",
   "meta": {
     "title": "Brass valve housing",
-    "notes": "One changeover valve at rest. The straight bore is open and the side circuit has two blind seats. Both are perpendicular to the finger stem."
+    "notes": "One changeover valve at rest. The straight bore is open and the side circuit has two blind seats. Both are perpendicular to the finger stem. The finger guide ends one wall outside the through bore."
   },
   "parameters": {
     "bore": {
@@ -20,6 +20,9 @@
     },
     "reach": {
       "default": 16
+    },
+    "guide_diameter": {
+      "default": 9
     }
   },
   "nodes": [
@@ -371,7 +374,9 @@
         "shape": "high_turned"
       },
       "params": {
-        "x": 0,
+        "x": {
+          "expr": "guide+wall"
+        },
         "y": {
           "expr": "1*radius"
         },
@@ -387,10 +392,57 @@
         "a": "low_closed",
         "b": "high_channel"
       }
+    },
+    {
+      "id": "guide_blank",
+      "type": "cylinder",
+      "params": {
+        "r": {
+          "expr": "guide"
+        },
+        "h": {
+          "expr": "radius+5"
+        }
+      }
+    },
+    {
+      "id": "guide_turned",
+      "type": "rotate",
+      "inputs": {
+        "shape": "guide_blank"
+      },
+      "params": {
+        "axis": "x",
+        "angle": -90
+      }
+    },
+    {
+      "id": "guide_tool",
+      "type": "translate",
+      "inputs": {
+        "shape": "guide_turned"
+      },
+      "params": {
+        "x": 0,
+        "y": {
+          "expr": "s+(radius+5)/2"
+        },
+        "z": {
+          "expr": "mid"
+        }
+      }
+    },
+    {
+      "id": "guided",
+      "type": "cut",
+      "inputs": {
+        "a": "high_closed",
+        "b": "guide_tool"
+      }
     }
   ],
   "outputs": {
-    "valve": "high_closed"
+    "valve": "guided"
   },
   "derived": [
     {
@@ -412,6 +464,10 @@
     {
       "id": "mid",
       "expr": "length/2"
+    },
+    {
+      "id": "guide",
+      "expr": "guide_diameter/2"
     }
   ]
 }
